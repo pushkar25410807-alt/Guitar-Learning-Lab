@@ -1,5 +1,5 @@
 /* Offline support: everything the app needs is cached on install; fonts and pdf.js are cached the first time they load. */
-const V="gll-2026.12.13-0235aa3";
+const V="gll-2026.12.13-d03eded";
 const ASSETS=["./", "index.html", "manifest.webmanifest", "js/legacy.js", "js/app/core.js", "js/app/sound.js", "js/app/course.js", "js/app/lessons.js", "js/app/technique.js", "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/main.js", "css/legacy.css", "css/app.css", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener("install", e=>{ e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:"reload"}))))); self.skipWaiting(); });
 self.addEventListener("activate", e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V && k.startsWith("gll-")).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });

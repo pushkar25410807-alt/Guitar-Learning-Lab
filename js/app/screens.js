@@ -1,4 +1,4 @@
-/* Screens: Today, Play hub, Scales (Explore ↔ Practise), Chords (Explore ↔ Practise), right-hand routines, drills,
+/* Screens: Today, Play hub, Scales (Explore ↔ Practice), Chords (Explore ↔ Practice), right-hand routines, drills,
    circle, metronome, backing, guide, Tools hub, tuner, drone (tanpura + taal), recorder, progress, appearance, settings. */
 (function(){
 "use strict";
@@ -64,7 +64,7 @@ App.screen("play", { tab:"play", root:true, rebuild:true, title:"Practice room",
     b.appendChild(card(h2row("Taal", `${TAAL_DEFS[Taal.id].name} · ${Taal.bpm} bpm`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Taal.on?"":" pri"), "data-taal":"", onclick:()=>{ Taal.on? Taal.stop() : Taal.start(); }}), btn("Choose taal",{on:()=>go("drone","taal")}))));
     Tanpura.ui(); Taal.ui();
     b.appendChild(h("div",{class:"tiles"},
-      tile("play","Scales","Explore the neck, then practise with the mic",()=>go("scales")),
+      tile("play","Scales","Explore the neck, then practice with the mic",()=>go("scales")),
       tile("songs","Chords","Chords of each key, changes trainer",()=>go("chords")),
       tile("hand","Right hand","Picking, strumming, fingerstyle routines",()=>go("routine")),
       tile("camera","Technique studio","Animated demos, practice mirror",()=>go("technique")),
@@ -108,7 +108,7 @@ function circleSVG(sel, onPick){
   const d=h("div",{html:s}); d.querySelectorAll("g[data-k]").forEach(g=>g.addEventListener("click",()=>onPick(+g.dataset.k))); return d;
 }
 App.keyPicker=keyPicker; App.circleSVG=circleSVG;
-function ctxText(){ const inf=scaleInfo(ex.root, ex.scale); const ps=positions(inf.parent); const pos= ex.pos==="all"? "whole neck" : `position ${ex.pos+1} · frets ${ps[ex.pos].a}–${ps[ex.pos].b}`; return [`${KEYNAMES[ex.root]} ${inf.sc.name.split(" (")[0]}`, `Sa = ${INDIAN_SCALE[ex.root]} · ${pos} · same choice in Explore and Practise`]; }
+function ctxText(){ const inf=scaleInfo(ex.root, ex.scale); const ps=positions(inf.parent); const pos= ex.pos==="all"? "whole neck" : `position ${ex.pos+1} · frets ${ps[ex.pos].a}–${ps[ex.pos].b}`; return [`${KEYNAMES[ex.root]} ${inf.sc.name.split(" (")[0]}`, `Sa = ${INDIAN_SCALE[ex.root]} · ${pos} · same choice in Explore and Practice`]; }
 function ctxbar(onChange){ const b=h("button",{type:"button", class:"ctxbar"}); const draw=()=>{ const [m,s]=ctxText(); b.innerHTML=`<span class="m"><b>${escH(m)}</b><span class="s">${escH(s)}</span></span><span class="chg">Change</span>`; }; b.onclick=()=>keyPicker({onDone:()=>{ draw(); onChange && onChange(); }}); draw(); b._draw=draw; return b; }
 
 /* ======================= SCALES ======================= */
@@ -116,7 +116,7 @@ function parsePreset(p){ if(!p) return {}; const [mode,root,scale,pos,extra]=Str
 App.screen("scales", { tab:"play", parent:"play", title:"Scales", kicker:"Play", legacy:"explorer", legacyHidden:p=>parsePreset(p).mode==="practise" || (!p && S.get("scMode2","explore")==="practise"),
   build(b, p, el){
     const le=document.getElementById("view-explorer");
-    const sw=h("div"); const cb=ctxbar(()=>{ SP.redraw(); }); const prac=h("div",{class:"stack", style:"gap:14px", id:"scalesPractise"});
+    const sw=h("div"); const cb=ctxbar(()=>{ SP.redraw(); }); const prac=h("div",{class:"stack", style:"gap:14px", id:"scalesPractice"});
     b.insertBefore(sw, le); b.insertBefore(cb, le); b.appendChild(prac);
     el._cb=cb; el._sw=sw; el._prac=prac;
   },
@@ -128,11 +128,11 @@ App.screen("scales", { tab:"play", parent:"play", title:"Scales", kicker:"Play",
     if(changed){ ex.step=-1; ex.chord=null; ex.changed=null; try{ renderEx(); }catch(e){} }
     if(o.extra==="arp"){ try{ showPanel("arp"); }catch(e){} }
     const mode= o.mode || S.get("scMode2","explore"); S.set("scMode2",mode);
-    el._sw.innerHTML=""; el._sw.appendChild(seg([["explore","Explore"],["practise","Practise"]], mode, v=>{ S.set("scMode2",v); go("scales", v, {replace:true, keepScroll:true}); }));
+    el._sw.innerHTML=""; el._sw.appendChild(seg([["explore","Explore"],["practise","Practice"]], mode, v=>{ S.set("scMode2",v); go("scales", v, {replace:true, keepScroll:true}); }));
     el._cb._draw();
     const le=document.getElementById("view-explorer"); le.hidden= mode==="practise"; el._prac.hidden= mode!=="practise";
     if(mode==="practise"){ if(o.extra && o.extra!=="arp") S.set("seqId", o.extra); SP.mount(el._prac); }
-    if(!el._exExtras){ el._exExtras=btn("Practise this scale",{pri:true, full:true, icon:"chev", on:()=>go("scales","practise",{replace:true})}); le.parentNode.insertBefore(el._exExtras, le.nextSibling); }
+    if(!el._exExtras){ el._exExtras=btn("Practice this scale",{pri:true, full:true, icon:"chev", on:()=>go("scales","practise",{replace:true})}); le.parentNode.insertBefore(el._exExtras, le.nextSibling); }
     el._exExtras.hidden= mode==="practise";
   },
   onHide(){ SP.stop(); }
@@ -157,7 +157,8 @@ const SP = { h:null, el:null, best:S.get("scaleBest",{}), clean:0, runRes:[], mi
     const info=scaleInfo(ex.root, ex.scale); const ps=positions(info.parent);
     el.appendChild(chips(ps.map((x,i)=>[i,`${i+1} · frets ${x.a}–${x.b}`]).concat([["all","Whole neck"]]), ex.pos, v=>{ ex.pos=v; store.set("pos",v); try{ renderEx(); }catch(e){} App.$("#s-scales")._cb._draw(); SP.mount(el); }, "scroll"));
     const bw=h("div",{class:"boardwrap"}); const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("viewBox","0 0 1060 222"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Fretboard with the practice notes"); bw.appendChild(svg);
-    el.appendChild(card(bw, h("p",{class:"tiny muted", text:"Numbers are fingers (0 = open). The orange dot is Sa (the root). During playback the current note lights up."})));
+    const lab=chips([["sargam","Indian · Sa Re Ga"],["west","Western · C D E"]], App.Look.get().sargam?"sargam":"west", v=>{ App.Look.set({sargam:v==="sargam"}); SP.marks(); });
+    el.appendChild(card(h2row("Note names"), lab, bw, h("p",{class:"tiny muted", text:"Small numbers are fingers (0 = open). The orange dot is the root (Sa). During playback the current note lights up."})));
     buildBoard(svg, (s,f)=>{ ctx(); play(OPEN[s]+f,0,0.5); }); SP.svg=svg;
     { const {asc}=SP.seq(); const fr=asc.map(x=>x.f); const lo=Math.max(0,Math.min(...fr)), hi=Math.min(FRETS,Math.max(...fr)); const x0= lo<=1? 0 : fx(lo-2)-10, x1=fx(Math.min(FRETS,hi+1))+14; svg.setAttribute("viewBox", `${x0.toFixed(0)} 0 ${(x1-x0).toFixed(0)} 222`); svg.style.minWidth="0"; svg.style.width="100%"; }
     SP.marks();
@@ -186,8 +187,9 @@ const SP = { h:null, el:null, best:S.get("scaleBest",{}), clean:0, runRes:[], mi
     Tanpura.ui();
   },
   marks(hlIdx){
-    if(!SP.svg) return; const {asc, notes}=SP.seq(); const rootPc=ex.root;
-    const marks=asc.map(x=>({s:x.s, f:x.f, cls:(x.midi%12)===rootPc?"root":"note", label: Look.get().sargam? SAR[mod(x.midi-rootPc,12)] : Sound.NOTE[x.midi%12], badge:x.finger}));
+    if(!SP.svg) return; const {asc, notes, info}=SP.seq(); const rootPc=ex.root;
+    const spell=m=>{ const n=info.notes.find(q=>q.pc===mod(m,12)); return n? LETTERS[n.letter]+(n.acc>1?"𝄪":n.acc>0?"♯":n.acc<-1?"𝄫":n.acc<0?"♭":"") : Sound.NOTE[mod(m,12)]; };
+    const marks=asc.map(x=>({s:x.s, f:x.f, cls:(x.midi%12)===rootPc?"root":"note", label: Look.get().sargam? SAR[mod(x.midi-rootPc,12)] : spell(x.midi), badge:x.finger}));
     if(hlIdx!=null && notes[hlIdx]){ const n=notes[hlIdx]; marks.push({s:n.s, f:n.f, cls:"hl", label:"●"}); }
     drawMarks(SP.svg, marks);
   },
@@ -235,7 +237,7 @@ App.screen("chords", { tab:"play", parent:"play", title:"Chords", kicker:"Play",
   show(b, p, el){
     const parts=String(p||"").split(":"); let mode=parts[0]||S.get("chMode2","explore"); if(mode!=="practise") mode="explore"; S.set("chMode2",mode);
     if(parts[1]!==undefined && parts[1]!==""){ ch.root=+parts[1]; store.set("chRoot",ch.root); if(parts[2]){ ch.type=parts[2]; store.set("chType",ch.type); } try{ renderChordTab(); }catch(e){} }
-    el._sw.innerHTML=""; el._sw.appendChild(seg([["explore","Explore"],["practise","Practise"]], mode, v=>{ S.set("chMode2",v); go("chords", v, {replace:true, keepScroll:true}); }));
+    el._sw.innerHTML=""; el._sw.appendChild(seg([["explore","Explore"],["practise","Practice"]], mode, v=>{ S.set("chMode2",v); go("chords", v, {replace:true, keepScroll:true}); }));
     // chords of the current key
     el._key.innerHTML=""; const inf=scaleInfo(ex.root,"major"); const sc=inf.notes;
     const qual=["maj","min","min","maj","maj","min","dim"];
@@ -249,7 +251,7 @@ App.screen("chords", { tab:"play", parent:"play", title:"Chords", kicker:"Play",
     el._key.appendChild(row);
     const le=document.getElementById("view-chords"); le.hidden= mode==="practise"; el._prac.hidden= mode!=="practise";
     if(mode==="practise") CP.mount(el._prac);
-    if(!el._chExtras){ el._chExtras=btn("Practise changes with these chords",{pri:true, full:true, icon:"chev", on:()=>go("chords","practise",{replace:true})}); le.parentNode.insertBefore(el._chExtras, le.nextSibling); }
+    if(!el._chExtras){ el._chExtras=btn("Practice changes with these chords",{pri:true, full:true, icon:"chev", on:()=>go("chords","practise",{replace:true})}); le.parentNode.insertBefore(el._chExtras, le.nextSibling); }
     el._chExtras.hidden= mode==="practise";
   },
   onHide(){ CP.stop(); }
@@ -267,7 +269,8 @@ const CP = { timer:null, un:null, el:null,
     head.append(h("div",{class:"stack", style:"gap:0"}, h("span",{class:"kick", text:pair.join(" ↔ ")+" · time left"}), timeEl), h("div",{class:"stack", style:"gap:0;align-items:flex-end"}, cntEl, h("span",{class:"tiny muted", text:"changes · best "+(best[pair.join("-")]||0)})));
     top.appendChild(head);
     const boxes=h("div",{class:"grid2"}); pair.forEach(nm=>{ const pc=parseChord(nm); const d=h("div",{class:"stack", style:"align-items:center;gap:4px"}, h("b",{text:nm})); try{ const v=voicings(pc[0],pc[1])[0]; d.appendChild(chordBox(v,{})); }catch(e){} boxes.appendChild(d); }); top.appendChild(boxes);
-    top.appendChild(h("p",{class:"p", text:"Strum once on each change. Count with the mic (every strum after a change counts) or tap the big button. Watch the animated path in Technique → Changing chords."}));
+    top.appendChild(btn(`Watch the ${pair[0]} → ${pair[1]} change animated`,{full:true, icon:"camera", on:()=>go("technique",`chordchange:${pair[0]}-${pair[1]}`)}));
+    top.appendChild(h("p",{class:"p", text:"Strum once on each change. Count with the mic (every strum after a change counts) or tap the big button."}));
     const tap=h("button",{type:"button", class:"bx full", style:"min-height:64px;font-size:18px", text:"Tap on each change"}); top.appendChild(tap);
     const row=h("div",{class:"row2"}); const start=btn("Start 60 seconds",{pri:true, icon:"playf"}); const micB=btn("Count with mic",{icon:"mic"}); row.append(start, micB); top.appendChild(row);
     let count=0, on=false, left=60, useMic=false, lastOn=0;
@@ -277,7 +280,12 @@ const CP = { timer:null, un:null, el:null,
       if(useMic){ if(CP.un) CP.un(); CP.un=Mic.listen(e=>{ if(e.type==="onset" && on && e.t-lastOn>0.45){ lastOn=e.t; count++; cntEl.textContent=count; } }); }
       CP.timer=setInterval(()=>{ left--; timeEl.textContent=`0:${String(Math.max(0,left)).padStart(2,"0")}`; if(left<=0) fin(); },1000); };
     function fin(){ on=false; clearInterval(CP.timer); if(CP.un){ CP.un(); CP.un=null; } start.innerHTML=icon("playf",18)+"Start 60 seconds"; ctx(); click(0,true); const k=pair.join("-"); if(count>(best[k]||0)){ best[k]=count; S.set("changesBest",best); toast("New best: "+count+" changes"); } Log.event("changes",{pair:k, n:count}); try{ const c=store.get("changes",{}); c[k]=Math.max(c[k]||0,count); store.set("changes",c); }catch(e){} }
-    el.appendChild(card(h2row("Choose the pair"), chips(PAIRS.map(p=>[p.join("-"),p.join(" ↔ ")]).concat(keyCh.length>=4?[[keyCh[0]+"-"+keyCh[3], keyCh[0]+" ↔ "+keyCh[3]+" (I–IV)"],[keyCh[0]+"-"+keyCh[4], keyCh[0]+" ↔ "+keyCh[4]+" (I–V)"]]:[]), pair.join("-"), v=>{ S.set("chPair", v.split("-")); CP.stop(); CP.mount(el); }, "")));
+    { let a=pair[0], z=pair[1]; const setP=()=>{ if(a===z) return; S.set("chPair",[a,z]); CP.stop(); CP.mount(el); };
+      const list=[...new Set(keyCh.concat(Tech.CC_LIST))];
+      el.appendChild(card(h2row("Choose the change","any two chords"),
+        h("span",{class:"lbl2", text:"From"}), chips(list.map(x=>[x,x]), a, v=>{ a=v; setP(); }, "scroll"),
+        h("span",{class:"lbl2", text:"To"}), chips(list.map(x=>[x,x]), z, v=>{ z=v; setP(); }, "scroll"),
+        h("span",{class:"lbl2", text:"Popular pairs"}), chips(PAIRS.map(p=>[p.join("-"),p.join(" ↔ ")]), pair.join("-"), v=>{ S.set("chPair", v.split("-")); CP.stop(); CP.mount(el); }, "scroll"))); }
     // clean ring check
     const ring=card(h2row("Clean ring check","mic"), h("p",{class:"p", text:"Strum the chord once and let it ring. Missing notes point to a muted string."}));
     const ringOut=h("div",{class:"chipset"}); ring.appendChild(ringOut);

@@ -62,7 +62,7 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
         res.notes.forEach(n=>{ if(n.uid) PA.uidG[n.uid]=n.g; }); }
       if(PA.last) paint(PA.last); }
     // range + player
-    const rng=card(h2row("Bars to practise", "A–B loop")); const rr=h("div",{class:"row2"}); rng.appendChild(rr);
+    const rng=card(h2row("Bars to practice", "A–B loop")); const rr=h("div",{class:"row2"}); rng.appendChild(rr);
     const fromI=h("input",{type:"number", class:"inp", style:"width:84px", min:"1", max:String(nb), value:"1", "aria-label":"From bar"}); const toI=h("input",{type:"number", class:"inp", style:"width:84px", min:"1", max:String(nb), value:String(nb), "aria-label":"To bar"});
     const setR=(a,z)=>{ r0=Math.max(0,Math.min(nb-1,a)); r1=Math.max(r0,Math.min(nb-1,z)); fromI.value=r0+1; toI.value=r1+1; render(); };
     fromI.onchange=()=>setR(+fromI.value-1, r1); toI.onchange=()=>setR(r0, +toI.value-1);
@@ -136,7 +136,7 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
       const tip= weakest.length? `Weakest: bar${weakest.length>1?"s":""} ${weakest.slice(0,2).map(x=>x[1]+1).join(" and ")}.` : "Clean run!";
       sc_.appendChild(h("p",{class:"p", text:tip}));
       const acts=h("div",{class:"row2"});
-      if(weakest.length) acts.appendChild(btn("Practise weakest bars",{pri:true, icon:"loop", on:smartLoop}));
+      if(weakest.length) acts.appendChild(btn("Practice weakest bars",{pri:true, icon:"loop", on:smartLoop}));
       if(overall>=85 && pct<120) acts.appendChild(btn(`Raise tempo to ${Math.min(120,pct+10)} %`,{on:()=>{ tr.value=Math.min(120,pct+10); tr.oninput(); }}));
       if(overall>=80 && support<2) acts.appendChild(btn(support===0?"Hide note names":"Hide TAB",{on:()=>{ support++; MS.put(song.id,{support}); drawSupport(); render(); }}));
       const si=STAGES.findIndex(x=>x[0]===stage); if(overall>=80 && si<4) acts.appendChild(btn("Next stage: "+STAGES[si+1][1],{icon:"chev", on:()=>{ stage=STAGES[si+1][0]; MS.put(song.id,{stageId:stage, stage:si+2}); drawStages(); describe(); }}));

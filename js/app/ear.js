@@ -10,7 +10,7 @@ const stats=()=>S.get("earStats",{}); const addStat=(k,ok)=>{ const s=stats(); c
 const Ear = {
   /* Call and response: the app plays a short phrase in the scale; you play it back. */
   mountCR(el, o={}){
-    const rounds=o.rounds||5; let r=0, score=0, un=null, len=S.get("crLen",3);
+    const rounds=o.rounds||5; let r=0, score=0, un=null, dead=false, len=S.get("crLen",3);
     const sa=48+Tanpura.sa+12; const deg=[0,2,4,5,7,9,11,12];
     const box=h("div",{class:"stack"}); el.appendChild(box);
     const lens=chips([[2,"2 notes"],[3,"3 notes"],[4,"4 notes"],[5,"5 notes"]], len, v=>{ len=+v; S.set("crLen",len); }); el.prepend(lens);
@@ -24,11 +24,11 @@ const Ear = {
       const row=h("div",{class:"row2"}, btn("Play again",{sm:true, icon:"playf", on:playIt}), btn("Show answer",{sm:true, on:()=>{ [...dots.children].forEach((d,i)=>{ d.textContent=SAR[mod(phrase[i]-sa,12)]; }); }}), btn("Skip",{sm:true, on:()=>{ r++; ask(); }})); box.appendChild(row);
       let got=0, miss=0;
       function playIt(){ ctx(); phrase.forEach((m,i)=>play(m, 0.1+i*0.55, 0.55)); }
-      playIt(); setTimeout(async()=>{ if(!(await Mic.start())) return; st.lastChild.textContent="Your turn: play it back."; got=0; miss=0;
+      playIt(); setTimeout(async()=>{ if(dead) return; if(!(await Mic.start())) return; if(dead) return; st.lastChild.textContent="Your turn: play it back."; got=0; miss=0;
         un=Mic.listen(e=>{ if(e.type!=="note") return; const want=phrase[got]; if(e.midi%12===want%12){ const d=dots.children[got]; d.textContent=SAR[mod(want-sa,12)]; d.style.cssText=""; got++; if(got===phrase.length){ un(); un=null; const ok=miss<=1; if(ok) score++; addStat("cr"+len, ok); st.lastChild.textContent= ok? "Exactly right!" : "Got there. Listen again before the next one."; setTimeout(()=>{ r++; ask(); }, 1200); } } else { miss++; st.lastChild.textContent=`That was ${Sound.NOTE[e.midi%12]} (${SAR[mod(e.midi-sa,12)]}). Try again from where you are.`; } }); }, phrase.length*550+250);
     };
     ask();
-    return ()=>{ if(un) un(); };
+    return ()=>{ dead=true; if(un) un(); };
   }
 };
 window.Ear=Ear;

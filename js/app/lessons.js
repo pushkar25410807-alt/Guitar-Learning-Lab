@@ -37,7 +37,7 @@ App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn
     const list=h("div",{class:"stack"});
     b.appendChild(chips(FILTERS, filt, v=>{ filt=v; S.set("learnFilt",v); draw(); }, "scroll"));
     b.appendChild(list);
-    b.appendChild(h("div",{class:"legend", html:`${dotFor("new")} Not started ${dotFor("visited")} Visited ${dotFor("practised")} Practised ${dotFor("mastered")} Mastered`}));
+    b.appendChild(h("div",{class:"legend", html:`${dotFor("new")} Not started ${dotFor("visited")} Visited ${dotFor("practised")} Practiced ${dotFor("mastered")} Mastered`}));
     b.appendChild(card(h2row("Placement test","optional"), h("p",{class:"p", text:"Twelve quick questions across the course. It suggests where to start; nothing is locked either way."}), btn("Take the placement test",{on:placement})));
     b.appendChild(card(h2row("Guide","the full textbook"), h("p",{class:"p", text:"Every chapter is also readable on its own, with search and an audiobook."}), btn("Open the Guide",{icon:"book", on:()=>go("guide")})));
     const open=S.get("learnOpen",{});
@@ -123,7 +123,7 @@ function watch(area, l){
 }
 function tryStep(area, l){
   const c=card(h2row("Try it", "opens the right tool, already set up"));
-  if(l.go){ c.appendChild(h("p",{class:"p", text:"Practise until it feels comfortable, then come back with the Back button and take the optional check."})); c.appendChild(btn(l.go[2]||"Open",{pri:true, icon:"playf", full:true, on:()=>{ LS.raise(l.id,"practised"); go(l.go[0], l.go[1]); }})); }
+  if(l.go){ c.appendChild(h("p",{class:"p", text:"Practice until it feels comfortable, then come back with the Back button and take the optional check."})); c.appendChild(btn(l.go[2]||"Open",{pri:true, icon:"playf", full:true, on:()=>{ LS.raise(l.id,"practised"); go(l.go[0], l.go[1]); }})); }
   else c.appendChild(h("p",{class:"p", text:"Read the chapter with your guitar in hand and play every example as you go. When it feels clear, take the optional check."}));
   area.appendChild(c);
 }
@@ -131,7 +131,7 @@ function check(area, l){ const c=card(); area.appendChild(c); Check.run(c, l, sc
 function review(area, l){
   const s=LS.get(l.id); const last=(s.checks||[]).slice(-1)[0];
   const c=card(h2row("Review"), h("p",{class:"p", html:`Status: <b>${escH(s.status)}</b>${last?` · last check ${Math.round(last.score*100)} %`:""}. ${s.next?`This lesson comes back for review on <b>${new Date(s.next).toLocaleDateString()}</b>.`:"Take the check any time; it schedules your next review."}`}));
-  c.appendChild(h("div",{class:"row2"}, btn("Mark as practised",{on:()=>{ LS.raise(l.id,"practised"); toast("Marked as practised"); }}), btn("Add to today's plan",{on:()=>{ const p=S.get("planAdds",[]); p.push({kind:"lesson", id:l.id, day:App.Log.day()}); S.set("planAdds",p); toast("Added to today's plan"); }})));
+  c.appendChild(h("div",{class:"row2"}, btn("Mark as practiced",{on:()=>{ LS.raise(l.id,"practised"); toast("Marked as practiced"); }}), btn("Add to today's plan",{on:()=>{ const p=S.get("planAdds",[]); p.push({kind:"lesson", id:l.id, day:App.Log.day()}); S.set("planAdds",p); toast("Added to today's plan"); }})));
   area.appendChild(c);
 }
 
@@ -151,7 +151,7 @@ const Check = {
     const fn=Check[t]||Check.self; el.appendChild(h2row(({quiz:"Quick quiz",clap:"Clap it back",micnotes:"Play the notes",micscale:"Play the scale",micchord:"Play the chords",timing:"Timing check",tune:"Tune all six strings",callresp:"Call and response",self:"Self-check"})[t]||"Check", "optional"));
     fn(el, l.chk||{}, done);
   },
-  finish(el, score, done, msg){ done(score); const p=Math.round(score*100); el.appendChild(h("div",{class:"listen", html:`<span class="mi">${icon(score>=0.8?"check":"loop",18,2.4)}</span><span><b>${p} %</b> · ${escH(msg || (score>=0.8? "Mastered. It comes back for review later." : "Practised. Try again after another round of practice."))}</span>`})); },
+  finish(el, score, done, msg){ done(score); const p=Math.round(score*100); el.appendChild(h("div",{class:"listen", html:`<span class="mi">${icon(score>=0.8?"check":"loop",18,2.4)}</span><span><b>${p} %</b> · ${escH(msg || (score>=0.8? "Mastered. It comes back for review later." : "Practiced. Try again after another round of practice."))}</span>`})); },
   self(el, c, done){
     const items=c.items||["I understand this lesson"]; const boxes=items.map(t=>{ const i=h("input",{type:"checkbox", class:"sw"}); return [i, h("label",{class:"toggle2"}, h("span",{class:"t"}, h("b",{style:"font-size:14px", text:t})), i)]; });
     boxes.forEach(([_,lab])=>el.appendChild(lab));

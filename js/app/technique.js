@@ -48,11 +48,11 @@ const D = {
   right:"One finger per string, hand still, thumb ahead of the fingers", wrong:"Whole hand bouncing; fingers swapping strings",
   frames:[[5,"p",48],[3,"i",55],[2,"m",60],[1,"a",64],[2,"m",60],[3,"i",55]].map(([s,f,m],k)=>({t:k*0.5, dur:0.5, pluck:{s, f}, fingers:[{s:5,f:3,n:3},{s:4,f:2,n:2},{s:2,f:1,n:1}], label:f.toUpperCase()+" plucks string "+s, play:()=>play(m,0,0.5)}))},
  travis:{t:"Travis picking", tempo:80, from:1, frets:5, view:"pima",
-  explain:"The thumb alternates two bass strings on every beat while the fingers add notes between them. Practise the thumb alone first.",
+  explain:"The thumb alternates two bass strings on every beat while the fingers add notes between them. Practice the thumb alone first.",
   right:"Thumb steady on every beat", wrong:"Thumb waiting for the fingers",
   frames:[[5,"p",48],[2,"m",60],[4,"p",52],[1,"a",64],[5,"p",48],[2,"m",60],[4,"p",52],[3,"i",55]].map(([s,f,m],k)=>({t:k*0.5, dur:0.5, pluck:{s,f}, fingers:[{s:5,f:3,n:3},{s:4,f:2,n:2},{s:2,f:1,n:1}], label:f==="p"?"thumb":"finger "+f, play:()=>play(m,0,0.5)}))},
  chordchange:{t:"Changing chords: G to C", tempo:60, from:1, frets:5,
-  explain:"Move fingers as one shape along the shortest path. Lift them only just off the strings. Practise the change slowly in the air before strumming.",
+  explain:"Move fingers as one shape along the shortest path. Lift them only just off the strings. Practice the change slowly in the air before strumming.",
   right:"Fingers travel together, low over the strings", wrong:"Placing one finger at a time; lifting the hand far away",
   frames:[
    {t:0, dur:2, fingers:[{s:6,f:3,n:2},{s:5,f:2,n:1},{s:1,f:3,n:3}], label:"G major", play:()=>chordMidis(G).forEach((m,j)=>play(m,j*0.02,0.35))},
@@ -108,6 +108,37 @@ const D = {
   right:"Tap and pull off sideways", wrong:"Tap lands weakly between frets",
   frames:[[12,"tap"],[5,"pull"],[8,"hammer"]].map(([f,l],k)=>({t:k*0.5, dur:0.5, fingers:[{s:2,f:5,n:1},{s:2,f:8,n:4}].concat(l==="tap"?[{s:2,f:12,n:"T"}]:[]), label:l+" "+f, play:()=>play(ST[2]+f,0,0.45)}))}
 };
+/* ---- any chord change: build the demo from two chord names ---- */
+const CC_LIST=["C","D","E","F","G","A","B","Am","Bm","Dm","Em","F♯m","C7","D7","E7","G7","A7","B7","Am7","Dm7","Em7","Cmaj7","Fmaj7","Gmaj7"];
+function shapeOf(name){ const pc=window.parseChordSym? parseChordSym(name) : null; if(!pc) return null; const v=voicings(pc[0],pc[1])[0]; if(!v) return null;
+  const fing={}; let barre=null; const by1=[];
+  v.frets.forEach((f,i)=>{ const st=6-i, n=v.fg[i]; if(f===null||f===0||!n) return; if(n===1) by1.push({s:st,f}); if(!fing[n] || st>fing[n].s) fing[n]={s:st,f,n}; });
+  if(by1.length>1 && by1.every(x=>x.f===by1[0].f)){ const ss=by1.map(x=>x.s); barre={f:by1[0].f, from:Math.min(...ss), to:Math.max(...ss)}; }
+  const ox=v.frets.map(f=>f===null?"x":f===0?"o":"");
+  return {name, v, fing, barre, ox}; }
+function makePairDemo(a,b){
+  const A=shapeOf(a), B=shapeOf(b); if(!A||!B) return null;
+  const all=[A,B].flatMap(x=>x.v.frets.filter(f=>f)); const lo=Math.min(...all), hi=Math.max(...all);
+  const from= hi<=5? 1 : lo, frets=Math.max(5, hi-from+1);
+  const ns=[1,2,3,4].filter(n=>A.fing[n]||B.fing[n]);
+  const pos=(S1,n)=>S1.fing[n]? {s:S1.fing[n].s, f:S1.fing[n].f, n} : null;
+  const still=(S1)=>ns.map(n=>pos(S1,n)||{s:3,f:from,n,hide:true});
+  const moving=(P,Q)=>ns.map(n=>{ const q=pos(Q,n), p=pos(P,n); if(q) return q; return Object.assign({},p,{touch:true}); });
+  const prevFix=(P,Q)=>ns.map(n=>{ const p=pos(P,n), q=pos(Q,n); return p || Object.assign({},q); });
+  const notes=[]; ns.forEach(n=>{ const p=pos(A,n), q=pos(B,n); if(p&&q&&p.s===q.s&&p.f===q.f) notes.push(`finger ${n} stays down (anchor)`); else if(p&&q&&p.s===q.s) notes.push(`finger ${n} slides along the ${["","e","B","G","D","A","E"][p.s]} string (guide finger)`); });
+  const hint= notes.length? notes.join("; ") : "no shared finger: lift all fingers together, low, and land them as one shape";
+  const strum=sh=>()=>chordMidis(sh.v.frets).forEach((m,j)=>play(m,j*0.02,0.35));
+  return {t:`Changing chords: ${a} to ${b}`, tempo:60, from, frets, pair:[a,b],
+    explain:`Move all fingers as one shape along the shortest path. Tip for this change: ${hint}. Practice the change slowly in the air before strumming, then use the one-minute changes trainer.`,
+    right:"Fingers travel together, low over the strings"+(notes.length?"; anchor/guide finger keeps contact":""), wrong:"Placing one finger at a time; lifting the hand far away",
+    frames:[
+      {t:0, dur:2, fingers:still(A), barre:A.barre, ox:A.ox, label:a, play:strum(A)},
+      {t:2, dur:0.7, fingers:moving(A,B), move:true, label:`moving to ${b}… ${notes[0]||""}`, _prev:prevFix(A,B)},
+      {t:2.7, dur:2, fingers:still(B), barre:B.barre, ox:B.ox, label:b, play:strum(B)},
+      {t:4.7, dur:0.7, fingers:moving(B,A), move:true, label:`back to ${a}…`, _prev:prevFix(B,A)},
+      {t:5.4, dur:0.6, fingers:still(A), barre:A.barre, ox:A.ox, label:a}
+    ]};
+}
 const LIST=["posture","pick","altpick","strum","palm","pima","travis","chordchange","barre","hammer","pull","slide","bend","vibrato","meend","gamak","kan","harmonics","tapping"];
 
 const Tech = {
@@ -136,12 +167,13 @@ const Tech = {
       let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escH(d.t)} animation"><rect x="${Math.min(...[x0,x1].map(x=>tr(x,0)[0]))-6}" y="${y0-10}" width="${x1-x0+12}" height="${y1-y0+20}" rx="8" fill="#F7F3EC"/>`;
       for(let f=0; f<=d.frets; f++){ const x=x0+f*(x1-x0)/d.frets; const [X]=tr(x,0); s+=`<rect x="${X-1}" y="${y0-8}" width="${f===0&&d.from===1?4:2}" height="${y1-y0+16}" fill="${f===0&&d.from===1?"#16181D":"#B9B2A6"}"/>`; }
       for(let f=d.from; f<d.from+d.frets; f++){ const [X]=tr(fx(f),0); s+=`<text x="${X}" y="${H-6}" text-anchor="middle" font-size="10" fill="#5C6370" font-family="Manrope,sans-serif">${f}</text>`; if([3,5,7,9,12].includes(f)){ const [Xi,Yi]=tr(fx(f),(y0+y1)/2); s+=`<circle cx="${Xi}" cy="${Yi}" r="4" fill="#D9D1C4"/>`; } }
-      for(let st=1; st<=6; st++){ const [,Y]=tr(0,sy(st)); const vib = fr && fr.pluck && fr.pluck.s===st ? Math.sin(prog*40)*1.5 : 0; s+=`<rect x="${x0-6}" y="${Y-0.6-st*0.15+vib}" width="${x1-x0+12}" height="${1.2+st*0.3}" fill="#8C8577"/>`; const [Xl]=tr(x0-14,0); s+=`<text x="${Xl}" y="${Y+3}" text-anchor="middle" font-size="9" fill="#5C6370" font-family="Manrope,sans-serif">${["","e","B","G","D","A","E"][st]}</text>`; }
+      for(let st=1; st<=6; st++){ const [,Y]=tr(0,sy(st)); const vib = fr && fr.pluck && fr.pluck.s===st ? Math.sin(prog*40)*1.5 : 0; s+=`<rect x="${x0-6}" y="${Y-0.6-st*0.15+vib}" width="${x1-x0+12}" height="${1.2+st*0.3}" fill="#8C8577"/>`; const [Xl]=tr(fr&&fr.ox? x0-17 : x0-14,0); s+=`<text x="${Xl}" y="${Y+3}" text-anchor="middle" font-size="9" fill="#5C6370" font-family="Manrope,sans-serif">${["","e","B","G","D","A","E"][st]}</text>`; }
       if(fr){
-        if(fr.barre){ const x=fx(fr.barre.f); const [X,Ya]=tr(x,sy(1)-6); const [,Yb]=tr(x,sy(6)+6); s+=`<rect x="${X-8}" y="${Math.min(Ya,Yb)}" width="16" height="${Math.abs(Yb-Ya)}" rx="8" fill="var(--accent)" opacity=".85"/><text x="${X}" y="${Math.min(Ya,Yb)-3}" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)" font-family="Manrope,sans-serif">1</text>`; }
+        if(fr.ox){ fr.ox.forEach((m,i)=>{ if(!m) return; const [X,Y]=tr(x0-5, sy(6-i)); s+=`<text x="${X}" y="${Y+3}" text-anchor="middle" font-size="9" font-weight="800" fill="${m==="x"?"#B93A0B":"#16181D"}" font-family="Manrope,sans-serif">${m}</text>`; }); }
+        if(fr.barre){ const x=fx(fr.barre.f); const [X,Ya]=tr(x,sy(fr.barre.from||1)-6); const [,Yb]=tr(x,sy(fr.barre.to||6)+6); s+=`<rect x="${X-8}" y="${Math.min(Ya,Yb)}" width="16" height="${Math.abs(Yb-Ya)}" rx="8" fill="var(--accent)" opacity=".85"/><text x="${X}" y="${Math.min(Ya,Yb)-3}" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)" font-family="Manrope,sans-serif">1</text>`; }
         const fingers=fr.fingers||[];
-        fingers.forEach((g,k)=>{ let gx=fx(g.f), gy=sy(g.s)+(g.dy||0)*Math.min(1,prog*1.5);
-          if(fr.move && prevFr && prevFr.fingers && prevFr.fingers[k]){ const p=prevFr.fingers[k]; const e=Math.min(1,prog*1.6); gx=fx(p.f)+(gx-fx(p.f))*e; gy=sy(p.s)+(gy-sy(p.s))*e; }
+        fingers.forEach((g,k)=>{ if(g.hide) return; let gx=fx(g.f), gy=sy(g.s)+(g.dy||0)*Math.min(1,prog*1.5);
+          const pf= fr._prev || (prevFr && prevFr.fingers); if(fr.move && pf && pf[k]){ const p=pf[k]; const e=Math.min(1,prog*1.6); gx=fx(p.f)+(gx-fx(p.f))*e; gy=sy(p.s)+(gy-sy(p.s))*e; }
           const [X,Y]=tr(gx,gy); const col=g.touch?"#FFFFFF":(g.n===4?"#B93A0B":g.n==="T"?"#7C3AED":"var(--accent)");
           s+=`<circle cx="${X}" cy="${Y}" r="10" fill="${col}" ${g.touch?'stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 2"':""}/><text x="${X}" y="${Y+4}" text-anchor="middle" font-size="10" font-weight="800" fill="${g.touch?"var(--accent)":"#fff"}" font-family="Manrope,sans-serif">${g.n}</text>`; });
         if(fr.hit){ const [X,Y]=tr(fx(fr.hit.f), sy(fr.hit.s)); s+=`<path d="M${X} ${Y-30} v12" stroke="#F2A93B" stroke-width="3"/><path d="M${X-5} ${Y-22} l5 6 5-6" fill="none" stroke="#F2A93B" stroke-width="3"/>`; }
@@ -171,14 +203,24 @@ const Tech = {
     } else { el.appendChild(h("p",{class:"tiny muted", text:"✓ "+d.right+"   ·   ✗ "+d.wrong})); }
     return P;
   },
-  D, LIST, glide
+  D, LIST, glide, CC_LIST, makePairDemo
 };
 
 /* ---------------- technique studio screen ---------------- */
-App.screen("technique", { tab:"play", parent:"play", rebuild:true, title:p=>(D[p]||D.hammer).t, kicker:"Play · Technique studio",
+function ccPairFrom(p){ const raw=String(p||""); if(!raw.startsWith("chordchange")) return null; const pr=raw.split(":")[1]; const pair= pr? pr.split("-") : S.get("ccPair",["G","C"]); return pair.length===2? pair : ["G","C"]; }
+function ensurePair(pair){ const d=makePairDemo(pair[0],pair[1]); if(d){ D.chordchange=d; S.set("ccPair",pair); } return d; }
+App.screen("technique", { tab:"play", parent:"play", rebuild:true, title:p=>{ const pr=ccPairFrom(p); if(pr) return `Changing chords: ${pr[0]} to ${pr[1]}`; const id=String(p||""); return (D[id]||D[S.get("techLast","hammer")]||D.hammer).t; }, kicker:"Play · Technique studio",
   build(b, id){
+    const pair=ccPairFrom(id); if(pair){ ensurePair(pair); id="chordchange"; }
     id = D[id]? id : S.get("techLast","hammer"); S.set("techLast",id);
+    if(id==="chordchange" && !pair) ensurePair(S.get("ccPair",["G","C"]));
     const d=D[id];
+    if(id==="chordchange"){ const cur=S.get("ccPair",["G","C"]); let a=cur[0], z=cur[1];
+      const pc=card(h2row("Choose the change","any two chords"));
+      pc.appendChild(h("span",{class:"lbl2", text:"From"})); pc.appendChild(chips(CC_LIST.map(x=>[x,x]), a, v=>{ a=v; if(a!==z) go("technique",`chordchange:${a}-${z}`,{replace:true}); }, "scroll"));
+      pc.appendChild(h("span",{class:"lbl2", text:"To"})); pc.appendChild(chips(CC_LIST.map(x=>[x,x]), z, v=>{ z=v; if(a!==z) go("technique",`chordchange:${a}-${z}`,{replace:true}); }, "scroll"));
+      pc.appendChild(h("div",{class:"row2"}, btn("Swap",{sm:true, icon:"loop", on:()=>go("technique",`chordchange:${z}-${a}`,{replace:true})}), btn("Practice this change (one-minute)",{sm:true, icon:"chev", on:()=>{ S.set("chPair",[a,z]); go("chords","practise"); }})));
+      b.appendChild(pc); }
     const c=card(); b.appendChild(c); Tech.mount(c, id);
     // practice mirror
     const mir=card(h2row("Practice mirror","your camera beside the demo"), h("p",{class:"p", text:"Turn on the front camera and copy the animation. Nothing is recorded or sent anywhere."}));

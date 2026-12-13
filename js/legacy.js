@@ -2157,7 +2157,7 @@ function renderDashboard(){
   // calendar
   const cal=document.getElementById("tdCal"); cal.innerHTML=""; const days=new Set(store.get("days",[]));
   const d=new Date(); d.setDate(d.getDate()-34);
-  for(let i=0;i<35;i++){ const k=todayKey(d); const c=document.createElement("span"); c.className="cd"+(days.has(k)?" on":"")+(k===todayKey()?" today":""); c.title=k+(days.has(k)?" · practised":""); cal.appendChild(c); d.setDate(d.getDate()+1); }
+  for(let i=0;i<35;i++){ const k=todayKey(d); const c=document.createElement("span"); c.className="cd"+(days.has(k)?" on":"")+(k===todayKey()?" today":""); c.title=k+(days.has(k)?" · practiced":""); cal.appendChild(c); d.setDate(d.getDate()+1); }
   document.getElementById("tdDays").textContent = `${days.size} practice day${days.size===1?"":"s"} in total · current streak ${streak()}`;
   // drills table
   const st=store.get("stats",{}); const tb=document.getElementById("tdStats");
@@ -3335,7 +3335,7 @@ function scPlaySteps(song, A){
         if(prev.tab && x.tab && prev.tab.f && x.tab.f && Math.abs(x.tab.f-prev.tab.f)>3) tips.push(`Hand shift in bar ${x.b+1}: fret ${prev.tab.f} → fret ${x.tab.f}. Slide your whole hand on the string you are leaving, lightly.`);
         if(prev.tab && x.tab && Math.abs(x.tab.s-prev.tab.s)>=2) tips.push(`String skip in bar ${x.b+1} (string ${prev.tab.s} → ${x.tab.s}): keep your pick close to the strings.`); }
       prev=x; });
-    if(list.some(x=>x.n.d==="s")) tips.push("16th notes: use alternate picking (down-up-down-up) and practise at 60 % first.");
+    if(list.some(x=>x.n.d==="s")) tips.push("16th notes: use alternate picking (down-up-down-up) and practice at 60 % first.");
     if(list.some(x=>x.n.dots && x.n.d==="q")) tips.push("Dotted quarter + eighth: count \"1 – & 2\" and play the eighth exactly on \"&\".");
     if(list.some(x=>x.n.tie)) tips.push("Tied note: pick once and keep holding; don't pick the second note.");
     if(list.some(x=>x.n.acc)) tips.push("Accidentals here: the note with ♯/♭/♮ is outside the key; check its fret in the table.");
@@ -3347,7 +3347,7 @@ function scPlaySteps(song, A){
       ${uniqTips.length? `<p><b>Watch out</b></p><ul>${uniqTips.map(t=>`<li>${t}</li>`).join("")}</ul>` : `<p>No tricky spots here: smooth, stepwise movement.</p>`}`,
       act:[{k:"a"+k, l:"▶ 60 %", f:()=>scPlay("a"+k,p.b0,p.b1,{pct:60,loop:true})},{k:"b"+k, l:"▶ 80 %", f:()=>scPlay("b"+k,p.b0,p.b1,{pct:80,loop:true})},{k:"c"+k, l:"▶ 100 %", f:()=>scPlay("c"+k,p.b0,p.b1,{pct:100,loop:true})}], loopNote:true});
   });
-  if(A.phrases.length>1) S.push({t:"Join the passages", sc:{b0:0,b1:last}, html:`<p>Now link the passages. The join between two passages is where most players stumble, so practise <b>the last bar of one passage + the first bar of the next</b> a few times.</p><p>Then play the whole song at 70 %, looping. Don't stop for mistakes; keep counting and catch the next bar.</p>`,
+  if(A.phrases.length>1) S.push({t:"Join the passages", sc:{b0:0,b1:last}, html:`<p>Now link the passages. The join between two passages is where most players stumble, so practice <b>the last bar of one passage + the first bar of the next</b> a few times.</p><p>Then play the whole song at 70 %, looping. Don't stop for mistakes; keep counting and catch the next bar.</p>`,
     act:[{k:"j70", l:"▶ Whole song 70 % (loop)", f:()=>scPlay("j70",0,last,{pct:70,loop:true})}]});
   const chords=[]; A.notes.forEach(x=>{ if(x.n.chord && chords[chords.length-1]!==x.n.chord) chords.push(x.n.chord); });
   if(chords.length){ const ti=A.ti;

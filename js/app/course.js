@@ -44,13 +44,13 @@ window.COURSE = [
   {id:"4-1", t:"Mapping the neck", g:["g-neck"], go:["drills","find","Find-the-note drill"], chk:{type:"quiz", gen:"fretnotes", n:8}},
   {id:"4-2", t:"Intervals", g:["g-intervals"], go:["ear","intervals","Hear intervals"], chk:{type:"quiz", gen:"intervals", n:6}},
   {id:"4-3", t:"The major scale", g:["g-scales"], go:["scales","explore:0:major:all","Explore C major"], chk:{type:"micscale"}},
-  {id:"4-4", t:"Five positions (CAGED)", g:["g-positions"], go:["scales","practise:7:major:1","Practise G major, shape 2"], chk:{type:"micscale"}},
-  {id:"4-5", t:"Connecting positions, 3 notes per string", g:["g-positions","g-routines"], go:["scales","practise:7:major:2","Practise shape 3"], chk:{type:"micscale"}},
+  {id:"4-4", t:"Five positions (CAGED)", g:["g-positions"], go:["scales","practise:7:major:1","Practice G major, shape 2"], chk:{type:"micscale"}},
+  {id:"4-5", t:"Connecting positions, 3 notes per string", g:["g-positions","g-routines"], go:["scales","practise:7:major:2","Practice shape 3"], chk:{type:"micscale"}},
   {id:"4-6", t:"Sequences, alankars and paltas", g:["g-routines","g-indian"], go:["scales","practise:7:major:1:alankar","Play alankars"], chk:{type:"micscale"}},
   {id:"4-7", t:"Minor scales and the modes", g:["g-scales"], go:["scales","explore:9:minor:all","Explore A minor"], chk:{type:"quiz", gen:"modes", n:5}},
   {id:"4-8", t:"Hearing modes over a drone", g:["g-modes2"], go:["drone",null,"Open the tanpura"], chk:{type:"self", items:["I played Dorian and Mixolydian over the drone and heard the difference"]}},
   {id:"4-9", t:"Modes of harmonic and melodic minor", g:["g-minormodes"], chk:{type:"self", items:["I can play harmonic minor in one position"]}},
-  {id:"4-10", t:"Pentatonic and blues", g:["g-scales","g-improv"], go:["scales","practise:9:minpent:0","Practise A minor pentatonic"], chk:{type:"micscale"}},
+  {id:"4-10", t:"Pentatonic and blues", g:["g-scales","g-improv"], go:["scales","practise:9:minpent:0","Practice A minor pentatonic"], chk:{type:"micscale"}},
   {id:"4-11", t:"Raga scales for film music", g:["g-ragas"], go:["scales","explore:7:majpent:all","Explore Bhupali on G"], chk:{type:"self", items:["I played Bhupali and Malkauns aaroh and avroh over the tanpura"]}}
  ]},
  {lv:5, t:"Keys and chords", d:"Circle of fifths, chord building, changes, barres and progressions.", L:[
@@ -74,7 +74,7 @@ window.COURSE = [
   {id:"6-3", t:"Harmonic analysis of a song", g:["g-analysis"], chk:{type:"self", items:["I wrote Roman numerals under a song's chords"]}},
   {id:"6-4", t:"The five learning stages", g:["g-sight"], go:["songs",null,"Start play-along"], chk:{type:"self", items:["I finished Listen, Clap and Wait for one song"]}},
   {id:"6-5", t:"Fading support: reading without names", g:["g-sight"], go:["songs",null,"Play with staff only"], chk:{type:"self", items:["I played a song at the 'staff only' level"]}},
-  {id:"6-6", t:"Smart loops and chaining", g:["g-practice"], go:["songs",null,"Practise weakest bars"], chk:{type:"self", items:["I looped my two weakest bars until clean three times"]}},
+  {id:"6-6", t:"Smart loops and chaining", g:["g-practice"], go:["songs",null,"Practice weakest bars"], chk:{type:"self", items:["I looped my two weakest bars until clean three times"]}},
   {id:"6-7", t:"Import your own sheet music", g:["g-reading"], go:["songs","import","Import a photo or PDF"], chk:{type:"self", items:["I imported a page and checked it against the original"]}},
   {id:"6-8", t:"Write it yourself: the notation builder", g:["g-leadsheet"], go:["notation",null,"Open the builder"], chk:{type:"self", items:["I wrote 8 bars, including a sargam-typed line"]}},
   {id:"6-9", t:"Accompanying a singer in their scale", g:["g-keys","g-indian"], go:["transpose",null,"Transpose for a singer"], chk:{type:"self", items:["I re-spelled a song's chords for a singer's Safed/Kali scale"]}}
