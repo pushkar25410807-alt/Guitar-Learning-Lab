@@ -1,0 +1,28 @@
+# Guitar Learning Lab
+
+A guitar teacher that runs on the iPhone as an installed web app (no App Store). It is made for Pushkar P Gijare.
+
+What it includes:
+- a guided course in 9 levels;
+- sheet-music reading with sargam;
+- scale and chord practice with microphone feedback;
+- right-hand routines and animated technique demos;
+- ear training, tanpura and taal;
+- play-along songs with scoring, and a band score;
+- a notation builder;
+- "Ask the teacher", powered by Claude.
+
+## Install on iPhone
+1. Open **https://pushkar25410807-alt.github.io/Guitar-Learning-Lab/** in **Safari**.
+2. Tap **Share** → **Add to Home Screen**.
+3. Keep **Open as Web App** on, then tap **Add**.
+
+The app works offline after the first visit. Claude features (the teacher, song lookup and reading sheet music) need internet and your own API key, added in **Tools → Settings**.
+
+## Build
+No build tools are needed: the app is static files.
+- After changing anything under `js/`, `css/` or `content/`, run `python3 tools/build.py`. It rebuilds `index.html`, `sw.js` (the offline cache, versioned) and the manifest.
+- `tools/extract_legacy.py` re-extracts the original Lab engine from `legacy/lab-source.html`.
+- `worker/` holds an optional Cloudflare proxy, so the API key can stay off the phone.
+
+Your progress, songs and settings stay on your device. **Tools → Settings → Backup** copies them out.
