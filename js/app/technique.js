@@ -133,10 +133,10 @@ function makePairDemo(a,b){
     right:"Fingers travel together, low over the strings"+(notes.length?"; anchor/guide finger keeps contact":""), wrong:"Placing one finger at a time; lifting the hand far away",
     frames:[
       {t:0, dur:2, fingers:still(A), barre:A.barre, ox:A.ox, label:a, play:strum(A)},
-      {t:2, dur:0.7, fingers:moving(A,B), move:true, label:`moving to ${b}… ${notes[0]||""}`, _prev:prevFix(A,B)},
-      {t:2.7, dur:2, fingers:still(B), barre:B.barre, ox:B.ox, label:b, play:strum(B)},
-      {t:4.7, dur:0.7, fingers:moving(B,A), move:true, label:`back to ${a}…`, _prev:prevFix(B,A)},
-      {t:5.4, dur:0.6, fingers:still(A), barre:A.barre, ox:A.ox, label:a}
+      {t:2, dur:1.2, fingers:moving(A,B), move:true, label:`moving to ${b}… ${notes[0]||""}`, _prev:prevFix(A,B)},
+      {t:3.2, dur:2, fingers:still(B), barre:B.barre, ox:B.ox, label:b, play:strum(B)},
+      {t:5.2, dur:1.2, fingers:moving(B,A), move:true, label:`back to ${a}…`, _prev:prevFix(B,A)},
+      {t:6.4, dur:0.6, fingers:still(A), barre:A.barre, ox:A.ox, label:a}
     ]};
 }
 const LIST=["posture","pick","altpick","strum","palm","pima","travis","chordchange","barre","hammer","pull","slide","bend","vibrato","meend","gamak","kan","harmonics","tapping"];
@@ -172,8 +172,10 @@ const Tech = {
         if(fr.ox){ fr.ox.forEach((m,i)=>{ if(!m) return; const [X,Y]=tr(x0-5, sy(6-i)); s+=`<text x="${X}" y="${Y+3}" text-anchor="middle" font-size="9" font-weight="800" fill="${m==="x"?"#B93A0B":"#16181D"}" font-family="Manrope,sans-serif">${m}</text>`; }); }
         if(fr.barre){ const x=fx(fr.barre.f); const [X,Ya]=tr(x,sy(fr.barre.from||1)-6); const [,Yb]=tr(x,sy(fr.barre.to||6)+6); s+=`<rect x="${X-8}" y="${Math.min(Ya,Yb)}" width="16" height="${Math.abs(Yb-Ya)}" rx="8" fill="var(--accent)" opacity=".85"/><text x="${X}" y="${Math.min(Ya,Yb)-3}" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)" font-family="Manrope,sans-serif">1</text>`; }
         const fingers=fr.fingers||[];
+        const pf0= fr._prev || (prevFr && prevFr.fingers);
+        if(fr.move && pf0){ fingers.forEach((g,k)=>{ const p=pf0[k]; if(!p||g.hide||p.hide||(p.s===g.s&&p.f===g.f)) return; const [Xa,Ya]=tr(fx(p.f),sy(p.s)), [Xb,Yb]=tr(fx(g.f),sy(g.s)); s+=`<circle cx="${Xb}" cy="${Yb}" r="10" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 2" opacity=".7"/><path d="M${Xa} ${Ya} L${Xb} ${Yb}" stroke="#F2A93B" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>`; }); }
         fingers.forEach((g,k)=>{ if(g.hide) return; let gx=fx(g.f), gy=sy(g.s)+(g.dy||0)*Math.min(1,prog*1.5);
-          const pf= fr._prev || (prevFr && prevFr.fingers); if(fr.move && pf && pf[k]){ const p=pf[k]; const e=Math.min(1,prog*1.6); gx=fx(p.f)+(gx-fx(p.f))*e; gy=sy(p.s)+(gy-sy(p.s))*e; }
+          const pf= fr._prev || (prevFr && prevFr.fingers); if(fr.move && pf && pf[k]){ const p=pf[k]; const e0=Math.min(1,prog*1.25), e=e0<.5?2*e0*e0:1-Math.pow(-2*e0+2,2)/2; gx=fx(p.f)+(gx-fx(p.f))*e; gy=sy(p.s)+(gy-sy(p.s))*e; }
           const [X,Y]=tr(gx,gy); const col=g.touch?"#FFFFFF":(g.n===4?"#B93A0B":g.n==="T"?"#7C3AED":"var(--accent)");
           s+=`<circle cx="${X}" cy="${Y}" r="10" fill="${col}" ${g.touch?'stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 2"':""}/><text x="${X}" y="${Y+4}" text-anchor="middle" font-size="10" font-weight="800" fill="${g.touch?"var(--accent)":"#fff"}" font-family="Manrope,sans-serif">${g.n}</text>`; });
         if(fr.hit){ const [X,Y]=tr(fx(fr.hit.f), sy(fr.hit.s)); s+=`<path d="M${X} ${Y-30} v12" stroke="#F2A93B" stroke-width="3"/><path d="M${X-5} ${Y-22} l5 6 5-6" fill="none" stroke="#F2A93B" stroke-width="3"/>`; }
@@ -188,13 +190,15 @@ const Tech = {
     }
     function frameAt(beat){ let cur=frames[0], prev=null; for(let i=0;i<frames.length;i++){ if(frames[i].t<=beat){ prev=frames[i-1]||null; cur=frames[i]; } } return [cur,prev]; }
     let fired=new Set();
-    function loop(){ if(!on) return; const q=60/(d.tempo*speed); const beat=(ctx().currentTime-t0)/q;
-      if(beat>=total+0.5){ loopN++; t0=ctx().currentTime; fired=new Set(); }
+    /* the animation runs on the screen clock, so it moves even if the phone has paused audio */
+    const now=()=>performance.now()/1000;
+    function loop(){ if(!on) return; const q=60/(d.tempo*speed); const beat=(now()-t0)/q;
+      if(beat>=total+0.5){ loopN++; t0=now(); fired=new Set(); }
       const [fr,prev]=frameAt(Math.max(0,beat)); const prog=Math.max(0,Math.min(1,(beat-fr.t)/fr.dur));
       const i=frames.indexOf(fr); if(!fired.has(i) && beat>=fr.t){ fired.add(i); if(fr.play) try{ fr.play(); }catch(e){} }
       draw(fr, prog, prev); raf=requestAnimationFrame(loop); }
     const P={ stop(){ on=false; cancelAnimationFrame(raf); pbtn.innerHTML=icon("playf",18); } };
-    pbtn.onclick=()=>{ if(on){ P.stop(); return; } Tech.stopAll(); ctx(); on=true; t0=ctx().currentTime+0.05; fired=new Set(); pbtn.innerHTML=icon("pause",18,2.4); Tech.players.add(P); loop(); };
+    pbtn.onclick=()=>{ if(on){ P.stop(); return; } Tech.stopAll(); try{ ctx(); }catch(e){} on=true; t0=now()+0.05; fired=new Set(); pbtn.innerHTML=icon("pause",18,2.4); Tech.players.add(P); loop(); };
     draw(frames[0],0);
     if(!o.compact){
       el.appendChild(h("div",{class:"grid2"},
