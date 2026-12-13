@@ -19,7 +19,7 @@ const Mic = {
       Mic.stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
     }catch(e){ try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(_){} toast("Microphone not allowed. Turn it on for this app in Settings → Safari → Microphone (or in the browser)."); return false; }
     const c=ctx(); Mic.src=c.createMediaStreamSource(Mic.stream); Mic.an=c.createAnalyser(); Mic.an.fftSize=2048; Mic.src.connect(Mic.an);
-    Mic.buf=new Float32Array(Mic.an.fftSize); Mic.on=true; Mic.timer=setInterval(Mic.tick, 30);
+    Mic.buf=new Float32Array(Mic.an.fftSize); Mic.on=true; Mic.timer=setInterval(Mic.tick, 30); Mic._started=Date.now();
     document.querySelectorAll(".micbadge").forEach(b=>b.classList.add("on"));
     return true;
   },
@@ -27,9 +27,13 @@ const Mic = {
     if(!Mic.on) return; clearInterval(Mic.timer); Mic.on=false;
     try{ Mic.src.disconnect(); }catch(e){} try{ Mic.stream.getTracks().forEach(t=>t.stop()); }catch(e){}
     Mic.stream=null; try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+    Sound.resetRoute();
     document.querySelectorAll(".micbadge").forEach(b=>b.classList.remove("on"));
   },
-  listen(fn){ Mic.subs.add(fn); return ()=>Mic.subs.delete(fn); },
+  listen(fn){ Mic.subs.add(fn); if(!Mic.on) Mic.start(); return ()=>{ Mic.subs.delete(fn); Mic.idleCheck(); }; },
+  /* While the mic is on, iPhone routes all sound to the quiet earpiece. So the mic switches itself off
+     as soon as nothing is listening, and sound goes back to the loudspeaker. */
+  idleCheck(){ clearTimeout(Mic._idle); Mic._idle=setTimeout(()=>{ if(Mic.on && !Mic.subs.size && !(window.Rec && Rec.on)) Mic.stop(); }, 1500); },
   emit(ev){ Mic.subs.forEach(f=>{ try{ f(ev); }catch(e){ console.error(e); } }); },
   tick(){
     const an=Mic.an; if(!an) return; an.getFloatTimeDomainData(Mic.buf);
@@ -195,5 +199,22 @@ const Rec = {
   get on(){ return !!(Rec.mr && Rec.mr.state==="recording"); }
 };
 
-window.Mic=Mic; window.Sound={ sched, playAt, toneAt, clickAt, midiToF, fToMidi, NOTE, NOTEF, Kit, noiseSrc }; window.Tanpura=Tanpura; window.Tabla=Tabla; window.Taal=Taal; window.TAAL_DEFS=TAALS; window.Rec=Rec; window.TakeDB=DB;
+/* After the mic, iPhone keeps the old audio route (earpiece, quiet) until the audio context is rebuilt. */
+function resetRoute(){
+  try{ if(typeof actx==="undefined" || !actx) return; const old=actx; actx=null; try{ old.close(); }catch(e){}
+    const c=ctx(); if(!c) return; const t=c.currentTime+0.1;
+    if(Tanpura.on){ Tanpura.next=t; } if(Taal.on){ Taal.next=t; }
+  }catch(e){}
+}
+/* iPhone: a short silent <audio> clip played from the first tap moves web audio to the media channel,
+   so it plays even with the ring/silent switch on (older iOS without navigator.audioSession). */
+let unlocked=false;
+function unlock(){ if(unlocked) return; unlocked=true;
+  try{ if(navigator.audioSession && !(Mic.on)) navigator.audioSession.type="playback"; }catch(e){}
+  try{ const a=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="); a.setAttribute("playsinline",""); a.volume=0.01; const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
+  try{ ctx(); }catch(e){}
+}
+["touchend","click","keydown"].forEach(ev=>document.addEventListener(ev, unlock, {capture:true, passive:true}));
+setInterval(()=>{ if(Mic.on && !Mic.subs.size && !(window.Rec && Rec.on) && Date.now()-(Mic._started||0)>20000) Mic.stop(); }, 5000);
+window.Mic=Mic; window.Sound={ resetRoute, sched, playAt, toneAt, clickAt, midiToF, fToMidi, NOTE, NOTEF, Kit, noiseSrc }; window.Tanpura=Tanpura; window.Tabla=Tabla; window.Taal=Taal; window.TAAL_DEFS=TAALS; window.Rec=Rec; window.TakeDB=DB;
 })();

@@ -58,6 +58,7 @@ window.Today=Today;
 /* ======================= PLAY HUB ======================= */
 App.screen("play", { tab:"play", root:true, rebuild:true, title:"Practice room", kicker:"Play",
   build(b){
+    b.appendChild(soundCheckCard());
     b.appendChild(card(h2row("Tuner","mic"), h("p",{class:"p", text:"Needle tuner for every string, with a reference tone."}), btn("Open the tuner",{pri:true, icon:"tuner", on:()=>go("tuner")})));
     b.appendChild(card(h2row("Tanpura", `Sa = ${INDIAN_SCALE[Tanpura.sa]} · ${KEYNAMES[Tanpura.sa]}`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Tanpura.on?"":" pri"), "data-tanpura":"", onclick:()=>{ Tanpura.on? Tanpura.stop() : Tanpura.start(); }}), btn("Settings",{on:()=>go("drone")}))));
     b.appendChild(card(h2row("Taal", `${TAAL_DEFS[Taal.id].name} · ${Taal.bpm} bpm`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Taal.on?"":" pri"), "data-taal":"", onclick:()=>{ Taal.on? Taal.stop() : Taal.start(); }}), btn("Choose taal",{on:()=>go("drone","taal")}))));
@@ -480,9 +481,23 @@ App.screen("appearance", { tab:"tools", parent:"tools", rebuild:true, title:"App
   }
 });
 
+/* ======================= SOUND CHECK ======================= */
+function soundCheckCard(){
+  const out=h("p",{class:"p"});
+  const c=card(h2row("Sound check"), h("p",{class:"p", text:"Tap the button: you should hear a G chord. If not, the status line below shows why."}), out);
+  const status=()=>{ const st=(typeof actx!=="undefined" && actx)? actx.state : "not started"; const sess=navigator.audioSession? navigator.audioSession.type : "n/a"; out.innerHTML=`Audio: <b>${escH(st)}</b> · route: <b>${escH(sess)}</b> · microphone: <b>${Mic.on?"on (sound goes to the earpiece)":"off"}</b>`; };
+  c.appendChild(h("div",{class:"row2"},
+    btn("Play test chord",{pri:true, icon:"playf", on:()=>{ if(Mic.on) Mic.stop(); else Sound.resetRoute(); const cx=ctx(); [43,47,50,55,59,67].forEach((m,i)=>play(m, 0.05+i*0.03, 0.6)); setTimeout(status,400); }}),
+    btn("Reset sound",{icon:"loop", on:()=>{ if(Mic.on) Mic.stop(); Sound.resetRoute(); toast("Sound reset. Try the test chord again."); setTimeout(status,300); }})));
+  c.appendChild(h("p",{class:"tiny muted", html:"Still silent? Turn the volume up with the side buttons (not just the ringer), switch off Bluetooth if headphones are connected elsewhere, and close the app fully (swipe it up from the app switcher), then open it again."}));
+  status(); return c;
+}
+App.soundCheckCard=soundCheckCard;
+
 /* ======================= SETTINGS ======================= */
 App.screen("settings", { tab:"tools", parent:"tools", rebuild:true, title:"Settings", kicker:"Tools",
   build(b){
+    b.appendChild(soundCheckCard());
     b.appendChild(Teacher.settingsCard());
     const lat=h("input",{type:"range", min:"0", max:"250", step:"10", value:String(Math.round(Mic.latency*1000)), style:"flex:1;accent-color:var(--accent)"}); const lv=h("b",{text:Math.round(Mic.latency*1000)+" ms"});
     lat.oninput=()=>{ Mic.latency=+lat.value/1000; S.set("micLatency",Mic.latency); lv.textContent=lat.value+" ms"; };
