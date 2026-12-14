@@ -463,7 +463,7 @@ App.screen("progress", { tab:"tools", parent:"tools", title:"Progress", kicker:"
   build(b, p, el){
     const le=document.getElementById("view-today"); const top=h("div",{class:"stack", style:"gap:14px"}); b.insertBefore(top, le);
     const m=Log.minutes(); const days=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; days.push([d.toLocaleDateString(undefined,{weekday:"narrow"}), Math.round(m[k]||0), i===0]); }
-    const mx=Math.max(30,...days.map(d=>d[1])); const goal=S.get("weekGoal",150);
+    const mx=Math.max(30,...days.map(d=>d[1])); const goal=S.get("weekGoal",S.get("dailyGoal",20)*7);
     top.appendChild(card(h2row("This week", `${days.reduce((a,d)=>a+d[1],0)} min · goal ${goal}`), h("div",{style:"display:flex;align-items:flex-end;gap:8px;height:120px", html:days.map(([l,v,today])=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:120px"><span style="font-size:10px;color:var(--muted)">${v}</span><div style="width:100%;height:${Math.max(3,v/mx*90)}px;border-radius:6px;background:${today?"var(--accent)":"var(--m1)"}"></div><span style="font-size:11px;font-weight:700">${l}</span></div>`).join("")}),
       chips([[90,"90 min"],[150,"150 min"],[210,"210 min"],[300,"300 min"]], goal, v=>{ S.set("weekGoal",+v); go("progress",null,{replace:true}); })));
     const songs=S.get("songMastery",{}); const learnt=Object.values(songs).filter(s=>(s.best||0)>=85).length; const checks=Log.events("check"); const acc=checks.length? Math.round(checks.slice(-20).reduce((a,c)=>a+c.score,0)/Math.min(20,checks.length)*100) : null;

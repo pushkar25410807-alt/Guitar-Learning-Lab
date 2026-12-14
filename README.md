@@ -12,6 +12,15 @@ What it includes:
 - a notation builder;
 - "Ask the teacher", powered by Claude.
 
+Since the first release:
+- choice of guitar type with recorded guitar sound;
+- a guided daily session;
+- daily sight-reading and rhythm reading;
+- level recitals;
+- a strumming library and a raga studio;
+- a weekly review from the teacher;
+- accessibility options.
+
 ## Install on iPhone
 1. Open **https://pushkar25410807-alt.github.io/Guitar-Learning-Lab/** in **Safari**.
 2. Tap **Share** → **Add to Home Screen**.
@@ -26,3 +35,6 @@ No build tools are needed: the app is static files.
 - `worker/` holds an optional Cloudflare proxy, so the API key can stay off the phone.
 
 Your progress, songs and settings stay on your device. **Tools → Settings → Backup** copies them out.
+
+## Credits
+Guitar sounds: FluidR3 GM soundfont by Frank Wen, licensed CC BY 3.0, via [gleitz/midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts).
