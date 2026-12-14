@@ -59,7 +59,6 @@ window.Today=Today;
 /* ======================= PLAY HUB ======================= */
 App.screen("play", { tab:"play", root:true, rebuild:true, title:"Practice room", kicker:"Play",
   build(b){
-    b.appendChild(soundCheckCard());
     b.appendChild(card(h2row("Tuner","mic"), h("p",{class:"p", text:"Needle tuner for every string, with a reference tone."}), btn("Open the tuner",{pri:true, icon:"tuner", on:()=>go("tuner")})));
     b.appendChild(card(h2row("Tanpura", `Sa = ${INDIAN_SCALE[Tanpura.sa]} · ${KEYNAMES[Tanpura.sa]}`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Tanpura.on?"":" pri"), "data-tanpura":"", onclick:()=>{ Tanpura.on? Tanpura.stop() : Tanpura.start(); }}), btn("Settings",{on:()=>go("drone")}))));
     b.appendChild(card(h2row("Taal", `${TAAL_DEFS[Taal.id].name} · ${Taal.bpm} bpm`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Taal.on?"":" pri"), "data-taal":"", onclick:()=>{ Taal.on? Taal.stop() : Taal.start(); }}), btn("Choose taal",{on:()=>go("drone","taal")}))));
@@ -386,6 +385,7 @@ App.screen("tools", { tab:"tools", root:true, rebuild:true, title:"Toolbox", kic
       tile("metro","Metronome","Loops until you stop it",()=>go("metronome")),
       tile("tuner","Tuner","Needle, cents, every string",()=>go("tuner")),
       tile("drone","Tanpura and taal","Drone on your Sa, Keherwa, Teentaal",()=>go("drone")),
+      tile("bolt","My rig","Amps, pedals and speakers: build your sound",()=>go("rig"),true),
       tile("rec","Recorder","Takes with dates, compare over weeks",()=>go("recorder")),
       tile("transpose","Transpose for a singer","Safed/Kali → new chords and capo",()=>go("transpose")),
       tile("loop","Backing tracks","Progression builder, film songs",()=>go("backing")),
@@ -404,7 +404,7 @@ App.screen("tuner", { tab:"tools", parent:"tools", rebuild:true, title:"Tuner", 
     const g=h("div",{class:"card", style:"align-items:center"}); b.appendChild(g);
     const note=h("b",{style:"font-size:64px;line-height:1", text:"–"}); const cents=h("span",{class:"small muted", text:"Play an open string"});
     const svg=h("div",{style:"width:100%;max-width:360px"}); g.append(svg, note, cents);
-    const strings=[[6,40,"E"],[5,45,"A"],[4,50,"D"],[3,55,"G"],[2,59,"B"],[1,64,"e"]]; let target=null;
+    const strings= Inst.isBass()? Inst.open().map((m,i)=>[i+1,m,Sound.NOTE[m%12]]).reverse() : [[6,40,"E"],[5,45,"A"],[4,50,"D"],[3,55,"G"],[2,59,"B"],[1,64,"e"]]; let target=null;
     const sc=chips([["auto","Auto"]].concat(strings.map(([s,m,n])=>[s,n])), "auto", v=>{ target= v==="auto"? null : strings.find(x=>x[0]===+v); }, ""); b.appendChild(card(h2row("String"), sc, h("div",{class:"row2"}, ...strings.map(([s,m,n])=>btn(n+" tone",{sm:true, on:()=>{ ctx(); Sound.toneAt(m, ctx().currentTime, 0.25, 2, "triangle"); }})))));
     const draw=(c)=>{ let s=`<svg viewBox="0 0 300 130" role="img" aria-label="Tuning needle" style="display:block;width:100%">`; for(let k=-50;k<=50;k+=5){ const a=(180+(k+50)*1.8)*Math.PI/180; const r1=k%25?96:86, r2=106; s+=`<line x1="${150+r1*Math.cos(a)}" y1="${120+r1*Math.sin(a)}" x2="${150+r2*Math.cos(a)}" y2="${120+r2*Math.sin(a)}" stroke="${Math.abs(k)<=5?"var(--accent)":"var(--other)"}" stroke-width="${k%25?1.4:2.6}"/>`; }
       if(c!=null){ const a=(180+(Math.max(-50,Math.min(50,c))+50)*1.8)*Math.PI/180; s+=`<line x1="150" y1="120" x2="${150+90*Math.cos(a)}" y2="${120+90*Math.sin(a)}" stroke="${Math.abs(c)<=5?"var(--accent)":"var(--ink)"}" stroke-width="3.5" stroke-linecap="round"/>`; } s+=`<circle cx="150" cy="120" r="7" fill="var(--ink)"/></svg>`; svg.innerHTML=s; };

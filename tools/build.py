@@ -37,8 +37,8 @@ for i in range(1, len(chunks), 2):
 guide = guide.replace('data-part="Part VII · Reference"', 'data-part="Part VIII · Reference"')
 views["guide"] = guide
 
-files_js = ["js/legacy.js", "js/app/core.js", "js/app/sound.js", "js/app/guitar.js", "js/app/course.js", "js/app/lessons.js", "js/app/technique.js",
-            "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/session.js", "js/app/reading.js", "js/app/indian.js", "js/app/review.js", "js/app/a11y.js", "js/app/main.js"]
+files_js = ["js/legacy.js", "js/app/core.js", "js/app/sound.js", "js/app/guitar.js", "js/app/rig.js", "js/app/course.js", "js/app/lessons.js", "js/app/technique.js",
+            "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/session.js", "js/app/reading.js", "js/app/indian.js", "js/app/rigui.js", "js/app/bass.js", "js/app/review.js", "js/app/a11y.js", "js/app/main.js"]
 files_css = ["css/legacy.css", "css/app.css"]
 h = hashlib.sha1()
 for f in files_js + files_css: h.update(open(os.path.join(ROOT, f), "rb").read())
@@ -92,7 +92,7 @@ html = f"""<!DOCTYPE html>
 """
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
 
-assets = ["./", "index.html", "manifest.webmanifest"] + files_js + files_css + ["icons/" + f for f in sorted(os.listdir(os.path.join(ROOT, "icons")))] + ["sounds/%s/%s" % (d, f) for d in sorted(os.listdir(os.path.join(ROOT, "sounds"))) for f in sorted(os.listdir(os.path.join(ROOT, "sounds", d)))]
+assets = ["./", "index.html", "manifest.webmanifest"] + files_js + files_css + ["icons/" + f for f in sorted(os.listdir(os.path.join(ROOT, "icons")))]
 sw = f"""/* Offline support: everything the app needs is cached on install; fonts and pdf.js are cached the first time they load. */
 const V="gll-{VERSION}";
 const ASSETS={json.dumps(assets)};

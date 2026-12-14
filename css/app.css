@@ -345,3 +345,22 @@ html.hc .p, html.hc .tiny{opacity:1}
 .strumgrid .sg.acc b{color:var(--accent-strong)}
 .strumgrid .sg.ghost b{color:var(--other); opacity:.6}
 .strumgrid .sg.on{background:var(--accent-soft); border-color:var(--accent)}
+/* ---------- rig builder ---------- */
+.rigcanvas{background:linear-gradient(180deg,var(--soft),var(--surface)); overflow:hidden}
+.rigcanvas svg{touch-action:pan-y}
+.rigitem{cursor:pointer; transition:opacity .2s, transform .2s}
+.rigitem.dim{opacity:.45}
+.rigitem.new > g{animation:rigpop .6s ease-out}
+@keyframes rigpop{0%{transform:scale(.4)} 70%{transform:scale(.9)} 100%{transform:scale(.8)}}
+.rigitem:focus{outline:none} .rigitem:focus-visible > rect{stroke:var(--accent); stroke-width:3}
+.cable-in{stroke-dasharray:3 9; opacity:.0}
+body.sounding .cable-in.live{opacity:1; animation:flow .5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.riggrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+@media (min-width:600px){ .riggrid{grid-template-columns:repeat(6,minmax(0,1fr))} }
+.rigtile{position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 2px 8px; border-radius:14px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; font:inherit; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+.rigtile svg{width:52px; height:52px}
+.rigtile b{font-size:11.5px; text-align:center; line-height:1.15}
+.rigtile.on{border-color:var(--accent); background:var(--accent-soft)}
+.rigtile i{position:absolute; top:4px; right:6px; font-style:normal; font-weight:800; color:var(--accent-strong); font-size:12px}
+.rigghost{filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}

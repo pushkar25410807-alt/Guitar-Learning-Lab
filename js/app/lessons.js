@@ -25,8 +25,8 @@ const LS = {
 };
 
 /* ---------------- course map ---------------- */
-const FILTERS=[["all","All"],["rh","Right hand"],["scales","Scales"],["chords","Chords"],["reading","Reading"],["songs","Songs"],["band","Band"],["indian","Indian"]];
-const FMAP={rh:[2], scales:[4], chords:[5], reading:[1,3], songs:[6], band:[7], indian:[8]};
+const FILTERS0=[["all","All"],["rh","Right hand"],["scales","Scales"],["chords","Chords"],["reading","Reading"],["songs","Songs"],["band","Band"],["indian","Indian"],["gear","Tone & gear"]];
+const FMAP0={rh:[2], scales:[4], chords:[5], reading:[1,3], songs:[6], band:[7], indian:[8], gear:[9]};
 function dotFor(st){ return `<span class="dot ${st}" title="${st}"></span>`; }
 App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn", rebuild:true,
   build(b){
@@ -36,7 +36,7 @@ App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn
     const due=LS.due(); if(due.length) b.appendChild(card(h2row("Review due", due.length+" lesson"+(due.length>1?"s":"")), h("div",{class:"chipset"}, ...due.slice(0,8).map(l=>h("button",{class:"cx", type:"button", onclick:()=>go("lesson",l.id)}, l.t)))));
     let filt=S.get("learnFilt","all");
     const list=h("div",{class:"stack"});
-    b.appendChild(chips(FILTERS, filt, v=>{ filt=v; S.set("learnFilt",v); draw(); }, "scroll"));
+    b.appendChild(chips(window.LEARN_FILTERS||FILTERS0, filt, v=>{ filt=v; S.set("learnFilt",v); draw(); }, "scroll"));
     b.appendChild(list);
     b.appendChild(h("div",{class:"legend", html:`${dotFor("new")} Not started ${dotFor("visited")} Visited ${dotFor("practised")} Practiced ${dotFor("mastered")} Mastered`}));
     b.appendChild(card(h2row("Placement test","optional"), h("p",{class:"p", text:"Twelve quick questions across the course. It suggests where to start; nothing is locked either way."}), btn("Take the placement test",{on:placement})));
@@ -45,7 +45,7 @@ App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn
     function draw(){
       list.innerHTML="";
       COURSE.forEach(lv=>{
-        if(filt!=="all" && !(FMAP[filt]||[]).includes(lv.lv)) return;
+        if(filt!=="all" && !((window.LEARN_FMAP||FMAP0)[filt]||[]).includes(lv.lv)) return;
         const done=LVL(lv).filter(l=>LS.get(l.id).status==="mastered").length;
         const isOpen= open[lv.lv]!==undefined ? open[lv.lv] : (filt!=="all" || LVL(lv).some(l=>l.id===sug.id));
         const c=card(); c.style.gap="8px";
@@ -149,7 +149,7 @@ const Check = {
   stop(){ if(Check.unsub){ Check.unsub(); Check.unsub=null; } if(Check.h){ Check.h.stop(); Check.h=null; } },
   run(el, l, done){
     Check.stop(); const t=l.chk? l.chk.type : "self";
-    const fn=Check[t]||Check.self; el.appendChild(h2row(({quiz:"Quick quiz",clap:"Clap it back",micnotes:"Play the notes",micscale:"Play the scale",micchord:"Play the chords",timing:"Timing check",tune:"Tune all six strings",callresp:"Call and response",self:"Self-check"})[t]||"Check", "optional"));
+    const fn=Check[t]||Check.self; el.appendChild(h2row(({quiz:"Quick quiz",clap:"Clap it back",micnotes:"Play the notes",micscale:"Play the scale",micchord:"Play the chords",timing:"Timing check",tune:"Tune every string",callresp:"Call and response",self:"Self-check"})[t]||"Check", "optional"));
     fn(el, l.chk||{}, done);
   },
   finish(el, score, done, msg){ done(score); const p=Math.round(score*100); el.appendChild(h("div",{class:"listen", html:`<span class="mi">${icon(score>=0.8?"check":"loop",18,2.4)}</span><span><b>${p} %</b> · ${escH(msg || (score>=0.8? "Mastered. It comes back for review later." : "Practiced. Try again after another round of practice."))}</span>`})); },
@@ -246,12 +246,12 @@ const Check = {
     }
   },
   async tune(el, c, done){
-    const strings=[[6,40],[5,45],[4,50],[3,55],[2,59],[1,64]]; const ok={};
+    const strings= window.Inst&&Inst.isBass()? Inst.open().map((m,i)=>[i+1,m]).reverse() : [[6,40],[5,45],[4,50],[3,55],[2,59],[1,64]]; const ok={};
     const row=h("div",{class:"grid3"}); strings.forEach(([s,m])=>{ row.appendChild(h("div",{class:"stat", id:"tn"+s, html:`<b>${Sound.NOTE[m%12]}</b><span>string ${s}</span>`})); }); el.appendChild(row);
     const st=h("div",{class:"listen", html:`<span class="mi">${icon("tuner",18,2.2)}</span><span>Play each open string; it turns blue when in tune (±8 cents).</span>`}); el.appendChild(st);
     el.appendChild(btn("Start (mic)",{pri:true, icon:"mic", on:async()=>{ if(!(await Mic.start())) return; Check.stop();
       Check.unsub=Mic.listen(e=>{ if(e.type!=="pitch" || e.clarity<0.85) return; const hit=strings.find(([s,m])=>Math.abs(e.exact-m)<0.6); if(!hit) return; const cents=Math.round((e.exact-hit[1])*100); const cell=document.getElementById("tn"+hit[0]); if(!cell) return; cell.querySelector("span").textContent=`string ${hit[0]} · ${cents>0?"+":""}${cents}¢`; if(Math.abs(cents)<=8){ ok[hit[0]]=true; cell.style.background="var(--accent-soft)"; }
-        if(Object.keys(ok).length===6){ Check.stop(); Check.finish(el,1,done,"All six strings in tune."); } }); }}));
+        if(Object.keys(ok).length===strings.length){ Check.stop(); Check.finish(el,1,done,`All ${strings.length} strings in tune.`); } }); }}));
   },
   callresp(el, c, done){ if(window.Ear) Ear.mountCR(el, {rounds:c.rounds||5, onDone:score=>Check.finish(el,score,done)}); else Check.self(el,{},done); }
 };

@@ -19,7 +19,9 @@ Since the first release:
 - level recitals;
 - a strumming library and a raga studio;
 - a weekly review from the teacher;
-- accessibility options.
+- accessibility options;
+- a rig builder (pedals, amps, speakers, mics) that every sound plays through, with "Tone and gear" lessons;
+- a full bass mode: course, scales, grooves, technique, bass clef.
 
 ## Install on iPhone
 1. Open **https://pushkar25410807-alt.github.io/Guitar-Learning-Lab/** in **Safari**.
@@ -31,7 +33,7 @@ The app works offline after the first visit. Claude features (the teacher, song 
 ## Build
 No build tools are needed: the app is static files.
 - After changing anything under `js/`, `css/` or `content/`, run `python3 tools/build.py`. It rebuilds `index.html`, `sw.js` (the offline cache, versioned) and the manifest.
-- `tools/extract_legacy.py` re-extracts the original Lab engine from `legacy/lab-source.html`.
+- `js/legacy.js` started as an extract of the original Lab (`tools/extract_legacy.py`). It now has direct patches (for example, bass clef), so don't re-extract it.
 - `worker/` holds an optional Cloudflare proxy, so the API key can stay off the phone.
 
 Your progress, songs and settings stay on your device. **Tools → Settings → Backup** copies them out.

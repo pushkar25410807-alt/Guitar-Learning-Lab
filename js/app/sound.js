@@ -18,7 +18,7 @@ const Mic = {
     try{
       Mic.stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
     }catch(e){ try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(_){} toast("Microphone not allowed. Turn it on for this app in Settings → Safari → Microphone (or in the browser)."); return false; }
-    const c=ctx(); Mic.src=c.createMediaStreamSource(Mic.stream); Mic.an=c.createAnalyser(); Mic.an.fftSize=2048; Mic.src.connect(Mic.an);
+    const c=ctx(); Mic.src=c.createMediaStreamSource(Mic.stream); Mic.an=c.createAnalyser(); Mic.an.fftSize=(window.Inst&&Inst.isBass())? 4096 : 2048; Mic.src.connect(Mic.an);
     Mic.buf=new Float32Array(Mic.an.fftSize); Mic.on=true; Mic.timer=setInterval(Mic.tick, 30); Mic._started=Date.now();
     document.querySelectorAll(".micbadge").forEach(b=>b.classList.add("on"));
     return true;
@@ -57,7 +57,7 @@ const Mic = {
 };
 /* YIN pitch detection, tuned for guitar (about 70 Hz to 1400 Hz) */
 function yin(buf, sr){
-  const minLag=Math.floor(sr/1400), maxLag=Math.min(Math.floor(sr/70), (buf.length>>1)-1), W=buf.length-maxLag;
+  const LO=(window.Inst&&Inst.isBass())? 28 : 70; const minLag=Math.floor(sr/1400), maxLag=Math.min(Math.floor(sr/LO), (buf.length>>1)-1), W=buf.length-maxLag;
   const d=new Float32Array(maxLag+1);
   for(let tau=minLag; tau<=maxLag; tau++){ let s=0; for(let i=0;i<W;i+=2){ const x=buf[i]-buf[i+tau]; s+=x*x; } d[tau]=s; }
   let run=0; const cm=new Float32Array(maxLag+1); cm[0]=1;
@@ -66,7 +66,7 @@ function yin(buf, sr){
   for(let t=minLag+1; t<maxLag; t++){ if(cm[t]<0.14){ while(t+1<maxLag && cm[t+1]<cm[t]) t++; tau=t; break; } }
   if(tau<0) return null;
   const a=cm[tau-1], b=cm[tau], c=cm[tau+1]||b; const den=a+c-2*b; const sh= den? (a-c)/(2*den) : 0;
-  const f=sr/(tau+sh); if(f<70||f>1400) return null;
+  const f=sr/(tau+sh); if(f<LO||f>1400) return null;
   return {f, p:1-b};
 }
 
@@ -105,7 +105,7 @@ function sched(events, o={}){
   return handle;
 }
 function clickAt(when, accent, countIn){ const c=ctx(); click(Math.max(0,when-c.currentTime), accent); }
-function playAt(midi, when, vol=0.55, voice){ const c=ctx(); const dt=Math.max(0,when-c.currentTime); if(voice==="tone") toneAt(midi, when, vol); else play(midi, dt, vol==null?0.55:vol); }
+function playAt(midi, when, vol=0.55, voice){ const c=ctx(); const dt=Math.max(0,when-c.currentTime); if(voice==="tone") toneAt(midi, when, vol); else if((voice==="gtr"||voice==="bass") && window.Guitar) Guitar.playDirect(voice==="gtr"?"steel":"bfinger", midi, dt, vol==null?0.5:vol*(voice==="bass"?1.2:1)); else play(midi, dt, vol==null?0.55:vol); }
 function toneAt(midi, when, vol=0.3, dur=0.5, type="triangle"){ const c=ctx(); const o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.value=midiToF(midi); g.gain.setValueAtTime(0.0001,when); g.gain.exponentialRampToValueAtTime(vol,when+0.02); g.gain.exponentialRampToValueAtTime(0.0001,when+dur); o.connect(g); g.connect(c.destination); o.start(when); o.stop(when+dur+0.05); live.push(o); }
 
 /* ============ TANPURA ============ */

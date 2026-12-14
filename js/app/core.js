@@ -136,6 +136,7 @@ function ensureEl(name){
   return el;
 }
 function go(name, param=null, opts={}){
+  if(App.redirect){ const r=App.redirect(name,param); if(r){ name=r[0]; param=r[1]; } }
   if(!screens[name]) name="today";
   const def=screens[name];
   if(cur && (cur!==name || curParam!==param)){

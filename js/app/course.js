@@ -103,3 +103,20 @@ window.COURSE = [
   {id:"8-9", t:"Practice and progress", g:["g-practice","g-planner"], go:["progress",null,"See your progress"], chk:{type:"self", items:["I set a weekly practice goal"]}}
  ]}
 ];
+
+window.GEAR_LEVEL = {lv:9, t:"Tone and gear", d:"Pickups, amps, pedals, the signal chain and your own rig.", L:[
+  {id:"t-1", t:"The signal chain", g:["g-tonegear"], sec:"g-tg-signal", go:["rig",null,"Open My rig"], chk:{type:"self", items:["I can name the links from instrument to speaker","I built a small rig in My rig"]}},
+  {id:"t-2", t:"Pickups and guitar types", g:["g-tonegear"], sec:"g-tg-pickups", go:["rig",null,"Try neck and bridge pickups"], chk:{type:"self", items:["I heard neck vs bridge pickup","I can say when single-coils or humbuckers suit a song"]}},
+  {id:"t-3", t:"Amplifiers: clean, crunch, high-gain", g:["g-tonegear"], sec:"g-tg-amps", go:["rig","preset:crunch","Hear a crunch amp"], chk:{type:"tonequiz", pool:["amp-clean","amp-crunch","amp-high"], n:5}},
+  {id:"t-4", t:"Speakers, cabinets and microphones", g:["g-tonegear"], sec:"g-tg-cabs", go:["rig","preset:rock","Try the cabinet models"], chk:{type:"self", items:["I heard a 1×12 vs a 4×12","I tried the three microphone types"]}},
+  {id:"t-5", t:"Drive pedals: overdrive, distortion, fuzz", g:["g-tonegear"], sec:"g-tg-drive", go:["rig","preset:crunch","Hear the overdrive"], chk:{type:"tonequiz", pool:["overdrive","distortion","fuzz"], n:6}},
+  {id:"t-6", t:"Compressor, EQ, wah and volume", g:["g-tonegear"], sec:"g-tg-dyn", go:["rig","preset:funk","Hear wah and compressor"], chk:{type:"tonequiz", pool:["comp","wah","eq"], n:5}},
+  {id:"t-7", t:"Modulation: chorus, phaser, flanger, tremolo", g:["g-tonegear"], sec:"g-tg-mod", go:["rig","preset:ballad","Hear the chorus"], chk:{type:"tonequiz", pool:["chorus","phaser","flanger","tremolo"], n:6}},
+  {id:"t-8", t:"Delay and reverb", g:["g-tonegear"], sec:"g-tg-time", go:["rig","preset:ambient","Hear delay and reverb"], chk:{type:"tonequiz", pool:["delay","reverb"], n:4}},
+  {id:"t-9", t:"Why the order matters", g:["g-tonegear"], sec:"g-tg-order", go:["rig",null,"Try free order"], chk:{type:"self", items:["I heard a delay before and after a distortion","I can list the usual pedal order"]}},
+  {id:"t-10", t:"Acoustic on stage: pickups, DI and PA", g:["g-tonegear"], sec:"g-tg-acoustic", go:["rig","preset:acoustic","Acoustic stage rig"], chk:{type:"self", items:["I know what a DI box does","I know how to stop feedback"]}},
+  {id:"t-11", t:"Recording and quiet practice", g:["g-tonegear"], sec:"g-tg-record", chk:{type:"self", items:["I know what an audio interface does","I set headphone volume before playing"]}},
+  {id:"t-12", t:"Bass rigs", g:["g-tonegear"], sec:"g-tg-bass", go:["rig","preset:bassrock","Hear a bass rig"]},
+  {id:"t-13", t:"Build your own sound", g:["g-tonegear"], go:["rig",null,"Open My rig"], chk:{type:"self", items:["I saved my own preset","I made a clean sound and a driven sound for the same song"]}}
+]};
+window.COURSE.push(window.GEAR_LEVEL);

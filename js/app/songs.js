@@ -4,7 +4,10 @@
 "use strict";
 const {h, icon, escH, S, toast, go, card, h2row, btn, bar, chips, seg, heat, legend, sheet, Log, Look} = App;
 
-function getSong(id){
+const ME=()=> (window.Inst&&Inst.isBass())? "bass" : "guitar";
+function bassify(song){ if(!song || !(window.Inst&&Inst.isBass()) || song.bassNative) return song; const s2=JSON.parse(JSON.stringify(song)); s2.bars.forEach(b=>b.ev.forEach(n=>{ if(!n.r && n.oct!=null) n.oct-=1; })); s2.bassNative=true; return s2; }
+function getSong(id){ return bassify(getSong0(id)); }
+function getSong0(id){
   if(!id) return null;
   if(String(id).startsWith("gen-")){ const g=(S.get("genSongs",{})||{})[id]; return g? JSON.parse(JSON.stringify(g)) : null; }
   if(sc.song && sc.song.id===id) return sc.song;
@@ -53,15 +56,15 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
     const describe=()=>{ desc.innerHTML={listen:"<b>Listen</b>: the song plays and the cursor follows. Read along and count.", clap:"<b>Clap</b>: after a count-in, clap or tap on every note. The mic scores your rhythm.", wait:"<b>Wait</b>: the cursor waits until you play the right note. No hurry: accuracy first.", tempo:"<b>Tempo</b>: play in time at the tempo below. Each note is scored for pitch and timing.", perform:"<b>Perform</b>: full speed with a strummed backing. No stopping, no help."}[stage]; drawSupport(); };
     // support
     const sup=h("div"); b.appendChild(card(h2row("Reading support", "fade it as you improve"), sup));
-    const drawSupport=()=>{ sup.innerHTML=""; sup.appendChild(chips(SUPPORT, support, v=>{ support=+v; MS.put(song.id,{support}); render(); })); if(support<2 && (m.best||0)>=90) sup.appendChild(h("p",{class:"tiny muted", text:"Suggested: try one level less support. Your best run is "+m.best+" %."})); };
+    const drawSupport=()=>{ sup.innerHTML=""; sup.appendChild(chips(Inst.isBass()? [[0,"Staff + names"],[2,"Staff only"]] : SUPPORT, support===1&&Inst.isBass()?0:support, v=>{ support=+v; MS.put(song.id,{support}); render(); })); if(support<2 && (m.best||0)>=90) sup.appendChild(h("p",{class:"tiny muted", text:"Suggested: try one level less support. Your best run is "+m.best+" %."})); };
     // score
     const sb=h("div",{class:"stack", style:"gap:2px"}); const status=h("div",{class:"listen", html:`<span class="mi">${icon("mic",18,2.2)}</span><span>Press play to begin.</span>`});
     b.appendChild(card(sb, status, h("div",{class:"legend", html:`<span><i style="background:var(--m0)"></i>right, on time</span><span><i style="background:var(--m2)"></i>right, off time</span><span><i style="background:var(--m3)"></i>wrong or missed</span>`})));
     function render(){ PA.uidG={}; sb.innerHTML=""; const w=sb.clientWidth||Math.min(760,innerWidth-60); const per= w<420?2: w<640?3:4;
       for(let s0=0;s0<nb;s0+=per){ const s1=Math.min(nb-1,s0+per-1);
-        const ev=scWith(song,()=>nbEventsForBars(s0,s1,{tab:support<2? PA.A.tabMap : {}})).filter(e=>e.type!=="sp" || !song.bars[e.nbBar].ev.length);
+        const ev=scWith(song,()=>nbEventsForBars(s0,s1,{tab:support<2&&!Inst.isBass()? PA.A.tabMap : {}})).filter(e=>e.type!=="sp" || !song.bars[e.nbBar].ev.length);
         ev.forEach(e=>{ if(e.type==="n"){ e.sel = e.nbBar>=r0 && e.nbBar<=r1 && (r0>0||r1<nb-1); e.warn=false; if(support===0 && !e.rest){ const n=song.bars[e.nbBar].ev[e.nbI]; if(n && !n.r){ const wm=scWritten(song,n); e.sar= Look.get().sargam? SAR[mod(wm-song.key,12)] : Sound.NOTE[wm%12]; } } } });
-        const res=scoreSVG({time:song.time, key:song.key, events:ev, pickup: s0===0? song.pickup:0, label:`${song.title}, bars ${s0+1} to ${s1+1}`},{hideTime:s0>0, barNum:String(s0+1), tab:support<2, sargam:support===0});
+        const res=scoreSVG({time:song.time, key:song.key, events:ev, pickup: s0===0? song.pickup:0, label:`${song.title}, bars ${s0+1} to ${s1+1}`},{hideTime:s0>0, barNum:String(s0+1), tab:support<2&&!Inst.isBass(), sargam:support===0});
         res.svg.style.width="100%"; res.svg.style.height="auto"; const wrap=h("div",{class:"scorebox2"}); wrap.appendChild(res.svg); sb.appendChild(wrap);
         res.notes.forEach(n=>{ if(n.uid) PA.uidG[n.uid]=n.g; }); }
       if(PA.last) paint(PA.last); }
@@ -143,7 +146,7 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
       const acts=h("div",{class:"row2"});
       if(weakest.length) acts.appendChild(btn("Practice weakest bars",{pri:true, icon:"loop", on:smartLoop}));
       if(overall>=85 && pct<120) acts.appendChild(btn(`Raise tempo to ${Math.min(120,pct+10)} %`,{on:()=>{ tr.value=Math.min(120,pct+10); tr.oninput(); }}));
-      if(overall>=80 && support<2) acts.appendChild(btn(support===0?"Hide note names":"Hide TAB",{on:()=>{ support++; MS.put(song.id,{support}); drawSupport(); render(); }}));
+      if(overall>=80 && support<2) acts.appendChild(btn(support===0?"Hide note names":"Hide TAB",{on:()=>{ support= Inst.isBass()? 2 : support+1; MS.put(song.id,{support}); drawSupport(); render(); }}));
       const si=STAGES.findIndex(x=>x[0]===stage); if(overall>=80 && si<4) acts.appendChild(btn("Next stage: "+STAGES[si+1][1],{icon:"chev", on:()=>{ stage=STAGES[si+1][0]; MS.put(song.id,{stageId:stage, stage:si+2}); drawStages(); describe(); }}));
       sc_.appendChild(acts); resBox.appendChild(sc_);
       status.innerHTML=`<span class="mi">${icon(overall>=85?"check":"loop",18,2.4)}</span><span>${overall>=85?"Great run.":"Keep going: loop the weak bars."}</span>`;
@@ -170,7 +173,7 @@ const PROG=["G","Em","C","D","Em","C","G","D"];
 const BAND = { title:"Monsoon Evening", tempo:84, bars:8, letters:{0:"A",4:"B"},
   parts:[
    {id:"voice", name:"Voice", clef:"treble", voice:"tone", notes:[[71,1],[74,1],[71,2], [69,1],[67,1],[64,2], [64,1],[67,1],[72,1],[71,1], [69,3],[null,1], [76,1],[74,1],[71,2], [72,1],[71,1],[69,2], [67,1],[71,1],[74,1],[71,1], [69,2],[66,1],[62,1]]},
-   {id:"guitar", name:"Guitar", clef:"guitar", me:true, notes:PROG.flatMap(c=>{ const [a,b2,c2]=CH[c]; return [[a,.5],[b2,.5],[c2,.5],[b2,.5],[a,.5],[b2,.5],[c2,.5],[b2,.5]]; })},
+   {id:"guitar", name:"Guitar", clef:"guitar", notes:PROG.flatMap(c=>{ const [a,b2,c2]=CH[c]; return [[a,.5],[b2,.5],[c2,.5],[b2,.5],[a,.5],[b2,.5],[c2,.5],[b2,.5]]; })},
    {id:"keys", name:"Keys", clef:"treble", voice:"tone", chords:true, notes:PROG.flatMap(c=>[[CH[c].map(x=>x+12),2],[CH[c].map(x=>x+12),2]])},
    {id:"bass", name:"Bass", clef:"bass", notes:PROG.flatMap(c=>{ const r={G:43,Em:40,C:36,D:38}[c]; return [[r,2],[r+7,2]]; })},
    {id:"drums", name:"Drums", clef:"perc", drums:true},
@@ -195,7 +198,7 @@ App.screen("band", { tab:"songs", parent:"songs", rebuild:true, title:"Band scor
       scoreC.innerHTML=""; cursors=[];
       const per= (scoreC.clientWidth||innerWidth)<520? 2 : 4;
       for(let s0=0;s0<BAND.bars;s0+=per){
-        const parts=BAND.parts.filter(pt=>view==="full"||pt.me);
+        const parts=BAND.parts.filter(pt=>view==="full"||pt.id===ME());
         const W=340, rowH=40, H=parts.length*rowH+18, xs=62, bw=(W-xs-6)/per;
         let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Band score bars ${s0+1} to ${s0+per}" style="display:block;width:100%;height:auto">`;
         if(BAND.letters[s0]!==undefined) s+=`<rect x="${xs}" y="0" width="16" height="14" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="${xs+8}" y="11" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)">${BAND.letters[s0]}</text>`;
@@ -210,15 +213,15 @@ App.screen("band", { tab:"songs", parent:"songs", rebuild:true, title:"Band scor
     function moveCursor(beat){ const bar_=Math.floor(beat/4), inb=beat%4; cursors.forEach(c=>{ if(bar_>=c.s0 && bar_<c.s0+c.per){ c.el.setAttribute("x", c.xs+(bar_-c.s0)*c.bw+inb/4*c.bw+2); } else c.el.setAttribute("x",-10); }); }
     function events(fromBar, exclude){ const ev=[]; const off=fromBar*4;
       BAND.parts.forEach(pt=>{ if(!audible(pt.id) || pt.id===exclude) return;
-        if(pt.notes){ let t=0; pt.notes.forEach(([m,d])=>{ if(t>=off && m!=null){ if(Array.isArray(m)) ev.push({beat:t-off, midis:m, vol:0.16, voice:pt.voice}); else ev.push({beat:t-off, midi:m, vol: pt.id==="bass"?0.55:0.4, voice:pt.voice}); } t+=d; }); }
+        if(pt.notes){ let t=0; pt.notes.forEach(([m,d])=>{ if(t>=off && m!=null){ if(Array.isArray(m)) ev.push({beat:t-off, midis:m, vol:0.16, voice:pt.voice}); else ev.push({beat:t-off, midi:m, vol: pt.id==="bass"?0.55:0.4, voice: pt.id===ME()? undefined : ({guitar:"gtr", bass:"bass"}[pt.id]||pt.voice)}); } t+=d; }); }
         if(pt.drums){ for(let b2=fromBar;b2<BAND.bars;b2++) for(let k=0;k<8;k++){ const beat=(b2-fromBar)*4+k*0.5; ev.push({beat, drum:"hat"}); if(k===0||k===4||k===5) ev.push({beat, drum:"kick"}); if(k===2||k===6) ev.push({beat, drum:"snare"}); } }
         if(pt.tabla){ const T=TAAL_DEFS.keherwa; for(let b2=fromBar;b2<BAND.bars;b2++) T.bols.forEach((bol,k)=>ev.push({beat:(b2-fromBar)*4+k*0.5, perc:bol, vol:0.6})); }
       }); return ev; }
     function play(fromBar, rehearse){
       if(hnd){ stopB(); return; } ctx();
-      const ev=events(fromBar, rehearse?"guitar":null); const len=(BAND.bars-fromBar)*4;
+      const ev=events(fromBar, rehearse?ME():null); const len=(BAND.bars-fromBar)*4;
       const custom=ev.map(e=>e.drum? Object.assign({},e,{perc:null}) : e);
-      const target=[]; if(rehearse){ let t=0; BAND.parts[1].notes.forEach(([m,d])=>{ if(t>=fromBar*4) target.push({beat:t-fromBar*4, midi:m}); t+=d; }); }
+      const target=[]; if(rehearse){ let t=0; BAND.parts.find(x=>x.id===ME()).notes.forEach(([m,d])=>{ if(t>=fromBar*4) target.push({beat:t-fromBar*4, midi:m}); t+=d; }); }
       const heard=[]; let t0=null; if(rehearse){ un=Mic.listen(e=>{ if(e.type==="note") heard.push(e); }); }
       hnd=Sound.sched(custom,{tempo:BAND.tempo, countIn:rehearse?8:4, length:len, click:false,
         onCountIn:(s,q)=>{ t0=s+(rehearse?8:4)*q; for(let k=0;k<len*2;k++){} },
@@ -231,7 +234,7 @@ App.screen("band", { tab:"songs", parent:"songs", rebuild:true, title:"Band scor
     }
     function stopB(){ if(hnd){ hnd.stop(); hnd=null; } if(un){ un(); un=null; } ctl.querySelectorAll("button").forEach(x=>x.disabled=false); moveCursor(-99); }
     const stopBtn=btn("Stop",{icon:"stop", on:stopB});
-    ctl.append(btn("Play the band",{pri:true, icon:"playf", on:()=>play(0,false)}), btn("Rehearse from letter B",{icon:"people", on:async()=>{ if(!(await Mic.start())) return; leaderSay("From letter B, two-bar count-in. Guitar, you're on: arpeggios on every chord."); play(4,true); }}), stopBtn);
+    ctl.append(btn("Play the band",{pri:true, icon:"playf", on:()=>play(0,false)}), btn("Rehearse from letter B",{icon:"people", on:async()=>{ if(!(await Mic.start())) return; leaderSay(`From letter B, two-bar count-in. ${Inst.isBass()? "Bass, you're on: roots and fifths, lock with the drums." : "Guitar, you're on: arpeggios on every chord."}`); play(4,true); }}), stopBtn);
     function leaderSay(t){ leader.innerHTML=`<span style="width:38px;height:38px;border-radius:50%;background:var(--cock-bg);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none">BL</span><div class="msg ai" style="max-width:none"><b>Band leader:</b> “${escH(t)}”</div>`; }
     leaderSay(p==="rehearse"? "When you're ready: from letter B, two-bar count-in." : "Listen once with the full score, then rehearse your guitar part from letter B.");
     drawMixer(); draw();
@@ -240,8 +243,8 @@ App.screen("band", { tab:"songs", parent:"songs", rebuild:true, title:"Band scor
   onHide(){ const s=App.screens.band; if(s._stop) s._stop(); }
 });
 function partSVG(pt, s0, per, xs, y, bw, pitch){
-  let s=`<text x="2" y="${y+16}" font-size="9.5" font-weight="${pt.me?800:700}" fill="${pt.me?"var(--accent)":"var(--ink)"}">${pt.name}</text>`;
-  if(pt.me) s=`<rect x="0" y="${y-3}" width="340" height="38" rx="6" fill="var(--accent-soft)"/>`+s;
+  let s=`<text x="2" y="${y+16}" font-size="9.5" font-weight="${pt.id===ME()?800:700}" fill="${pt.id===ME()?"var(--accent)":"var(--ink)"}">${pt.name}</text>`;
+  if(pt.id===ME()) s=`<rect x="0" y="${y-3}" width="340" height="38" rx="6" fill="var(--accent-soft)"/>`+s;
   const top=y+2, gap=6;
   if(pt.tabla){ const T=TAAL_DEFS.keherwa; for(let b=0;b<per;b++) T.bols.forEach((bol,k)=>{ const x=xs+b*bw+(k+0.5)*bw/8; s+=`<text x="${x}" y="${y+20}" text-anchor="middle" font-size="7.5" font-weight="${k===0?800:600}" fill="var(--ink)">${bol}</text>`; }); s+=`<text x="${xs+2}" y="${y+31}" font-size="7" fill="var(--muted)">× sam · 0 khali on 5</text>`; return s; }
   for(let i=0;i<5;i++) s+=`<rect x="${xs}" y="${top+i*gap}" width="${per*bw}" height=".8" fill="var(--ink)" fill-opacity=".55"/>`;

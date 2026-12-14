@@ -1571,6 +1571,7 @@ function timeInfo(time){
   if(time==="cut") return {num:2, den:2, sym:"cut"};
   const [a,b]=time.split("/").map(Number); return {num:a, den:b};
 }
+function bassClef(g){ el("path",{d:`M10 ${STOP+12} C 10 ${STOP+2}, 30 ${STOP-2}, 31 ${STOP+12} C 32 ${STOP+24}, 22 ${STOP+33}, 8 ${STOP+38}`, fill:"none", stroke:"currentColor", "stroke-width":3.2, "stroke-linecap":"round"},g); el("circle",{cx:11,cy:STOP+12,r:3.6,fill:"currentColor"},g); el("circle",{cx:36,cy:STOP+5,r:2.2,fill:"currentColor"},g); el("circle",{cx:36,cy:STOP+15,r:2.2,fill:"currentColor"},g); }
 function scoreSVG(spec, opts={}){
   const ti=timeInfo(spec.time||"4/4"), keyPc=spec.key||0, info=scaleInfo(keyPc,"major");
   const ev = spec.events ? spec.events.map(e=>Object.assign({},e)) : parseScore(spec.notes);
@@ -1611,7 +1612,8 @@ function scoreSVG(spec, opts={}){
   });
   const width = x + 14;
   // ---- vertical positions and stems
-  const P = e => dia(e.letter,e.oct)-DIA_E4, Y = e => ny(dia(e.letter,e.oct));
+  const CL=opts.clef||window.SCORE_CLEF||"treble", CO= CL==="bass"? 12 : 0;
+  const P = e => dia(e.letter,e.oct)+CO-DIA_E4, Y = e => ny(dia(e.letter,e.oct)+CO);
   const notes = ev.filter(e=>e.type==="n");
   notes.forEach(e=>{ if(!e.rest){ e.p=P(e); e.y=Y(e); e.up = e.p<4; } });
   // ---- beams: eighths/sixteenths inside one beat window (or triplet / custom group), not across bars or rests
@@ -1649,10 +1651,10 @@ function scoreSVG(spec, opts={}){
   const yOff=-topY+4;
   const g0=el("g",{transform:`translate(0 ${yOff})`},svg);
   for(let i=0;i<5;i++) el("line",{x1:2,x2:width-4,y1:STOP+i*GAP,y2:STOP+i*GAP,stroke:"currentColor","stroke-width":1},g0);
-  glyph(g0,"gclef8",6,STOP+30);
+  if(CL==="bass") bassClef(g0); else glyph(g0,"gclef8",6,STOP+30);
   let kx=44;
   if(info.sigCount){ const sh=[[3,5],[0,5],[4,5],[1,5],[5,4],[2,5],[6,4]], fl=[[6,4],[2,5],[5,4],[1,5],[4,4],[0,5],[3,4]]; const arr=info.flats?fl:sh;
-    for(let i=0;i<info.sigCount;i++){ const [l,o]=arr[i]; glyph(g0, info.flats?"flat":"sharp", kx, ny(dia(l,o))); kx+=9; } }
+    for(let i=0;i<info.sigCount;i++){ const [l,o]=arr[i]; glyph(g0, info.flats?"flat":"sharp", kx, ny(dia(l,o)-(CL==="bass"?2:0))); kx+=9; } }
   const tsx = 44+sigW+8;
   if(opts.hideTime){} else if(ti.sym==="C") glyph(g0,"tsC",tsx,STOP+20); else if(ti.sym==="cut") glyph(g0,"tsCut",tsx,STOP+20);
   else { const dg=(n,y)=>{ const s=String(n); let xx=tsx + (s.length===1? 2: -3); [...s].forEach(ch=>{ glyph(g0,"ts"+ch,xx,y); xx+= ch==="1"? 13 : 18; }); }; dg(ti.num, STOP+10); dg(ti.den, STOP+30); }
@@ -1695,7 +1697,7 @@ function scoreSVG(spec, opts={}){
       if(e.accent){ glyph(g,"accent", e.x-1, ay + (side>0? 6 : 0)); }
       if(e.ferm) glyph(g,"fermata", e.x-6, Math.min(STOP-8, minY-4));
       if(e.trill) glyph(g,"trill", e.x-4, Math.min(STOP-8, minY-4));
-      if(e.grace){ const gr=e.grace, gp=dia(gr.letter,gr.oct)-DIA_E4, gy=ny(dia(gr.letter,gr.oct)), gx=e.x-15 - (e.showAcc!==null&&e.showAcc!==undefined?10:0);
+      if(e.grace){ const gr=e.grace, gp=dia(gr.letter,gr.oct)+CO-DIA_E4, gy=ny(dia(gr.letter,gr.oct)+CO), gx=e.x-15 - (e.showAcc!==null&&e.showAcc!==undefined?10:0);
         const gg=el("g",{transform:`translate(${gx} ${gy}) scale(0.62) translate(${-gx} ${-gy})`},g); glyph(gg,"head",gx,gy);
         el("line",{x1:gx+7,x2:gx+7,y1:gy-1,y2:gy-22,stroke:"currentColor","stroke-width":1},g); glyph(g,"flagUp",gx+6.6,gy-22);
         el("line",{x1:gx+2,x2:gx+13,y1:gy-8,y2:gy-17,stroke:"currentColor","stroke-width":1},g);
@@ -2931,7 +2933,7 @@ function nbClick(ev, sys){
   if(nb.mode==="edit"){ nb.sel={b, i:nb.song.bars[b].ev.length-1}; nbRender(); return; }
   // pitch from the vertical position (half a line gap per step), with ledger lines both ways
   let step=Math.round((SBOT - y)/(GAP/2)); step=Math.max(-12, Math.min(18, step));
-  const d=DIA_E4+step, letter=mod(d,7), oct=Math.floor(d/7);
+  const d=DIA_E4+step-((window.SCORE_CLEF==="bass")?12:0), letter=mod(d,7), oct=Math.floor(d/7);
   // insertion index inside the bar by x
   const inBar=sys.res.notes.filter(n=>n.nbBar===b); let i=-1; inBar.forEach(n=>{ if(n.x+6 < x) i=n.nbI; });
   nb.sel={b, i};

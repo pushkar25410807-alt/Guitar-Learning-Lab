@@ -24,7 +24,7 @@ function genSight(lv, seed){
   const r=rng(seed); const key=pick(r, KEYS_BY_LV[lv]); const sc=scaleInfo(key,"major").notes;
   // diatonic pool in a comfortable written range around the key's Sa
   const lo= lv<=2? 0 : -2, hi= lv<=1? 4 : lv<=2? 7 : 9; // scale degrees from Sa
-  const baseOct = key<=7? 4 : 3; let deg=0, out=[];
+  const baseOct = (window.Inst&&Inst.isBass())? (key<=4? 3 : 2) : (key<=7? 4 : 3); let deg=0, out=[];
   const name=d=>{ const n=sc[mod(d,7)]; const oct=baseOct+Math.floor((d + (n.letter<sc[0].letter? 7:0) )/7) + (n.letter<sc[0].letter? 0:0); return {n, d}; };
   const chordFor=d=>{ const x=mod(d,7); return [0,2,4].includes(x)&&r()<.6? 0 : [3,5,1].includes(x)? 3 : 4; };
   const bars=[];
@@ -46,14 +46,14 @@ function genSight(lv, seed){
 function genRhythm(lv, seed){
   const r=rng(seed+"r"); const bars=[];
   const P={1:RHY[1],2:RHY[2],3:RHY[3].concat([[1,"r1",2]]),4:RHY[4],5:RHY[5]}[lv];
-  for(let b=0;b<4;b++){ const pat= b===3? [2,2] : pick(r,P); bars.push(pat.map(p=>{ const isR=typeof p==="string"; const be= isR? +p.slice(1):p; return `${DUR[be]}:${isR?"r":"B4"}`; }).join(" ")); }
+  for(let b=0;b<4;b++){ const pat= b===3? [2,2] : pick(r,P); bars.push(pat.map(p=>{ const isR=typeof p==="string"; const be= isR? +p.slice(1):p; return `${DUR[be]}:${isR?"r":((window.Inst&&Inst.isBass())?"D3":"B4")}`; }).join(" ")); }
   return {bars:bars.join(" | "), key:0, tempo:[0,70,76,80,84,88][lv]};
 }
 function makeSong(kind, lv, seed){
   const g= kind==="sight"? genSight(lv,seed) : genRhythm(lv,seed);
-  const id=`gen-${kind}-${seed}-${lv}`;
+  const id=`gen-${kind}-${seed}-${lv}${(window.Inst&&Inst.isBass())?"-b":""}`;
   const res=scParse({id, title: kind==="sight"? `Sight-reading · level ${lv}` : `Rhythm reading · level ${lv}`, key:g.key, time:"4/4", tempo:g.tempo, bars:g.bars, src:"gen"});
-  const song=res.song; song.id=id; song.src="gen";
+  const song=res.song; song.id=id; song.src="gen"; if(window.Inst&&Inst.isBass()) song.bassNative=true;
   song.drill= kind==="sight"? {kind:"sight", stage:"tempo", support:2, tempo:100, rec:false, label:"Sight-reading: one take", how:"Look through it for 30 seconds: key, time, rhythm, highest and lowest notes. Then play it once without stopping. Your first run is the score that counts."}
                            : {kind:"rhythm", stage:"clap", support:2, tempo:100, rec:false, label:"Rhythm reading: clap it back", how:"Count one bar out loud, then clap or tap each note. Rests are silent. Only timing is scored."};
   const all=S.get("genSongs",{}); Object.keys(all).forEach(k=>{ if(Date.now()-(all[k].made||0)>8*864e5) delete all[k]; }); song.made=Date.now(); all[id]=song; S.set("genSongs",all);
@@ -67,7 +67,7 @@ const Reading = {
       rc[dr.lv]={best:Math.max(prev.best||0,res.overall), pct:res.pct, date:Date.now(), passed: prev.passed||pass}; S.set("recitals",rc); S.set("recitalNext",null); S.set("paRec",false);
       toast(pass? `Level ${dr.lv} recital passed: ${res.overall} %! 🎉` : `Recital: ${res.overall} %. 85 % passes; keep the weak bars looping and try again.`, 5000); Log.event("recital",{lv:dr.lv, score:res.overall}); return; }
     const logk= dr.kind==="sight"? "sightLog" : "rhythmLog"; const lg=S.get(logk,[]); const today=Log.day(); const first=!lg.some(x=>x.day===today && x.id===song.id);
-    lg.push({day:today, id:song.id, score:res.overall, first, lv:+song.id.split("-").pop()}); S.set(logk, lg.slice(-400));
+    lg.push({day:today, id:song.id, score:res.overall, first, lv:+((song.id.match(/-(\d)(?:-b)?$/)||[0,0])[1])}); S.set(logk, lg.slice(-400));
     if(first) toast(`${dr.kind==="sight"?"Sight-reading":"Rhythm"}: ${res.overall} % on the first take${res.overall>=85?" 🎯":""}`, 4000);
   }
 };
