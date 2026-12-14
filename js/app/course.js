@@ -24,7 +24,7 @@ window.COURSE = [
   {id:"2-3", t:"Crossing strings", g:["g-rhroutine"], demo:"altpick", go:["routine","rh-cross","Start the routine"], chk:{type:"timing", tempo:66, notes:16, sub:2}},
   {id:"2-4", t:"The strumming pendulum", g:["g-rhythmgtr","g-rhythm2"], demo:"strum", go:["routine","rh-strum","Strum along"], chk:{type:"timing", tempo:76, notes:8, sub:1}},
   {id:"2-5", t:"Accents, palm muting and the chuck", g:["g-rhythmgtr","g-rhroutine"], demo:"palm", go:["routine","rh-accent","Start the routine"], chk:{type:"self", items:["Palm mute sounds short but still has pitch","Accents are clearly louder"]}},
-  {id:"2-6", t:"Keherwa and Dadra strums", g:["g-rhythmgtr","g-indnot"], demo:"strum", go:["routine","rh-keherwa","Strum with the tabla"], chk:{type:"timing", tempo:80, notes:8, sub:1}},
+  {id:"2-6", t:"Keherwa and Dadra strums", g:["g-rhythmgtr","g-indnot"], demo:"strum", go:["strum","keh","Keherwa strum with tabla"], chk:{type:"timing", tempo:80, notes:8, sub:1}},
   {id:"2-7", t:"Fingerstyle: p-i-m-a", g:["g-arrange","g-twovoice"], demo:"pima", go:["routine","rh-pima","Start the routine"], chk:{type:"timing", tempo:60, notes:8, sub:1}},
   {id:"2-8", t:"Travis picking", g:["g-arrange"], demo:"travis", go:["routine","rh-travis","Start the routine"], chk:{type:"self", items:["Thumb keeps a steady bass on every beat","Melody notes fall between the bass notes"]}},
   {id:"2-9", t:"Tone and dynamics", g:["g-tech","g-gear"], go:["routine","rh-dyn","Soft to loud"], chk:{type:"self", items:["I can play the same phrase softly and loudly","Tone stays clean when loud"]}}
@@ -55,7 +55,7 @@ window.COURSE = [
   {id:"4-8", t:"Hearing modes over a drone", g:["g-modes2"], go:["drone",null,"Open the tanpura"], chk:{type:"self", items:["I played Dorian and Mixolydian over the drone and heard the difference"]}},
   {id:"4-9", t:"Modes of harmonic and melodic minor", g:["g-minormodes"], chk:{type:"self", items:["I can play harmonic minor in one position"]}},
   {id:"4-10", t:"Pentatonic and blues", g:["g-scales","g-improv"], go:["scales","practise:9:minpent:0","Practice A minor pentatonic"], chk:{type:"micscale"}},
-  {id:"4-11", t:"Raga scales for film music", g:["g-ragas"], go:["scales","explore:7:majpent:all","Explore Bhupali on G"], chk:{type:"self", items:["I played Bhupali and Malkauns aaroh and avroh over the tanpura"]}}
+  {id:"4-11", t:"Raga scales for film music", g:["g-ragas"], go:["raga",null,"Open the raga studio"], chk:{type:"self", items:["I played Bhupali and Malkauns aaroh and avroh over the tanpura"]}}
  ]},
  {lv:5, t:"Keys and chords", d:"Circle of fifths, chord building, changes, barres and progressions.", L:[
   {id:"5-1", t:"Keys and the circle of fifths", g:["g-keys"], go:["circle",null,"Open the circle"], chk:{type:"quiz", gen:"circle", n:6}},
@@ -69,7 +69,7 @@ window.COURSE = [
   {id:"5-9", t:"Minor-key harmony", g:["g-minor"], chk:{type:"quiz", gen:"chordsInMinor", n:5}},
   {id:"5-10", t:"Voice leading and substitutions", g:["g-nct"], chk:{type:"self", items:["I moved between two chords with the smallest finger movement"]}},
   {id:"5-11", t:"Progressions with a backing track", g:["g-rhythmgtr"], go:["backing",null,"Progression builder"], chk:{type:"self", items:["I strummed I–V–vi–IV in two keys with the backing"]}},
-  {id:"5-12", t:"Bollywood progressions", g:["g-indian"], go:["backing","songs","Film-song progressions"], chk:{type:"self", items:["I played two film progressions with a Keherwa strum"]}},
+  {id:"5-12", t:"Bollywood progressions", g:["g-indian"], go:["strum",null,"Strumming library with progressions"], chk:{type:"self", items:["I played two film progressions with a Keherwa strum"]}},
   {id:"5-13", t:"Transposing for a singer", g:["g-keys"], go:["transpose",null,"Transpose for a singer"], chk:{type:"quiz", gen:"transpose", n:5}}
  ]},
  {lv:6, t:"Songs from sheet music", d:"Learn real songs by reading, with play-along scoring.", L:[
@@ -97,7 +97,7 @@ window.COURSE = [
   {id:"8-3", t:"Improvisation", g:["g-improv"], go:["backing",null,"Improvise over backing"], chk:{type:"self", items:["I improvised 2 minutes using call and answer phrases"]}},
   {id:"8-4", t:"Ear training and transcription", g:["g-ear"], go:["ear",null,"Call and response"], chk:{type:"callresp", rounds:5}},
   {id:"8-5", t:"A 12-week ear plan", g:["g-earplan"], go:["ear",null,"Ear training"], chk:{type:"self", items:["I scheduled ear training 4 days a week"]}},
-  {id:"8-6", t:"Sargam, thaats and ragas", g:["g-indian"], go:["drone",null,"Tanpura and taal"], chk:{type:"quiz", gen:"thaats", n:5}},
+  {id:"8-6", t:"Sargam, thaats and ragas", g:["g-indian"], go:["raga","yaman","Raga Yaman in the studio"], chk:{type:"quiz", gen:"thaats", n:5}},
   {id:"8-7", t:"Indian ornaments and taals in notation", g:["g-indnot"], go:["drone","taal","Taal player"], chk:{type:"self", items:["I clapped Teentaal with tali and khali"]}},
   {id:"8-8", t:"Sound, harmonics and tuning systems", g:["g-sound"], chk:{type:"self", items:["I played natural harmonics at frets 12, 7 and 5"]}},
   {id:"8-9", t:"Practice and progress", g:["g-practice","g-planner"], go:["progress",null,"See your progress"], chk:{type:"self", items:["I set a weekly practice goal"]}}

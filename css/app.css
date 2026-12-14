@@ -337,3 +337,11 @@ html.hc .card, html.hc .cx, html.hc .bx, html.hc .tile{border-color:var(--ink)!i
 html.hc .p, html.hc .tiny{opacity:1}
 .notemark{font:800 11px Manrope,sans-serif}
 @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms!important; transition-duration:.01ms!important} }
+/* ---------- strumming grid ---------- */
+.strumgrid{display:grid; gap:5px}
+.strumgrid .sg{display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 0; border-radius:10px; background:var(--soft); border:1.5px solid transparent}
+.strumgrid .sg b{font-size:22px; line-height:1}
+.strumgrid .sg span{font-size:10.5px; color:var(--muted); font-weight:700}
+.strumgrid .sg.acc b{color:var(--accent-strong)}
+.strumgrid .sg.ghost b{color:var(--other); opacity:.6}
+.strumgrid .sg.on{background:var(--accent-soft); border-color:var(--accent)}
