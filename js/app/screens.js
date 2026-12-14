@@ -16,12 +16,20 @@ App.screen("today", { tab:"today", root:true, rebuild:true, title:()=>greet(), k
     else { const l=Lessons.LS.suggested(); b.appendChild(card(h("span",{class:"kick", text:"Start here"}), h("div",{class:"row2", style:"flex-wrap:nowrap"}, h("div",{class:"stack", style:"gap:2px; flex:1"}, h("b",{style:"font-size:20px", text:l.t}), h("span",{class:"tiny muted", text:`Level ${l.lv} lesson`})), btn("Start",{pri:true, icon:"playf", on:()=>go("lesson",l.id)})))); }
     // plan
     const plan=Today.plan(); const done=Today.done();
-    const pc=card(h2row("Today's plan", `${plan.reduce((a,x)=>a+x.min,0)} min · ${done.length} of ${plan.length} done`));
-    plan.forEach((it,i)=>{ const isDone=done.includes(it.key); const r=h("div",{class:"lrow"});
-      const mark=h("button",{type:"button", "aria-label":isDone?"Mark not done":"Mark done", style:`width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;cursor:pointer;background:${isDone?"var(--accent)":"transparent"};border:2px solid ${isDone?"var(--accent)":"var(--other)"};color:var(--accent-ink)`, html:isDone?icon("check",14,3):""});
-      mark.onclick=()=>{ Today.toggle(it.key); go("today",null,{replace:true, keepScroll:true}); };
-      const t=h("button",{type:"button", class:"t", style:"border:0;background:none;text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit", onclick:()=>{ it.open(); }}, h("b",{style:`font-size:14.5px;${isDone?"text-decoration:line-through;opacity:.6":""}`, text:it.t}), h("span",{text:it.why}));
-      r.append(mark, t, h("span",{class:"tiny muted", style:"white-space:nowrap", text:it.min+" min"})); pc.appendChild(r); });
+    const minDone=plan.filter(x=>done.includes(x.key)).reduce((a,x)=>a+x.min,0), minAll=plan.reduce((a,x)=>a+x.min,0);
+    const pc=card(h2row("Today's plan", `${done.filter(k=>plan.some(x=>x.key===k)).length} of ${plan.length} · ${minDone} of ${minAll} min`));
+    // a vertical roadmap: one line, a stop per item; green up to what's ticked, "Up next" opens out with Start
+    const nextI=plan.findIndex(it=>!done.includes(it.key)); const road=h("ol",{class:"road", "aria-label":"Today's plan steps"});
+    plan.forEach((it,i)=>{ const isDone=done.includes(it.key), isNext=i===nextI, last=i===plan.length-1;
+      const st=h("li",{class:"rstep"+(isDone?" done":"")+(isNext?" next":"")});
+      const dot=h("button",{type:"button", class:"rdot", "aria-label":`${it.t}: ${isDone?"done. Tap to untick":isNext?"up next. Tap to tick when finished":"not started. Tap to tick when finished"}`, "aria-pressed":String(isDone), html:isDone?icon("check",13,3.2):(isNext?'<i></i>':""),
+        onclick:()=>{ Today.toggle(it.key); go("today",null,{replace:true, keepScroll:true}); }});
+      const rail=h("div",{class:"rrail"}, dot, last? null : h("span",{class:"rline"+(isDone?" on":"")}));
+      const body=h("div",{class:"rbody"}, isNext? h("span",{class:"rnext", text:"Up next"}) : null,
+        h("button",{type:"button", class:"rt", onclick:()=>it.open()}, h("b",{text:it.t}), h("span",{text:it.why})),
+        isNext? btn(`Start · ${it.min} min`,{pri:true, icon:"playf", on:()=>it.open()}) : null);
+      st.append(rail, body, h("span",{class:"rmin", text:it.min+" min"})); road.appendChild(st); });
+    pc.appendChild(road);
     b.appendChild(pc);
     // quick tools
     b.appendChild(h("div",{class:"tiles"},

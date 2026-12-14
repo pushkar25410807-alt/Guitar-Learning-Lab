@@ -168,6 +168,7 @@ function go(name, param=null, opts={}){
   if(!opts.keepScroll) window.scrollTo(0,0);
   S.set("last",[name,param]);
   try{ document.dispatchEvent(new CustomEvent("screen",{detail:name})); }catch(e){}
+  try{ App.hdr && App.hdr(); }catch(e){}
 }
 function back(){
   const p=navStack.pop();

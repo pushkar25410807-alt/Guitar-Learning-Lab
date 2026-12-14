@@ -108,3 +108,14 @@ st.build=function(b,p,el){ sb.call(this,b,p,el);
     ta, btn("Restore into "+Users.name(),{full:true, on:()=>{ try{ Users.importCur(ta.value); toast("Restored. Reloading…"); setTimeout(()=>location.reload(),600); }catch(e){ toast("That doesn't look like a user backup"); } }}));
   const g=b.querySelector(".card"); b.insertBefore(c, g||null); };
 })();
+
+/* ---------- fixed headers: each screen's header stays on top, content scrolls behind it ---------- */
+(function(){
+  let ro=null;
+  App.hdr=function(){ const el=document.querySelector(".screen:not([hidden]) > .shead"); if(!el) return;
+    const set=()=>document.documentElement.style.setProperty("--hdr-h", el.getBoundingClientRect().height+"px");
+    set(); if(window.ResizeObserver){ if(ro) ro.disconnect(); ro=new ResizeObserver(set); ro.observe(el); } };
+  const onScroll=()=>document.body.classList.toggle("scrolled", window.scrollY>2);
+  window.addEventListener("scroll", onScroll, {passive:true}); document.addEventListener("screen", ()=>setTimeout(onScroll,0));
+  setTimeout(()=>{ App.hdr(); onScroll(); }, 300);
+})();
