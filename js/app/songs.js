@@ -6,6 +6,7 @@ const {h, icon, escH, S, toast, go, card, h2row, btn, bar, chips, seg, heat, leg
 
 function getSong(id){
   if(!id) return null;
+  if(String(id).startsWith("gen-")){ const g=(S.get("genSongs",{})||{})[id]; return g? JSON.parse(JSON.stringify(g)) : null; }
   if(sc.song && sc.song.id===id) return sc.song;
   if(String(id).startsWith("lib-")){ const d=SC_LIB.find(x=>"lib-"+x.id===id); if(d) return scParse(Object.assign({},d,{id:"lib-"+d.id, src:"lib"})).song; }
   const s=nbSongs().find(x=>x.id===id); return s? JSON.parse(JSON.stringify(s)) : null;
@@ -41,6 +42,9 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
     PA.song=song; PA.A=scAnalyze(song); S.set("lastPlay",{id:song.id, title:song.title});
     const m=MS.get(song.id)||{}; MS.put(song.id,{title:song.title});
     let stage=m.stageId||"listen", support= m.support!=null? m.support : 0, pct=m.tempo||70;
+    const rn=S.get("recitalNext",null); const dr= song.drill || (rn && rn.id===song.id ? rn : null);
+    if(dr){ if(dr.stage) stage=dr.stage; if(dr.support!=null) support=dr.support; if(dr.tempo) pct=dr.tempo; if(dr.rec!=null) S.set("paRec",!!dr.rec);
+      b.appendChild(h("div",{class:"listen", style:"border:1.5px solid var(--accent)", html:`<span class="mi">${icon(dr.kind==="recital"?"rec":dr.kind==="rhythm"?"clap":"sight",18,2.2)}</span><span><b>${escH(dr.label||"")}</b><br><span class="small">${escH(dr.how||"")}</span></span>`})); }
     const nb=song.bars.length; let r0=0, r1=nb-1;
     // stages
     const st=h("div",{style:"display:flex;gap:4px"}); b.appendChild(st);
@@ -55,7 +59,7 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
     b.appendChild(card(sb, status, h("div",{class:"legend", html:`<span><i style="background:var(--m0)"></i>right, on time</span><span><i style="background:var(--m2)"></i>right, off time</span><span><i style="background:var(--m3)"></i>wrong or missed</span>`})));
     function render(){ PA.uidG={}; sb.innerHTML=""; const w=sb.clientWidth||Math.min(760,innerWidth-60); const per= w<420?2: w<640?3:4;
       for(let s0=0;s0<nb;s0+=per){ const s1=Math.min(nb-1,s0+per-1);
-        const ev=scWith(song,()=>nbEventsForBars(s0,s1,{tab:support<2? PA.A.tabMap : null})).filter(e=>e.type!=="sp" || !song.bars[e.nbBar].ev.length);
+        const ev=scWith(song,()=>nbEventsForBars(s0,s1,{tab:support<2? PA.A.tabMap : {}})).filter(e=>e.type!=="sp" || !song.bars[e.nbBar].ev.length);
         ev.forEach(e=>{ if(e.type==="n"){ e.sel = e.nbBar>=r0 && e.nbBar<=r1 && (r0>0||r1<nb-1); e.warn=false; if(support===0 && !e.rest){ const n=song.bars[e.nbBar].ev[e.nbI]; if(n && !n.r){ const wm=scWritten(song,n); e.sar= Look.get().sargam? SAR[mod(wm-song.key,12)] : Sound.NOTE[wm%12]; } } } });
         const res=scoreSVG({time:song.time, key:song.key, events:ev, pickup: s0===0? song.pickup:0, label:`${song.title}, bars ${s0+1} to ${s1+1}`},{hideTime:s0>0, barNum:String(s0+1), tab:support<2, sargam:support===0});
         res.svg.style.width="100%"; res.svg.style.height="auto"; const wrap=h("div",{class:"scorebox2"}); wrap.appendChild(res.svg); sb.appendChild(wrap);
@@ -128,6 +132,7 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
       const reps=(mm.reps||0)+(overall>=85 && r0===0 && r1===nb-1 ? 1:0);
       MS.put(song.id,{bars:levels, best, runs, reps, next: overall>=85 && r0===0 && r1===nb-1 ? Date.now()+[3,7,14,30,60][Math.min(4,reps)]*864e5 : mm.next});
       Log.event("songrun",{id:song.id, overall, stage});
+      if(dr && window.Reading && !inLoop) Reading.result(song, dr, {overall, pitch, timing, pct, full: r0===0 && r1===nb-1});
       PA.last=r; drawMap();
       resBox.innerHTML="";
       const sc_=card(h2row(inLoop?"Last loop":"Your run", `${STAGES.find(x=>x[0]===stage)[1]} · ${pct} %`), h("div",{class:"statrow", html:`<div class="stat"><b>${overall} %</b><span>overall</span></div><div class="stat"><b style="color:var(--accent)">${pitch} %</b><span>${stage==="clap"?"claps heard":"right notes"}</span></div><div class="stat"><b style="color:var(--warn)">${timing!=null?timing+" %":"–"}</b><span>on time</span></div>`}));

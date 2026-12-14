@@ -317,3 +317,10 @@ body.insession #miniPlayer{bottom:calc(var(--safe-b) + var(--cockpit-h) + 84px)}
   .shead h1{font-size:22px!important}
   #sessBar{bottom:calc(var(--safe-b) + var(--cockpit-h) + 14px)}
 }
+/* ---------- lesson at a glance ---------- */
+.glance summary{display:flex; justify-content:space-between; align-items:center; cursor:pointer; list-style:none; font-size:16px}
+.glance summary::-webkit-details-marker{display:none}
+.glance[open] summary{margin-bottom:6px}
+.gl-row{display:flex; gap:10px; align-items:flex-start; padding:6px 0; border-top:1px solid var(--line)}
+.gl-ic{width:30px; height:30px; border-radius:9px; background:var(--accent-soft); color:var(--accent-strong); display:grid; place-items:center; flex:none}
+.gl-row .lbl2{margin:0 0 2px}

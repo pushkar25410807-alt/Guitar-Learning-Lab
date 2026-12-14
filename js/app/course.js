@@ -41,7 +41,7 @@ window.COURSE = [
   {id:"3-6", t:"TAB, chord charts and guitar marks", g:["g-guitarnot"], chk:{type:"self", items:["I can read TAB numbers and chord boxes","I know h, p, / and b in TAB"]}},
   {id:"3-7", t:"Lead sheets, number charts and sargam to staff", g:["g-leadsheet"], go:["notation",null,"Type sargam in the builder"], chk:{type:"quiz", gen:"sargam", n:6}},
   {id:"3-8", t:"Two voices on one staff", g:["g-twovoice"], chk:{type:"self", items:["I can tell the bass voice (stems down) from the melody (stems up)"]}},
-  {id:"3-9", t:"How to sight-read", g:["g-sight"], go:["drills","read","Read-the-staff drill"], chk:{type:"micnotes", pool:[57,59,60,62,64,65,67,69,71,72], n:8}},
+  {id:"3-9", t:"How to sight-read", g:["g-sight"], go:["sight",null,"Daily sight-reading"], chk:{type:"micnotes", pool:[57,59,60,62,64,65,67,69,71,72], n:8}},
   {id:"3-10", t:"Reading in every position", g:["g-positions-read"], chk:{type:"micnotes", pool:[67,69,71,72,74,76,77,79], n:6}}
  ]},
  {lv:4, t:"Scales and the neck", d:"Map the neck, positions, sequences, modes and ragas.", L:[

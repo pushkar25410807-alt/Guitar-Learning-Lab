@@ -71,7 +71,7 @@ function miniFor(pl){
   const sync=()=>{ pb.innerHTML= realPb? realPb.innerHTML : ""; val.textContent= bpm? bpm.textContent : ""; };
   mini.innerHTML=""; mini.append(pb, minus, val, plus, up); sync();
   mo=new MutationObserver(sync); if(realPb) mo.observe(realPb,{childList:true, subtree:true}); if(bpm) mo.observe(bpm,{childList:true, characterData:true, subtree:true});
-  io=new IntersectionObserver(es=>{ es.forEach(e=>{ mini.hidden= e.isIntersecting || !document.body.contains(pl) || pl.closest("[hidden]"); }); },{rootMargin:"0px 0px -70px 0px"}); io.observe(pl);
+  io=new IntersectionObserver(es=>{ es.forEach(e=>{ mini.hidden= e.isIntersecting || e.boundingClientRect.top>0 || !document.body.contains(pl) || !!pl.closest("[hidden]"); }); },{rootMargin:"0px 0px -70px 0px"}); io.observe(pl);
 }
 function scan(){ const scr=document.querySelector(".screen:not([hidden])"); if(!scr){ miniFor(null); return; } const pls=[...scr.querySelectorAll(".player")].filter(p=>!p.closest("[hidden]")); miniFor(pls[0]||null); }
 setInterval(scan, 700);
