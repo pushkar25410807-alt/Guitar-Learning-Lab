@@ -34,7 +34,7 @@ function gearArt(type, it){ const g=G()[type]; const on=!it||it.on; const ink=g&
   return "";
 }
 Rig.gearArt=gearArt;
-function instArt(){ const s=Guitar.instSVG(Guitar.id,false,62,92).replace(/<svg[^>]*>/,"").replace("</svg>",""); return `<g transform="translate(19 4)">${s}</g>`; }
+function instArt(){ return Guitar.art(Guitar.id,{w:58,h:128}).replace("<svg ",'<svg x="21" y="-22" '); }
 
 /* ---------------- screen ---------------- */
 App.screen("rig", { tab:"tools", parent:"tools", rebuild:true, title:"My rig", kicker:"Tools · Tone and gear",
@@ -82,7 +82,7 @@ App.screen("rig", { tab:"tools", parent:"tools", rebuild:true, title:"My rig", k
       dr.appendChild(h("p",{class:"tiny muted", text: tab==="out"? "Where the sound goes." : "Tap to add (it snaps into the right place in the chain) or press and drag it onto the rig. Tap anything in the rig to adjust it."})); }
     function flash(id){ const g=cv.querySelector(`.rigitem[data-id="${id}"]`); if(g){ g.classList.add("new"); setTimeout(()=>g.classList.remove("new"),900); } }
     function openItem(id){
-      if(id==="inst") return sheet((sh,close)=>{ sh.appendChild(h2row("Your instrument")); sh.appendChild(Guitar.instPicker(k=>{ const was=Inst.isBass(); Guitar.set({inst:k}); if(was===Inst.isBass()){ close(); draw(); Guitar.riff(); } })); sh.appendChild(Guitar.instOptions(()=>{ draw(); Guitar.riff(); })); sh.appendChild(btn("Learn: pickups and guitar types",{icon:"book", on:()=>{ close(); go("guide","g-tg-pickups"); }})); },{label:"Instrument"});
+      if(id==="inst") return Guitar.pickSheet(()=>draw());
       if(id==="out"){ tab="out"; S.set("rigTab","out"); drawDrawer(); dr.scrollIntoView({behavior:"smooth", block:"center"}); return; }
       const it=Rig.state.items.find(x=>x.id===id); if(!it) return; const g=G()[it.type];
       sheet((sh,close)=>{ const art=h("div",{style:"display:flex;gap:14px;align-items:center"}, h("div",{style:"width:84px;flex:none", html:`<svg viewBox="0 0 100 100" style="color:var(--ink)">${gearArt(it.type, Rig.state.items.find(x=>x.id===id))}</svg>`}), h("div",{class:"stack", style:"gap:4px"}, h("b",{style:"font-size:19px", text:g.name}), h("span",{class:"small muted", text:g.what})));

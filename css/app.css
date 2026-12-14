@@ -364,3 +364,9 @@ body.sounding .cable-in.live{opacity:1; animation:flow .5s linear infinite}
 .rigtile.on{border-color:var(--accent); background:var(--accent-soft)}
 .rigtile i{position:absolute; top:4px; right:6px; font-style:normal; font-weight:800; color:var(--accent-strong); font-size:12px}
 .rigghost{filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
+/* ---------- instrument pictures ---------- */
+.instpic{display:flex; align-items:flex-end; justify-content:center; height:94px}
+.instbadge{width:58px; height:58px; border-radius:18px; border:1px solid var(--line); background:var(--surface); display:grid; place-items:center; overflow:hidden; cursor:pointer; padding:0; box-shadow:0 4px 14px rgba(0,0,0,.08); flex:none}
+.instbadge svg{transform:translateY(2px)}
+.instpreview{display:flex; gap:12px; align-items:center; padding:4px 0 6px}
+.instpreview .ip-art{width:110px; height:150px; display:grid; place-items:center; overflow:hidden; border-radius:20px; background:radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 70%); flex:none}
