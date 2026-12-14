@@ -41,8 +41,9 @@ const Today = {
     const keyOrder=[0,7,2,9,4,11,5,10,3,8,1,6]; const kd=keyOrder[seed%12];
     const items=[];
     items.push({key:"tune", t:"Tune up with the tanpura", why:`Sa = ${INDIAN_SCALE[Tanpura.sa]}`, min:2, open:()=>go("tuner")});
-    const rh=["rh-alt","rh-cross","rh-strum","rh-accent","rh-keherwa","rh-pima"][seed%6];
-    items.push({key:"rh", t:"Right-hand warm-up: "+(ROUTINES[rh]||{}).t, why:"10 minutes keeps your timing honest", min:5, open:()=>go("routine",rh)});
+    const rot=(window.PROFILE&&PROFILE().today)||[["routine","rh-alt","Alternate picking ladder"],["routine","rh-strum","Strumming pendulum"],["routine","rh-keherwa","Keherwa strum"]]; const rr=rot[seed%rot.length];
+    items.push({key:"rh", t:"Warm-up: "+rr[2], why:"chosen for your "+Guitar.def.name.toLowerCase(), min:5, open:()=>go(rr[0],rr[1])});
+    { const tl=(window.PROFILE&&PROFILE().track||[]).map(id=>Lessons.byId(id)).filter(Boolean).find(l=>Lessons.LS.get(l.id).status!=="mastered"); if(tl) items.push({key:"track:"+tl.id, t:"Your guitar: "+tl.t, why:Guitar.def.name+" track", min:8, open:()=>go("lesson",tl.id)}); }
     items.push({key:"scale", t:`Key of the day: ${KEYNAMES[kd]} major`, why:"next on the circle of fifths · position 2 · in 3s", min:8, open:()=>go("scales",`practise:${kd}:major:1:in3`)});
     const due=Lessons.LS.due()[0]; const sug=Lessons.LS.suggested();
     const l= due||sug; items.push({key:"lesson:"+l.id, t:(due?"Review: ":"Lesson: ")+l.t, why:`Level ${l.lv}`, min:10, open:()=>go("lesson",l.id)});
@@ -144,8 +145,8 @@ const SEQS=[["straight","Straight up and down"],["in3","In 3s · Sa Re Ga, Re Ga
 const SP = { h:null, el:null, best:S.get("scaleBest",{}), clean:0, runRes:[], micUn:null,
   seq(){
     const info=scaleInfo(ex.root, ex.scale); const ps=positions(info.parent); const win= ex.pos==="all"? ps[1]||ps[0] : ps[ex.pos];
-    const id=S.get("seqId","straight"); let asc= id==="two"? twoOctSeq(info, win) : fingerSeq(info, win);
-    if(!asc.length) asc=fingerSeq(info, ps[0]);
+    const id=S.get("seqId","straight"); const sys=SP.sys(); let asc;
+    if(sys==="3nps") asc=SP.threeNps(info); else if(sys==="open") asc=SP.openPos(info); else { asc= id==="two"? twoOctSeq(info, win) : fingerSeq(info, win); if(!asc.length) asc=fingerSeq(info, ps[0]); }
     const n=asc.length; let out=[];
     const updown=a=>a.concat(a.slice(0,-1).reverse());
     if(id==="straight"||id==="two") out=updown(asc);
@@ -154,17 +155,25 @@ const SP = { h:null, el:null, best:S.get("scaleBest",{}), clean:0, runRes:[], mi
     else if(id==="alankar"){ const up=[]; for(let i=0;i+2<n;i++) up.push(asc[i],asc[i+1],asc[i],asc[i+1],asc[i+2]); out=up.concat(updown(asc).slice(asc.length-1)); }
     return {info, win, asc, notes:out};
   },
-  key(){ return [ex.root, ex.scale, ex.pos, S.get("seqId","straight")].join("|"); },
+  key(){ return [ex.root, ex.scale, SP.sys()==="pos"? ex.pos : SP.sys(), S.get("seqId","straight")].join("|"); },
+  sys(){ const s=S.get("scSys",null); return s || ((window.PROFILE&&PROFILE().scaleSys)||"pos"); },
+  threeNps(info){ const pcs=info.notes.map(n=>n.pc); const f0=mod(ex.root-40,12)||12; const out=[]; let m=40+f0; const notes=[]; while(notes.length<18 && m<100){ if(pcs.includes(mod(m,12))) notes.push(m); m++; }
+    for(let s=6;s>=1;s--){ const grp=notes.slice((6-s)*3,(6-s)*3+3); if(grp.length<3) break; const fr=grp.map(x=>x-OPEN[s]); if(fr.some(x=>x<0)) continue; const a=fr[0], span=Math.max(3,fr[2]-a); grp.forEach((x,i)=>{ const f=fr[i]; out.push({s,f,midi:x,finger:Math.max(1,Math.min(4,1+Math.round((f-a)*3/span))),idx:out.length}); }); }
+    const last=out[out.length-1]; return out.filter(x=>x.midi<=last.midi); },
+  openPos(info){ const pcs=info.notes.map(n=>n.pc); const out=[]; let start=null; for(let s=6;s>=1;s--) for(let f=0;f<=3;f++){ const m=OPEN[s]+f; if(start==null && mod(m,12)===ex.root) start=m; } if(start==null) start=40;
+    const used=new Set(); for(let s=6;s>=1;s--) for(let f=0;f<=4;f++){ const m=OPEN[s]+f; if(m<start || !pcs.includes(mod(m,12))) continue; if(f===4 && pcs.includes(mod(m,12)) && s>1 && OPEN[s-1]<=m) continue; if(used.has(m)) continue; used.add(m); out.push({s,f,midi:m,finger:f,idx:out.length}); }
+    out.sort((a,b)=>a.midi-b.midi); let endI=out.length-1; for(let i=out.length-1;i>=0;i--){ if(mod(out[i].midi,12)===ex.root){ endI=i; break; } } return out.slice(0,endI+1); },
   mount(el){
     SP.el=el; el.innerHTML="";
     const info=scaleInfo(ex.root, ex.scale); const ps=positions(info.parent);
-    el.appendChild(chips(ps.map((x,i)=>[i,`${i+1} · frets ${x.a}–${x.b}`]).concat([["all","Whole neck"]]), ex.pos, v=>{ ex.pos=v; store.set("pos",v); try{ renderEx(); }catch(e){} App.$("#s-scales")._cb._draw(); SP.mount(el); }, "scroll"));
+    if(SP.sys()==="pos") el.appendChild(chips(ps.map((x,i)=>[i,`${i+1} · frets ${x.a}–${x.b}`]).concat([["all","Whole neck"]]), ex.pos, v=>{ ex.pos=v; store.set("pos",v); try{ renderEx(); }catch(e){} App.$("#s-scales")._cb._draw(); SP.mount(el); }, "scroll"));
     const bw=h("div",{class:"boardwrap"}); const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("viewBox","0 0 1060 222"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Fretboard with the practice notes"); bw.appendChild(svg);
     const lab=chips([["sargam","Indian · Sa Re Ga"],["west","Western · C D E"]], App.Look.get().sargam?"sargam":"west", v=>{ App.Look.set({sargam:v==="sargam"}); SP.marks(); });
     el.appendChild(card(h2row("Note names"), lab, bw, h("p",{class:"tiny muted", text:"Small numbers are fingers (0 = open). The orange dot is the root (Sa). During playback the current note lights up."})));
     buildBoard(svg, (s,f)=>{ ctx(); play(OPEN[s]+f,0,0.5); }); SP.svg=svg;
     { const {asc}=SP.seq(); const fr=asc.map(x=>x.f); const lo=Math.max(0,Math.min(...fr)), hi=Math.min(FRETS,Math.max(...fr)); const x0= lo<=1? 0 : fx(lo-2)-10, x1=fx(Math.min(FRETS,hi+1))+14; svg.setAttribute("viewBox", `${x0.toFixed(0)} 0 ${(x1-x0).toFixed(0)} 222`); svg.style.minWidth="0"; svg.style.width="100%"; }
     SP.marks();
+    { const rec=(window.PROFILE&&PROFILE().scaleSys)||"pos"; const SYS=[["pos","5 positions"],["3nps","3 notes per string"],["open","Open position"]]; el.appendChild(h("span",{class:"lbl2", text:"Fingering system"})); el.appendChild(chips(SYS.map(([k,l])=>[k,(k===rec?"★ ":"")+l]), SP.sys(), v=>{ S.set("scSys",v); SP.mount(el); }, "")); }
     el.appendChild(h("span",{class:"lbl2", text:"Sequence"}));
     el.appendChild(chips(SEQS, S.get("seqId","straight"), v=>{ S.set("seqId",v); SP.marks(); SP.stat(); }, ""));
     // player
@@ -317,7 +326,7 @@ function strumEv(pattern, [r,q], beats, taal, times){ const v=voicings(r,q)[0]; 
 window.ROUTINES=ROUTINES;
 App.screen("routine", { tab:"play", parent:"play", rebuild:true, title:p=>ROUTINES[p]? ROUTINES[p].t : "Right-hand routines", kicker:p=>ROUTINES[p]?"Play · Right hand":"Play",
   build(b, id){
-    if(!ROUTINES[id]){ b.appendChild(h("p",{class:"p", text:"Ten minutes a day: pick one or go through them in order. Each has a demo, a pattern, the player with speed trainer, and a mic timing check."})); const c=card(); Object.keys(ROUTINES).forEach(k=>{ c.appendChild(h("button",{type:"button", class:"lrow", onclick:()=>go("routine",k), html:`<span class="t"><b>${escH(ROUTINES[k].t)}</b><span>${escH(ROUTINES[k].how)}</span></span>${icon("chev",16,2)}`})); }); b.appendChild(c); b.appendChild(btn("Read: right-hand technique and routines",{icon:"book", on:()=>go("guide","g-rhroutine")})); return; }
+    if(!ROUTINES[id]){ b.appendChild(h("p",{class:"p", text:"Ten minutes a day: pick one or go through them in order. Each has a demo, a pattern, the player with speed trainer, and a mic timing check."})); const c=card(); const recR=(window.PROFILE&&PROFILE().routines)||[]; recR.filter(k=>ROUTINES[k]).concat(Object.keys(ROUTINES).filter(k=>!recR.includes(k))).forEach(k=>{ c.appendChild(h("button",{type:"button", class:"lrow", onclick:()=>go("routine",k), html:`<span class="t"><b>${recR.includes(k)?"★ ":""}${escH(ROUTINES[k].t)}</b><span>${escH(ROUTINES[k].how)}</span></span>${icon("chev",16,2)}`})); }); b.appendChild(c); b.appendChild(btn("Read: right-hand technique and routines",{icon:"book", on:()=>go("guide","g-rhroutine")})); return; }
     const R=ROUTINES[id];
     const dm=card(); b.appendChild(dm); Tech.mount(dm, R.demo, {compact:true});
     b.appendChild(card(h2row("The pattern"), h("p",{class:"p", text:R.how}), h("pre",{style:"margin:0;font:600 13px ui-monospace,Menlo,monospace;white-space:pre-wrap;background:var(--soft);padding:10px;border-radius:10px", text:R.tab})));

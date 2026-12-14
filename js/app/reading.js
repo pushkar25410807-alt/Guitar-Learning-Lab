@@ -180,9 +180,10 @@ function doneWhen(l){ const c=l.chk||{}; switch(c.type){
   case "micnotes": return `${c.n||6} notes played right from the staff`; case "micscale": return "the scale played up and down with no wrong notes"; case "micchord": return "each chord rings with every note clear";
   case "tune": return "all six strings within 5 cents"; case "callresp": return "4 of 5 phrases played back correctly"; case "self": return (c.items||[]).join(" · ");
   default: return "you can do it slowly, cleanly and in time, twice in a row"; } }
-const RECITAL={1:["lib-twinkle",80],2:["lib-mary",90],3:["lib-ode",90],4:["lib-frere",100],5:["lib-amazing",100],6:["lib-greensleeves",100],8:["lib-silent",100]};
+const RECITAL0={1:["lib-twinkle",80],2:["lib-mary",90],3:["lib-ode",90],4:["lib-frere",100],5:["lib-amazing",100],6:["lib-greensleeves",100],8:["lib-silent",100]};
+const RECITAL=new Proxy({}, {get:(t,k)=> ((window.PROFILE&&PROFILE().recitals)||RECITAL0)[k], ownKeys:()=>Reflect.ownKeys((window.PROFILE&&PROFILE().recitals)||RECITAL0), getOwnPropertyDescriptor:()=>({enumerable:true, configurable:true})});
 Reading.RECITAL=RECITAL;
-Reading.startRecital=function(lv){ const [id,tempo]=RECITAL[lv]; const t=(getSong(id)||{}).title||id; S.set("recitalNext",{id, lv, kind:"recital", stage:"perform", support:2, tempo, rec:true, label:`Level ${lv} recital: ${t}`, how:`Perform it once, start to finish, at ${tempo} % tempo, staff only. It's recorded so you can hear your progress. 85 % passes.`}); go("playalong", id); };
+Reading.startRecital=function(lv){ const [id,tempo]=RECITAL[lv]; const t=(getSong(id)||{}).title||id; S.set("recitalNext",{id, lv, kind:"recital", stage:"perform", support:2, tempo, rec:true, label:`Level ${lv} recital: ${t}`, how:`Perform it once, start to finish, at ${tempo} % tempo, staff only. ${(window.PROFILE&&PROFILE().recitalHow)||""} It's recorded so you can hear your progress. 85 % passes.`}); go("playalong", id); };
 
 /* lesson screen: "At a glance" card */
 const L=App.screens.lesson; const lb=L.build;

@@ -61,7 +61,7 @@ When you recommend practice, end your answer with one fenced block exactly like:
 [{"t":"short title","why":"one line","min":5,"route":"routine","param":"rh-alt"}]
 \`\`\`
 with 1–3 items, only using the routes above (param may be omitted).`;
-function ctxLine(p){ const parts=[]; try{ parts.push(`Current key in the app: ${KEYNAMES[ex.root]} ${scaleInfo(ex.root,ex.scale).sc.name}, Sa = ${INDIAN_SCALE[ex.root]}.`); }catch(e){}
+function ctxLine(p){ const parts=[]; try{ parts.push(`Instrument: ${Guitar.def.name} (${Guitar.def.sub})${Guitar.def.pick? ", "+Guitar.pickpos+" pickup":""}. Rig: ${Rig.chainText()}.`); }catch(e){} try{ parts.push(`Current key in the app: ${KEYNAMES[ex.root]} ${scaleInfo(ex.root,ex.scale).sc.name}, Sa = ${INDIAN_SCALE[ex.root]}.`); }catch(e){}
   if(p && p.startsWith("song:")){ const s=window.getSong && getSong(p.slice(5)); if(s){ const m=SongMastery.get(s.id)||{}; parts.push(`Student is working on the song "${s.title}" (${s.bars.length} bars, key ${KEYNAMES[s.key]}, ${s.time}). Best run ${m.best||0} %. Weak bars: ${(m.bars||[]).map((l,i)=>l>=2?i+1:null).filter(Boolean).join(", ")||"none yet"}.`); } }
   const ls=Lessons.LS.all(); parts.push(`Lessons mastered: ${Object.values(ls).filter(x=>x.status==="mastered").length}. Streak ${Log.streak()} days.`);
   const w=Drills.weak().slice(0,3).map(x=>x.t+" "+x.pct+"%"); if(w.length) parts.push("Weak spots: "+w.join("; ")+".");

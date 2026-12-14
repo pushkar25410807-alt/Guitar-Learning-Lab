@@ -207,7 +207,7 @@ const Tech = {
     } else { el.appendChild(h("p",{class:"tiny muted", text:"✓ "+d.right+"   ·   ✗ "+d.wrong})); }
     return P;
   },
-  D, LIST, glide, CC_LIST, makePairDemo
+  D, LIST, glide, CC_LIST, makePairDemo, mute, ST
 };
 
 /* ---------------- technique studio screen ---------------- */
@@ -244,7 +244,9 @@ App.screen("technique", { tab:"play", parent:"play", rebuild:true, title:p=>{ co
       const mbtn=btn("Start listening",{icon:"mic", on:async()=>{ if(await Mic.start()) start(); }}); m.appendChild(mbtn);
       App.screens.technique._un=()=>{ if(un) un(); };
     }
-    b.appendChild(card(h2row("More demos"), chips(LIST.map(k=>[k,D[k].t.split(" (")[0]]), id, v=>go("technique",v,{replace:true}))));
+    { const rec=(window.PROFILE? PROFILE().demos : []).filter(k=>D[k]); const rest=LIST.filter(k=>D[k] && !rec.includes(k));
+      const c2=card(); if(rec.length){ c2.appendChild(h2row("For your "+Guitar.def.name.toLowerCase(), Guitar.def.sub)); c2.appendChild(chips(rec.map(k=>[k,D[k].t.split(" (")[0]]), id, v=>go("technique",v,{replace:true}))); }
+      c2.appendChild(h2row(rec.length?"More demos":"Demos")); c2.appendChild(chips(rest.map(k=>[k,D[k].t.split(" (")[0]]), id, v=>go("technique",v,{replace:true}))); b.appendChild(c2); }
   },
   onHide(){ Tech.stopAll(); const s=App.screens.technique; if(s._cam) s._cam(); if(s._un) s._un(); }
 });

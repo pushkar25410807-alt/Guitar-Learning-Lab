@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const {h, icon, escH, S, toast, go, card, h2row, btn, bar, chips, seg} = App;
-const LVL = lv=>lv.L.filter(l=>!l.gt || l.gt.includes(window.Guitar? Guitar.type : "acoustic"));
+const LVL = lv=>lv.L.filter(l=>{ if(S.get("allTracks",false)) return true; if(l.gt && !l.gt.includes(window.Guitar? Guitar.type : "acoustic")) return false; if(l.inst && !l.inst.includes(window.Guitar? Guitar.id : "acoustic")) return false; return true; });
 const ALL = ()=>COURSE.flatMap(lv=>LVL(lv).map(l=>Object.assign({lv:lv.lv, lvT:lv.t}, l)));
 const byId = id=>ALL().find(l=>l.id===id);
 const REVIEW_DAYS=[2,5,12,30,60];

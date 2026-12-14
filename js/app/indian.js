@@ -27,27 +27,29 @@ const PROGS = [
  ["One chord (practice the hand)", [0,"maj"],[0,"maj"],[0,"maj"],[0,"maj"]]
 ];
 window.STRUM_PATTERNS=PATTERNS;
-function chordName(pc,q){ const nm=(window.Lessons&&Lessons.chordName)? null : null; const L=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"][pc]; return L+(q==="min"?"m":""); }
+function chordName(pc,q){ const L=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"][pc]; return L+({min:"m","5":"5","7":"7",maj7:"maj7",m7:"m7"}[q]||""); }
 function chordMid(pc,q){ const v=voicings(pc,q)[0]; return v.frets.map((f,i)=>f==null?null:OPEN[6-i]+f).filter(x=>x!=null); }
 App.screen("strum", { tab:"play", parent:"play", rebuild:true, title:p=>{ const x=PATTERNS.find(q=>q.id===p); return x? x.name : "Strumming library"; }, kicker:"Play · Strumming library",
   build(b, id){
     const P=PATTERNS.find(x=>x.id===id);
     if(!P){ b.appendChild(h("p",{class:"p", text:"Ten patterns that cover most film, folk and pop songs, each with its taal. Pick one, choose a progression and play along with the tabla. The arm keeps swinging; '·' is a swing that misses the strings."}));
-      const c=card(); PATTERNS.forEach(x=>c.appendChild(h("button",{type:"button", class:"lrow", onclick:()=>go("strum",x.id)}, h("span",{class:"t"}, h("b",{text:x.name}), h("span",{text:`${TAAL_DEFS[x.taal].name} · ${x.feel}`})), h("span",{class:"pill", style:"font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em", text:x.slots.replace(/\./g,"·").replace(/D/g,"↓").replace(/U/g,"↑").replace(/X/g,"✕")})))); b.appendChild(c);
+      const rec=(window.PROFILE?PROFILE().strums:[]); const ordered=rec.map(id=>PATTERNS.find(x=>x.id===id)).filter(Boolean).concat(PATTERNS.filter(x=>!rec.includes(x.id)&&(!x.types||x.types.includes(Guitar.id)||S.get("allTracks",false))));
+      if(rec.length) b.appendChild(h("span",{class:"lbl2", text:`★ first: best for your ${Guitar.def.name.toLowerCase()}`}));
+      const c=card(); ordered.forEach(x=>c.appendChild(h("button",{type:"button", class:"lrow", onclick:()=>go("strum",x.id)}, h("span",{class:"t"}, h("b",{text:(rec.includes(x.id)?"★ ":"")+x.name}), h("span",{text:`${x.taal?TAAL_DEFS[x.taal].name:"metronome"} · ${x.feel}`})), h("span",{class:"pill", style:"font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em", text:x.slots.replace(/\./g,"·").replace(/D/g,"↓").replace(/U/g,"↑").replace(/X/g,"✕")})))); b.appendChild(c);
       b.appendChild(btn("Read: right-hand technique",{icon:"book", on:()=>go("guide","g-rh-indian")})); return; }
-    let key=S.get("strKey",Tanpura.sa), prog=S.get("strProg",0), tempo=S.get("str-"+P.id,P.tempo), hnd=null, un=null, ons=[], useTabla=S.get("strTabla",true);
+    let key=S.get("strKey",Tanpura.sa), prog=S.get("strProg",0), tempo=S.get("str-"+P.id,P.tempo), hnd=null, un=null, ons=[], useTabla=!!P.taal && S.get("strTabla",true);
     b.appendChild(h("p",{class:"p", text:P.feel}));
     // grid
     const grid=h("div",{class:"strumgrid", style:`grid-template-columns:repeat(${P.slots.length},minmax(0,1fr))`});
     const arrows={D:"↓",U:"↑",X:"✕",B:"B",A:"a",".":"·"};
     const cells=[...P.slots].map((s,i)=>{ const c=h("div",{class:"sg"+(P.acc.includes(i)?" acc":"")+(s==="."?" ghost":"")}, h("b",{text:arrows[s]}), h("span",{text: P.slots.length===8? ["1","&","2","&","3","&","4","&"][i] : String(i+1)})); grid.appendChild(c); return c; });
     const chordRow=h("div",{class:"chipset"});
-    b.appendChild(card(h2row("The pattern", TAAL_DEFS[P.taal].name), grid, h("p",{class:"tiny muted", text: P.finger? "B = bass note with the thumb, a = an upper string with a finger." : "↓ down · ↑ up · ✕ chuck (strum with the palm or fingers resting on the strings) · · swing past"}), chordRow));
+    b.appendChild(card(h2row("The pattern", P.taal?TAAL_DEFS[P.taal].name:"with the metronome"), grid, h("p",{class:"tiny muted", text: P.finger? "B = bass note with the thumb, a = an upper string with a finger." : "↓ down · ↑ up · ✕ chuck (strum with the palm or fingers resting on the strings) · · swing past"}), chordRow));
     const kc=card(h2row("Key and progression","one chord per bar"));
     kc.appendChild(chips(Array.from({length:12},(_,k)=>[k, `${KEYNAMES[k].split("/")[0]} · ${INDIAN_SCALE[k]}`]), key, v=>{ key=+v; S.set("strKey",key); drawChords(); }, "scroll"));
     kc.appendChild(chips(PROGS.map((p,i)=>[i,p[0]]), prog, v=>{ prog=+v; S.set("strProg",prog); drawChords(); }, ""));
     b.appendChild(kc);
-    const chordsNow=()=>PROGS[prog].slice(1).map(([iv,q])=>[mod(key+iv,12),q]);
+    const chordsNow=()=>PROGS[prog].slice(1).map(([iv,q])=>[mod(key+iv,12), P.power? "5" : P.sevenths? (q==="min"?"m7": iv===7?"7":"maj7") : q]);
     function drawChords(){ chordRow.innerHTML=""; chordsNow().forEach((c,i)=>chordRow.appendChild(h("span",{class:"pill", "data-i":i, style:"background:var(--chip);color:var(--ink);font-size:14px", text:`${i+1}: ${chordName(c[0],c[1])}`}))); }
     drawChords();
     // player
@@ -55,7 +57,7 @@ App.screen("strum", { tab:"play", parent:"play", rebuild:true, title:p=>{ const 
     const tm=h("div",{class:"tm"}); const tr=h("input",{type:"range", min:"40", max:"180", value:String(tempo), "aria-label":"Tempo"}); tm.append(h("span",{text:"Tempo · loops the 4 bars"}), tr); const bp=h("b",{class:"bpm", text:String(tempo)}); pl.append(pb, tb, mb, tm, bp); b.appendChild(pl);
     const graph=h("div",{class:"timing"}); const fb=h("p",{class:"p", text:"Turn on the mic to check how evenly you strum."}); b.appendChild(card(h2row("Your timing","mic"), graph, fb));
     tr.oninput=()=>{ tempo=+tr.value; bp.textContent=tempo; S.set("str-"+P.id,tempo); if(hnd) hnd.tempo=tempo; if(useTabla) Taal.set({bpm:Math.round(tempo*(P.taal==="dadra"?2:P.taal==="rupak"?2:2))}); };
-    tb.onclick=()=>{ useTabla=!useTabla; S.set("strTabla",useTabla); tb.classList.toggle("on",useTabla); };
+    tb.onclick=()=>{ if(!P.taal){ toast("This pattern uses the metronome"); return; } useTabla=!useTabla; S.set("strTabla",useTabla); tb.classList.toggle("on",useTabla); };
     mb.onclick=async()=>{ if(!Mic.on){ if(await Mic.start()) mb.classList.add("on"); } else { Mic.stop(); mb.classList.remove("on"); } };
     function events(){ const ev=[]; const n=P.slots.length, per=P.beats/n; let arp=0;
       chordsNow().forEach(([pc,q],bar)=>{ const ms=chordMid(pc,q); const up=ms.slice(-4).reverse();
