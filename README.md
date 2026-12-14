@@ -23,6 +23,8 @@ Since the first release:
 - a rig builder (pedals, amps, speakers, mics) that every sound plays through, with "Tone and gear" lessons;
 - a full bass mode: course, scales, grooves, technique, bass clef;
 - a track of lessons for each guitar type;
+- several users on one phone, each with their own progress, plan, instrument and rig (Tools → Settings → Users);
+- a Phone sound switch on Today;
 - a complete syllabus map in Learn, 24 theory and ear quizzes as drills, progression and dictation ear training, and lessons on composition and performance.
 
 ## Install on iPhone

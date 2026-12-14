@@ -390,3 +390,44 @@ details.syl>summary .t b::before{content:"▸ ";color:var(--muted)}
 details.syl[open]>summary .t b::before{content:"▾ "}
 .syl-topic{display:flex;flex-direction:column;gap:6px;margin-top:12px}
 .syl-topic .cx{white-space:normal;text-align:left;max-width:100%;height:auto;min-height:40px;line-height:1.3}
+/* Today header: two columns, [streak / phone sound] [user / instrument] */
+.shead .act.todayact{align-items:flex-start; gap:8px}
+.hcol{display:flex; flex-direction:column; gap:8px}
+.hcol.h1{align-items:flex-end}
+.hcol.h2{align-items:center}
+.hcol .pill{height:30px; box-sizing:border-box}
+/* Phone sound: a pill with an iOS-style switch inside */
+.phonesw{display:inline-flex; align-items:center; gap:7px; height:30px; padding:0 4px 0 10px; border-radius:999px; border:1px solid color-mix(in srgb, #ef4444 35%, var(--line)); background:color-mix(in srgb, #ef4444 9%, var(--surface)); color:var(--ink); font:700 12px var(--body); cursor:pointer; white-space:nowrap; transition:background .2s, border-color .2s}
+.phonesw .trk{position:relative; width:36px; height:22px; border-radius:999px; background:#ef4444; transition:background .2s; flex:none}
+.phonesw .knob{position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transition:transform .22s cubic-bezier(.3,.7,.4,1.2)}
+.phonesw.on{border-color:color-mix(in srgb, #22c55e 40%, var(--line)); background:color-mix(in srgb, #22c55e 10%, var(--surface))}
+.phonesw.on .trk{background:#22c55e}
+.phonesw.on .knob{transform:translateX(14px)}
+.phonesw:focus-visible{outline:3px solid var(--acc); outline-offset:2px}
+@media (prefers-reduced-motion: reduce){ .phonesw .knob,.phonesw .trk{transition:none} }
+/* user chip and lists */
+.uchip{display:inline-flex; align-items:center; gap:6px; height:30px; max-width:110px; padding:0 8px 0 4px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:700 12px var(--body); cursor:pointer}
+.uchip .un{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.uchip .mi{display:inline-flex; transform:rotate(90deg); color:var(--muted)}
+.uav{display:inline-grid; place-items:center; border-radius:50%; color:#fff; font-weight:800; flex:none; line-height:1}
+.uav.plus{width:34px; height:34px; background:var(--chip); color:var(--ink)}
+.ulist{display:flex; flex-direction:column; gap:6px; margin:6px 0 10px}
+.urow{display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:14px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:600 15px var(--body); text-align:left; width:100%; box-sizing:border-box}
+button.urow{cursor:pointer}
+.urow.on{border-color:var(--acc); background:color-mix(in srgb, var(--acc) 7%, var(--surface))}
+.urow .un{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis}
+.urow .mi{color:var(--acc); display:inline-flex}
+.urow .uact{display:flex; gap:6px}
+.ucolors{display:flex; flex-wrap:wrap; gap:10px; margin:12px 0}
+.ucol{width:32px; height:32px; border-radius:50%; border:3px solid transparent; cursor:pointer; box-shadow:0 0 0 1px var(--line)}
+.ucol.on{border-color:var(--surface); box-shadow:0 0 0 2px var(--ink)}
+/* small floating "sound off" pill on other screens */
+.audiobanner{top:calc(env(safe-area-inset-top,0px) + 8px)!important; bottom:auto!important; font-size:13px!important; padding:8px 14px!important; box-shadow:0 6px 18px rgba(0,0,0,.18)}
+/* Today: date + controls on the first row, greeting full width below */
+.shead.todayhead{flex-wrap:wrap; align-items:flex-start; row-gap:6px}
+.shead.todayhead .tdate{flex:1; min-width:0; padding-top:6px}
+.shead.todayhead .act{order:1}
+.shead.todayhead .tdate{order:0}
+.shead.todayhead .tt{order:2; flex-basis:100%}
+.audiobanner{white-space:nowrap; max-width:calc(100vw - 32px)}
+.shead.todayhead .tdate .kick{line-height:1.35; display:block}

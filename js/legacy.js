@@ -11,10 +11,23 @@ const LETTERS = ["C","D","E","F","G","A","B"];
 const NATPC = [0,2,4,5,7,9,11];
 const MAJ = [0,2,4,5,7,9,11];
 const FRETS = 17;
+/* Storage. Progress, instrument and rig belong to the current user and are kept under "fl-u/<id>/<key>";
+   everything else (explorers, songs, notation, display settings) is shared by all users. */
+const USER_KEYS = new Set(["stats","heat","days","plan","lesson"].concat(["inst","bstyle","pickpos","gsound","gtone","gtype","groom","rig","rigUser","rigPresetPending","rigTab","onboarded","startLesson","lastLesson","dailyGoal","weekGoal","lessons","events","minutes","planAdds","planDone","planHold","planSet","quizBest","songMastery","reviews","recitals","recitalNext","reflections","earStats","sightLog","sightLv","rhythmLog","scaleBest","bsBest","changesBest","session","lastPlay","remindAt","chat","techLast","ragaLast","allTracks"].map(k=>"ap-"+k)));
+const USER_ID = (()=>{ try{
+  let list=JSON.parse(localStorage.getItem("fl-users")||"null");
+  if(!list || !list.length){   // first run with profiles: move existing progress into the first user
+    list=[{id:"u1", name:"", color:0}]; localStorage.setItem("fl-users", JSON.stringify(list)); localStorage.setItem("fl-user", JSON.stringify("u1"));
+    USER_KEYS.forEach(k=>{ const v=localStorage.getItem("fl-"+k); if(v!==null){ localStorage.setItem("fl-u/u1/"+k, v); localStorage.removeItem("fl-"+k); } });
+  }
+  const cur=JSON.parse(localStorage.getItem("fl-user")||"null"); return list.some(u=>u.id===cur)? cur : list[0].id;
+}catch(e){ return "u1"; } })();
 const store = { mem:{},
-  get(k, d){ try{ const v = localStorage.getItem("fl-"+k); return v===null? (k in this.mem? JSON.parse(this.mem[k]) : d) : JSON.parse(v); }catch(e){ return k in this.mem? JSON.parse(this.mem[k]) : d; } },
-  set(k, v){ const j=JSON.stringify(v); this.mem[k]=j; try{ localStorage.setItem("fl-"+k, j); }catch(e){} }
+  key(k){ return USER_KEYS.has(k)? "u/"+USER_ID+"/"+k : k; },
+  get(k, d){ k=this.key(k); try{ const v = localStorage.getItem("fl-"+k); return v===null? (k in this.mem? JSON.parse(this.mem[k]) : d) : JSON.parse(v); }catch(e){ return k in this.mem? JSON.parse(this.mem[k]) : d; } },
+  set(k, v){ k=this.key(k); const j=JSON.stringify(v); this.mem[k]=j; try{ localStorage.setItem("fl-"+k, j); }catch(e){} }
 };
+window.USER_ID=USER_ID; window.USER_KEYS=USER_KEYS;
 
 /* ---------- theory ---------- */
 const SCALES = [
@@ -83,18 +96,21 @@ function newCtx(){
 }
 function ctx(){
   if(!actx || actx.state==="closed") newCtx();
-  if(actx && actx.state!=="running"){ try{ const pr=actx.resume(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){} }
+  if(actx && actx.state!=="running" && !window.APP_MUTED){ try{ const pr=actx.resume(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){} }
   audioWanted=true; setTimeout(audioBanner, 400);
   return actx;
 }
 function audioBusy(){ try{ return (typeof met!=="undefined" && met.on) || ex.looping || (typeof bt!=="undefined" && bt.on) || (typeof pb!=="undefined" && pb.on) || (typeof so!=="undefined" && so.on) || (typeof mt!=="undefined" && mt.on) || (typeof droneState!=="undefined" && droneState.on); }catch(e){ return false; } }
 function audioBanner(){
+  try{ if(window.onSoundState) window.onSoundState(); }catch(e){}
   const b=document.getElementById("audioBanner"); if(!b) return;
-  const bad = actx && audioWanted && actx.state!=="running" && actx.state!=="closed";
-  b.hidden = !bad;
+  const bad = window.APP_MUTED || (actx && audioWanted && actx.state!=="running" && actx.state!=="closed");
+  b.hidden = !bad || (window.App && App.cur==="today");
 }
+window.soundState=()=>({ready:!!actx, running:!!actx && actx.state==="running" && !window.APP_MUTED, muted:!!window.APP_MUTED});
+window.soundMute=(m)=>{ window.APP_MUTED=!!m; try{ if(m){ if(actx && actx.state==="running") actx.suspend().then(audioBanner,audioBanner); } else { ctx(); wakeAudio(); } }catch(e){} setTimeout(audioBanner,250); };
 function wakeAudio(){
-  if(!actx) return;
+  if(!actx || window.APP_MUTED) return;
   if(actx.state==="closed"){ newCtx(); }
   if(actx.state!=="running"){
     try{ const pr=actx.resume(); if(pr && pr.then) pr.then(audioBanner).catch(()=>{}); }catch(e){}
@@ -103,7 +119,7 @@ function wakeAudio(){
   }
 }
 ["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev, wakeAudio, {capture:true, passive:true}));
-document.addEventListener("click", e=>{ if(e.target && e.target.id==="audioBanner"){ wakeAudio(); setTimeout(audioBanner,300); } });
+document.addEventListener("click", e=>{ if(e.target && e.target.id==="audioBanner"){ window.soundMute(false); } });
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && actx){ wakeAudio(); setTimeout(audioBanner,500); } });
 window.addEventListener("pageshow",()=>{ if(actx){ wakeAudio(); setTimeout(audioBanner,500); } });
 function pluckBuf(midi){

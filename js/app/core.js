@@ -35,7 +35,7 @@ const ICON={
  tuner:'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-6"/>', drone:'<path d="M3 12h3l2-5 3 10 3-8 2 3h5"/>', hand:'<path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a5 5 0 0 1-4-2l-3-4a1.5 1.5 0 0 1 2.3-2L8 14"/>',
  notes:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', download:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
- plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>', clap:'<path d="M7 14l5-9M10 15l5-8M13 16l4-6M5 19c2 2 8 2 11-1l4-5"/>'
+ plus:'<path d="M12 5v14M5 12h14"/>', pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', minus:'<path d="M5 12h14"/>', clap:'<path d="M7 14l5-9M10 15l5-8M13 16l4-6M5 19c2 2 8 2 11-1l4-5"/>'
 };
 function icon(name, size=22, sw=1.9){ return `<svg aria-hidden="true" data-ic="${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICON[name]||""}</svg>`; }
 
@@ -167,6 +167,7 @@ function go(name, param=null, opts={}){
   try{ if(location.hash!==hash) history[opts.back||opts.replace?"replaceState":"pushState"](null,"",hash); }catch(e){}
   if(!opts.keepScroll) window.scrollTo(0,0);
   S.set("last",[name,param]);
+  try{ document.dispatchEvent(new CustomEvent("screen",{detail:name})); }catch(e){}
 }
 function back(){
   const p=navStack.pop();
