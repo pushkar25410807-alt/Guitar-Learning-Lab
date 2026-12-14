@@ -165,3 +165,31 @@ App.screen("syllabus", { tab:"learn", parent:"learn", rebuild:true, title:"Your 
 const lm=App.screens.learn, lb=lm.build;
 lm.build=function(b,p,el){ lb.call(this,b,p,el); const row=h("div",{class:"row2"}, btn("Complete syllabus",{icon:"grid", on:()=>go("syllabus")}), btn("Theory and ear drills",{icon:"ear", on:()=>go("quizzes")})); b.insertBefore(row, b.children[1]||null); };
 })();
+
+/* ---------------- Today's plan stays until every item is done ----------------
+   The plan is saved as a "set". It carries over to the next day until all items are ticked;
+   only then is a fresh set made (the next day automatically, or straight away with "Start the next set"). */
+(function(){
+  const {h, S, go, btn, Log} = App;
+  const gen=Today.plan.bind(Today), tog=Today.toggle.bind(Today);
+  const snap=it=>({key:it.key, t:it.t, why:it.why, min:it.min, go:it.go||null, weak:it.key==="weak"? it.t.replace(/^Weak spot: /,"") : null});
+  const opener=it=>()=>{ if(it.weak){ const w=Drills.weak().find(x=>x.t===it.weak); return w? w.open() : go("drills"); } if(it.go) return go(it.go[0], it.go[1]); go("learn"); };
+  function fresh(){ const items=gen(); const set={id:Date.now(), day:Log.day(), items:items.map(snap), done:[]}; S.set("planHold",set); return set; }
+  function current(){ let set=S.get("planHold",null);
+    const all=set && set.items.length && set.items.every(i=>set.done.includes(i.key));
+    if(!set || !set.items || (all && set.doneDay && set.doneDay!==Log.day())) set=fresh();
+    // lessons or exercises added later (from a lesson, the teacher or the weekly review) join the current set
+    gen().filter(it=>/^(add|ex):/.test(it.key) && !set.items.some(x=>x.key===it.key)).forEach(it=>{ set.items.push(snap(it)); if(set.doneDay){ delete set.doneDay; } });
+    S.set("planHold",set); return set; }
+  Today.plan=function(){ const set=current(); const live=gen(); return set.items.map(it=>{ const l=live.find(x=>x.key===it.key && x.t===it.t); return Object.assign({}, it, {open: l? l.open : opener(it)}); }); };
+  Today.done=function(){ return current().done.slice(); };
+  Today.toggle=function(key, only){ tog(key, only); const set=current(); const i=set.done.indexOf(key); if(i>=0 && !only) set.done.splice(i,1); else if(i<0) set.done.push(key);
+    const all=set.items.every(x=>set.done.includes(x.key)); if(all){ set.doneDay=set.doneDay||Log.day(); } else delete set.doneDay; S.set("planHold",set); };
+  Today.nextSet=function(){ S.set("planSet", S.get("planSet",0)+1); fresh(); };
+  Today.setInfo=function(){ const set=current(); return {since:set.day, all:set.items.every(x=>set.done.includes(x.key)), left:set.items.filter(x=>!set.done.includes(x.key)).length}; };
+  const ts=App.screens.today, tb=ts.build;
+  ts.build=function(b,p,el){ tb.call(this,b,p,el); const pc=[...b.querySelectorAll(".card")].find(c=>{ const t=c.querySelector(".h2row h2"); return t && t.textContent==="Today's plan"; }); if(!pc) return;
+    const inf=Today.setInfo();
+    if(inf.since!==Log.day() && !inf.all){ const d=new Date(inf.since+"T12:00"); pc.insertBefore(h("p",{class:"tiny muted", style:"margin:-4px 0 6px", text:`Carried over from ${d.toLocaleDateString(undefined,{weekday:"long", day:"numeric", month:"short"})}: ${inf.left} left. A new set starts once these are done.`}), pc.children[1]); }
+    if(inf.all){ pc.appendChild(h("div",{class:"listen", style:"margin-top:8px", html:`<span class="mi">${App.icon("check",18,2.4)}</span><span><b>All done.</b> A fresh set comes tomorrow, or start it now.</span>`})); pc.appendChild(btn("Start the next set",{pri:true, full:true, icon:"playf", on:()=>{ Today.nextSet(); go("today",null,{replace:true}); }})); } };
+})();

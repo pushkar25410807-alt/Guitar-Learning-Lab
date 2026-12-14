@@ -15,7 +15,7 @@ App.screen("today", { tab:"today", root:true, rebuild:true, title:()=>greet(), k
       ms&&ms.bars? heat(ms.bars) : null, ms&&ms.bars? legend() : null)); }
     else { const l=Lessons.LS.suggested(); b.appendChild(card(h("span",{class:"kick", text:"Start here"}), h("div",{class:"row2", style:"flex-wrap:nowrap"}, h("div",{class:"stack", style:"gap:2px; flex:1"}, h("b",{style:"font-size:20px", text:l.t}), h("span",{class:"tiny muted", text:`Level ${l.lv} lesson`})), btn("Start",{pri:true, icon:"playf", on:()=>go("lesson",l.id)})))); }
     // plan
-    const plan=Today.plan(); const done=S.get("planDone",{})[Log.day()]||[];
+    const plan=Today.plan(); const done=Today.done();
     const pc=card(h2row("Today's plan", `${plan.reduce((a,x)=>a+x.min,0)} min · ${done.length} of ${plan.length} done`));
     plan.forEach((it,i)=>{ const isDone=done.includes(it.key); const r=h("div",{class:"lrow"});
       const mark=h("button",{type:"button", "aria-label":isDone?"Mark not done":"Mark done", style:`width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;cursor:pointer;background:${isDone?"var(--accent)":"transparent"};border:2px solid ${isDone?"var(--accent)":"var(--other)"};color:var(--accent-ink)`, html:isDone?icon("check",14,3):""});
@@ -37,22 +37,23 @@ App.tile=tile;
 
 const Today = {
   plan(){
-    const day=Log.day(); const seed=[...day].reduce((a,c)=>a+c.charCodeAt(0),0);
+    const day=Log.day(); const seed=[...day].reduce((a,c)=>a+c.charCodeAt(0),0)+S.get("planSet",0);
     const keyOrder=[0,7,2,9,4,11,5,10,3,8,1,6]; const kd=keyOrder[seed%12];
     const items=[];
-    items.push({key:"tune", t:"Tune up with the tanpura", why:`Sa = ${INDIAN_SCALE[Tanpura.sa]}`, min:2, open:()=>go("tuner")});
+    items.push({key:"tune", t:"Tune up with the tanpura", why:`Sa = ${INDIAN_SCALE[Tanpura.sa]}`, min:2, open:()=>go("tuner"), go:["tuner"]});
     const rot=(window.PROFILE&&PROFILE().today)||[["routine","rh-alt","Alternate picking ladder"],["routine","rh-strum","Strumming pendulum"],["routine","rh-keherwa","Keherwa strum"]]; const rr=rot[seed%rot.length];
-    items.push({key:"rh", t:"Warm-up: "+rr[2], why:"chosen for your "+Guitar.def.name.toLowerCase(), min:5, open:()=>go(rr[0],rr[1])});
-    { const tl=(window.PROFILE&&PROFILE().track||[]).map(id=>Lessons.byId(id)).filter(Boolean).find(l=>Lessons.LS.get(l.id).status!=="mastered"); if(tl) items.push({key:"track:"+tl.id, t:"Your guitar: "+tl.t, why:Guitar.def.name+" track", min:8, open:()=>go("lesson",tl.id)}); }
-    items.push({key:"scale", t:`Key of the day: ${KEYNAMES[kd]} major`, why:"next on the circle of fifths · position 2 · in 3s", min:8, open:()=>go("scales",`practise:${kd}:major:1:in3`)});
+    items.push({key:"rh", t:"Warm-up: "+rr[2], why:"chosen for your "+Guitar.def.name.toLowerCase(), min:5, open:()=>go(rr[0],rr[1]), go:[rr[0],rr[1]]});
+    { const tl=(window.PROFILE&&PROFILE().track||[]).map(id=>Lessons.byId(id)).filter(Boolean).find(l=>Lessons.LS.get(l.id).status!=="mastered"); if(tl) items.push({key:"track:"+tl.id, t:"Your guitar: "+tl.t, why:Guitar.def.name+" track", min:8, open:()=>go("lesson",tl.id), go:["lesson",tl.id]}); }
+    items.push({key:"scale", t:`Key focus: ${KEYNAMES[kd]} major`, why:"next on the circle of fifths · position 2 · in 3s", min:8, open:()=>go("scales",`practise:${kd}:major:1:in3`), go:["scales",`practise:${kd}:major:1:in3`]});
     const due=Lessons.LS.due()[0]; const sug=Lessons.LS.suggested();
-    const l= due||sug; items.push({key:"lesson:"+l.id, t:(due?"Review: ":"Lesson: ")+l.t, why:`Level ${l.lv}`, min:10, open:()=>go("lesson",l.id)});
-    items.push({key:"read", t:"Daily reading: sight-reading and rhythm", why:"one take each, new every day", min:4, open:()=>go("sight")});
-    const last=S.get("lastPlay",null); if(last) items.push({key:"song", t:"Song: "+last.title, why:"weakest bars first", min:10, open:()=>go("playalong",last.id)});
+    const l= due||sug; items.push({key:"lesson:"+l.id, t:(due?"Review: ":"Lesson: ")+l.t, why:`Level ${l.lv}`, min:10, open:()=>go("lesson",l.id), go:["lesson",l.id]});
+    items.push({key:"read", t:"Daily reading: sight-reading and rhythm", why:"one take each, new every day", min:4, open:()=>go("sight"), go:["sight"]});
+    const last=S.get("lastPlay",null); if(last) items.push({key:"song", t:"Song: "+last.title, why:"weakest bars first", min:10, open:()=>go("playalong",last.id), go:["playalong",last.id]});
     const weak=Drills.weak()[0]; if(weak) items.push({key:"weak", t:"Weak spot: "+weak.t, why:`${weak.pct} % so far`, min:3, open:weak.open});
-    (S.get("planAdds",[])||[]).filter(a=>a.day===day).forEach(a=>{ const ll=Lessons.byId(a.id); if(ll) items.push({key:"add:"+a.id, t:"Added: "+ll.t, why:"from a lesson or the teacher", min:5, open:()=>go("lesson",a.id)}); if(a.kind==="exercise") items.push({key:"ex:"+a.t, t:a.t, why:a.why||"from the teacher", min:a.min||5, open:()=>go(a.route||"today", a.param)}); });
+    (S.get("planAdds",[])||[]).filter(a=>a.day===day).forEach(a=>{ const ll=Lessons.byId(a.id); if(ll) items.push({key:"add:"+a.id, t:"Added: "+ll.t, why:"from a lesson or the teacher", min:5, open:()=>go("lesson",a.id), go:["lesson",a.id]}); if(a.kind==="exercise") items.push({key:"ex:"+a.t, t:a.t, why:a.why||"from the teacher", min:a.min||5, open:()=>go(a.route||"today", a.param), go:[a.route||"today", a.param]}); });
     return items;
   },
+  done(){ return S.get("planDone",{})[Log.day()]||[]; },
   toggle(key, only){ const all=S.get("planDone",{}); const d=Log.day(); const l=all[d]||[]; const i=l.indexOf(key); if(i>=0 && !only) l.splice(i,1); else if(i<0) l.push(key); all[d]=l; S.set("planDone",all); }
 };
 window.Today=Today;

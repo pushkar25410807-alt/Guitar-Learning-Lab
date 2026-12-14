@@ -308,15 +308,15 @@ if(BASS()){
   const redirect={scales:"bscales", chords:"bscales", routine:"btech", technique:"btech", strum:"bgroove", drills:"bscales"};
   App.redirect=(n,p)=>{ if(!redirect[n]) return null; const pp= n==="chords"? "arp" : n==="drills"? "neck" : (n==="technique"||n==="routine"||n==="strum")? (BT[p]? p : null) : (n==="scales"? "scale" : p); return [redirect[n], pp]; };
   // Today plan
-  Today.plan=function(){ const day=Log.day(); const seed=[...day].reduce((a,c)=>a+c.charCodeAt(0),0); const order=[0,7,2,9,4,11,5,10,3,8,1,6]; const kd=order[seed%12];
+  Today.plan=function(){ const day=Log.day(); const seed=[...day].reduce((a,c)=>a+c.charCodeAt(0),0)+S.get("planSet",0); const order=[0,7,2,9,4,11,5,10,3,8,1,6]; const kd=order[seed%12];
     const tk=Object.keys(BT)[seed%Object.keys(BT).length], gk=GROOVES[seed%GROOVES.length]; const items=[];
-    items.push({key:"tune", t:"Tune your bass", why:"low strings settle slowly: pluck, wait, read", min:2, open:()=>go("tuner")});
-    items.push({key:"rh", t:"Technique: "+BT[tk].t, why:"evenness first, then speed", min:5, open:()=>go("btech",tk)});
-    items.push({key:"scale", t:`Key of the day: ${KEYNAMES[kd]} major box`, why:"one finger per fret, in 3s", min:6, open:()=>{ ex.root=kd; ex.scale="major"; S.set("bsSeq","in3"); go("bscales","scale"); }});
-    const due=Lessons.LS.due()[0], sug=Lessons.LS.suggested(), l=due||sug; items.push({key:"lesson:"+l.id, t:(due?"Review: ":"Lesson: ")+l.t, why:"Level "+l.lv, min:10, open:()=>go("lesson",l.id)});
-    items.push({key:"read", t:"Daily reading in bass clef", why:"one take each, new every day", min:4, open:()=>go("sight")});
-    items.push({key:"groove", t:"Groove: "+gk.name, why:"lock with the drums or tabla", min:6, open:()=>go("bgroove",gk.id)});
-    (S.get("planAdds",[])||[]).filter(a=>a.day===day && a.kind==="exercise").forEach(a=>items.push({key:"ex:"+a.t, t:a.t, why:a.why||"from your review", min:a.min||5, open:()=>go(a.route||"today", a.param)}));
+    items.push({key:"tune", t:"Tune your bass", why:"low strings settle slowly: pluck, wait, read", min:2, open:()=>go("tuner"), go:["tuner"]});
+    items.push({key:"rh", t:"Technique: "+BT[tk].t, why:"evenness first, then speed", min:5, open:()=>go("btech",tk), go:["btech",tk]});
+    items.push({key:"scale", t:`Key focus: ${KEYNAMES[kd]} major box`, why:"one finger per fret, in 3s", min:6, open:()=>{ ex.root=kd; ex.scale="major"; S.set("bsSeq","in3"); go("bscales","scale"); }});
+    const due=Lessons.LS.due()[0], sug=Lessons.LS.suggested(), l=due||sug; items.push({key:"lesson:"+l.id, t:(due?"Review: ":"Lesson: ")+l.t, why:"Level "+l.lv, min:10, open:()=>go("lesson",l.id), go:["lesson",l.id]});
+    items.push({key:"read", t:"Daily reading in bass clef", why:"one take each, new every day", min:4, open:()=>go("sight"), go:["sight"]});
+    items.push({key:"groove", t:"Groove: "+gk.name, why:"lock with the drums or tabla", min:6, open:()=>go("bgroove",gk.id), go:["bgroove",gk.id]});
+    (S.get("planAdds",[])||[]).filter(a=>a.day===day && a.kind==="exercise").forEach(a=>items.push({key:"ex:"+a.t, t:a.t, why:a.why||"from your review", min:a.min||5, open:()=>go(a.route||"today", a.param), go:[a.route||"today", a.param]}));
     return items; };
   // tools hub: rig tile already there; songs: bass clef play-along list instead of the guitar coach
   const sg=App.screens.songs; delete sg.legacy; sg.build=function(b){ b.appendChild(h("p",{class:"p", text:"Play any song in bass clef, an octave down from the melody: a great way to practise reading. Five stages from listening to performing."}));

@@ -10,7 +10,7 @@ const Session = {
   get st(){ const s=S.get("session",null); return s && s.day===Log.day()? s : null; },
   items(){ const goal=S.get("dailyGoal",20); const plan=Today.plan(); const tot=plan.reduce((a,x)=>a+x.min,0)||1; const k=goal/tot;
     return plan.map(x=>Object.assign({}, x, {min: Math.max(1, Math.round(x.min*k))})); },
-  start(fromKey){ const items=this.items(); let i=0; if(fromKey){ const j=items.findIndex(x=>x.key===fromKey); if(j>=0) i=j; } else { const done=(S.get("planDone",{})[Log.day()]||[]); const j=items.findIndex(x=>!done.includes(x.key)); i= j<0? 0 : j; }
+  start(fromKey){ const items=this.items(); let i=0; if(fromKey){ const j=items.findIndex(x=>x.key===fromKey); if(j>=0) i=j; } else { const done=Today.done(); const j=items.findIndex(x=>!done.includes(x.key)); i= j<0? 0 : j; }
     S.set("session",{day:Log.day(), i, keys:items.map(x=>x.key), mins:items.map(x=>x.min), left:items[i].min*60, started:Date.now(), paused:false});
     this.open(); this.bar(); },
   cur(){ const st=this.st; if(!st) return null; const items=this.items(); return items.find(x=>x.key===st.keys[st.i]) || items[st.i] || null; },
@@ -50,7 +50,7 @@ setTimeout(()=>Session.bar(), 300);
 /* Today: the big start button (added on top of the Today screen) */
 const todayDef=App.screens.today; const oldBuild=todayDef.build;
 todayDef.build=function(b,p,el){ oldBuild.call(this,b,p,el);
-  const st=Session.st; const items=Session.items(); const total=items.reduce((a,x)=>a+x.min,0); const done=(S.get("planDone",{})[Log.day()]||[]).length;
+  const st=Session.st; const items=Session.items(); const total=items.reduce((a,x)=>a+x.min,0); const done=Today.done().length;
   const c=h("div",{class:"card session-cta"});
   c.appendChild(h("div",{class:"row2", style:"flex-wrap:nowrap;justify-content:space-between"},
     h("div",{class:"stack", style:"gap:2px"}, h("span",{class:"kick", style:"color:inherit;opacity:.8", text: st? "Session in progress" : done>=items.length? "Today's plan is done" : "Today's session"}), h("b",{style:"font-size:20px", text: st? `Step ${st.i+1} of ${st.keys.length}` : `${total} minutes · ${items.length} steps`}), h("span",{class:"small", style:"opacity:.85", text: st? (Session.cur()||{}).t||"" : "Tuning → warm-up → scale → lesson → song. One tap, the app leads the way."})),
