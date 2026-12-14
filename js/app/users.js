@@ -75,11 +75,11 @@ td.build=function(b,p,el){ tb.call(this,b,p,el); const act=el.querySelector(".sh
   const streak=act.querySelector(".pill"), inst=act.querySelector(".instbadge");
   const u=Users.cur();
   const chip=h("button",{type:"button", class:"uchip", "aria-label":`User: ${Users.name(u)}. Tap to switch user.`, onclick:userMenu}, avatar(u,22), h("span",{class:"un", text:Users.name(u)}), h("span",{class:"mi", html:icon("chev",12,2.6)}));
-  const c1=h("div",{class:"hcol h1"}), c2=h("div",{class:"hcol h2"});
-  if(streak) c1.appendChild(streak); c1.appendChild(phoneSwitch());
-  c2.appendChild(chip); if(inst) c2.appendChild(inst);
-  act.innerHTML=""; act.classList.add("todayact"); act.append(c1,c2);
-  const sh=el.querySelector(".shead"), kick=sh.querySelector(".kick"); sh.classList.add("todayhead"); if(kick){ const d=h("div",{class:"tdate"}); d.appendChild(kick); sh.insertBefore(d, act); }
+  // left: date, then the streak (level with Phone sound); right: [user / Phone sound] and the instrument beside them
+  const c1=h("div",{class:"hcol h1"}, chip, phoneSwitch());
+  act.innerHTML=""; act.classList.add("todayact"); act.append(c1); if(inst) act.appendChild(inst);
+  const sh=el.querySelector(".shead"), kick=sh.querySelector(".kick"); sh.classList.add("todayhead");
+  const d=h("div",{class:"tdate"}); if(kick) d.appendChild(kick); if(streak) d.appendChild(streak); sh.insertBefore(d, act);
   // first profile has no name yet: ask once, inline
   if(!(u.name||"").trim() && !S.get("askedName",false)){ const inp=h("input",{type:"text", class:"inp", maxlength:"24", placeholder:"Your name", "aria-label":"Your name"});
     const c=card(h2row("Who's practising?","profiles"), h("p",{class:"p", text:"Add your name. You can add more users (family, students) later, each with their own progress and guitar."}), inp,

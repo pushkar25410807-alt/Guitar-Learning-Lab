@@ -431,3 +431,13 @@ button.urow{cursor:pointer}
 .shead.todayhead .tt{order:2; flex-basis:100%}
 .audiobanner{white-space:nowrap; max-width:calc(100vw - 32px)}
 .shead.todayhead .tdate .kick{line-height:1.35; display:block}
+/* Today header v2: date + streak on the left; user chip over Phone sound (same size); instrument spans both */
+.shead.todayhead .act.todayact{align-items:stretch; gap:8px}
+.shead.todayhead .tdate{display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; align-self:stretch; padding-top:0; gap:6px}
+.shead.todayhead .tdate .pill{height:30px; box-sizing:border-box}
+.todayact .hcol.h1{display:grid; grid-template-columns:max-content; grid-auto-rows:30px; gap:8px; align-items:stretch}
+.todayact .hcol.h1 > *{width:100%; box-sizing:border-box}
+.todayact .uchip{max-width:none; justify-content:flex-start; padding:0 10px 0 4px}
+.todayact .uchip .mi{margin-left:auto}
+.todayact .phonesw{justify-content:space-between}
+.todayact .instbadge{height:68px; width:58px; align-self:stretch}
