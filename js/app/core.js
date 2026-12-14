@@ -19,7 +19,7 @@ const ICON={
  play:'<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 7v10M13 7v10M3 10h18M3 14h18"/>',
  songs:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
  tools:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
- back:'<path d="M15 5l-7 7 7 7"/>', chev:'<path d="M9 5l7 7-7 7"/>', close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>', chev:'<path d="M9 5l7 7-7 7"/>', close:'<path d="M6 6l12 12M18 6L6 18"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', rotate:'<rect x="3" y="8" width="13" height="9" rx="2"/><path d="M14 3a6 6 0 0 1 6 6M20 9l-2-1.5M20 9l1-2.3"/>', eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', text:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>', bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>', raga:'<path d="M12 3v18M7 7c3 0 3 4 5 4s2-4 5-4M7 15c3 0 3 4 5 4s2-4 5-4"/>', strum:'<path d="M8 4v12M8 16l-3-3M8 16l3-3M16 20V8M16 8l-3 3M16 8l3 3"/>', sight:'<path d="M3 7h18M3 11h18M3 15h18"/><circle cx="9" cy="15" r="2.2" fill="currentColor"/><path d="M11.2 15V6"/>',
  playf:'<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>', pause:'<path d="M8 5v14M16 5v14"/>', stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',
  loop:'<path d="M4 12a6 6 0 0 1 6-6h8l-3-3M20 12a6 6 0 0 1-6 6H6l3 3"/>', mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  check:'<path d="M5 12l4 4 10-10"/>', flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 2 3 4"/>',
@@ -111,6 +111,7 @@ const Log = {
   day(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; },
   addMinutes(m){ const k=Log.day(); const all=S.get("minutes",{}); all[k]=Math.round(((all[k]||0)+m)*10)/10; S.set("minutes",all); if(typeof markPracticed==="function") markPracticed(); },
   minutes(){ return S.get("minutes",{}); },
+  today(){ return Log.minutes()[Log.day()]||0; },
   event(type, data={}){ const ev=S.get("events",[]); ev.push(Object.assign({t:Date.now(), type}, data)); S.set("events", ev.slice(-1500)); },
   events(type){ return S.get("events",[]).filter(e=>!type || e.type===type); },
   streak(){ const days=new Set(Object.keys(Log.minutes()).filter(k=>Log.minutes()[k]>0)); (store.get("days",[])||[]).forEach(d=>days.add(d)); let n=0; const d=new Date(); for(;;){ const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; if(days.has(k)){ n++; d.setDate(d.getDate()-1); } else { if(n===0){ d.setDate(d.getDate()-1); const k2=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; if(days.has(k2)){ continue; } } break; } } return n; }
