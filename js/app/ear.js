@@ -36,7 +36,7 @@ window.Ear=Ear;
 App.screen("ear", { tab:"play", parent:"play", rebuild:true, title:"Ear training", kicker:"Play",
   build(b, p){
     let mode=p||S.get("earMode","cr");
-    b.appendChild(seg([["cr","Call & response"],["intervals","Intervals"],["chords","Chord quality"],["sing","Sing sargam"]], mode, v=>{ S.set("earMode",v); go("ear",v,{replace:true}); }));
+    b.appendChild(chips([["cr","Call & response"],["intervals","Intervals"],["chords","Chord quality"],["prog","Progressions"],["dict","Dictation"],["sing","Sing sargam"]], mode, v=>{ S.set("earMode",v); go("ear",v,{replace:true}); }, "scroll"));
     const area=h("div",{class:"stack", style:"gap:14px"}); b.appendChild(area);
     const s=stats();
     if(mode==="cr"){ const c=card(h2row("Call and response","mic")); area.appendChild(c); App.screens.ear._stop=Ear.mountCR(c,{rounds:8}); }
@@ -64,6 +64,7 @@ App.screen("ear", { tab:"play", parent:"play", rebuild:true, title:"Ear training
       function nq(){ q={id:rnd(QUAL)[0], r:rnd([45,47,48,50,52])}; out.innerHTML=`<div class="listen"><span class="mi">${icon("ear",18,2.2)}</span><span>What kind of chord?</span></div>`; pl(); }
       function ans(id){ if(!q) return; const ok=id===q.id; addStat("cq",ok); const Q=QUAL.find(x=>x[0]===q.id); out.innerHTML=`<div class="listen"><span class="mi">${icon(ok?"check":"x",18,2.4)}</span><span><b>${ok?"Right":"It was"}: ${Q[1]}</b> · ${Q[2]}</span></div>`; if(ok) setTimeout(nq,900); }
     }
+    if((mode==="prog"||mode==="dict") && window.EarExtra){ window.EarExtra(mode, area); }
     if(mode==="sing"){
       const c=card(h2row("Sing sargam with the tanpura","mic")); area.appendChild(c);
       c.appendChild(h("p",{class:"p", html:`Sa = <b>${escH(INDIAN_SCALE[Tanpura.sa])}</b>. Sing the swara shown; the needle shows how close you are. Singing trains the ear faster than anything.`}));

@@ -21,7 +21,9 @@ Since the first release:
 - a weekly review from the teacher;
 - accessibility options;
 - a rig builder (pedals, amps, speakers, mics) that every sound plays through, with "Tone and gear" lessons;
-- a full bass mode: course, scales, grooves, technique, bass clef.
+- a full bass mode: course, scales, grooves, technique, bass clef;
+- a track of lessons for each guitar type;
+- a complete syllabus map in Learn, 24 theory and ear quizzes as drills, progression and dictation ear training, and lessons on composition and performance.
 
 ## Install on iPhone
 1. Open **https://pushkar25410807-alt.github.io/Guitar-Learning-Lab/** in **Safari**.

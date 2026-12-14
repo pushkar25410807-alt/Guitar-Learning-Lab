@@ -166,7 +166,7 @@ const Check = {
       const q=qs[i]; box.appendChild(h("span",{class:"kick", text:`Question ${i+1} of ${qs.length}`}));
       if(q.svg) box.appendChild(h("div",{class:"scorebox2", html:q.svg}));
       box.appendChild(h("p",{style:"font-size:16px; font-weight:700", text:q.q}));
-      const opts=h("div",{class:"grid2"}); q.o.forEach((o,k)=>{ const b=h("button",{type:"button", class:"bx", text:o}); b.onclick=()=>{ [...opts.children].forEach(x=>x.disabled=true); const ok=k===q.a; if(ok) right++; b.classList.add(ok?"pri":""); if(!ok){ b.style.borderColor="var(--bad)"; opts.children[q.a].classList.add("pri"); } if(q.why) box.appendChild(h("p",{class:"p", text:(ok?"Right. ":"Not quite. ")+q.why})); if(q.play) q.play(); setTimeout(()=>{ i++; ask(); }, ok?900:2200); }; opts.appendChild(b); }); box.appendChild(opts);
+      const opts=h("div",{class:"grid2"+(q.o.some(o=>String(o).length>22)?" longopts":"")}); q.o.forEach((o,k)=>{ const b=h("button",{type:"button", class:"bx", text:o}); b.onclick=()=>{ [...opts.children].forEach(x=>x.disabled=true); const ok=k===q.a; if(ok) right++; b.classList.add(ok?"pri":""); if(!ok){ b.style.borderColor="var(--bad)"; opts.children[q.a].classList.add("pri"); } if(q.why) box.appendChild(h("p",{class:"p", text:(ok?"Right. ":"Not quite. ")+q.why})); if(q.play) q.play(); setTimeout(()=>{ i++; ask(); }, ok?900:2200); }; opts.appendChild(b); }); box.appendChild(opts);
       if(q.listen) box.appendChild(btn("Hear it",{sm:true, icon:"playf", on:q.listen}));
     }
     ask();
@@ -274,7 +274,7 @@ const Chroma = {
 /* ---------------- question generators ---------------- */
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-function mc(q, right, wrongs, extra={}){ const o=shuffle([right].concat(shuffle(wrongs.filter(w=>w!==right)).slice(0,3))); return Object.assign({q, o, a:o.indexOf(right)}, extra); }
+function mc(q, right, wrongs, extra={}){ const o=shuffle([right].concat(shuffle([...new Set(wrongs)].filter(w=>w!==right)).slice(0,3))); return Object.assign({q, o, a:o.indexOf(right)}, extra); }
 const MAJ_KEYS=[[0,"C",0],[7,"G",1],[2,"D",2],[9,"A",3],[4,"E",4],[11,"B",5],[5,"F",-1],[10,"B♭",-2],[3,"E♭",-3],[8,"A♭",-4],[1,"D♭",-5]];
 const ROMAN=["I","ii","iii","IV","V","vi","vii°"];
 const INT_NAMES=["unison","minor 2nd","major 2nd","minor 3rd","major 3rd","perfect 4th","tritone","perfect 5th","minor 6th","major 6th","minor 7th","major 7th","octave"];

@@ -279,7 +279,7 @@ const BASS_COURSE=[
 ];
 BASS_COURSE.push(window.GEAR_LEVEL);
 window.BASS_COURSE=BASS_COURSE;
-const GUITAR_COURSE=window.COURSE;
+const GUITAR_COURSE=window.COURSE; window.GUITAR_COURSE=GUITAR_COURSE;
 Object.defineProperty(window,"COURSE",{configurable:true, get(){ return BASS()? BASS_COURSE : GUITAR_COURSE; }});
 if(BASS()){ window.LEARN_FILTERS=[["all","All"],["rh","Plucking hand"],["reading","Reading"],["scales","Scales"],["harm","Harmony"],["groove","Groove"],["band","Band"],["gear","Tone & gear"]]; window.LEARN_FMAP={rh:[2], reading:[1,3], scales:[4], harm:[5], groove:[6], band:[7], gear:[9]}; }
 
