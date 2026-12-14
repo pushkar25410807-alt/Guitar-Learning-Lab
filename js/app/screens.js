@@ -20,7 +20,7 @@ App.screen("today", { tab:"today", root:true, rebuild:true, title:()=>greet(), k
     plan.forEach((it,i)=>{ const isDone=done.includes(it.key); const r=h("div",{class:"lrow"});
       const mark=h("button",{type:"button", "aria-label":isDone?"Mark not done":"Mark done", style:`width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;cursor:pointer;background:${isDone?"var(--accent)":"transparent"};border:2px solid ${isDone?"var(--accent)":"var(--other)"};color:var(--accent-ink)`, html:isDone?icon("check",14,3):""});
       mark.onclick=()=>{ Today.toggle(it.key); go("today",null,{replace:true, keepScroll:true}); };
-      const t=h("button",{type:"button", class:"t", style:"border:0;background:none;text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit", onclick:()=>{ Today.toggle(it.key,true); it.open(); }}, h("b",{style:`font-size:14.5px;${isDone?"text-decoration:line-through;opacity:.6":""}`, text:it.t}), h("span",{text:it.why}));
+      const t=h("button",{type:"button", class:"t", style:"border:0;background:none;text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit", onclick:()=>{ it.open(); }}, h("b",{style:`font-size:14.5px;${isDone?"text-decoration:line-through;opacity:.6":""}`, text:it.t}), h("span",{text:it.why}));
       r.append(mark, t, h("span",{class:"tiny muted", style:"white-space:nowrap", text:it.min+" min"})); pc.appendChild(r); });
     b.appendChild(pc);
     // quick tools

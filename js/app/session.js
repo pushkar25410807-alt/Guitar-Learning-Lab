@@ -38,7 +38,8 @@ const Session = {
     b.innerHTML=""; const meta=h("button",{type:"button", class:"sb-meta", "aria-label":"Go back to this step", onclick:()=>this.open()}, h("span",{class:"sb-k", text:`Step ${st.i+1} of ${st.keys.length}`}), h("b",{class:"sb-t", text: it? it.t : ""}));
     const time=h("span",{class:"sb-time", id:"sbTime"});
     const pause=h("button",{type:"button", class:"sb-ic", "aria-label": st.paused?"Resume timer":"Pause timer", html:icon(st.paused?"playf":"pause",16,2.2), onclick:()=>{ st.paused=!st.paused; S.set("session",st); this.bar(); }});
-    const nx=h("button",{type:"button", class:"sb-next", html:(st.i+1>=st.keys.length? "Finish" : "Next")+icon("chev",14,2.6), onclick:()=>this.next()});
+    const nx=h("button",{type:"button", class:"sb-next", html:(st.i+1>=st.keys.length? "Finish" : "Next")+icon("chev",14,2.6), onclick:()=>{ const cur=this.cur(); if(!cur || Today.done().includes(cur.key)) return this.next(true);
+      sheet((sh, close)=>{ sh.append(h2row("Finished this step?"), h("p",{class:"p", text:cur.t}), h("div",{class:"row2"}, btn("Yes, tick it",{pri:true, icon:"check", on:()=>{ close(); this.next(); }}), btn("Not yet, move on",{on:()=>{ close(); this.next(true); }}))); },{label:"Finished this step?"}); }});
     const x=h("button",{type:"button", class:"sb-ic", "aria-label":"End session", html:icon("close",16,2.4), onclick:()=>this.stop()});
     b.append(meta, time, pause, nx, x); this.paint(); },
   paint(){ const st=this.st, t=document.getElementById("sbTime"); if(!st||!t) return; const m=Math.floor(st.left/60), s=st.left%60; t.textContent=`${m}:${String(s).padStart(2,"0")}`; t.classList.toggle("over", st.left===0); }
