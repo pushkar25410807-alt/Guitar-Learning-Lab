@@ -12,6 +12,7 @@ const [hn,hp]=parseHash(); const last=S.get("last",null);
 if(hn && App.screens[hn]) go(hn,hp,{replace:true});
 else if(last && App.screens[last[0]] && !["lesson","playalong"].includes(last[0])) go(last[0],last[1],{replace:true});
 else go("today",null,{replace:true});
+if(!S.get("onboarded",false)) setTimeout(()=>{ try{ Guitar.onboard(); }catch(e){} }, 700);
 // offline
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js").then(reg=>{

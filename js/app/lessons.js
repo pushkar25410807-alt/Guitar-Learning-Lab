@@ -2,7 +2,8 @@
 (function(){
 "use strict";
 const {h, icon, escH, S, toast, go, card, h2row, btn, bar, chips, seg} = App;
-const ALL = ()=>COURSE.flatMap(lv=>lv.L.map(l=>Object.assign({lv:lv.lv, lvT:lv.t}, l)));
+const LVL = lv=>lv.L.filter(l=>!l.gt || l.gt.includes(window.Guitar? Guitar.type : "acoustic"));
+const ALL = ()=>COURSE.flatMap(lv=>LVL(lv).map(l=>Object.assign({lv:lv.lv, lvT:lv.t}, l)));
 const byId = id=>ALL().find(l=>l.id===id);
 const REVIEW_DAYS=[2,5,12,30,60];
 
@@ -45,15 +46,15 @@ App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn
       list.innerHTML="";
       COURSE.forEach(lv=>{
         if(filt!=="all" && !(FMAP[filt]||[]).includes(lv.lv)) return;
-        const done=lv.L.filter(l=>LS.get(l.id).status==="mastered").length;
-        const isOpen= open[lv.lv]!==undefined ? open[lv.lv] : (filt!=="all" || lv.L.some(l=>l.id===sug.id));
+        const done=LVL(lv).filter(l=>LS.get(l.id).status==="mastered").length;
+        const isOpen= open[lv.lv]!==undefined ? open[lv.lv] : (filt!=="all" || LVL(lv).some(l=>l.id===sug.id));
         const c=card(); c.style.gap="8px";
         const hd=h("button",{type:"button", class:"lrow", style:"padding:0", "aria-expanded":String(isOpen)});
-        hd.innerHTML=`<span style="width:32px;height:32px;border-radius:10px;background:${isOpen?"var(--accent-soft)":"var(--soft)"};color:${isOpen?"var(--accent-strong)":"var(--ink)"};display:grid;place-items:center;font-weight:800;flex:none">${lv.lv}</span><span class="t"><b>${escH(lv.t)}</b><span>${escH(lv.d)}</span></span><span class="tiny muted">${done}/${lv.L.length}</span>${icon(isOpen?"back":"chev",16,2)}`;
+        hd.innerHTML=`<span style="width:32px;height:32px;border-radius:10px;background:${isOpen?"var(--accent-soft)":"var(--soft)"};color:${isOpen?"var(--accent-strong)":"var(--ink)"};display:grid;place-items:center;font-weight:800;flex:none">${lv.lv}</span><span class="t"><b>${escH(lv.t)}</b><span>${escH(lv.d)}</span></span><span class="tiny muted">${done}/${LVL(lv).length}</span>${icon(isOpen?"back":"chev",16,2)}`;
         if(isOpen) hd.querySelector("svg:last-child").style.transform="rotate(-90deg)";
         hd.onclick=()=>{ open[lv.lv]=!isOpen; S.set("learnOpen",open); draw(); };
-        c.appendChild(hd); c.appendChild(bar(done*100/lv.L.length));
-        if(isOpen){ const ul=h("div"); lv.L.forEach(l=>{ const st=LS.get(l.id).status; const r=h("button",{type:"button", class:"lrow", onclick:()=>go("lesson",l.id)}); r.innerHTML=`${dotFor(st)}<span class="t"><b style="font-size:14px">${escH(l.t)}</b><span>${escH(lessonMeta(l))}</span></span>${icon("chev",16,2)}`; ul.appendChild(r); }); c.appendChild(ul); }
+        c.appendChild(hd); c.appendChild(bar(done*100/LVL(lv).length));
+        if(isOpen){ const ul=h("div"); LVL(lv).forEach(l=>{ const st=LS.get(l.id).status; const r=h("button",{type:"button", class:"lrow", onclick:()=>go("lesson",l.id)}); r.innerHTML=`${dotFor(st)}<span class="t"><b style="font-size:14px">${escH(l.t)}</b><span>${escH(lessonMeta(l))}</span></span>${icon("chev",16,2)}`; ul.appendChild(r); }); c.appendChild(ul); }
         list.appendChild(c);
       });
     }

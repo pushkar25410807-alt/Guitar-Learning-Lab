@@ -6,6 +6,7 @@ window.COURSE = [
   {id:"0-1", t:"How this app teaches", g:["g-howto"], go:["today",null,"Open today's plan"], chk:{type:"self", items:["I know where Today, Learn, Play, Songs and Tools are","I tried the tuner and the tanpura"]}},
   {id:"0-2", t:"Tuning by ear and with the tuner", g:["g-instrument"], go:["tuner",null,"Open the tuner"], chk:{type:"tune"}},
   {id:"0-3", t:"Posture and both hands", g:["g-instrument","g-tech"], demo:"posture", go:["technique","posture","Watch the posture demo"], chk:{type:"self", items:["Guitar body rests on my leg, neck tilted up a little","Thumb behind the neck, wrist relaxed","Fingertips press just behind the fret"]}},
+  {id:"0-5", t:"Your guitar: acoustic, classical or electric", g:["g-guitartype"], go:["settings",null,"Choose your guitar"], chk:{type:"self", items:["I chose my guitar type in Settings","I know which strings my guitar uses"]}},
   {id:"0-4", t:"Strings, setup, tone and care", g:["g-gear"], chk:{type:"self", items:["I know when to change strings","I wipe the strings after playing"]}}
  ]},
  {lv:1, t:"Foundations", d:"Notes on the staff, counting, first notes and chords.", L:[
@@ -27,7 +28,10 @@ window.COURSE = [
   {id:"2-7", t:"Fingerstyle: p-i-m-a", g:["g-arrange","g-twovoice"], demo:"pima", go:["routine","rh-pima","Start the routine"], chk:{type:"timing", tempo:60, notes:8, sub:1}},
   {id:"2-8", t:"Travis picking", g:["g-arrange"], demo:"travis", go:["routine","rh-travis","Start the routine"], chk:{type:"self", items:["Thumb keeps a steady bass on every beat","Melody notes fall between the bass notes"]}},
   {id:"2-9", t:"Tone and dynamics", g:["g-tech","g-gear"], go:["routine","rh-dyn","Soft to loud"], chk:{type:"self", items:["I can play the same phrase softly and loudly","Tone stays clean when loud"]}}
- ]},
+,
+  {id:"2-ac", gt:["acoustic"], t:"Acoustic: strumming dynamics and the capo", g:["g-guitartype","g-rhroutine"], sec:"g-gt-acoustic", go:["routine","rh-dyn","Soft-to-loud routine"], chk:{type:"self", items:["I can strum a verse softly and a chorus loudly","I can put on a capo straight, just behind the fret"]}},
+  {id:"2-cl", gt:["classical"], t:"Classical: rest stroke, free stroke and posture", g:["g-guitartype","g-rhroutine"], sec:"g-gt-classical", demo:"pima", go:["routine","rh-pima","p-i-m-a routine"], chk:{type:"self", items:["I sit with the guitar raised on the left leg","I can play a rest stroke and a free stroke with i and m","My right-hand nails are smooth"]}},
+  {id:"2-el", gt:["electric"], t:"Electric: amp, gain, muting and power chords", g:["g-guitartype","g-rhroutine"], sec:"g-gt-electric", demo:"palm", go:["routine","rh-accent","Palm-muting routine"], chk:{type:"self", items:["I keep gain low enough to hear every note clearly","Unplayed strings stay silent with palm and finger muting","I can play E5, A5 and D5 power chords"]}} ]},
  {lv:3, t:"Reading sheet music", d:"Key signatures, rhythm, road maps and sight-reading.", L:[
   {id:"3-1", t:"Key signatures", g:["g-keysig"], go:["circle",null,"Open the circle of fifths"], chk:{type:"quiz", gen:"keysig", n:6}},
   {id:"3-2", t:"Dots, ties and holds", g:["g-durations"], chk:{type:"clap", pattern:"q. e q q | h. q", tempo:66}},

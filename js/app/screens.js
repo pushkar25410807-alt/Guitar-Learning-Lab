@@ -505,6 +505,7 @@ App.soundCheckCard=soundCheckCard;
 /* ======================= SETTINGS ======================= */
 App.screen("settings", { tab:"tools", parent:"tools", rebuild:true, title:"Settings", kicker:"Tools",
   build(b){
+    b.appendChild(Guitar.card());
     b.appendChild(soundCheckCard());
     b.appendChild(Teacher.settingsCard());
     const lat=h("input",{type:"range", min:"0", max:"250", step:"10", value:String(Math.round(Mic.latency*1000)), style:"flex:1;accent-color:var(--accent)"}); const lv=h("b",{text:Math.round(Mic.latency*1000)+" ms"});
@@ -515,7 +516,7 @@ App.screen("settings", { tab:"tools", parent:"tools", rebuild:true, title:"Setti
     const imp=btn("Restore from pasted backup",{on:()=>{ try{ const o=JSON.parse(ta.value); if(!o.data) throw 0; Object.keys(o.data).forEach(k=>{ if(k.startsWith("fl-")) localStorage.setItem(k,o.data[k]); }); toast("Restored. Reloading…"); setTimeout(()=>location.reload(),800); }catch(e){ toast("That doesn't look like a backup."); } }});
     b.appendChild(card(h2row("Backup and move to another device"), h("p",{class:"p", text:"Your songs, progress and settings live on this phone. Copy a backup to keep them safe or move them to another device. To bring a song from the old Lab, open it there in Notation → Song settings → Export, then Import it here in the Notation builder."}), exp, ta, imp));
     b.appendChild(card(h2row("Install on iPhone"), h("p",{class:"p", html:"In Safari: tap <b>Share</b> → <b>Add to Home Screen</b> → keep <b>Open as Web App</b> on → <b>Add</b>. The app then opens full screen and works offline."})));
-    b.appendChild(card(h2row("About"), h("p",{class:"p", html:`Guitar Learning Lab · version ${escH(window.APP_VERSION||"")}<br>Made for Pushkar P Gijare.`})));
+    b.appendChild(card(h2row("About"), h("p",{class:"p", html:`Guitar Learning Lab · version ${escH(window.APP_VERSION||"")}<br>Made for Pushkar P Gijare.<br><span class="tiny muted">Guitar sounds: FluidR3 GM soundfont by Frank Wen, CC BY 3.0 (via gleitz/midi-js-soundfonts).</span>`})));
   }
 });
 })();
