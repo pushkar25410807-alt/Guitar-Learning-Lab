@@ -21,7 +21,7 @@ App.screen("today", { tab:"today", root:true, rebuild:true, title:()=>greet(), k
     // a vertical roadmap: one line, a stop per item; green up to what's ticked, "Up next" opens out with Start
     const nextI=plan.findIndex(it=>!done.includes(it.key)); const road=h("ol",{class:"road", "aria-label":"Today's plan steps"});
     plan.forEach((it,i)=>{ const isDone=done.includes(it.key), isNext=i===nextI, last=i===plan.length-1;
-      const st=h("li",{class:"rstep"+(isDone?" done":"")+(isNext?" next":"")});
+      const st=h("li",{class:"rstep"+(isDone?" done":"")+(isNext?" next":""), "data-key":it.key});
       const dot=h("button",{type:"button", class:"rdot", "aria-label":`${it.t}: ${isDone?"done. Tap to untick":isNext?"up next. Tap to tick when finished":"not started. Tap to tick when finished"}`, "aria-pressed":String(isDone), html:isDone?icon("check",13,3.2):(isNext?'<i></i>':""),
         onclick:()=>{ Today.toggle(it.key); go("today",null,{replace:true, keepScroll:true}); }});
       const rail=h("div",{class:"rrail"}, dot, last? null : h("span",{class:"rline"+(isDone?" on":"")}));

@@ -124,9 +124,16 @@ Lessons._fixups();
 /* ---------------- all quizzes as drills ---------------- */
 const QUIZ_NAMES={staffnames:"Notes on the staff",accidentals:"Sharps and flats",keysig:"Key signatures",sargam:"Sargam",fretnotes:"Notes on the neck",intervals:"Intervals",modes:"Modes",circle:"Circle of fifths",chordsInKey:"Chords of a key",chordTones:"Chord tones",chordTones7:"Seventh-chord tones",chordsInMinor:"Minor-key chords",transpose:"Transposing",thaats:"Thaats",scoreTypes:"Score types",transposing:"Transposing instruments",terms:"Musical terms",meters:"Time signatures",cadences:"Cadences and function",values:"Note and rest values",gtrmarks:"Guitar notation symbols",earprog:"Progressions by ear",form:"Song form",gear:"Tone and gear",bassstaff:"Bass-clef notes",bassfret:"Notes on the bass neck"};
 function quizSheet(gen){ sheet((sh)=>{ sh.appendChild(h2row(QUIZ_NAMES[gen]||gen, "8 questions")); const box=h("div",{class:"stack"}); sh.appendChild(box); Lessons.Check.run(box, {id:"drill-"+gen, chk:{type:"quiz", gen, n:8}}, s=>{ Log.event("check",{id:"drill-"+gen, score:s}); const d=S.get("quizBest",{}); d[gen]=Math.max(d[gen]||0, Math.round(s*100)); S.set("quizBest",d); }); },{label:QUIZ_NAMES[gen]||gen}); }
+const QGROUPS=[["Reading music",["staffnames","bassstaff","accidentals","keysig","values","meters","terms","gtrmarks","scoreTypes"]],["Theory and harmony",["intervals","modes","circle","chordsInKey","chordTones","chordTones7","chordsInMinor","cadences","form","transpose","transposing"]],["Your instrument",["fretnotes","bassfret","gear"]],["Ear",["earprog"]],["Indian music",["sargam","thaats"]]];
 function quizCard(){ const best=S.get("quizBest",{}); const avail=Object.keys(QUIZ_NAMES).filter(k=>G[k] && (Inst.isBass()? !["fretnotes","staffnames"].includes(k) : !["bassstaff","bassfret"].includes(k)));
-  const c=h("div",{class:"card quizdrills"}); c.appendChild(h2row("All quizzes", `${avail.length}`)); c.appendChild(h("p",{class:"p", text:"Every quiz from the lessons, any time. Your best score is shown; anything under 80 % also appears in Weak spots."}));
-  const g=h("div",{class:"chipset"}); avail.forEach(k=>g.appendChild(h("button",{type:"button", class:"cx", onclick:()=>quizSheet(k), html:`${escH(QUIZ_NAMES[k])}${best[k]!=null?` <span class="aside" style="color:${best[k]>=80?"var(--m0)":"var(--m3)"}">${best[k]}%</span>`:""}`}))); c.appendChild(g); return c; }
+  const chip=k=>h("button",{type:"button", class:"cx", onclick:()=>quizSheet(k), html:`${escH(QUIZ_NAMES[k])}${best[k]!=null?` <span class="aside" style="color:${best[k]>=80?"var(--m0)":"var(--m3)"}">${best[k]}%</span>`:""}`});
+  // recommended: weakest first, then quizzes from the lessons you're on that you haven't tried
+  const sug=Lessons.LS.suggested(); const near=Lessons.ALL().filter(l=>Math.abs(l.lv-sug.lv)<=1 && l.chk && l.chk.type==="quiz").map(l=>l.chk.gen);
+  const rec=[...new Set(avail.filter(k=>best[k]!=null && best[k]<80).sort((a,b)=>best[a]-best[b]).concat(near.filter(k=>avail.includes(k) && best[k]==null)).concat(avail.filter(k=>best[k]==null)))].slice(0,4);
+  const c=h("div",{class:"card quizdrills"}); c.appendChild(h2row("Theory and ear quizzes", `${avail.length}`)); c.appendChild(h("p",{class:"p", text:"Your best score is shown; anything under 80 % also appears in Weak spots."}));
+  c.appendChild(h("span",{class:"lbl2", text:"Recommended for you"})); c.appendChild(h("div",{class:"chipset"}, ...rec.map(chip)));
+  QGROUPS.forEach(([t,ks])=>{ const list=ks.filter(k=>avail.includes(k)); if(!list.length) return; const d=h("details",{class:"qgroup"}); d.appendChild(h("summary",{html:`<b>${escH(t)}</b><span class="aside">${list.length}</span>`})); d.appendChild(h("div",{class:"chipset"}, ...list.map(chip))); c.appendChild(d); });
+  return c; }
 App.screen("quizzes", { tab:"learn", parent:"learn", rebuild:true, title:"Theory and ear drills", kicker:"Learn", build(b){ b.appendChild(quizCard()); } });
 const dr=App.screens.drills, ds=dr.show;
 dr.show=function(b,p,el){ ds.call(this,b,p,el); const old=el.querySelector(".quizdrills"); if(old) old.remove(); el._top.appendChild(quizCard()); };
@@ -163,7 +170,7 @@ App.screen("syllabus", { tab:"learn", parent:"learn", rebuild:true, title:"Your 
     b.insertBefore(card(h2row("Overall", `${done} of ${tot} lessons mastered`), bar(tot? done/tot*100 : 0)), b.children[1]); }
 });
 const lm=App.screens.learn, lb=lm.build;
-lm.build=function(b,p,el){ lb.call(this,b,p,el); const row=h("div",{class:"row2"}, btn("Complete syllabus",{icon:"grid", on:()=>go("syllabus")}), btn("Theory and ear drills",{icon:"ear", on:()=>go("quizzes")})); b.insertBefore(row, b.children[1]||null); };
+lm.build=function(b,p,el){ lb.call(this,b,p,el); };
 })();
 
 /* ---------------- Today's plan stays until every item is done ----------------

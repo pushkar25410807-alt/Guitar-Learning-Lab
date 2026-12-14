@@ -30,18 +30,22 @@ const FMAP0={rh:[2], scales:[4], chords:[5], reading:[1,3], songs:[6], band:[7],
 function dotFor(st){ return `<span class="dot ${st}" title="${st}"></span>`; }
 App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn", rebuild:true,
   build(b){
-    const sug=LS.suggested();
-    b.appendChild(card(h("span",{class:"kick", text:"Suggested next · every lesson is open, jump anywhere"}),
-      h("div",{class:"row2", style:"flex-wrap:nowrap"}, h("div",{class:"stack", style:"flex:1; gap:2px; min-width:0"}, h("b",{style:"font-size:17px", text:sug.t}), h("span",{class:"tiny muted", text:`Level ${sug.lv} · ${sug.lvT}`})), btn("Start",{pri:true, icon:"playf", on:()=>go("lesson",sug.id)}))));
+    const sug=LS.suggested(); const ALLV=Lessons.ALL(); const mastered=ALLV.filter(l=>LS.get(l.id).status==="mastered").length;
+    // compact top: continue + overall progress + quick links
+    const rd=(()=>{ const d=App.Log.day(); return S.get("sightLog",[]).filter(x=>x.day===d&&x.first).length+S.get("rhythmLog",[]).filter(x=>x.day===d&&x.first).length; })();
+    const ql=(ic,t,sub,fn)=>h("button",{type:"button", class:"qlink", onclick:fn, html:`<span class="mi">${icon(ic,18,2.2)}</span><b>${escH(t)}</b><span>${escH(sub)}</span>`});
+    b.appendChild(card(
+      h("div",{class:"row2", style:"flex-wrap:nowrap"}, h("div",{class:"stack", style:"flex:1; gap:2px; min-width:0"}, h("span",{class:"kick", text:"Continue"}), h("b",{style:"font-size:17px", text:sug.t}), h("span",{class:"tiny muted", text:`Level ${sug.lv} · ${sug.lvT}`})), btn("Start",{pri:true, icon:"playf", on:()=>go("lesson",sug.id)})),
+      h("div",{class:"lprog"}, bar(mastered*100/Math.max(1,ALLV.length)), h("span",{class:"tiny muted", text:`${mastered} of ${ALLV.length} lessons mastered · every lesson is open`})),
+      h("div",{class:"qlinks"}, ql("grid","Syllabus","every area",()=>go("syllabus")), ql("ear","Drills","quizzes",()=>go("quizzes")), ql("sight","Daily reading",`${rd} of 2 today`,()=>go("sight")), ql("book","Guide","textbook",()=>go("guide")))));
     const due=LS.due(); if(due.length) b.appendChild(card(h2row("Review due", due.length+" lesson"+(due.length>1?"s":"")), h("div",{class:"chipset"}, ...due.slice(0,8).map(l=>h("button",{class:"cx", type:"button", onclick:()=>go("lesson",l.id)}, l.t)))));
     let filt=S.get("learnFilt","all");
     const list=h("div",{class:"stack"});
-    b.appendChild(chips(window.LEARN_FILTERS||FILTERS0, filt, v=>{ filt=v; S.set("learnFilt",v); draw(); }, "scroll"));
+    const fc=chips(window.LEARN_FILTERS||FILTERS0, filt, v=>{ filt=v; S.set("learnFilt",v); draw(); }, "scroll"); b.appendChild(h("div",{class:"stickyfilt"}, fc));
     b.appendChild(list);
     b.appendChild(h("div",{class:"legend", html:`${dotFor("new")} Not started ${dotFor("visited")} Visited ${dotFor("practised")} Practiced ${dotFor("mastered")} Mastered`}));
     b.appendChild(card(h2row("Placement test","optional"), h("p",{class:"p", text:"Twelve quick questions across the course. It suggests where to start; nothing is locked either way."}), btn("Take the placement test",{on:placement})));
-    b.appendChild(card(h2row("Guide","the full textbook"), h("p",{class:"p", text:"Every chapter is also readable on its own, with search and an audiobook."}), btn("Open the Guide",{icon:"book", on:()=>go("guide")})));
-    const open=S.get("learnOpen",{});
+    const open=App._learnOpen=App._learnOpen||{};   // only the current level opens by default; your taps last until the app closes
     function draw(){
       list.innerHTML="";
       COURSE.forEach(lv=>{
@@ -52,7 +56,7 @@ App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn
         const hd=h("button",{type:"button", class:"lrow", style:"padding:0", "aria-expanded":String(isOpen)});
         hd.innerHTML=`<span style="width:32px;height:32px;border-radius:10px;background:${isOpen?"var(--accent-soft)":"var(--soft)"};color:${isOpen?"var(--accent-strong)":"var(--ink)"};display:grid;place-items:center;font-weight:800;flex:none">${lv.lv}</span><span class="t"><b>${escH(lv.t)}</b><span>${escH(lv.d)}</span></span><span class="tiny muted">${done}/${LVL(lv).length}</span>${icon(isOpen?"back":"chev",16,2)}`;
         if(isOpen) hd.querySelector("svg:last-child").style.transform="rotate(-90deg)";
-        hd.onclick=()=>{ open[lv.lv]=!isOpen; S.set("learnOpen",open); draw(); };
+        hd.onclick=()=>{ open[lv.lv]=!isOpen; draw(); };
         c.appendChild(hd); c.appendChild(bar(done*100/LVL(lv).length));
         if(isOpen){ const ul=h("div"); LVL(lv).forEach(l=>{ const st=LS.get(l.id).status; const r=h("button",{type:"button", class:"lrow", onclick:()=>go("lesson",l.id)}); r.innerHTML=`${dotFor(st)}<span class="t"><b style="font-size:14px">${escH(l.t)}</b><span>${escH(lessonMeta(l))}</span></span>${icon("chev",16,2)}`; ul.appendChild(r); }); c.appendChild(ul); }
         list.appendChild(c);
@@ -98,7 +102,7 @@ function hasExample(l){ const t=l.chk&&l.chk.type; return t==="clap"||t==="micsc
 
 function chapterInfo(gid){
   const sec=document.getElementById(gid); if(!sec) return null;
-  const title=(sec.querySelector("h2")||{}).textContent||gid;
+  const h2=sec.querySelector("h2"); const title=h2? [...h2.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim()||h2.textContent : gid;
   const lead=(sec.querySelector(".lead")||{}).textContent||"";
   const heads=[...sec.querySelectorAll("h3[id]")].map(x=>({id:x.id, t:x.textContent}));
   return {title, lead, heads};

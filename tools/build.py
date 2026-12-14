@@ -38,7 +38,7 @@ guide = guide.replace('data-part="Part VII · Reference"', 'data-part="Part VIII
 views["guide"] = guide
 
 files_js = ["js/legacy.js", "js/app/core.js", "js/app/sound.js", "js/app/guitar.js", "js/app/rig.js", "js/app/course.js", "js/app/lessons.js", "js/app/technique.js",
-            "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/session.js", "js/app/reading.js", "js/app/indian.js", "js/app/profiles.js", "js/app/rigui.js", "js/app/bass.js", "js/app/review.js", "js/app/a11y.js", "js/app/guitarart.js", "js/app/complete.js", "js/app/tuner.js", "js/app/users.js", "js/app/main.js"]
+            "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/session.js", "js/app/reading.js", "js/app/indian.js", "js/app/profiles.js", "js/app/rigui.js", "js/app/bass.js", "js/app/review.js", "js/app/a11y.js", "js/app/guitarart.js", "js/app/complete.js", "js/app/tuner.js", "js/app/users.js", "js/app/polish.js", "js/app/main.js"]
 files_css = ["css/legacy.css", "css/app.css"]
 h = hashlib.sha1()
 for f in files_js + files_css: h.update(open(os.path.join(ROOT, f), "rb").read())

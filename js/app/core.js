@@ -58,11 +58,11 @@ function sheet(build, opts={}){
   document.body.append(bg, sh);
   build(sh, closeSheet);
   const f=sh.querySelector("button, input, select"); if(f) try{ f.focus({preventScroll:true}); }catch(e){}
-  App._sheet=[bg,sh];
+  App._sheet=[bg,sh]; App._sheetClose=opts.onClose||null;
   document.addEventListener("keydown", escClose);
 }
 function escClose(e){ if(e.key==="Escape") closeSheet(); }
-function closeSheet(){ if(App._sheet){ App._sheet.forEach(n=>n.remove()); App._sheet=null; document.removeEventListener("keydown", escClose); } }
+function closeSheet(){ if(App._sheet){ const oc=App._sheetClose; App._sheetClose=null; try{ oc&&oc(); }catch(e){} App._sheet.forEach(n=>n.remove()); App._sheet=null; document.removeEventListener("keydown", escClose); } }
 
 /* ---------- theme & background ---------- */
 const Look = {
@@ -128,7 +128,7 @@ function screen(name, def){ screens[name]=def; }
 function headerHTML(def, param){
   const title = typeof def.title==="function"? def.title(param) : def.title;
   const kick = typeof def.kicker==="function"? def.kicker(param) : (def.kicker||"");
-  return `<header class="shead${def.root?"":" sub"}">${def.root?"":`<button class="back" type="button" aria-label="Back" data-back>${icon("back",20,2.2)}</button>`}<div class="tt">${kick?`<span class="kick">${escH(kick)}</span>`:""}<h1>${escH(title)}</h1></div><div class="act"></div></header>`;
+  return `<header class="shead${def.root?"":" sub"}">${def.root?"":`<button class="back" type="button" aria-label="Back" data-back>${icon("back",20,2.2)}</button>`}<div class="tt">${kick?`<span class="kick">${escH(kick)}</span>`:""}<h1>${escH(title)}</h1>${def.subtitle?`<span class="ssub">${escH(typeof def.subtitle==="function"?def.subtitle(param):def.subtitle)}</span>`:""}</div><div class="act"></div></header>`;
 }
 function ensureEl(name){
   let el=document.getElementById("s-"+name);

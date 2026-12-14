@@ -96,7 +96,7 @@ App.screen("tuner", { tab:"tools", parent:"tools", rebuild:true, title:"Tuner", 
       skip.hidden= !T.running || T.i>=T.queue.length || T.queue.length<2; }
     function reset(sel){ T.sel=sel; T.queue= sel==="auto"? U.map(u=>u.id) : U.filter(u=>u.course===sel).map(u=>u.id); T.i=0; T.done=new Set(); T.okSince=0; T.sm=null; gauge.innerHTML=gaugeSVG(null); noteEl.textContent="–"; noteEl.style.color=""; info.textContent= T.running? "Play the blue string" : "Press Start tuning, then play the blue string"; paint(); }
     function next(){ T.done.add(cur()); T.i++; T.okSince=0; T.sm=null; paint();
-      if(T.i>=T.queue.length){ info.textContent= T.queue.length>2? "Every string is in tune." : "That string is in tune."; setTimeout(()=>{ if(T.running) stop(); }, 1200); } else info.textContent="Next: play the blue string"; }
+      if(T.i>=T.queue.length){ info.textContent= T.queue.length>2? "Every string is in tune." : "That string is in tune."; if(T.queue.length>2 && App.confetti) setTimeout(App.confetti,300); setTimeout(()=>{ if(T.running) stop(); }, 1200); } else info.textContent="Next: play the blue string"; }
     // string chips (kept): Auto or one string
     const sc=chips([["auto","Auto"]].concat(courses.map(c=>[c, uById(c).label + (c==="e"?" (high)":(c==="E"&&!Inst.isBass()?" (low)":""))])), "auto", v=>{ reset(v); }, "");
     function pick(course){ const bt=sc.querySelectorAll("button")[courses.indexOf(course)+1]; if(bt) bt.click(); else reset(course); }
