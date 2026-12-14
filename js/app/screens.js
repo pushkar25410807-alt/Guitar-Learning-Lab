@@ -46,6 +46,7 @@ const Today = {
     items.push({key:"scale", t:`Key of the day: ${KEYNAMES[kd]} major`, why:"next on the circle of fifths · position 2 · in 3s", min:8, open:()=>go("scales",`practise:${kd}:major:1:in3`)});
     const due=Lessons.LS.due()[0]; const sug=Lessons.LS.suggested();
     const l= due||sug; items.push({key:"lesson:"+l.id, t:(due?"Review: ":"Lesson: ")+l.t, why:`Level ${l.lv}`, min:10, open:()=>go("lesson",l.id)});
+    items.push({key:"read", t:"Daily reading: sight-reading and rhythm", why:"one take each, new every day", min:4, open:()=>go("sight")});
     const last=S.get("lastPlay",null); if(last) items.push({key:"song", t:"Song: "+last.title, why:"weakest bars first", min:10, open:()=>go("playalong",last.id)});
     const weak=Drills.weak()[0]; if(weak) items.push({key:"weak", t:"Weak spot: "+weak.t, why:`${weak.pct} % so far`, min:3, open:weak.open});
     (S.get("planAdds",[])||[]).filter(a=>a.day===day).forEach(a=>{ const ll=Lessons.byId(a.id); if(ll) items.push({key:"add:"+a.id, t:"Added: "+ll.t, why:"from a lesson or the teacher", min:5, open:()=>go("lesson",a.id)}); if(a.kind==="exercise") items.push({key:"ex:"+a.t, t:a.t, why:a.why||"from the teacher", min:a.min||5, open:()=>go(a.route||"today", a.param)}); });

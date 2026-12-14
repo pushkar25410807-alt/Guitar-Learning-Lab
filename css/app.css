@@ -324,3 +324,16 @@ body.insession #miniPlayer{bottom:calc(var(--safe-b) + var(--cockpit-h) + 84px)}
 .gl-row{display:flex; gap:10px; align-items:flex-start; padding:6px 0; border-top:1px solid var(--line)}
 .gl-ic{width:30px; height:30px; border-radius:9px; background:var(--accent-soft); color:var(--accent-strong); display:grid; place-items:center; flex:none}
 .gl-row .lbl2{margin:0 0 2px}
+/* ---------- accessibility ---------- */
+#app, .sheet{zoom:var(--ts,1)}
+.bx.sm{min-height:40px}
+.cx{min-height:42px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+#beatFlash{position:fixed; inset:0; pointer-events:none; z-index:200; box-shadow:inset 0 0 0 0 var(--accent); transition:box-shadow .05s}
+#beatFlash.on{box-shadow:inset 0 0 0 10px var(--accent)}
+#beatFlash.on.acc{box-shadow:inset 0 0 0 16px var(--m2)}
+html.hc{--muted:var(--ink)}
+html.hc .card, html.hc .cx, html.hc .bx, html.hc .tile{border-color:var(--ink)!important}
+html.hc .p, html.hc .tiny{opacity:1}
+.notemark{font:800 11px Manrope,sans-serif}
+@media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms!important; transition-duration:.01ms!important} }
