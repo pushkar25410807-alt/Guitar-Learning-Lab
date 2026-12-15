@@ -1,0 +1,41 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "An electric guitar has its own built-in tone controls. Before you touch the amp, learn what the pickups and knobs on the guitar can do. Many great players shape almost all their sound right here.": {
+   "f": "93923185bb56.mp3",
+   "d": 11.71
+  },
+  "Pickups are magnets wrapped in fine wire. They sense the vibrating strings. Where a pickup sits changes the sound.": {
+   "f": "6174d17d2684.mp3",
+   "d": 6.93
+  },
+  "The neck pickup, near the fretboard, sounds warm and round. Listen.": {
+   "f": "9b81ca0fe37d.mp3",
+   "d": 3.88
+  },
+  "The bridge pickup, near the bridge, is brighter and thinner, with more bite. Great for cutting through a band.": {
+   "f": "1f5c4aa3ce2d.mp3",
+   "d": 6.02
+  },
+  "And the middle pickup sits in between. On many single-coil guitars, the in-between switch positions combine two pickups for a glassy, slightly hollow sound.": {
+   "f": "da4612eaaafe.mp3",
+   "d": 9.88
+  },
+  "The volume knob does more than change loudness. With a driven amp, rolling the volume down cleans up the sound, and rolling it back up brings the grit back. You can switch between rhythm and lead without touching a pedal.": {
+   "f": "742db4aaf99e.mp3",
+   "d": 13.35
+  },
+  "The tone knob rolls off the treble. Fully up is bright and clear. Turned down, the sound becomes darker and smoother, lovely for slow melodies.": {
+   "f": "be74fe358520.mp3",
+   "d": 9.26
+  },
+  "In this app, set the pickup position in My guitar, and build a whole sound in My rig. Every example in the app will then sound through your setup.": {
+   "f": "5f3d506436b4.mp3",
+   "d": 8.47
+  },
+  "Knowing your controls means you can find the right sound for every song in seconds. See you next time.": {
+   "f": "dfe091537eab.mp3",
+   "d": 5.65
+  }
+ }
+}

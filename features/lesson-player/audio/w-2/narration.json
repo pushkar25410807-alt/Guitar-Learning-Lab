@@ -1,0 +1,41 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "On a twelve-string, every fingertip has to press two strings at once. It takes a little more care, but with good technique the pairs ring together beautifully.": {
+   "f": "2775e59c539d.mp3",
+   "d": 9.09
+  },
+  "Place the fingertip so it covers both strings of the pair, landing a little flatter than on a six-string, right in the middle of the pair.": {
+   "f": "a8134b5a0fe5.mp3",
+   "d": 7.19
+  },
+  "Press right behind the fret. Close to the fret, you need much less force, and that matters more than ever with double the strings.": {
+   "f": "7ccd3491c112.mp3",
+   "d": 7.3
+  },
+  "Then check: pluck the pair slowly. You should hear both strings, the low note and its octave. If the high one is quiet or buzzing, roll the fingertip slightly to cover it.": {
+   "f": "654ef19cf520.mp3",
+   "d": 10.22
+  },
+  "The pairs sit close to their neighbours, so arched fingers are essential. A finger leaning over will mute the next pair.": {
+   "f": "4f0fc36efdd3.mp3",
+   "d": 6.74
+  },
+  "Check every chord string by string, pair by pair, especially when you're learning it.": {
+   "f": "f2b453b8a76a.mp3",
+   "d": 4.69
+  },
+  "Barre chords are hard work on a twelve-string. Most players favour open chords and partial shapes, and use a capo to change key.": {
+   "f": "66e0e77ac3b4.mp3",
+   "d": 8.09
+  },
+  "And take breaks. Twelve strings ask more of your hand, especially in the first few weeks.": {
+   "f": "dd9847add8ee.mp3",
+   "d": 5.18
+  },
+  "Clean pairs are the whole secret of a beautiful twelve-string sound. Well done.": {
+   "f": "a844c47d8829.mp3",
+   "d": 4.61
+  }
+ }
+}

@@ -99,3 +99,11 @@ export async function prog(a, names, opts={}){
   const reps=opts.strums||2, gap=opts.gap||500;
   for(const n of names){ const c=CHD[n]; if(!c) continue; await a.shape(c[0],c[1],opts.ms||450); for(let r=0;r<reps;r++){ await a.chordStrum(); await a.sleep(gap); } }
 }
+
+/* ---------- public-domain melodies with first-position fingering ---------- */
+const POS={G4:[3,0],A4:[3,2,2],B4:[2,0],C5:[2,1,1],D5:[2,3,3],E5:[1,0],"F#5":[1,2,2],F5:[1,1,1],G5:[1,3,3],D4:[4,0],E4:[4,2,2],F4:[4,3,3],"F#4":[4,4,4],C4:[5,3,3],B3:[5,2,2],A3:[5,0]};
+export const N=(p,d="q",x={})=>{ const P=POS[p]||[null]; return Object.assign({p,d,s:P[0],f:P[1],fi:P[2]},x); };
+export const ODE1=[N("E5"),N("E5"),N("F5"),N("G5"),N("G5"),N("F5"),N("E5"),N("D5"),N("C5"),N("C5"),N("D5"),N("E5"),N("E5","q."),N("D5","e"),N("D5","h")];
+export const MIN1=[N("D5"),N("G4","e"),N("A4","e"),N("B4","e"),N("C5","e"),N("D5"),N("G4"),N("G4"),N("E5"),N("C5","e"),N("D5","e"),N("E5","e"),N("F#5","e",{acc:false}),N("G5"),N("G4"),N("G4")];
+export const MIN2=[N("C5"),N("D5","e"),N("C5","e"),N("B4","e"),N("A4","e"),N("B4"),N("C5","e"),N("B4","e"),N("A4","e"),N("G4","e"),N("F#4","q",{acc:false}),N("G4","e"),N("A4","e"),N("B4","e"),N("G4","e"),N("A4","h.")];
+export const TWINKLE=[N("C4"),N("C4"),N("G4"),N("G4"),N("A4"),N("A4"),N("G4","h"),N("F4"),N("F4"),N("E4"),N("E4"),N("D4"),N("D4"),N("C4","h")];
