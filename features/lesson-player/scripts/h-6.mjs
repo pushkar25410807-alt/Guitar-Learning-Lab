@@ -7,7 +7,7 @@ export default { title:"Three notes per string", minutes:6, inst:"electric",
   { label:"The pattern", shot:"fret", chord:null, steps:[
     { say:"Each string has three notes, so the picking is always down, up, down, then up, down, up on the next string. The pattern repeats perfectly.", do:async a=>{ a.rig("crunch"); await a.sleep(6500); await a.seq(SC.Am3nps.slice(0,9),120,4); a.rig(null); } } ]},
   { label:"Legato", shot:"fret", chord:null, steps:[
-    { say:"For a smooth, flowing sound, pick only the first note on each string, and hammer on the other two. That's legato. Listen.", do:async a=>{ a.rig("rock"); await a.sleep(5500); for(const st of [6,5,4]){ const n=SC.Am3nps.filter(x=>x[0]===st); await a.moveFinger(n[0][2]-1,st,n[0][1],200); a.pluck(st); await a.sleep(160); for(const x of n.slice(1)){ await a.hammer(st, 0, x[1], 1, x[2]); } } a.rig(null); } } ]},
+    { say:"For a smooth, flowing sound, pick only the first note on each string, and hammer on the other two. That's legato. Listen.", do:async a=>{ a.rig("rock"); await a.sleep(5500); for(const st of [6,5,4]){ const n=SC.Am3nps.filter(x=>x[0]===st); await a.moveFinger(n[0][2]-1,st,n[0][1],200); a.pluck(st); await a.sleep(160); for(let k=1;k<n.length;k++){ await a.hammer(st, n[k-1][1], n[k][1], n[k-1][2], n[k][2]); } } a.rig(null); } } ]},
   { label:"Tips", shot:"wide", chord:null, steps:[
     { say:"", do:async a=>{ a.board(tips("3 notes per string",["Same picking pattern on every string","Legato: pick once, hammer two","Mute idle strings with both hands","Raise the tempo 4 bpm at a time"])); await a.sleep(8000); a.board(""); } } ]},
   { label:"Your turn", shot:"wide", chord:null, end:true, steps:[
