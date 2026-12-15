@@ -1,0 +1,21 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "The speaker cabinet is often forgotten, but it shapes the sound as much as the amp. A small single speaker sounds tight and boxy, a big four-by-twelve sounds huge and deep.": {
+   "f": "80d1009293d4.mp3",
+   "d": 11.07
+  },
+  "Open-back cabinets sound airy and spread out. Closed-back cabinets have punchier bass. More speakers move more air. Listen to a small open-back, then a closed four-by-twelve.": {
+   "f": "6c5ce860d4b1.mp3",
+   "d": 11.09
+  },
+  "On stage and in the studio, a microphone picks up the speaker. Pointed at the centre of the cone, it's bright. Towards the edge, it's darker. Further away, you hear more room.": {
+   "f": "899cdfb4e9d2.mp3",
+   "d": 10.73
+  },
+  "The speaker is the final voice of your amp. Choose it with your ears.": {
+   "f": "c46809d9421e.mp3",
+   "d": 3.67
+  }
+ }
+}

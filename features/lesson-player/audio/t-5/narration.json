@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Drive pedals add grit and sustain before the amp. There are three families: overdrive, distortion and fuzz. They sound very different, and choosing the right one is part of every style.": {
+   "f": "8fc7ed914ea6.mp3",
+   "d": 11.37
+  },
+  "Overdrive is gentle and warm, like a pushed amp. It responds to your touch: soft playing stays cleaner. Great for blues and classic rock.": {
+   "f": "8761faecac5a.mp3",
+   "d": 8.94
+  },
+  "Distortion clips harder: thicker, more compressed and aggressive. Rock and metal riffs live here.": {
+   "f": "7f20b413f0e7.mp3",
+   "d": 5.95
+  },
+  "Fuzz is the oldest and wildest: a buzzy, woolly, almost square-wave sound. Psychedelic, vintage and stoner rock.": {
+   "f": "ebbfb3ea59d6.mp3",
+   "d": 7.7
+  },
+  "Each drive has a personality. Pick the one that fits the song.": {
+   "f": "91870693bf72.mp3",
+   "d": 3.69
+  }
+ }
+}

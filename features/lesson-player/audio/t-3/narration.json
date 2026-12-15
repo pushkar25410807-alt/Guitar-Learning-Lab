@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "The amplifier is the heart of an electric guitar's sound. It's not just about volume; the amp's character and its gain setting define the whole style, from sparkling clean to roaring metal.": {
+   "f": "ad8eea5c1639.mp3",
+   "d": 11.69
+  },
+  "A clean amp keeps the sound clear, with every note of a chord distinct. Perfect for ballads, funk, jazz and arpeggios.": {
+   "f": "2d2220ace77d.mp3",
+   "d": 7.68
+  },
+  "Turn the gain up, and the amp begins to break up: crunch. Play softly and it cleans up; dig in and it growls. That's the classic blues and rock sound.": {
+   "f": "a3cf444bd402.mp3",
+   "d": 9.3
+  },
+  "High-gain amps saturate heavily, with long sustain and compression. Ideal for metal riffs and singing leads, but chords get muddy, so use power chords.": {
+   "f": "e1a5160759d2.mp3",
+   "d": 9.79
+  },
+  "Find the amp sound that suits the song. That's half your tone.": {
+   "f": "16c9b194285a.mp3",
+   "d": 3.35
+  }
+ }
+}

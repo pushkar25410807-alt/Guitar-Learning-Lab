@@ -1,0 +1,21 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Delay and reverb put your guitar in a space. Without them, a guitar can sound dry and close. With them, it can sound like a hall, a cave, or an endless ambient wash.": {
+   "f": "11a176834ed4.mp3",
+   "d": 11.41
+  },
+  "Delay repeats what you play. A short single repeat, called slapback, sounds vintage. A longer delay, timed to the song, adds rhythmic echoes. More feedback means more repeats.": {
+   "f": "cbeadd3aa2cc.mp3",
+   "d": 11.31
+  },
+  "Reverb is the sound of a room: thousands of tiny reflections blending together. Small rooms are subtle; halls and plates are big and lush; spring reverb is the drippy vintage sound.": {
+   "f": "4e4c65632cbf.mp3",
+   "d": 12.1
+  },
+  "Space is part of the music. Use it with care.": {
+   "f": "c57ef6f76f32.mp3",
+   "d": 2.77
+  }
+ }
+}
