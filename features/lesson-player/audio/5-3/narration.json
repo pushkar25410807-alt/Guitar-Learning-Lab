@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Every chord is built from a few notes stacked in thirds. Once you know how, you can work out any chord yourself, instead of memorising hundreds of shapes.": {
+   "f": "0ba26d901419.mp3",
+   "d": 8.79
+  },
+  "A triad has three notes: the root, the third and the fifth. Take C major: C, skip D, E, skip F, G. C, E, G.": {
+   "f": "d5999301694b.mp3",
+   "d": 8.19
+  },
+  "The third decides major or minor. A major third, four frets above the root, sounds bright. A minor third, three frets, sounds darker. Listen to C major, then C minor.": {
+   "f": "a16edc3317f0.mp3",
+   "d": 11.24
+  },
+  "Lower the fifth of a minor triad, and you get diminished: tense and unstable. Raise the fifth of a major triad, and you get augmented: dreamy and suspenseful.": {
+   "f": "62fc96f2f932.mp3",
+   "d": 10.39
+  },
+  "Now look at an open C chord. From low to high: C, E, G, C, E. Just the three triad notes, some doubled. Every open chord you know works the same way.": {
+   "f": "23499db587f6.mp3",
+   "d": 10.35
+  },
+  "Root, third, fifth. With these, no chord will ever be a mystery.": {
+   "f": "0d714e9eec27.mp3",
+   "d": 3.84
+  }
+ }
+}

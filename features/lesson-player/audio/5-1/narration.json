@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "A key is a family of notes and chords that belong together, with one note as home. The circle of fifths is the map of all twelve keys. Once you understand it, transposing, finding chords and reading key signatures all become easy.": {
+   "f": "e28852e62827.mp3",
+   "d": 15.17
+  },
+  "Start at C at the top: no sharps or flats. Move clockwise, up a fifth each time: G has one sharp, D two, A three, E four. Each step adds one sharp.": {
+   "f": "51d274f89e71.mp3",
+   "d": 10.22
+  },
+  "Go anticlockwise from C, down a fifth each time: F has one flat, B flat two, E flat three. Each step adds one flat. At the bottom, the sharp and flat sides meet.": {
+   "f": "ce13e38d4af0.mp3",
+   "d": 11.14
+  },
+  "Inside the circle are the relative minors. Each major key shares its notes with a minor key three frets lower: C with A minor, G with E minor, D with B minor.": {
+   "f": "2e40c0df1f90.mp3",
+   "d": 10.47
+  },
+  "Keys next to each other on the circle share six of their seven notes, so they sound closely related. That's why the chords on either side of a key, its fourth and fifth, appear so often in songs. In C major, they're F and G.": {
+   "f": "d941b52c6a78.mp3",
+   "d": 14.27
+  },
+  "Keep the circle handy. You'll come back to it again and again.": {
+   "f": "cd3da331c442.mp3",
+   "d": 3.18
+  }
+ }
+}

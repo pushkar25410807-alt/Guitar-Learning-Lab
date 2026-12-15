@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "A song written for one singer might be too high or too low for another. Transposing means moving the whole song to a new key. As a guitarist, you'll do it all the time.": {
+   "f": "271f7c5e9521.mp3",
+   "d": 10.28
+  },
+  "To transpose, move every chord by the same number of steps in the musical alphabet. Up two semitones: G becomes A, C becomes D, D becomes E. Minor stays minor, seventh stays seventh.": {
+   "f": "d722d9ba922a.mp3",
+   "d": 12.95
+  },
+  "An even easier way: think in numbers. G, C, D in G major is one, four, five. In A major, one, four, five is A, D, E. The numbers stay the same; only the key changes.": {
+   "f": "5316d10cc832.mp3",
+   "d": 12.25
+  },
+  "Ask the singer to sing the highest part of the song. If they strain, go down a step or two. If it sounds weak and low, go up. Try a few keys quickly: the right one feels effortless.": {
+   "f": "97cb65820d91.mp3",
+   "d": 11.2
+  },
+  "Remember the capo too. A capo lets you keep easy shapes and change the key. We'll go deeper into that in the capo lesson.": {
+   "f": "3505c3473718.mp3",
+   "d": 7.45
+  },
+  "Being able to transpose makes you the musician every singer wants to work with.": {
+   "f": "456a946d0599.mp3",
+   "d": 4.27
+  }
+ }
+}

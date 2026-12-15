@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Good arrangers move between chords with the smallest possible movement in each voice. That's voice leading. And they swap chords for related ones to add colour. That's substitution.": {
+   "f": "2fb955efb782.mp3",
+   "d": 11.14
+  },
+  "Look at C to A minor. Two fingers stay exactly where they are. Only one finger moves. The notes C and E are shared, so the change sounds smooth and connected.": {
+   "f": "3be039e47e15.mp3",
+   "d": 10.28
+  },
+  "A bass line that steps down, C, B, A, G, links chords beautifully. That's why C, G over B, A minor, G sounds so natural.": {
+   "f": "31d2b5447722.mp3",
+   "d": 8.23
+  },
+  "Chords that share notes can stand in for each other. A minor shares two notes with C, so it can replace C. E minor can replace G. Listen to a plain progression, then with substitutes.": {
+   "f": "7685c69fd8f7.mp3",
+   "d": 11.84
+  },
+  "You can also add a seventh before a chord to lead into it. A7 leads into D minor. E7 leads into A minor. These are called secondary dominants.": {
+   "f": "9e767b16bac5.mp3",
+   "d": 9.6
+  },
+  "Small movements, big effect. That's the art of voice leading.": {
+   "f": "e3c7f7d3ce63.mp3",
+   "d": 3.56
+  }
+ }
+}

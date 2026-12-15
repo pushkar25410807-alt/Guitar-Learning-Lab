@@ -1,0 +1,21 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Rock and metal players use three-notes-per-string scales for fast, even runs. The regular pattern suits alternate picking and legato, and with a humbucker's sustain it sounds smooth and powerful.": {
+   "f": "e354b65dcb6c.mp3",
+   "d": 12.35
+  },
+  "Each string has three notes, so the picking is always down, up, down, then up, down, up on the next string. The pattern repeats perfectly.": {
+   "f": "5b2544f55753.mp3",
+   "d": 8.49
+  },
+  "For a smooth, flowing sound, pick only the first note on each string, and hammer on the other two. That's legato. Listen.": {
+   "f": "616a526583b5.mp3",
+   "d": 7.55
+  },
+  "Speed comes from relaxed, efficient motion. Keep it clean, and it will come.": {
+   "f": "9e12628e680b.mp3",
+   "d": 4.42
+  }
+ }
+}
