@@ -116,3 +116,10 @@ export const TONE={
   lead: async a=>{ if(a.bass){ await a.seq([[2,5,1],[2,7,3],[1,5,1],[1,7,3],[1,9,4]],150,4); return; } await a.seq([[3,5,1],[3,7,3],[2,5,1],[2,8,4],[1,5,1]],150,4); await a.bend(1,8,2,3,true); },
   note: async a=>{ if(a.bass){ await a.seq([[2,7,3]],60,6); return; } await a.seq([[2,8,3]],60,6); await a.vibrato(2,8,3,0.3,1200); }
 };
+
+/* ---------- bass: written pitches (bass clef) with first-position fingering ---------- */
+const BPOS={B1:[5,0],C2:[5,1,1],"C#2":[5,2,2],D2:[5,3,4],E2:[4,0],F2:[4,1,1],"F#2":[4,2,2],G2:[4,3,4],"G#2":[4,4,4],A2:[3,0],"Bb2":[3,1,1],B2:[3,2,2],C3:[3,3,4],"C#3":[3,4,4],D3:[2,0],"Eb3":[2,1,1],E3:[2,2,2],F3:[2,3,4],"F#3":[2,4,4],G3:[1,0],"G#3":[1,1,1],A3:[1,2,2],"Bb3":[1,3,4],B3:[1,4,4],C4:[1,5,4]};
+export const NB=(p,d="q",x={})=>{ const P=BPOS[p]||[null]; return Object.assign({p,d,s:P[0],f:P[1],fi:P[2]},x); };
+export const bscore=o=>score(Object.assign({clef:"bass"},o));
+/* a bar of bass notes on [string,fret,finger] at bpm, n per beat */
+export async function bline(a, notes, bpm=90, perBeat=1, pos=0){ await a.seq(notes, bpm*perBeat, pos); }
