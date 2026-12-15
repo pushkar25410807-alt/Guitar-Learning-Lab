@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "This is a quick review of every note and rest value, so you can read rhythms at a glance. Think of it as your rhythm cheat sheet.": {
+   "f": "69410f096a53.mp3",
+   "d": 7.49
+  },
+  "Start with a whole note: four beats. Split it in two: two half notes. Split again: four quarter notes. Again: eight eighths. And again: sixteen sixteenths. Each level is exactly half the one above.": {
+   "f": "544c2648cb9e.mp3",
+   "d": 12.97
+  },
+  "Every note has a matching rest of the same length: whole rest, half rest, quarter rest, eighth rest and sixteenth rest. Rests are counted exactly like notes.": {
+   "f": "319f9781807c.mp3",
+   "d": 10.09
+  },
+  "And a dot adds half again: dotted half is three beats, dotted quarter is one and a half, dotted eighth is three quarters of a beat.": {
+   "f": "0479d4f42d66.mp3",
+   "d": 7.59
+  },
+  "With these values automatic, every rhythm becomes simple arithmetic. Well done.": {
+   "f": "9908246f5378.mp3",
+   "d": 4.97
+  }
+ }
+}

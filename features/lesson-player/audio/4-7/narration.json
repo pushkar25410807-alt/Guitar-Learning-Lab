@@ -1,0 +1,37 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "The minor scale gives music its sad, serious or mysterious colours. And the modes are the major scale started from different notes, each with its own mood. Let's hear them all.": {
+   "f": "0350c01f4c6a.mp3",
+   "d": 10.45
+  },
+  "The natural minor scale follows: whole, half, whole, whole, half, whole, whole. Compared with major, the third, sixth and seventh notes are lowered. Here's A minor in fifth position.": {
+   "f": "139a1008a504.mp3",
+   "d": 11.52
+  },
+  "A minor uses the same notes as C major, just starting from A. They're relatives: every major key has a relative minor, three frets lower.": {
+   "f": "54b12b3396cb.mp3",
+   "d": 9.26
+  },
+  "If you play the C major scale but start and end on a different note, the centre of gravity shifts, and the mood changes. Those are the modes. Listen to each one from the same root, A, so you can hear its colour.": {
+   "f": "5cbe3b8cb65c.mp3",
+   "d": 12.67
+  },
+  "Ionian is the major scale, bright and settled. Dorian is minor with a raised sixth, cool and soulful. Phrygian has a flat second, dark and Spanish.": {
+   "f": "a5f6703ed48e.mp3",
+   "d": 10.24
+  },
+  "Lydian has a raised fourth, dreamy and floating. Mixolydian is major with a flat seventh, bluesy and rocking. Aeolian is the natural minor. And Locrian, with its flat fifth, is unstable and rarely used.": {
+   "f": "8b122a8b1806.mp3",
+   "d": 13.82
+  },
+  "Many modes have Indian cousins among the thaats: Ionian is Bilawal, Dorian is Kafi, Phrygian is Bhairavi, Lydian is Kalyan, Mixolydian is Khamaj, and Aeolian is Asavari.": {
+   "f": "e26b94d6a7b0.mp3",
+   "d": 12.22
+  },
+  "Next, we'll hear the modes over a drone, which is the best way to feel their moods.": {
+   "f": "df32aeb37e40.mp3",
+   "d": 4.46
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Music uses a handful of Italian words to describe speed, volume and touch. Learn about twenty of them, and you'll understand almost every score.": {
+   "f": "82dcd53be167.mp3",
+   "d": 9.26
+  },
+  "Tempo words, from slow to fast: largo, very slow and broad. Adagio, slow. Andante, at a walking pace. Moderato, moderate. Allegro, fast and lively. Presto, very fast.": {
+   "f": "1baa51053c3c.mp3",
+   "d": 13.08
+  },
+  "Changing tempo: ritardando, or rit, means gradually slow down. Accelerando, gradually speed up. And a tempo means return to the original speed.": {
+   "f": "f202719401c1.mp3",
+   "d": 10.54
+  },
+  "Volume: piano, soft. Forte, loud. Mezzo means medium, so mezzo piano and mezzo forte sit in between. Crescendo, getting louder. Diminuendo, getting softer. And sforzando, a sudden strong accent.": {
+   "f": "ce06f4ce59e5.mp3",
+   "d": 14.25
+  },
+  "Articulation is the touch. Staccato, a dot over the note: short and detached. Listen.": {
+   "f": "4500f1e8a798.mp3",
+   "d": 5.61
+  },
+  "Legato, a curved slur: smooth and connected.": {
+   "f": "cb4425255c9f.mp3",
+   "d": 2.92
+  },
+  "An accent, a wedge shape, means lean on that note. And tenuto, a short line, means hold it for its full value, slightly emphasised. Cantabile means in a singing style, and dolce, sweetly.": {
+   "f": "ef2c7544210e.mp3",
+   "d": 12.31
+  },
+  "These words turn notes into music. Follow them, and your playing comes alive.": {
+   "f": "5db2dc28011a.mp3",
+   "d": 4.61
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Not all music is in four. Waltzes are in three, many folk and film songs are in six-eight, and some music uses odd meters like five or seven. Let's learn to count them all.": {
+   "f": "f16952d4169e.mp3",
+   "d": 11.31
+  },
+  "Three-four means three quarter-note beats per bar: one, two, three. It's the waltz: strong, weak, weak.": {
+   "f": "a7b118d3fd42.mp3",
+   "d": 6.59
+  },
+  "Six-eight has six eighth notes per bar, but they're grouped in two sets of three. So it feels like two big beats, each divided into three: one two three, four five six. This is called compound time.": {
+   "f": "623dfe9fc2f7.mp3",
+   "d": 12.86
+  },
+  "Dadra, the six-beat tala, has exactly this feel. Nine-eight is three groups of three, and twelve-eight is four groups of three, the rolling feel of slow blues.": {
+   "f": "6857cbfc4992.mp3",
+   "d": 9.77
+  },
+  "Five-four has five beats, usually grouped three plus two, or two plus three. Listen: one two three, four five.": {
+   "f": "0d3f9a503ead.mp3",
+   "d": 7.1
+  },
+  "Seven-eight is seven quick beats, often two plus two plus three: one two, three four, five six seven. Indian music knows this well: Rupak tala has seven beats.": {
+   "f": "81d82738e7d4.mp3",
+   "d": 10.84
+  },
+  "Different meters are different ways of dancing. Feel the groups, and they'll come naturally.": {
+   "f": "0f7e19ae6679.mp3",
+   "d": 4.76
+  }
+ }
+}
