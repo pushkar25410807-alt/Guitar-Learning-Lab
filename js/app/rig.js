@@ -81,7 +81,7 @@ const GEAR = {
    build(c,p){ const m=mixer(c,0); const f=bq(c,"peaking",4500,1,4), lp=bq(c,"lowpass",9000), cv=c.createConvolver(); cv.buffer=irBuf(c,0.6,4); m.inp.connect(f); f.connect(lp); lp.connect(m.out); m.dry.disconnect(); m.inp.connect(cv); cv.connect(m.wet); m.wet.connect(m.out);
      const set=q=>{ const md=Math.round(q.model); f.gain.value=[4,1.5,-2][md]; lp.frequency.value=[9000,14000,5500][md]; m.wet.gain.value=q.dist*0.035; }; set(p); return {input:m.inp, output:m.out, update(q){ set(q); return true; }}; }}
 };
-const OUTS={phones:{name:"Phone speaker / headphones", what:"The phone's normal sound: the built-in speaker, or headphones when they are connected."}, iface:{name:"Audio interface", what:"Records into a computer or phone. Also lets you plug a real guitar into this app."}, pa:{name:"PA speakers", what:"The stage sound system: big, full-range, with the room around it."}};
+const OUTS={phones:{name:"Headphones", what:"The phone's normal sound: the built-in speaker, or headphones when they are connected."}, iface:{name:"Audio interface", what:"Records into a computer or phone. Also lets you plug a real guitar into this app."}, pa:{name:"PA speakers", what:"The stage sound system: big, full-range, with the room around it."}};
 const PRESETS = {
  natural:{name:"Natural (no gear)", items:[]},
  ballad:{name:"Clean ballad", inst:"electric_sc", items:[["comp",{sustain:3}],["chorus",{rate:0.6,depth:4,mix:4}],["amp",{model:0,gain:2,treble:6}],["reverb",{size:2.2,mix:3}]]},
