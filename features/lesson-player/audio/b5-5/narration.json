@@ -1,0 +1,21 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Walking bass moves in steady quarter notes, one per beat, walking from chord to chord. It's the heartbeat of jazz, swing and blues.": {
+   "f": "0f22fafdb152.mp3",
+   "d": 8.32
+  },
+  "A simple recipe for each bar: beat one, the root. Beats two and three, chord tones or scale notes. Beat four, an approach note leading to the next root.": {
+   "f": "b2546726ccf9.mp3",
+   "d": 9.83
+  },
+  "Here's a walk over C, F, G, C. Listen for the root on each beat one, and how beat four leads you in.": {
+   "f": "b1fe08b4dfe5.mp3",
+   "d": 6.49
+  },
+  "Keep walking: it's a skill that grows for a lifetime.": {
+   "f": "2fbf1dfbf559.mp3",
+   "d": 3.03
+  }
+ }
+}

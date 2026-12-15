@@ -1,0 +1,21 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "In Indian music, songs are often played in the singer's scale, like kali do or safed paanch. The guitarist can use a capo, but the bassist can't. You need to move your lines to the new key yourself.": {
+   "f": "9fcad8c638c6.mp3",
+   "d": 12.52
+  },
+  "First find Sa: ask the singer to sing it, and find the matching note on the E or A string. That's the key. Safed paanch is G; kali do is E flat; safed char is F.": {
+   "f": "6054fa452c3f.mp3",
+   "d": 11.05
+  },
+  "Because bass shapes are movable, just slide the whole line so the root lands on the new Sa. A line in G at the third fret becomes a line in A at the fifth fret, with exactly the same shape.": {
+   "f": "791c2d0586f5.mp3",
+   "d": 11.39
+  },
+  "A bassist who follows the singer's scale is gold in any group.": {
+   "f": "33201d81f580.mp3",
+   "d": 3.65
+  }
+ }
+}

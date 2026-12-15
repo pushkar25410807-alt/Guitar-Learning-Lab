@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Every key has seven chords. As a bassist, knowing them means you can predict the roots of a song and play along by ear. In G major: G, A minor, B minor, C, D, E minor, and F sharp diminished.": {
+   "f": "3eabfc2dd477.mp3",
+   "d": 13.61
+  },
+  "We number them one to seven. One, four and five are major. Two, three and six are minor. The bass plays the roots, so the root line of a progression is simply the scale numbers.": {
+   "f": "00d3e4a74d4e.mp3",
+   "d": 11.05
+  },
+  "One, five, six, four: G, D, E minor, C.": {
+   "f": "eae1e86edd82.mp3",
+   "d": 3.07
+  },
+  "And one, six, four, five: G, E minor, C, D.": {
+   "f": "b3c50520b42b.mp3",
+   "d": 3.48
+  },
+  "Think in numbers, and every key becomes easy.": {
+   "f": "7c61ee5255be.mp3",
+   "d": 2.73
+  }
+ }
+}
