@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Eighth notes, dotted notes and ties are everywhere in bass lines. They create the long-short patterns that make grooves bounce.": {
+   "f": "9cec005fdbea.mp3",
+   "d": 7.62
+  },
+  "Two eighth notes fill one beat. Count one and, two and. They're often beamed together.": {
+   "f": "35a17524d820.mp3",
+   "d": 5.01
+  },
+  "A dot adds half the note's value. A dotted quarter is one and a half beats, usually followed by an eighth. Count: one, two-and. Hold through the two.": {
+   "f": "d14fdad0ea37.mp3",
+   "d": 9.58
+  },
+  "A tie is a curved line joining two notes of the same pitch. Play the first, and hold it through the second without plucking again. Ties often cross bar lines, carrying a note over.": {
+   "f": "f8b0877f43b7.mp3",
+   "d": 11.18
+  },
+  "Long, short, long, short. Now that's a bounce.": {
+   "f": "2881e75bda96.mp3",
+   "d": 2.75
+  }
+ }
+}

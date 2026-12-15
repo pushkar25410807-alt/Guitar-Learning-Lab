@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "The most important note a bass player plays is the root: the note a chord is named after. On a C chord, play C. On G, play G. On A minor, play A. Simple, and incredibly effective.": {
+   "f": "b75b0e9231ab.mp3",
+   "d": 12.2
+  },
+  "In a chord chart, the letter is the root. C, C minor, C seven and C major seven all have C as the root. Ignore the rest for now: just find the letter.": {
+   "f": "8f27eb14aac8.mp3",
+   "d": 9.77
+  },
+  "Here's a common progression: C, G, A minor, F. Play each root four times, in quarter notes. C on the A string third fret; G on the E string third fret; A open; F on the E string first fret.": {
+   "f": "57b434fb181c.mp3",
+   "d": 12.8
+  },
+  "The new root must land exactly on beat one of the new bar. Look ahead to the next chord while you play the current one.": {
+   "f": "9c357e1a9f20.mp3",
+   "d": 6.76
+  },
+  "Roots on time: that alone makes you a useful bass player in any band.": {
+   "f": "fc95bcbc542a.mp3",
+   "d": 4.16
+  }
+ }
+}

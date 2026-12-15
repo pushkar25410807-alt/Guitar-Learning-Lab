@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Besides standard notation, bassists read tab, chord charts and number charts. Each is useful in different situations, and a working bassist reads all of them.": {
+   "f": "d355ea235241.mp3",
+   "d": 10.22
+  },
+  "Bass tab has four lines, one per string, with G at the top and E at the bottom. The numbers are frets. Tab shows where to play, but usually not the rhythm, so listen to the song as well.": {
+   "f": "4e33b06f2a35.mp3",
+   "d": 11.63
+  },
+  "A chord chart shows only the chords and bar lines, often with slashes for each beat. You make up the bass line: roots, fifths, and passing notes that fit the style.": {
+   "f": "120da3b6a5fa.mp3",
+   "d": 10.22
+  },
+  "Number charts, popular in Nashville and gospel, write chords as numbers: one, four, five, six minor. The band can change key instantly without rewriting anything. In C, one is C, four is F, five is G.": {
+   "f": "0346ee3b0949.mp3",
+   "d": 13.91
+  },
+  "With all three, you'll be ready for any rehearsal.": {
+   "f": "0484acef86a5.mp3",
+   "d": 2.65
+  }
+ }
+}

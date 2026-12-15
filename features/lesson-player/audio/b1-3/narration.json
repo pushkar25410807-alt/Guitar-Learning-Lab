@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Let's find the first notes on the bass, in first position: the open strings, plus the notes on the first three frets. With these, you can play hundreds of bass lines.": {
+   "f": "edf9a2119c05.mp3",
+   "d": 10.03
+  },
+  "On the E string: open E, F at the first fret with the first finger, G at the third fret with the ring and little fingers together.": {
+   "f": "c142b6659cb8.mp3",
+   "d": 7.81
+  },
+  "On the A string: open A, B at the second fret with the second finger, and C at the third fret.": {
+   "f": "5706f7eb10d7.mp3",
+   "d": 5.78
+  },
+  "On the D string: open D, E at the second fret, F at the third. On the G string: open G, and A at the second fret.": {
+   "f": "1ab2ee76ca66.mp3",
+   "d": 7.79
+  },
+  "Those are your first notes. Everything else builds on them.": {
+   "f": "264847919bc2.mp3",
+   "d": 3.11
+  }
+ }
+}

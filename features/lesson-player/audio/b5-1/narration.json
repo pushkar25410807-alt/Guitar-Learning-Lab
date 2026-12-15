@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "On bass, intervals are shapes on the fretboard. Because the bass is tuned in fourths, every interval has the same shape anywhere on the neck. Learn the shapes, and you can build any line.": {
+   "f": "d418a9e92615.mp3",
+   "d": 10.97
+  },
+  "From a root on the A string, third fret: the minor third is three frets up, or one string up, two frets back. The major third is one string up, one fret back.": {
+   "f": "d23af4e52b26.mp3",
+   "d": 9.77
+  },
+  "The perfect fourth is one string up, same fret. The fifth is one string up, two frets higher. The octave is two strings up, two frets higher.": {
+   "f": "9a82063dba7b.mp3",
+   "d": 8.64
+  },
+  "The flat seventh is two strings up, same fret. Two frets below the octave. It's the bluesy note in dominant chords.": {
+   "f": "a0f0e130e923.mp3",
+   "d": 7.13
+  },
+  "Shapes plus ears: the toolkit for every bass line.": {
+   "f": "1f9848a7fe07.mp3",
+   "d": 3.11
+  }
+ }
+}
