@@ -1,0 +1,89 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "In this lesson you'll learn the names of the six strings, how the tuning pegs work, and two ways to tune: with the tuner, and by ear. Tune every time you pick up the guitar. It takes a minute, and everything you play will sound better.": {
+   "f": "e87b773d502b.mp3",
+   "d": 13.8
+  },
+  "The strings are numbered from the thinnest. String one is the thin high E, nearest the floor. String six is the thick low E, nearest your face.": {
+   "f": "35d4cc13ad88.mp3",
+   "d": 8.9
+  },
+  "From thick to thin, the notes are E, A, D, G, B and E. Listen to each one.": {
+   "f": "14e0c2bc7262.mp3",
+   "d": 4.74
+  },
+  "A handy way to remember them: Eddie Ate Dynamite, Good Bye Eddie. E, A, D, G, B, E.": {
+   "f": "ce52ddaf97bd.mp3",
+   "d": 6.12
+  },
+  "The two E strings are the same note, two octaves apart. The low one is big and deep, the high one is bright.": {
+   "f": "528f7e274e2f.mp3",
+   "d": 6.49
+  },
+  "Each string winds around a tuning peg on the headstock. Turning the peg tightens or loosens the string. Tighter makes the note higher. Looser makes it lower.": {
+   "f": "6db187075893.mp3",
+   "d": 9.37
+  },
+  "Turn slowly, a little at a time, and keep the string ringing while you turn, so you can hear the pitch slide.": {
+   "f": "ea3f1156d2a2.mp3",
+   "d": 6.02
+  },
+  "If you're not sure which way a peg goes, pluck the string and turn just a tiny bit. Listen: did the note go up or down? Now you know.": {
+   "f": "1d6bc8326af7.mp3",
+   "d": 8.06
+  },
+  "The easiest way to tune is with the app's tuner, under Tools. Play one string and let it ring. The tuner shows the note, and a needle shows whether you're flat, which means too low, or sharp, which means too high.": {
+   "f": "f84826d6b3c9.mp3",
+   "d": 12.67
+  },
+  "Here's the low E string, a little flat. I tighten the peg, bit by bit, until the needle sits in the middle and turns green.": {
+   "f": "a9a92d124fe7.mp3",
+   "d": 7.47
+  },
+  "An important trick: always tune up to the note. If you go too high, go back below the note and come up again. The string settles better, and stays in tune longer.": {
+   "f": "b06ce8503c40.mp3",
+   "d": 9.6
+  },
+  "The app's tuner can also go through all six strings for you, one by one, and turn each one green as you get it right.": {
+   "f": "3658e4e31b77.mp3",
+   "d": 6.95
+  },
+  "Now, tuning by ear, also called relative tuning. It's useful when you have no tuner, and it trains your ear. Assume the low E string is in tune.": {
+   "f": "900a6f846fa1.mp3",
+   "d": 9.19
+  },
+  "Press the low E string at the fifth fret. That note is A, the same note as the open fifth string. Play them one after the other, and turn the A string's peg until they match.": {
+   "f": "5a967e1273c5.mp3",
+   "d": 10.33
+  },
+  "When two notes are slightly different, you hear a wobble, a slow beating. As they get closer, the wobble slows down, and when they match, it disappears.": {
+   "f": "4ddfdd88d4cd.mp3",
+   "d": 9.11
+  },
+  "Do the same up the strings: fifth fret on the A string matches the open D. Fifth fret on D matches open G.": {
+   "f": "3b028ba65f56.mp3",
+   "d": 7.13
+  },
+  "Here's the one exception: from G to B, use the fourth fret, not the fifth. Fourth fret on the G string matches open B.": {
+   "f": "40559e0766f1.mp3",
+   "d": 7.59
+  },
+  "And then fifth fret on the B string matches the open high E. That's all six.": {
+   "f": "99e9e2cc2f2a.mp3",
+   "d": 4.52
+  },
+  "When all six are tuned, play a chord to check. E minor is perfect for this: second and third fingers on the second fret of strings five and four. In tune, it sounds full and calm. Out of tune, it sounds sour.": {
+   "f": "adda45aecc3e.mp3",
+   "d": 13.44
+  },
+  "One more thing: the standard reference pitch is A equals four hundred and forty hertz. If you play along with a recording that sounds a little off, tune to the recording instead.": {
+   "f": "12accd9e821e.mp3",
+   "d": 10.2
+  },
+  "Well done. Tune every time you play, and within a few weeks your ear will start to notice when a string drifts. Next, we'll look at how to sit and how to hold the guitar.": {
+   "f": "f60dfed086a7.mp3",
+   "d": 9.75
+  }
+ }
+}

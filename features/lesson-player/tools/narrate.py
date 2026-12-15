@@ -6,7 +6,7 @@ import sys, os, json, hashlib, subprocess, tempfile
 lesson=sys.argv[1]; voice=sys.argv[2] if len(sys.argv)>2 else "af_heart"
 here=os.path.dirname(os.path.abspath(__file__)); feat=os.path.dirname(here)
 out=os.path.join(feat,"audio",lesson); os.makedirs(out, exist_ok=True)
-lines=json.loads(subprocess.check_output(["node","-e",f"import('{os.path.join(feat,'scripts.mjs')}').then(m=>console.log(JSON.stringify(m.SCRIPTS['{lesson}'].scenes.flatMap(s=>s.steps.filter(x=>x.say).map(x=>x.say)))))"]))
+lines=json.loads(subprocess.check_output(["node","-e",f"import('{os.path.join(feat,'scripts',lesson+'.mjs')}').then(m=>console.log(JSON.stringify(m.default.scenes.flatMap(s=>s.steps.filter(x=>x.say).map(x=>x.say)))))"]))
 man_p=os.path.join(out,"narration.json"); man=json.load(open(man_p)) if os.path.exists(man_p) else {"voice":voice,"lines":{}}
 if man.get("voice")!=voice: man={"voice":voice,"lines":{}}
 from kokoro_onnx import Kokoro; import soundfile as sf

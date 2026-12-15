@@ -3,7 +3,6 @@
    phone voice as a fallback), and the camera cuts between wide, fretting-hand, picking-hand and both-hands shots.
    Everything here is self-contained: delete features/lesson-player and the app is unchanged. */
 import * as THREE from "./three.module.min.js";
-import { SCRIPTS } from "./scripts.mjs";
 
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const ease=t=>t<0.5? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
@@ -17,7 +16,7 @@ const BOARD_Z=0.025, STR_Z=0.031;
 const target=(s,f)=>{ const x= f===0? fx(0)-0.01 : fx(f)+0.32*(fx(f-1)-fx(f)); return V(x, sy(s,x), STR_Z+0.004); };
 
 export async function open(lessonId, host){
-  const S=SCRIPTS[lessonId]; if(!S) return;
+  let S; try{ S=(await import("./scripts/"+lessonId+".mjs")).default; }catch(e){ return null; } if(!S) return null;
   /* ---------- DOM ---------- */
   const root=document.createElement("div"); root.className="lp-root"; root.setAttribute("role","dialog"); root.setAttribute("aria-label","Lesson video: "+S.title);
   root.innerHTML=`<div class="lp-top"><button class="lp-x" aria-label="Close">${host.icon("x",20,2.4)}</button><div class="lp-t"><span>Lesson video · preview</span><b>${S.title}</b></div></div>
@@ -59,30 +58,48 @@ export async function open(lessonId, host){
   const mouth=add(new THREE.SphereGeometry(0.022,20,12), mat.dark, V(0,-0.05,0.098), head); mouth.scale.set(1,0.18,0.4);
   [-1,1].forEach(sx=>add(new THREE.SphereGeometry(0.022,12,10), mat.skin, V(sx*0.112,0.0,0), head));
 
-  /* guitar */
+  /* guitar: the lesson's instrument, or the learner's own guitar for shared lessons */
+  const KIND=S.inst || host.kind();            // acoustic | classical | twelve | electric
   const G=new THREE.Group(); G.position.set(0.0,0.93,0.2); G.rotation.set(-0.08,0.12,0.2); T.add(G);
   const outline=new THREE.Shape();      // a figure-eight body: upper bout, waist, lower bout
-  outline.moveTo(-0.015+0.15*Math.cos(2.3), 0.15*Math.sin(2.3));
-  outline.absarc(-0.015,0,0.15,2.3,-2.3,true);
-  outline.quadraticCurveTo(-0.135,-0.098, -0.30+0.205*Math.cos(-0.75), 0.205*Math.sin(-0.75));
-  outline.absarc(-0.30,0,0.205,-0.75,0.75,true);
-  outline.quadraticCurveTo(-0.135,0.098, -0.015+0.15*Math.cos(2.3), 0.15*Math.sin(2.3));
-  const bodyGeo=new THREE.ExtrudeGeometry(outline,{depth:0.095, bevelEnabled:true, bevelThickness:0.006, bevelSize:0.006, bevelSegments:2, curveSegments:48}); bodyGeo.translate(0,0,-0.095);
-  add(bodyGeo,[mat.top,mat.side],null,G);
-  add(new THREE.CircleGeometry(0.043,40), mat.dark, V(-0.06,0,0.007), G);
-  const ring=add(new THREE.RingGeometry(0.046,0.054,40), M(0x6b3f1f), V(-0.06,0,0.0075), G);
-  add(new THREE.BoxGeometry(0.03,0.09,0.008), mat.board, V(-0.2,0,0.008), G);           // bridge
-  add(new THREE.BoxGeometry(0.004,0.07,0.004), mat.white, V(-0.192,0,0.014), G);        // saddle
-  const neckLen=NUT-0.11; add(new THREE.BoxGeometry(neckLen,0.05,0.03), M(0x8a5a32), V(0.11+neckLen/2,0,0.005), G);
-  const fbLen=NUT-0.02; const fb=add(new THREE.BoxGeometry(fbLen,0.056,0.006), mat.board, V(0.02+fbLen/2,0,BOARD_Z-0.003), G);
-  for(let n=1;n<=19;n++){ const x=fx(n); if(x<0.03) break; add(new THREE.BoxGeometry(0.0022,0.056,0.0024), mat.metal, V(x,0,BOARD_Z+0.001), G); }
-  [3,5,7,9].forEach(n=>add(new THREE.CylinderGeometry(0.0035,0.0035,0.002,16), mat.white, V((fx(n)+fx(n-1))/2,0,BOARD_Z+0.0005), G).rotation.x=Math.PI/2);
-  add(new THREE.BoxGeometry(0.006,0.056,0.008), M(0xf3eee2), V(NUT+0.003,0,BOARD_Z+0.002), G);   // nut
-  const headG=add(new THREE.BoxGeometry(0.19,0.085,0.018), M(0x6e4423), V(NUT+0.1,0,0.004), G); headG.rotation.y=0.18;
-  [-1,1].forEach(side=>[0,1,2].forEach(i=>{ add(new THREE.CylinderGeometry(0.009,0.009,0.03,12), mat.metal, V(NUT+0.05+i*0.045, side*0.055, 0.0), G).rotation.x=0; }));
-  const strings=[]; for(let s=1;s<=6;s++){ const x0=-0.192, x1=NUT; const a=V(x0, sy(s,x0), 0.016), b=V(x1, sy(s,x1), STR_Z); const len=a.distanceTo(b);
-    const g=new THREE.CylinderGeometry(0.0004+s*0.00011,0.0004+s*0.00011,len,6); const m=new THREE.Mesh(g, s>3? M(0xc9a45c,{metalness:0.7,roughness:0.35}) : mat.metal); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V(0,1,0), b.clone().sub(a).normalize()); G.add(m); strings.push({m, a, b, vib:0}); }
-
+  if(KIND==="electric"){ outline.moveTo(0.06,0.11); outline.quadraticCurveTo(0.12,0.12,0.11,0.06); outline.quadraticCurveTo(0.02,0.03,0.0,0.06); outline.quadraticCurveTo(-0.08,0.16,-0.25,0.17); outline.quadraticCurveTo(-0.44,0.17,-0.45,0.0);
+    outline.quadraticCurveTo(-0.44,-0.17,-0.25,-0.17); outline.quadraticCurveTo(-0.1,-0.17,-0.04,-0.1); outline.quadraticCurveTo(0.0,-0.05,0.08,-0.09); outline.quadraticCurveTo(0.13,-0.1,0.1,-0.04); outline.quadraticCurveTo(0.03,0.02,0.06,0.11); }
+  else { outline.moveTo(-0.015+0.15*Math.cos(2.3), 0.15*Math.sin(2.3)); outline.absarc(-0.015,0,0.15,2.3,-2.3,true);
+    outline.quadraticCurveTo(-0.135,-0.098, -0.30+0.205*Math.cos(-0.75), 0.205*Math.sin(-0.75)); outline.absarc(-0.30,0,0.205,-0.75,0.75,true); outline.quadraticCurveTo(-0.135,0.098, -0.015+0.15*Math.cos(2.3), 0.15*Math.sin(2.3)); }
+  const depth= KIND==="electric"? 0.045 : 0.095;
+  const topMat= KIND==="electric"? M(0xb3261e,{roughness:0.25, metalness:0.1}) : KIND==="classical"? M(0xe3bb7f,{roughness:0.45}) : mat.top;
+  const sideMat= KIND==="electric"? M(0x7a1712,{roughness:0.3}) : KIND==="classical"? M(0x6b3a1c,{roughness:0.5}) : mat.side;
+  const bodyGeo=new THREE.ExtrudeGeometry(outline,{depth, bevelEnabled:true, bevelThickness:0.006, bevelSize:0.006, bevelSegments:2, curveSegments:48}); bodyGeo.translate(0,0,-depth);
+  add(bodyGeo,[topMat,sideMat],null,G);
+  if(KIND==="electric"){ [-0.07,-0.15].forEach(x=>{ add(new THREE.BoxGeometry(0.026,0.072,0.012), mat.dark, V(x,0,0.008), G); }); add(new THREE.BoxGeometry(0.035,0.08,0.01), mat.metal, V(-0.22,0,0.008), G);
+    [[-0.3,-0.09],[-0.34,-0.05],[-0.36,-0.12]].forEach(([x,y])=>add(new THREE.CylinderGeometry(0.011,0.011,0.012,20), mat.dark, V(x,y,0.008), G).rotation.x=Math.PI/2); }
+  else { add(new THREE.CircleGeometry(0.043,40), mat.dark, V(-0.06,0,0.007), G); add(new THREE.RingGeometry(0.046,0.054,40), M(KIND==="classical"?0x2f6b4f:0x6b3f1f), V(-0.06,0,0.0075), G);
+    add(new THREE.BoxGeometry(0.03,0.09,0.008), mat.board, V(-0.2,0,0.008), G); add(new THREE.BoxGeometry(0.004,0.07,0.004), mat.white, V(-0.192,0,0.014), G); }
+  const neckW= KIND==="classical"? 0.058 : KIND==="twelve"? 0.056 : 0.05;
+  const neckLen=NUT-0.11; add(new THREE.BoxGeometry(neckLen,neckW,0.03), M(0x8a5a32), V(0.11+neckLen/2,0,0.005), G);
+  const fbLen=NUT-0.02; add(new THREE.BoxGeometry(fbLen,neckW+0.006,0.006), mat.board, V(0.02+fbLen/2,0,BOARD_Z-0.003), G);
+  for(let n=1;n<=19;n++){ const x=fx(n); if(x<0.03) break; add(new THREE.BoxGeometry(0.0022,neckW+0.006,0.0024), mat.metal, V(x,0,BOARD_Z+0.001), G); }
+  if(KIND!=="classical") [3,5,7,9].forEach(n=>add(new THREE.CylinderGeometry(0.0035,0.0035,0.002,16), mat.white, V((fx(n)+fx(n-1))/2,0,BOARD_Z+0.0005), G).rotation.x=Math.PI/2);
+  add(new THREE.BoxGeometry(0.006,neckW+0.006,0.008), M(0xf3eee2), V(NUT+0.003,0,BOARD_Z+0.002), G);   // nut
+  const headMat=M(KIND==="electric"?0xd9a066:0x6e4423);
+  const headG=add(new THREE.BoxGeometry(KIND==="twelve"?0.25:0.19,KIND==="electric"?0.06:0.085,0.018), headMat, V(NUT+(KIND==="twelve"?0.13:0.1),KIND==="electric"?0.012:0,0.004), G); headG.rotation.y=KIND==="electric"?0:0.18;
+  if(KIND==="classical"){ [-0.022,0.022].forEach(y=>add(new THREE.BoxGeometry(0.15,0.014,0.02), mat.dark, V(NUT+0.1,y,0.006), G)); }
+  /* tuning pegs, indexed by string (course) so lessons can turn them */
+  const PEGS={}; const pegAt=(id,x,y,side)=>{ const p=new THREE.Group(); p.position.set(x,y,0.004); const post=new THREE.Mesh(new THREE.CylinderGeometry(0.0032,0.0032,0.016,10), mat.metal); post.rotation.x=Math.PI/2; post.position.z=0.012; p.add(post);
+    const key=new THREE.Group(); key.position.set(0, side*(Math.abs(y)<0.03? 0.035 : 0.016), -0.002); const shaft=new THREE.Mesh(new THREE.CylinderGeometry(0.0025,0.0025,0.02,8), mat.metal); key.add(shaft);
+    const btn=new THREE.Mesh(new THREE.BoxGeometry(0.016,0.006,0.012), KIND==="classical"? M(0xf1e7d2):mat.metal); btn.position.y=side*0.012; key.add(btn); p.add(key); p.userData.key=key; G.add(p); PEGS[id]=p; };
+  if(KIND==="electric"){ [6,5,4,3,2,1].forEach((st,i)=>pegAt(st, NUT+0.03+i*0.027, 0.028, 1)); }
+  else if(KIND==="twelve"){ [[6,"6o",5,"5o",4,"4o"],[3,"3o",2,"2o",1,"1o"]].forEach((ids,side)=>ids.forEach((id,i)=>pegAt(id, NUT+0.035+i*0.034, (side? -1:1)*0.03, side? -1:1))); }
+  else { [[6,5,4],[1,2,3]].forEach((ids,side)=>ids.forEach((id,i)=>pegAt(id, NUT+0.05+i*0.045, (side? -1:1)*0.03, side? -1:1))); }
+  const toPeg=(sid, s, yOff=0)=>{ const p=PEGS[sid]; if(!p) return; const a=V(NUT+0.004, sy(s,NUT)+yOff, STR_Z-0.002), b=V(p.position.x, p.position.y, 0.02); const len=a.distanceTo(b); const m=new THREE.Mesh(new THREE.CylinderGeometry(0.0004,0.0004,len,5), mat.metal); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V(0,1,0), b.clone().sub(a).normalize()); G.add(m); };
+  for(let s=1;s<=6;s++){ toPeg(s,s); if(KIND==="twelve") toPeg(s+"o",s,0.0018); }
+  const strings=[]; const nylon=KIND==="classical";
+  for(let s=1;s<=6;s++){ const x0=KIND==="electric"? -0.215 : -0.192, x1=NUT; const a=V(x0, sy(s,x0), 0.016), b=V(x1, sy(s,x1), STR_Z); const len=a.distanceTo(b);
+    const r=nylon? 0.0006+s*0.00012 : 0.0004+s*0.00011;
+    const sm= nylon? (s>3? M(0xd8d8d8,{metalness:0.7,roughness:0.35}) : M(0xf6f1e4,{roughness:0.3})) : (s>3? M(0xc9a45c,{metalness:0.7,roughness:0.35}) : mat.metal);
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,6), sm); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V(0,1,0), b.clone().sub(a).normalize()); G.add(m); strings.push({m, a, b, vib:0, base:sm});
+    if(KIND==="twelve"){ const off=0.0018*(s>4?1:1); const a2=a.clone(), b2=b.clone(); a2.y+=off; b2.y+=off; const r2= s>=3? 0.00035 : r; const m2=new THREE.Mesh(new THREE.CylinderGeometry(r2,r2,len,6), mat.metal); m2.position.copy(a2).add(b2).multiplyScalar(0.5); m2.quaternion.copy(m.quaternion); G.add(m2); } }
+  const TWELVE_OCT={6:12,5:12,4:12,3:12,2:0,1:0};
   /* limbs: capsules between points, updated every frame (all in guitar space) */
   const limbs=[]; const SPH=new THREE.SphereGeometry(1,16,12), CYL=new THREE.CylinderGeometry(1,1,1,14);
   const limb=(r,m,r2)=>{ const o=new THREE.Mesh(CYL,m); const j=new THREE.Mesh(SPH,m); const j0=new THREE.Mesh(SPH,m); G.add(o,j,j0); o.userData={r, r2:r2||r, j, j0}; limbs.push(o); return o; };
@@ -101,6 +118,7 @@ export async function open(lessonId, host){
   const RH={ palm:limb(0.02,mat.skin), arm1:limb(0.04,mat.shirt), arm2:limb(0.034,mat.skin), f:[0,1,2,3].map(i=>[limb(fingerR[i],mat.skin),limb(fingerR[i]*0.95,mat.skin)]), thumb:limb(0.007,mat.skin), pick:null, y:0.035, yWant:0.035, rot:0 };
   { const sh=new THREE.Shape(); sh.moveTo(0,0.011); sh.lineTo(0.009,-0.006); sh.quadraticCurveTo(0,-0.012,-0.009,-0.006); sh.lineTo(0,0.011); RH.pick=add(new THREE.ShapeGeometry(sh), M(0xe8572a,{side:THREE.DoubleSide}), null, G); }
   const restTip=(i)=>{ const kx=LH.palmX+(1.5-i)*0.019; return V(kx-0.004, -0.004-i*0.002, STR_Z+0.03); };
+  const pegStr=[];
   NAMES.forEach((n,i)=>LH.tip[i].copy(restTip(i)));
   const shoulderL=V(0.19,1.39,0.02), shoulderR=V(-0.19,1.39,0.02);
 
@@ -132,36 +150,54 @@ export async function open(lessonId, host){
   const fretted=()=>{ const f={}; Object.values(A.held).forEach(h=>{ f[h.s]=h.f; }); return f; };
   async function moveFinger(i, s, f, ms=650, pos){ if(s){ const p=target(s,f); MK[i].position.set(p.x,p.y,BOARD_Z+0.008); MK[i].material.color.set(0x2f7be5); MK[i].visible=true; }
     const from=LH.tip[i].clone(); const to= s? target(s,f) : restTip(i); if(s && pos!=null){ to.x = fx(f) + pos*(fx(f-1)-fx(f)); to.y=sy(s,to.x); MK[i].position.x=to.x; MK[i].position.y=to.y; }
-    const t0=performance.now(); const dur=ms/sp();
-    await new Promise(res=>{ const step=()=>{ const k=Math.min(1,(performance.now()-t0)/dur), e=ease(k); LH.tip[i].copy(from).lerp(to,e); LH.tip[i].z+=Math.sin(Math.PI*k)*0.02; if(k<1 && alive) requestAnimationFrame(step); else res(); }; step(); });
-    if(s){ A.held[i]={s,f}; MK[i].material.color.set(0x1f9d6b); } else { delete A.held[i]; MK[i].visible=false; } }
-  function pluck(s, dur=1.2){ const f=fretted()[s]||0; try{ host.play(OPEN[s]+f, 0, dur); }catch(e){} strings[s-1].vib=1; }
+    const t0=performance.now(); const dur=ms/sp(); A.moving=A.moving||{}; A.moving[i]=true;
+    await new Promise(res=>{ const step=()=>{ const k=Math.min(1,(performance.now()-t0)/dur), e=ease(k); if(!s){ to.copy(restTip(i)); } LH.tip[i].copy(from).lerp(to,e); LH.tip[i].z+=Math.sin(Math.PI*k)*0.02; if(k<1 && alive) requestAnimationFrame(step); else res(); }; step(); });
+    A.moving[i]=false; if(s){ A.held[i]={s,f}; MK[i].material.color.set(0x1f9d6b); } else { delete A.held[i]; MK[i].visible=false; } }
+  function note(m,t,v){ try{ host.play(m,t,v); }catch(e){} }
+  function pluck(s, v=0.6, when=0){ const f=fretted()[s]||0; note(OPEN[s]+f, when, v); if(KIND==="twelve") note(OPEN[s]+f+TWELVE_OCT[s], when+0.012, v*0.6); setTimeout(()=>{ strings[s-1].vib=1; }, when*1000); }
   async function strum(from=6, to=1, down=true){ const list=[]; for(let s=from; down? s>=to : s<=to; s+= down?-1:1) list.push(s);
-    RH.yWant= down? -0.04 : 0.045; const f=fretted(); list.forEach((s,k)=>{ try{ host.play(OPEN[s]+(f[s]||0), k*0.018/A.slow, 1.6); }catch(e){} setTimeout(()=>{ strings[s-1].vib=1; }, k*18/A.slow); }); await sleep(160/sp()); }
+    RH.yWant= down? -0.04 : 0.045; const f=fretted(); list.forEach((s,k)=>{ const t=k*0.018/A.slow, m=OPEN[s]+(f[s]||0); note(m, t, 0.5); if(KIND==="twelve") note(m+TWELVE_OCT[s], t+0.006, 0.3); setTimeout(()=>{ strings[s-1].vib=1; }, t*1000); }); await sleep(160/sp()); }
   async function setChord(shape, ms=650){ const used=new Set(shape.map(x=>x.finger)); const jobs=[]; Object.keys(A.held).forEach(i=>{ if(!used.has(+i)) jobs.push(moveFinger(+i,null,null,ms*0.7)); });
     shape.forEach(x=>jobs.push(moveFinger(x.finger, x.s, x.f, ms))); await Promise.all(jobs); }
   function click(t=0, accent=false){ try{ const c=host.ctx(), o=c.createOscillator(), g=c.createGain(); o.type="square"; o.frequency.value=accent?1760:1320; g.gain.setValueAtTime(0.0001,c.currentTime+t); g.gain.exponentialRampToValueAtTime(accent?0.16:0.1,c.currentTime+t+0.002); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t+0.05); o.connect(g); g.connect(c.destination); o.start(c.currentTime+t); o.stop(c.currentTime+t+0.06); }catch(e){} }
-  function buzz(s){ const f=fretted()[s]||0, m=OPEN[s]+f; try{ host.play(m,0,0.5); for(let k=0;k<7;k++) host.play(m+24+(k%2), 0.01+k*0.022, 0.03); }catch(e){} strings[s-1].vib=1.4; }
-  function deadNote(s){ const f=fretted()[s]||0; try{ host.play(OPEN[s]+f,0,0.06); }catch(e){} }
+  function buzz(s){ const f=fretted()[s]||0, m=OPEN[s]+f; note(m,0,0.5); for(let k=0;k<7;k++) note(m+24+(k%2), 0.01+k*0.022, 0.05); strings[s-1].vib=1.4; }
+  function deadNote(s){ try{ const c=host.ctx(), t=c.currentTime, n=c.createBufferSource(), b=c.createBuffer(1, c.sampleRate*0.08, c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3); n.buffer=b; const f=c.createBiquadFilter(); f.type="lowpass"; f.frequency.value=700; const g=c.createGain(); g.gain.value=0.5; n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); const o=c.createOscillator(); o.frequency.value=110*Math.pow(2,(OPEN[s]-45)/12); const g2=c.createGain(); g2.gain.setValueAtTime(0.25,t); g2.gain.exponentialRampToValueAtTime(0.0001,t+0.09); o.connect(g2); g2.connect(c.destination); o.start(t); o.stop(t+0.1); }catch(e){} }
   const api={ moveFinger, pluck, strum, setChord, click, buzz, deadNote,
     sleep:ms=>sleep(ms/sp()), beat:bpm=>60000/bpm/sp(), chord:n=>CH[n],
     board:html=>{ board.innerHTML=html||""; board.hidden=!html; }, shot:n=>shot(n), pip:on=>{ A.pip=!!on; $(".lp-pip").hidden=!on; },
     slow:on=>{ A.slow= on? 0.5 : 1; $(".lp-slow").hidden=!on; },
     mark:(s,f)=>{ if(!s){ XM.visible=false; return; } const p= f? target(s,f) : V(fx(0)-0.03, sy(s,fx(0)-0.03), STR_Z); XM.position.set(p.x,p.y,BOARD_Z+0.009); XM.visible=true; },
     turn:(o)=>yourTurn(o) };
+  /* --- more actions for lessons beyond chords --- */
+  const HLM=M(0x2f7be5,{emissive:0x2f7be5, emissiveIntensity:0.6});
+  api.hl=(list)=>{ strings.forEach((st,i)=>{ st.m.material= list && list.includes(i+1)? HLM : st.base; }); };
+  api.peg=(id, turns=1, ms=900)=>{ const p=PEGS[id]&&PEGS[id].userData.key; if(!p) return sleep(ms); const from=p.rotation.y, to=from+turns*Math.PI*2, t0=performance.now(); return new Promise(res=>{ const st=()=>{ const k=Math.min(1,(performance.now()-t0)/(ms/sp())); p.rotation.y=from+(to-from)*ease(k); if(k<1&&alive) requestAnimationFrame(st); else res(); }; st(); }); };
+  api.pluckAt=(s, cents=0, v=0.6)=>{ note(OPEN[s]+cents/100, 0, v); strings[s-1].vib=1; };
+  api.tune=async(s, steps=[-40,-22,-9,-2,0], noteName)=>{ for(const c of steps){ board.innerHTML=gauge(c, noteName||NN[OPEN[s]%12]); board.hidden=false; api.pluckAt(s,c); await api.peg(s, c<0? 0.35 : 0, 700); await sleep(500/sp()); } };
+  const NN=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+  function gauge(c, nm){ const ok=Math.abs(c)<=3, x=150+Math.max(-50,Math.min(50,c))*2.6; let t=""; for(let i=-50;i<=50;i+=10){ const xx=150+i*2.6; t+=`<line x1="${xx}" x2="${xx}" y1="${i%50===0?40:46}" y2="58" stroke="currentColor" stroke-opacity=".5"/>`; }
+    return `<div class="lp-gauge"><b style="color:${ok?"#1f9d6b":"#2f7be5"}">${nm}</b><span>${ok? "In tune" : c<0? `${-c} cents flat · tighten` : `${c} cents sharp · loosen`}</span><svg viewBox="0 0 300 70" width="100%"><rect x="140" y="38" width="20" height="22" rx="4" fill="#1f9d6b" opacity=".18"/>${t}<line x1="20" x2="280" y1="58" y2="58" stroke="currentColor" stroke-opacity=".5"/><line x1="${x}" x2="${x}" y1="30" y2="62" stroke="${ok?"#1f9d6b":"#2f7be5"}" stroke-width="4" stroke-linecap="round"/></svg></div>`; }
+  const FM=[]; api.fretMark=(list)=>{ FM.forEach(m=>G.remove(m)); FM.length=0; (list||[]).forEach(n=>{ const x= n===0? NUT+0.003 : fx(n); const m=new THREE.Mesh(new THREE.PlaneGeometry(0.004,0.07), new THREE.MeshBasicMaterial({color:0x8b5cf6, transparent:true, opacity:0.9, depthTest:false})); m.renderOrder=7; m.position.set(x,0,BOARD_Z+0.006); G.add(m); FM.push(m); }); };
+  api.harmonic=(s, fret=12)=>{ const add={12:12,7:19,5:24}[fret]||12; note(OPEN[s]+add, 0, 0.45); strings[s-1].vib=0.5; };
+  api.art=(id,o)=>host.art(id,o);
+  let stool=null; api.posture=async(kind, ms=1400)=>{ const to= kind==="classical"? {p:V(0.1,1.0,0.2), r:V(-0.05,0.1,0.62)} : {p:V(0.0,0.93,0.2), r:V(-0.08,0.12,0.2)};
+    if(kind==="classical" && !stool){ stool=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.12,0.22), mat.chair); stool.position.set(0.11,0.06,0.42); T.add(stool); } if(kind!=="classical" && stool){ T.remove(stool); stool=null; }
+    const fp=G.position.clone(), fr=V(G.rotation.x,G.rotation.y,G.rotation.z), t0=performance.now(); await new Promise(res=>{ const st=()=>{ const k=Math.min(1,(performance.now()-t0)/(ms/sp())), e=ease(k); G.position.copy(fp).lerp(to.p,e); G.rotation.set(fr.x+(to.r.x-fr.x)*e, fr.y+(to.r.y-fr.y)*e, fr.z+(to.r.z-fr.z)*e); if(k<1&&alive) requestAnimationFrame(st); else res(); }; st(); }); };
+  api.kind=KIND;
   const CH={ Em:[{finger:1,s:5,f:2},{finger:2,s:4,f:2}], Am:[{finger:1,s:4,f:2},{finger:2,s:3,f:2},{finger:0,s:2,f:1}] };
   const PCS={ Em:[4,7,11], Am:[9,0,4] };
 
   /* ---------- camera shots ---------- */
-  const SH={ wide:{t:()=>V(0.04,1.12,0.05), o:V(0.05,0.12,2.25), lbl:""}, fret:{t:()=>G.localToWorld(V(fx(1.6),0,STR_Z)), o:V(-0.04,0.2,0.32), lbl:"Fretting hand"},
-    pick:{t:()=>G.localToWorld(V(-0.09,0,STR_Z)), o:V(0.06,0.16,0.48), lbl:"Picking hand"}, both:{t:()=>G.localToWorld(V(0.1,0.02,0)), o:V(0.02,0.16,1.32), lbl:"Both hands"}, face:{t:()=>V(0,1.5,0), o:V(0.02,0.05,1.0), lbl:""} };
+  const SH={ wide:{t:()=>V(0.04,1.12,0.05), o:V(0.05,0.12,2.25), lbl:""}, fret:{t:()=>G.localToWorld(V(Math.min(fx(1.6), LH.palmX+0.012),0,STR_Z)), o:V(-0.04,0.2,0.32), lbl:"Fretting hand", follow:true},
+    pick:{t:()=>G.localToWorld(V(-0.09,0,STR_Z)), o:V(0.06,0.16,0.48), lbl:"Picking hand"}, both:{t:()=>G.localToWorld(V(0.1,0.02,0)), o:V(0.02,0.16,1.32), lbl:"Both hands"}, face:{t:()=>V(0,1.5,0), o:V(0.02,0.05,1.0), lbl:""},
+    head:{t:()=>G.localToWorld(V(NUT+0.1,0,0)), o:V(-0.02,0.14,0.42), lbl:"Headstock"}, neck:{t:()=>G.localToWorld(V(fx(6),0,STR_Z)), o:V(-0.02,0.2,0.62), lbl:"The neck"}, body:{t:()=>G.localToWorld(V(-0.17,0,0)), o:V(0.04,0.18,0.62), lbl:"The body"} };
   let camFrom=null, camTo=null, camT=1, camDur=1100; const camPos=V(0.05,1.24,2.3), camLook=V(0.04,1.12,0.05);
-  function shot(name, ms=1100){ const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
+  let curShot="wide"; function shot(name, ms=1100){ curShot=name; const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
   const cam2=new THREE.PerspectiveCamera(38, 1.2, 0.02, 20);
 
   /* ---------- narration: recorded audio first, phone voice as fallback ---------- */
   let NARR=null, vbusy=null, speaking=false, level=0, analyser=null;
-  try{ const r=await fetch(new URL("audio/"+lessonId+"/narration.json", import.meta.url)); if(r.ok) NARR=await r.json(); }catch(e){}
+  if(host.hasAudio(lessonId)) try{ const r=await fetch(new URL("audio/"+lessonId+"/narration.json", import.meta.url)); if(r.ok) NARR=await r.json(); }catch(e){}
   const bufs={};
   function getBuf(text){ const e=NARR&&NARR.lines[text]; if(!e) return null; if(!bufs[text]) bufs[text]=fetch(new URL("audio/"+lessonId+"/"+e.f, import.meta.url)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>host.ctx().decodeAudioData(b,ok,no))).catch(()=>null); return bufs[text]; }
   function prefetch(i){ const sc=S.scenes[i]; if(!sc) return; sc.steps.forEach(st=>{ if(st.say) getBuf(st.say); }); }
@@ -211,12 +247,15 @@ export async function open(lessonId, host){
   addEventListener("resize", resize); resize(); const ro=new ResizeObserver(resize); ro.observe(cv.parentElement);
   function frame(now){ if(!alive) return; const dt=Math.min(0.05,(now-last)/1000); last=now; const t=now/1000;
     if(camT<1){ camT=Math.min(1,camT+dt*1000/camDur); const e=ease(camT); camPos.copy(camFrom.p).lerp(camTo.p,e); camLook.copy(camFrom.l).lerp(camTo.l,e); }
+    else if(SH[curShot] && SH[curShot].follow){ const tg=SH[curShot].t(); camLook.lerp(tg, Math.min(1,dt*3)); camPos.lerp(tg.clone().add(SH[curShot].o), Math.min(1,dt*3)); }
     cam.position.copy(camPos); cam.lookAt(camLook);
     if(analyser && curSrc){ analyser.getByteTimeDomainData(lvl); let m=0; for(let i=0;i<lvl.length;i+=4) m=Math.max(m,Math.abs(lvl[i]-128)); level+= (m/60-level)*0.5; } else level*=0.8;
     head.rotation.y=Math.sin(t*0.6)*0.05; head.rotation.x=Math.sin(t*0.9)*0.025+(speaking?Math.sin(t*3.1)*0.015:0); torso.scale.x=1+Math.sin(t*1.4)*0.006;
     mouth.scale.y= curSrc? 0.18+Math.min(1,level)*1.1 : speaking? 0.25+Math.abs(Math.sin(t*11)*Math.sin(t*4.3))*0.9 : 0.18;
     RH.y+= (RH.yWant-RH.y)*Math.min(1,dt*22*A.slow+dt*4); if(Math.abs(RH.yWant-RH.y)<0.004) RH.yWant=0.035; RH.rot=(RH.y-0.035)*8;
     strings.forEach(s=>{ if(s.vib>0.001){ s.vib*=Math.pow(0.02,dt); s.m.scale.x=s.m.scale.z=1+s.vib*2.2; s.m.position.z=(s.a.z+s.b.z)/2+Math.sin(t*90)*0.0007*s.vib; } });
+    { const ks=Object.keys(A.held).map(Number); const want= ks.length? ks.reduce((acc,i)=>acc+LH.tip[i].x-(1.5-i)*0.019+0.004,0)/ks.length : LH.palmX; LH.palmX+=(want-LH.palmX)*Math.min(1,dt*6); }
+    for(let i=0;i<4;i++){ if(!A.held[i] && !(A.moving&&A.moving[i])) LH.tip[i].lerp(restTip(i), Math.min(1,dt*6)); }
     poseLeft(); poseRight(t);
     const SZ=R.getSize(new THREE.Vector2()); R.setScissorTest(false); R.setViewport(0,0,SZ.x,SZ.y); R.render(scene,cam);
     if(A.pip){ const pw=Math.round(SZ.x*0.42), ph=Math.round(pw*0.8), x=SZ.x-pw-10, y=SZ.y-ph-10; const tg=SH.pick.t(); cam2.position.copy(tg).add(V(0.06,0.16,0.44)); cam2.lookAt(tg); cam2.aspect=pw/ph; cam2.updateProjectionMatrix();

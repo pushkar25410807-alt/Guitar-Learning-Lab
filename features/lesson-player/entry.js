@@ -6,7 +6,7 @@
 if(!window.App || !App.screens || !App.screens.lesson) return;
 const {h, icon, S, go, card, h2row, btn} = App;
 const BASE="features/lesson-player/";
-const HAS=["1-5"];                       // lessons with a video script
+const CAT=window.LP_CATALOG||{}; const HAS=Object.keys(CAT);   // lessons with a video (catalog.js)
 const on=()=>S.get("lessonVideos", true);
 const vid='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10l5-3v10l-5-3z"/></svg>';
 let player=null;
@@ -19,7 +19,7 @@ async function openVideo(id){
   if(player) return; try{ ctx(); }catch(e){}
   try{
     const mod=await import(new URL(BASE+"player.mjs", location.href).href);
-    const host={ icon:(n,s,w)=>icon(n,s,w), play:(m,t,d)=>play(m,t,d), ctx:()=>ctx(), micStart:()=>Mic.start(), micStop:()=>{ try{ Mic.stop(); }catch(e){} }, onChord:onChord, voice:()=>{ try{ return typeof pickVoice==="function"? pickVoice() : null; }catch(e){ return null; } },
+    const host={ hasAudio:x=>!!(CAT[x]&&CAT[x].a), kind:()=>{ const t=window.Guitar&&Guitar.id; return t==='classical'?'classical':t==='twelve'?'twelve':/electric|hollow/.test(t||'')?'electric':'acoustic'; }, art:(id,o)=>{ try{ return Guitar.art(id,o||{w:70,h:180}); }catch(e){ return ''; } }, icon:(n,s,w)=>icon(n,s,w), play:(m,t,d)=>play(m,t,d), ctx:()=>ctx(), micStart:()=>Mic.start(), micStop:()=>{ try{ Mic.stop(); }catch(e){} }, onChord:onChord, voice:()=>{ try{ return typeof pickVoice==="function"? pickVoice() : null; }catch(e){ return null; } },
       endCard:(el,Sx)=>{ el.innerHTML=""; el.append(h("div",{class:"lp-end"}, btn("Practise the change",{pri:true, icon:"loop", on:()=>{ player&&player.close(); player=null; go("technique","chordchange"); }}), btn("Try the check",{icon:"check", on:()=>{ player&&player.close(); player=null; go("lesson",id); }}))); } };
     player=await mod.open(id, host);
     const ob=new MutationObserver(()=>{ if(!document.querySelector(".lp-root")){ player=null; ob.disconnect(); } }); ob.observe(document.body,{childList:true});
@@ -30,11 +30,17 @@ window.LessonVideos={ open:openVideo, has:id=>HAS.includes(id) };
 const ls=App.screens.lesson, lb=ls.build;
 ls.build=function(b,p,el){ lb.call(this,b,p,el); if(!on() || !HAS.includes(p)) return;
   const c=h("button",{type:"button", class:"card lp-entry", onclick:()=>openVideo(p), "aria-label":"Watch the lesson video"},
-    h("span",{class:"lp-thumb", html:vid}), h("span",{class:"lp-et"}, h("b",{text:"Watch the lesson"}), h("span",{text:"Animated teacher · about 8 min · preview"})), h("span",{class:"mi", html:icon("playf",20,2.4)}));
+    h("span",{class:"lp-thumb", html:vid}), h("span",{class:"lp-et"}, h("b",{text:"Watch the lesson"}), h("span",{text:`Animated teacher · about ${(CAT[p]||{}).m||6} min · preview`})), h("span",{class:"mi", html:icon("playf",20,2.4)}));
   b.insertBefore(c, b.firstChild); };
+/* guide chapters: a "Watch" row listing the lesson videos that teach each chapter */
+function guideLinks(){ if(!on()) return; const all=(window.GUITAR_COURSE||[]).concat(window.BASS_COURSE||[]).flatMap(l=>l.L); const bass=window.Inst&&Inst.isBass();
+  document.querySelectorAll("section.gch").forEach(sec=>{ if(sec.querySelector(".lp-watch")) return; const ls=all.filter(l=>HAS.includes(l.id) && (l.g||[]).includes(sec.id) && (bass? /^b|^bx/.test(l.id) : !/^b\d|^bx/.test(l.id))); if(!ls.length) return;
+    const row=h("div",{class:"lp-watch"}, h("span",{class:"lp-wl", html:vid+"<b>Watch</b>"}), ...ls.map(l=>h("button",{type:"button", class:"chip", onclick:()=>openVideo(l.id), text:`${l.id} · ${l.t}`})));
+    const h2=sec.querySelector("h2"); if(h2) h2.after(row); else sec.prepend(row); }); }
+const gs=App.screens.guide; if(gs){ const gsh=gs.show; gs.show=function(){ const r=gsh&&gsh.apply(this,arguments); setTimeout(guideLinks,50); return r; }; const gb=gs.build; if(gb) gs.build=function(){ const r=gb.apply(this,arguments); setTimeout(guideLinks,50); return r; }; }
 /* settings: a switch */
 const st=App.screens.settings, sb=st.build;
 st.build=function(b,p,el){ sb.call(this,b,p,el);
   const sw=h("input",{type:"checkbox", class:"sw", "aria-label":"Lesson videos"}); sw.checked=on(); sw.onchange=()=>S.set("lessonVideos", sw.checked);
-  b.appendChild(card(h2row("Lesson videos","preview"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:"Show “Watch the lesson” on lessons that have an animated teacher video. It's a prototype, for now on lesson 1-5."}), sw))); };
+  b.appendChild(card(h2row("Lesson videos","preview"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:`Show “Watch the lesson” on lessons that have an animated teacher video (${HAS.length} so far), and video links in the guide chapters.`}), sw))); };
 })();
