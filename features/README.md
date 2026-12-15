@@ -6,3 +6,7 @@ To switch a feature off: remove its name from `enabled.json` and run `python3 to
 To remove it completely: also delete its folder. Nothing outside `features/` refers to it except `tools/build.py`, which reads `enabled.json`.
 
 - `lesson-player` — animated teacher videos (prototype, lesson 1-5). The 3D player and three.js (MIT licence) load only when a video is opened.
+
+### Lesson-player narration
+Narration is pre-recorded with the open Kokoro voice model (Apache-2.0) into `features/lesson-player/audio/<lesson>/` (MP3, about 0.35 MB a minute, downloaded only when a video plays). Regenerate after editing a script:
+`python3 features/lesson-player/tools/narrate.py 1-5 af_heart` (only new or changed lines are rendered). Without audio files the player falls back to the phone's voice.

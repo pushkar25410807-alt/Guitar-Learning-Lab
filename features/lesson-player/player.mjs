@@ -1,6 +1,6 @@
 /* Lesson player (prototype). Loaded only when a lesson video is opened.
-   A stylised 3D teacher with a guitar; the hands are placed from the app's own chord data, the narration uses the
-   phone's voice, and the camera cuts between wide, fretting-hand, picking-hand and both-hands shots.
+   A stylised 3D teacher with a guitar; the hands are placed from the app's own chord data, the narration is recorded (or the
+   phone voice as a fallback), and the camera cuts between wide, fretting-hand, picking-hand and both-hands shots.
    Everything here is self-contained: delete features/lesson-player and the app is unchanged. */
 import * as THREE from "./three.module.min.js";
 import { SCRIPTS } from "./scripts.mjs";
@@ -21,10 +21,10 @@ export async function open(lessonId, host){
   /* ---------- DOM ---------- */
   const root=document.createElement("div"); root.className="lp-root"; root.setAttribute("role","dialog"); root.setAttribute("aria-label","Lesson video: "+S.title);
   root.innerHTML=`<div class="lp-top"><button class="lp-x" aria-label="Close">${host.icon("x",20,2.4)}</button><div class="lp-t"><span>Lesson video · preview</span><b>${S.title}</b></div></div>
-    <div class="lp-stage"><canvas class="lp-cv"></canvas><div class="lp-board" hidden></div><div class="lp-shot"></div></div>
+    <div class="lp-stage"><canvas class="lp-cv"></canvas><div class="lp-pip" hidden><span>Picking hand</span></div><div class="lp-shot"></div><div class="lp-slow" hidden>Slow motion · ½ speed</div><div class="lp-board" hidden></div><div class="lp-turn" hidden></div><div class="lp-notice" hidden></div></div>
     <div class="lp-sub" aria-live="polite"></div>
     <div class="lp-scenes" role="tablist"></div>
-    <div class="lp-ctl"><button class="lp-prev" aria-label="Previous scene">${host.icon("back",20,2.4)}</button><button class="lp-play" aria-label="Play">${host.icon("playf",26,2.4)}</button><button class="lp-next" aria-label="Next scene">${host.icon("chev",20,2.4)}</button><button class="lp-rate" aria-label="Speed">1×</button><button class="lp-cc on" aria-label="Subtitles">CC</button></div>`;
+    <div class="lp-ctl"><button class="lp-prev" aria-label="Previous scene">${host.icon("back",20,2.4)}</button><button class="lp-play" aria-label="Play">${host.icon("playf",26,2.4)}</button><button class="lp-next" aria-label="Next scene">${host.icon("chev",20,2.4)}</button><button class="lp-rate" aria-label="Demo speed">1×</button><button class="lp-cc on" aria-label="Subtitles">CC</button></div>`;
   document.body.appendChild(root); document.body.classList.add("lp-open");
   const $=s=>root.querySelector(s);
   const cv=$(".lp-cv"), board=$(".lp-board"), sub=$(".lp-sub"), shotLbl=$(".lp-shot");
@@ -123,74 +123,130 @@ export async function open(lessonId, host){
 
   /* contact markers: a ring where each pressing fingertip meets the string */
   const MK=NAMES.map(()=>{ const m=new THREE.Mesh(new THREE.RingGeometry(0.0055,0.0085,24), new THREE.MeshBasicMaterial({color:0x2f7be5, transparent:true, opacity:0.95, depthTest:false})); m.renderOrder=5; m.visible=false; G.add(m); return m; });
+  /* string markers for mistakes (red ring on a string that's muted) */
+  const XM=new THREE.Mesh(new THREE.RingGeometry(0.006,0.009,24), new THREE.MeshBasicMaterial({color:0xe5484d, transparent:true, depthTest:false})); XM.renderOrder=6; XM.visible=false; G.add(XM);
+
   /* ---------- sound + actions ---------- */
-  const A={ held:{}, playing:true, speed:1 };
-  const ctx=()=>host.ctx();
+  const A={ held:{}, speed:1, slow:1 };
+  const sp=()=>A.speed*A.slow;                                   // demo tempo (narration always plays at natural speed)
   const fretted=()=>{ const f={}; Object.values(A.held).forEach(h=>{ f[h.s]=h.f; }); return f; };
-  async function moveFinger(i, s, f, ms=650){ if(s){ const p=target(s,f); MK[i].position.set(p.x,p.y,BOARD_Z+0.008); MK[i].material.color.set(0x2f7be5); MK[i].visible=true; } const from=LH.tip[i].clone(); const to= s? target(s,f) : restTip(i); const t0=performance.now(); const dur=ms/A.speed;
-    await new Promise(res=>{ const step=()=>{ const k=Math.min(1,(performance.now()-t0)/dur), e=ease(k); LH.tip[i].copy(from).lerp(to,e); LH.tip[i].z+=Math.sin(Math.PI*k)*0.02; if(k<1) requestAnimationFrame(step); else res(); }; step(); });
-    if(s){ A.held[i]={s,f}; const p=target(s,f); MK[i].position.set(p.x, p.y, BOARD_Z+0.008); MK[i].visible=true; MK[i].material.color.set(0x1f9d6b); } else { delete A.held[i]; MK[i].visible=false; } }
-  async function handTo(fret, ms=600){ const from=LH.palmX, to=fx(Math.max(1,fret))+0.32*(fx(Math.max(0,fret-1))-fx(Math.max(1,fret)))-0.012, t0=performance.now(), dur=ms/A.speed;
-    await new Promise(res=>{ const step=()=>{ const k=Math.min(1,(performance.now()-t0)/dur); LH.palmX=from+(to-from)*ease(k); if(k<1) requestAnimationFrame(step); else res(); }; step(); }); }
-  function pluck(s){ const f=fretted()[s]||0; try{ host.play(OPEN[s]+f, 0, 1.2); }catch(e){} strings[s-1].vib=1; }
+  async function moveFinger(i, s, f, ms=650, pos){ if(s){ const p=target(s,f); MK[i].position.set(p.x,p.y,BOARD_Z+0.008); MK[i].material.color.set(0x2f7be5); MK[i].visible=true; }
+    const from=LH.tip[i].clone(); const to= s? target(s,f) : restTip(i); if(s && pos!=null){ to.x = fx(f) + pos*(fx(f-1)-fx(f)); to.y=sy(s,to.x); MK[i].position.x=to.x; MK[i].position.y=to.y; }
+    const t0=performance.now(); const dur=ms/sp();
+    await new Promise(res=>{ const step=()=>{ const k=Math.min(1,(performance.now()-t0)/dur), e=ease(k); LH.tip[i].copy(from).lerp(to,e); LH.tip[i].z+=Math.sin(Math.PI*k)*0.02; if(k<1 && alive) requestAnimationFrame(step); else res(); }; step(); });
+    if(s){ A.held[i]={s,f}; MK[i].material.color.set(0x1f9d6b); } else { delete A.held[i]; MK[i].visible=false; } }
+  function pluck(s, dur=1.2){ const f=fretted()[s]||0; try{ host.play(OPEN[s]+f, 0, dur); }catch(e){} strings[s-1].vib=1; }
   async function strum(from=6, to=1, down=true){ const list=[]; for(let s=from; down? s>=to : s<=to; s+= down?-1:1) list.push(s);
-    RH.yWant= down? -0.04 : 0.045; const f=fretted(); const now=0; list.forEach((s,k)=>{ try{ host.play(OPEN[s]+(f[s]||0), now+k*0.018, 1.6); }catch(e){} setTimeout(()=>{ strings[s-1].vib=1; }, k*18); });
-    await sleep(160); }
-  async function setChord(shape, ms=650){ // shape: [{finger, s, f}]
-    const used=new Set(shape.map(x=>x.finger)); const jobs=[]; Object.keys(A.held).forEach(i=>{ if(!used.has(+i)) jobs.push(moveFinger(+i,null,null,ms*0.7)); });
+    RH.yWant= down? -0.04 : 0.045; const f=fretted(); list.forEach((s,k)=>{ try{ host.play(OPEN[s]+(f[s]||0), k*0.018/A.slow, 1.6); }catch(e){} setTimeout(()=>{ strings[s-1].vib=1; }, k*18/A.slow); }); await sleep(160/sp()); }
+  async function setChord(shape, ms=650){ const used=new Set(shape.map(x=>x.finger)); const jobs=[]; Object.keys(A.held).forEach(i=>{ if(!used.has(+i)) jobs.push(moveFinger(+i,null,null,ms*0.7)); });
     shape.forEach(x=>jobs.push(moveFinger(x.finger, x.s, x.f, ms))); await Promise.all(jobs); }
-  const api={ moveFinger, handTo, pluck, strum, setChord, sleep:ms=>sleep(ms/A.speed), board:(html)=>{ board.innerHTML=html; board.hidden=!html; }, chord:(name)=>CH[name], beat:(bpm)=>60000/bpm/A.speed };
+  function click(t=0, accent=false){ try{ const c=host.ctx(), o=c.createOscillator(), g=c.createGain(); o.type="square"; o.frequency.value=accent?1760:1320; g.gain.setValueAtTime(0.0001,c.currentTime+t); g.gain.exponentialRampToValueAtTime(accent?0.16:0.1,c.currentTime+t+0.002); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t+0.05); o.connect(g); g.connect(c.destination); o.start(c.currentTime+t); o.stop(c.currentTime+t+0.06); }catch(e){} }
+  function buzz(s){ const f=fretted()[s]||0, m=OPEN[s]+f; try{ host.play(m,0,0.5); for(let k=0;k<7;k++) host.play(m+24+(k%2), 0.01+k*0.022, 0.03); }catch(e){} strings[s-1].vib=1.4; }
+  function deadNote(s){ const f=fretted()[s]||0; try{ host.play(OPEN[s]+f,0,0.06); }catch(e){} }
+  const api={ moveFinger, pluck, strum, setChord, click, buzz, deadNote,
+    sleep:ms=>sleep(ms/sp()), beat:bpm=>60000/bpm/sp(), chord:n=>CH[n],
+    board:html=>{ board.innerHTML=html||""; board.hidden=!html; }, shot:n=>shot(n), pip:on=>{ A.pip=!!on; $(".lp-pip").hidden=!on; },
+    slow:on=>{ A.slow= on? 0.5 : 1; $(".lp-slow").hidden=!on; },
+    mark:(s,f)=>{ if(!s){ XM.visible=false; return; } const p= f? target(s,f) : V(fx(0)-0.03, sy(s,fx(0)-0.03), STR_Z); XM.position.set(p.x,p.y,BOARD_Z+0.009); XM.visible=true; },
+    turn:(o)=>yourTurn(o) };
   const CH={ Em:[{finger:1,s:5,f:2},{finger:2,s:4,f:2}], Am:[{finger:1,s:4,f:2},{finger:2,s:3,f:2},{finger:0,s:2,f:1}] };
+  const PCS={ Em:[4,7,11], Am:[9,0,4] };
 
   /* ---------- camera shots ---------- */
   const SH={ wide:{t:()=>V(0.04,1.12,0.05), o:V(0.05,0.12,2.25), lbl:""}, fret:{t:()=>G.localToWorld(V(fx(1.6),0,STR_Z)), o:V(-0.04,0.2,0.32), lbl:"Fretting hand"},
     pick:{t:()=>G.localToWorld(V(-0.09,0,STR_Z)), o:V(0.06,0.16,0.48), lbl:"Picking hand"}, both:{t:()=>G.localToWorld(V(0.1,0.02,0)), o:V(0.02,0.16,1.32), lbl:"Both hands"}, face:{t:()=>V(0,1.5,0), o:V(0.02,0.05,1.0), lbl:""} };
-  let camFrom=null, camTo=null, camT=1; const camPos=V(0.05,1.24,2.3), camLook=V(0.04,1.12,0.05);
-  function shot(name, ms=1100){ const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms/A.speed; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
-  let camDur=1100;
+  let camFrom=null, camTo=null, camT=1, camDur=1100; const camPos=V(0.05,1.24,2.3), camLook=V(0.04,1.12,0.05);
+  function shot(name, ms=1100){ const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
+  const cam2=new THREE.PerspectiveCamera(38, 1.2, 0.02, 20);
+
+  /* ---------- narration: recorded audio first, phone voice as fallback ---------- */
+  let NARR=null, vbusy=null, speaking=false, level=0, analyser=null;
+  try{ const r=await fetch(new URL("audio/"+lessonId+"/narration.json", import.meta.url)); if(r.ok) NARR=await r.json(); }catch(e){}
+  const bufs={};
+  function getBuf(text){ const e=NARR&&NARR.lines[text]; if(!e) return null; if(!bufs[text]) bufs[text]=fetch(new URL("audio/"+lessonId+"/"+e.f, import.meta.url)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>host.ctx().decodeAudioData(b,ok,no))).catch(()=>null); return bufs[text]; }
+  function prefetch(i){ const sc=S.scenes[i]; if(!sc) return; sc.steps.forEach(st=>{ if(st.say) getBuf(st.say); }); }
+  let curSrc=null;
+  function stopVoice(){ subT.forEach(clearTimeout); subT=[]; try{ curSrc&&curSrc.stop(); }catch(e){} curSrc=null; try{ if(speechSynthesis.speaking) speechSynthesis.cancel(); }catch(e){} speaking=false; }
+  /* subtitles one sentence at a time, timed by length */
+  let subT=[]; function subtitles(text, secs){ subT.forEach(clearTimeout); subT=[]; const parts=text.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g)||[text]; const total=text.length; let acc=0;
+    parts.forEach(pt=>{ const at=acc/total*secs*1000; subT.push(setTimeout(()=>{ sub.textContent=pt.trim(); }, at)); acc+=pt.length; }); }
+  async function say(text, my){ sub.textContent=""; const p=getBuf(text);
+    if(p){ const buf=await p; if(my!==gen) return; if(buf){ const c=host.ctx(); const src=c.createBufferSource(); src.buffer=buf; const g=c.createGain(); g.gain.value=1.15; if(!analyser){ analyser=c.createAnalyser(); analyser.fftSize=512; analyser.connect(c.destination); } src.connect(g); g.connect(analyser); curSrc=src; speaking=true; subtitles(text, buf.duration);
+        return new Promise(res=>{ src.onended=()=>{ if(curSrc===src){ curSrc=null; speaking=false; } res(); }; src.start(); }); } }
+    subtitles(text, text.split(/\s+/).length*0.4); return speak(text, my); }
+  /* phone voice: primed from the Play tap, a short gap after any cancel, default-voice retry, and a clear notice if it stays silent */
+  let voiceOK=null, triedDefault=false;
+  function speak(text, my){ if(!("speechSynthesis" in window)){ notice(); return sleep(text.split(/\s+/).length*380); }
+    return new Promise(res=>{ let started=false, done=false; const fin=()=>{ if(done) return; done=true; speaking=false; res(); };
+      const go=(useDefault)=>{ const u=new SpeechSynthesisUtterance(text); if(!useDefault){ try{ const v=host.voice(); if(v){ u.voice=v; u.lang=v.lang; } }catch(e){} } u.rate=0.98;
+        u.onstart=()=>{ started=true; voiceOK=true; if(my===gen) speaking=true; }; u.onend=fin; u.onerror=fin; speechSynthesis.speak(u);
+        setTimeout(()=>{ if(started||done||my!==gen) return; if(!useDefault && !triedDefault){ triedDefault=true; try{ speechSynthesis.cancel(); }catch(e){} setTimeout(()=>go(true),150); } else { voiceOK=false; notice(); } }, 1600); };
+      go(triedDefault && voiceOK===null);
+      setTimeout(fin, text.split(/\s+/).length*520+4000); }); }
+  function notice(){ const n=$(".lp-notice"); n.hidden=false; n.textContent="Voice unavailable on this device (on iPhone, check the silent switch). Subtitles are on."; sub.classList.remove("off"); $(".lp-cc").classList.add("on"); setTimeout(()=>{ n.hidden=true; },6000); }
+  function prime(){ if(NARR) return; try{ const u=new SpeechSynthesisUtterance(" "); u.volume=0; speechSynthesis.speak(u); }catch(e){} }
+
+  /* ---------- "Your turn": pause; mic only if the learner switches it on ---------- */
+  let turnDone=null, turnUnsub=null;
+  function endTurn(){ if(turnUnsub){ turnUnsub(); turnUnsub=null; } try{ host.micStop(); }catch(e){} const t=$(".lp-turn"); t.hidden=true; t.innerHTML=""; }
+  function yourTurn(o){ return new Promise(res=>{ const my=gen; const t=$(".lp-turn"); t.hidden=false;
+    const fin=v=>{ endTurn(); turnDone=null; res(v); }; turnDone=fin;
+    t.innerHTML=`<div class="lp-tk">Your turn</div><b>${o.title}</b><p>${o.text}</p><div class="lp-fb" aria-live="polite"></div>
+      ${o.chord? `<button class="lp-mic"><span class="dot"></span>Turn on mic to check</button>`:""}
+      <div class="lp-tb"><button class="lp-done">${o.chord? "Done, continue" : "Continue"}</button><button class="lp-skip">Skip to next section</button></div>`;
+    const fb=t.querySelector(".lp-fb");
+    t.querySelector(".lp-done").onclick=()=>fin("done"); t.querySelector(".lp-skip").onclick=()=>{ fin("skip"); run(cur+1); };
+    const mic=t.querySelector(".lp-mic");
+    if(mic) mic.onclick=async()=>{ if(turnUnsub){ endTurn(); t.hidden=false; mic.classList.remove("on"); mic.lastChild.textContent="Turn on mic to check"; return; }
+      if(!(await host.micStart())) { fb.textContent="The microphone isn't available. You can still continue."; return; }
+      mic.classList.add("on"); mic.lastChild.textContent="Listening… tap to turn off"; fb.textContent=`Strum ${o.chord==="Am"?"A minor":"E minor"} once and let it ring.`;
+      let good=0; turnUnsub=host.onChord(PCS[o.chord], r=>{ if(my!==gen) return;
+        if(r.ok){ good++; fb.innerHTML=`<span class="ok">Nice, that's a clean ${o.chord==="Am"?"A minor":"E minor"}! Every note rings.</span>`; if(good>=1){ setTimeout(()=>{ if(turnDone===fin) fin("heard"); }, 1800); } }
+        else fb.textContent= r.missing? "Some notes are missing: arch your fingers so they don't touch the next string." : "An extra note is ringing: check which strings you strum."; }); };
+  }); }
 
   /* ---------- render loop ---------- */
-  let raf=0, last=performance.now(), speaking=false, alive=true;
+  let raf=0, last=performance.now(), alive=true; const lvl=new Uint8Array(256);
   function resize(){ const r=cv.parentElement.getBoundingClientRect(); R.setSize(r.width, r.height, false); cam.aspect=r.width/Math.max(1,r.height); cam.updateProjectionMatrix(); }
-  addEventListener("resize", resize); resize();
+  addEventListener("resize", resize); resize(); const ro=new ResizeObserver(resize); ro.observe(cv.parentElement);
   function frame(now){ if(!alive) return; const dt=Math.min(0.05,(now-last)/1000); last=now; const t=now/1000;
     if(camT<1){ camT=Math.min(1,camT+dt*1000/camDur); const e=ease(camT); camPos.copy(camFrom.p).lerp(camTo.p,e); camLook.copy(camFrom.l).lerp(camTo.l,e); }
     cam.position.copy(camPos); cam.lookAt(camLook);
+    if(analyser && curSrc){ analyser.getByteTimeDomainData(lvl); let m=0; for(let i=0;i<lvl.length;i+=4) m=Math.max(m,Math.abs(lvl[i]-128)); level+= (m/60-level)*0.5; } else level*=0.8;
     head.rotation.y=Math.sin(t*0.6)*0.05; head.rotation.x=Math.sin(t*0.9)*0.025+(speaking?Math.sin(t*3.1)*0.015:0); torso.scale.x=1+Math.sin(t*1.4)*0.006;
-    mouth.scale.y= speaking? 0.25+Math.abs(Math.sin(t*11)*Math.sin(t*4.3))*0.9 : 0.18;
-    RH.y+= (RH.yWant-RH.y)*Math.min(1,dt*22); if(Math.abs(RH.yWant-RH.y)<0.004) RH.yWant=0.035; RH.rot=(RH.y-0.035)*8;
+    mouth.scale.y= curSrc? 0.18+Math.min(1,level)*1.1 : speaking? 0.25+Math.abs(Math.sin(t*11)*Math.sin(t*4.3))*0.9 : 0.18;
+    RH.y+= (RH.yWant-RH.y)*Math.min(1,dt*22*A.slow+dt*4); if(Math.abs(RH.yWant-RH.y)<0.004) RH.yWant=0.035; RH.rot=(RH.y-0.035)*8;
     strings.forEach(s=>{ if(s.vib>0.001){ s.vib*=Math.pow(0.02,dt); s.m.scale.x=s.m.scale.z=1+s.vib*2.2; s.m.position.z=(s.a.z+s.b.z)/2+Math.sin(t*90)*0.0007*s.vib; } });
-    poseLeft(); poseRight(t); R.render(scene,cam); raf=requestAnimationFrame(frame); }
+    poseLeft(); poseRight(t);
+    const SZ=R.getSize(new THREE.Vector2()); R.setScissorTest(false); R.setViewport(0,0,SZ.x,SZ.y); R.render(scene,cam);
+    if(A.pip){ const pw=Math.round(SZ.x*0.42), ph=Math.round(pw*0.8), x=SZ.x-pw-10, y=SZ.y-ph-10; const tg=SH.pick.t(); cam2.position.copy(tg).add(V(0.06,0.16,0.44)); cam2.lookAt(tg); cam2.aspect=pw/ph; cam2.updateProjectionMatrix();
+      R.setScissorTest(true); R.setScissor(x,y,pw,ph); R.setViewport(x,y,pw,ph); R.render(scene,cam2); R.setScissorTest(false); const pe=$(".lp-pip"); pe.style.width=pw+"px"; pe.style.height=ph+"px"; }
+    raf=requestAnimationFrame(frame); }
   raf=requestAnimationFrame(frame);
 
-  /* ---------- narration ---------- */
-  let gen=0;
-  function say(text){ sub.textContent=text; if(!("speechSynthesis" in window)) return sleep(text.split(/\s+/).length*400/A.speed);
-    return new Promise(res=>{ const my=gen; const u=new SpeechSynthesisUtterance(text); try{ const v=host.voice(); if(v){ u.voice=v; u.lang=v.lang; } }catch(e){}
-      u.rate=0.98*A.speed; let done=false; const fin=()=>{ if(done) return; done=true; speaking=false; res(); };
-      u.onstart=()=>{ if(my===gen) speaking=true; }; u.onend=fin; u.onerror=fin; speechSynthesis.speak(u); speaking=true;
-      setTimeout(fin, (text.split(/\s+/).length*520+2500)/A.speed); }); }
-
   /* ---------- scene engine ---------- */
-  const scenesEl=$(".lp-scenes"); S.scenes.forEach((sc,i)=>{ const b=document.createElement("button"); b.type="button"; b.role="tab"; b.textContent=sc.label; b.onclick=()=>run(i); scenesEl.appendChild(b); });
-  let cur=-1, running=false;
-  async function run(i){ gen++; const my=gen; try{ speechSynthesis.cancel(); }catch(e){} speaking=false; if(i<0||i>=S.scenes.length){ return; }
+  let gen=0, cur=-1, running=false;
+  const scenesEl=$(".lp-scenes"); S.scenes.forEach((sc,i)=>{ const b=document.createElement("button"); b.type="button"; b.setAttribute("role","tab"); b.textContent=sc.label; b.onclick=()=>{ host.ctx(); prime(); run(i); }; scenesEl.appendChild(b); });
+  function reset(){ stopVoice(); if(turnDone){ const f=turnDone; turnDone=null; f("leave"); } endTurn(); api.pip(false); api.slow(false); api.mark(null); }
+  async function run(i){ gen++; const my=gen; reset(); if(i<0||i>=S.scenes.length) return;
     cur=i; [...scenesEl.children].forEach((b,k)=>{ b.classList.toggle("on",k===i); b.classList.toggle("seen",k<i); b.setAttribute("aria-selected",String(k===i)); }); scenesEl.children[i].scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
-    const sc=S.scenes[i]; running=true; setPlayIcon(); board.hidden=!sc.board; if(sc.board) board.innerHTML=sc.board; shot(sc.shot);
+    const sc=S.scenes[i]; running=true; setPlayIcon(); board.hidden=!sc.board; if(sc.board) board.innerHTML=sc.board; shot(sc.shot); if(sc.pip) api.pip(true); prefetch(i); prefetch(i+1);
     if(sc.chord!==undefined) setChord(sc.chord? CH[sc.chord] : []);
-    for(const st of sc.steps){ if(my!==gen) return; await Promise.all([ st.say? say(st.say) : Promise.resolve(), st.do? st.do(api) : Promise.resolve() ]); if(my!==gen) return; if(st.shot) shot(st.shot); await sleep(250/A.speed); }
+    for(const st of sc.steps){ if(my!==gen) return;
+      if(st.turn){ await yourTurn(st.turn); if(my!==gen) return; continue; }
+      await Promise.all([ st.say? say(st.say,my) : Promise.resolve(), st.do? st.do(api) : Promise.resolve() ]); if(my!==gen) return; if(st.shot) shot(st.shot); await sleep(300); }
     if(my!==gen) return; running=false; setPlayIcon();
     if(sc.end){ sub.innerHTML=""; host.endCard(sub, S); return; }
-    if(A.auto && i+1<S.scenes.length) run(i+1); }
+    if(i+1<S.scenes.length) run(i+1); }
   function setPlayIcon(){ $(".lp-play").innerHTML=host.icon(running?"pause":"playf",26,2.4); $(".lp-play").setAttribute("aria-label",running?"Pause":"Play"); }
-  A.auto=true;
-  $(".lp-play").onclick=()=>{ host.ctx(); if(running){ gen++; try{ speechSynthesis.cancel(); }catch(e){} speaking=false; running=false; setPlayIcon(); sub.textContent="Paused. Press play to repeat this scene."; } else run(Math.max(0,cur)); };
-  $(".lp-prev").onclick=()=>run(Math.max(0,cur-1)); $(".lp-next").onclick=()=>run(Math.min(S.scenes.length-1,cur+1));
-  $(".lp-rate").onclick=e=>{ A.speed= A.speed===1? 0.8 : A.speed===0.8? 1.2 : 1; e.currentTarget.textContent=A.speed+"×"; };
+  $(".lp-play").onclick=()=>{ host.ctx(); prime(); if(running){ gen++; reset(); running=false; setPlayIcon(); sub.textContent="Paused. Press play to replay this section."; } else run(Math.max(0,cur)); };
+  $(".lp-prev").onclick=()=>{ host.ctx(); prime(); run(Math.max(0,cur-1)); }; $(".lp-next").onclick=()=>{ host.ctx(); prime(); run(Math.min(S.scenes.length-1,cur+1)); };
+  $(".lp-rate").onclick=e=>{ A.speed= A.speed===1? 0.75 : A.speed===0.75? 1.25 : 1; e.currentTarget.textContent=A.speed+"×"; };
   $(".lp-cc").onclick=e=>{ e.currentTarget.classList.toggle("on"); sub.classList.toggle("off"); };
-  function close(){ alive=false; gen++; try{ speechSynthesis.cancel(); }catch(e){} cancelAnimationFrame(raf); removeEventListener("resize",resize); R.dispose(); root.remove(); document.body.classList.remove("lp-open"); }
+  function close(){ alive=false; gen++; reset(); cancelAnimationFrame(raf); removeEventListener("resize",resize); ro.disconnect(); R.dispose(); root.remove(); document.body.classList.remove("lp-open"); }
   $(".lp-x").onclick=close; root.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
-  shot("wide",1); setChord([],1);
-  sub.textContent="Press play to start. Turn your sound on."; $(".lp-play").focus();
+  shot("wide",1); setChord([],1); prefetch(0);
+  sub.textContent= NARR? "Press play to start." : "Press play to start. Turn your sound on (and the silent switch off for the voice).";
+  $(".lp-play").focus();
   return { close };
 }
