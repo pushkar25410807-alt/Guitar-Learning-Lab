@@ -1,0 +1,37 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Sometimes a note needs to last longer than a basic value allows: three beats, or one and a half. Three signs make that possible: the dot, the tie and the fermata.": {
+   "f": "063e67c85561.mp3",
+   "d": 10.54
+  },
+  "A dot after a note adds half of its value. A half note is two beats, so a dotted half note is three beats: one, two, three.": {
+   "f": "3f032a84162b.mp3",
+   "d": 7.68
+  },
+  "A dotted quarter is one and a half beats, usually followed by an eighth note to fill the beat. Count: one, and two, and. Long, short. You heard this in the Ode to Joy.": {
+   "f": "93322123006e.mp3",
+   "d": 10.67
+  },
+  "A tie is a curved line joining two notes of the same pitch. You play the first note, and hold it through the second, without playing it again. Ties are how notes are held across a bar line.": {
+   "f": "50bf3b61637e.mp3",
+   "d": 11.37
+  },
+  "Here: a half note tied to a quarter note in the next bar. Play it once, and hold for three beats in total.": {
+   "f": "e140e52e642b.mp3",
+   "d": 6.23
+  },
+  "Don't confuse a tie with a slur. A slur also curves, but joins different notes, and means play them smoothly.": {
+   "f": "16925535f10e.mp3",
+   "d": 6.87
+  },
+  "The fermata looks like an eye: a dot under an arch. It means hold this note longer than written, as long as feels right, often at the end of a piece. In a group, watch the leader to know when to stop.": {
+   "f": "7c92d7e2f6bc.mp3",
+   "d": 11.95
+  },
+  "Next, we'll split the beat even finer, and learn syncopation.": {
+   "f": "a7f1e5cb1c6c.mp3",
+   "d": 3.67
+  }
+ }
+}

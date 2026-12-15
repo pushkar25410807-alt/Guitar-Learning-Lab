@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "In classical and fingerstyle music, the guitar often plays two parts at once: a melody on top and a bass line underneath. On the staff, they're written as two voices, one with stems up and one with stems down.": {
+   "f": "db81534209eb.mp3",
+   "d": 13.72
+  },
+  "The melody, the upper voice, has its stems pointing up, and is usually played by the fingers. The bass, the lower voice, has stems pointing down, and is played by the thumb.": {
+   "f": "da4b5f381649.mp3",
+   "d": 10.24
+  },
+  "Each voice has its own rhythm. A bass note might last a whole bar while the melody moves above it. Read each voice on its own first, then together.": {
+   "f": "e37d4df0b722.mp3",
+   "d": 8.73
+  },
+  "Here's a short example: a bass note on the open A string, held while the melody moves on the top strings. The thumb plays, then the fingers carry the tune.": {
+   "f": "e847f1b2eb76.mp3",
+   "d": 9.54
+  },
+  "Let the bass ring under the melody. Don't lift the thumb's note until the next bass note arrives.": {
+   "f": "ad707a11f71c.mp3",
+   "d": 5.33
+  },
+  "Two voices at once is one of the most rewarding sounds a guitar can make. See you next time.": {
+   "f": "92317f9ae792.mp3",
+   "d": 5.82
+  }
+ }
+}

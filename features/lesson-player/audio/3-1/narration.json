@@ -1,0 +1,41 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Imagine a song where every F is sharp. Writing a sharp sign in front of every single F would be messy. So instead, musicians put the sharp once, at the start of every line. That's a key signature.": {
+   "f": "afd2e2df3515.mp3",
+   "d": 12.76
+  },
+  "Here's a key signature with one sharp, on the top line, F. It means: every F, in every octave, is F sharp, unless a natural sign says otherwise. This is the key of G major.": {
+   "f": "1c541cfd2c01.mp3",
+   "d": 11.93
+  },
+  "Listen: the F sharp near the top makes the scale sound complete, leading up to G. Without it, it would sound wrong.": {
+   "f": "4e49b2e26f6d.mp3",
+   "d": 6.81
+  },
+  "Two sharps, F and C, is D major. Three sharps is A major. The sharps always appear in the same order: F, C, G, D, A, E, B. Some people remember: Father Charles Goes Down And Ends Battle.": {
+   "f": "5df9da5aa085.mp3",
+   "d": 13.48
+  },
+  "Flat keys work the same way. One flat, B flat, is F major. The flats come in the reverse order: B, E, A, D, G, C, F. Battle Ends And Down Goes Charles' Father.": {
+   "f": "b781f56008dc.mp3",
+   "d": 11.52
+  },
+  "Two quick tricks to name a key from its signature. For sharps: the last sharp is the seventh note of the scale, so go up one half step. Last sharp F sharp, the key is G. Last sharp C sharp, the key is D.": {
+   "f": "28fdb35c917c.mp3",
+   "d": 13.21
+  },
+  "For flats: the second-to-last flat is the key's name. B flat, E flat: the key is B flat. Just one flat? That's F major, which you simply remember.": {
+   "f": "14b43fc889aa.mp3",
+   "d": 9.77
+  },
+  "When you read in G major, glance at the signature, and remind yourself: every F is sharp. Here's a melody. Notice the F sharp on the first string, second fret.": {
+   "f": "5b83f1f0f2cf.mp3",
+   "d": 10.22
+  },
+  "Key signatures are a small thing that saves a lot of ink, and once you know them, a lot of thinking too. See you next time.": {
+   "f": "bcd4ee19d5e7.mp3",
+   "d": 7.15
+  }
+ }
+}

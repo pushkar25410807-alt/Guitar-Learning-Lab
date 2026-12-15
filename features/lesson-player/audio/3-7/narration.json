@@ -1,0 +1,33 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Working musicians often read from short-hand scores: a lead sheet with melody and chords, a number chart, or in Indian music, sargam. In this lesson we'll read all three, and see how they connect.": {
+   "f": "00a78fcea664.mp3",
+   "d": 12.48
+  },
+  "A lead sheet has the melody on a staff, with chord names written above. You play the chords in your own style, or the melody, or both. It's how most pop and film songs are shared between musicians.": {
+   "f": "7407d1ee3147.mp3",
+   "d": 11.75
+  },
+  "A number chart writes chords as numbers in the key: one, four, five. In G, one is G, four is C and five is D. The same chart works in any key, which is perfect for changing key for a singer.": {
+   "f": "1523f5845548.mp3",
+   "d": 13.1
+  },
+  "In sargam, Sa, Re, Ga, Ma, Pa, Dha, Ni are the seven notes, with Sa as home. Sa can be any pitch. If Sa is C, then Re is D, Ga is E, Ma is F, Pa is G, Dha is A and Ni is B.": {
+   "f": "4f526b23f045.mp3",
+   "d": 13.65
+  },
+  "Komal notes are flattened: komal Re, Ga, Dha and Ni. Tivra Ma is sharpened. On the staff, they become flats and a sharp.": {
+   "f": "6279d1268a6e.mp3",
+   "d": 8.45
+  },
+  "The app lets you switch between Western names and sargam in scale practice, and the notation builder can write in sargam and show it on the staff.": {
+   "f": "10c612b477bd.mp3",
+   "d": 8.45
+  },
+  "Now you can read music the way working musicians actually share it. See you next time.": {
+   "f": "98d8bb1d88af.mp3",
+   "d": 5.14
+  }
+ }
+}

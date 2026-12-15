@@ -1,0 +1,41 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Sheet music isn't always read straight through. Signs send you back, skip you forward, and tell you where to end. Together they form the road map of a piece. Learn them once, and no score will confuse you.": {
+   "f": "1b58966e4f12.mp3",
+   "d": 11.78
+  },
+  "A repeat sign is a double bar with two dots. When you reach the end repeat, go back to the start repeat, or to the beginning if there isn't one, and play that section again.": {
+   "f": "e6b2eca8129a.mp3",
+   "d": 10.35
+  },
+  "First and second endings: the first time through, play the bar under the bracket marked one. The second time, skip it and play the bar marked two instead.": {
+   "f": "a32b8b7d7f33.mp3",
+   "d": 9.34
+  },
+  "D C, da capo, means go back to the beginning. D S, dal segno, means go back to the sign, a stylised S with a slash.": {
+   "f": "bf5e120e73ac.mp3",
+   "d": 8.38
+  },
+  "They're usually followed by al Fine, meaning stop at the word Fine, or al Coda, meaning when you reach To Coda, jump to the coda, the ending section, marked with a circle and cross.": {
+   "f": "8fd3e5fa75f1.mp3",
+   "d": 11.05
+  },
+  "Before you play a new piece, trace the road map with your finger. Find every repeat and jump. Five seconds of planning saves a lot of confusion.": {
+   "f": "357beefe3019.mp3",
+   "d": 8.64
+  },
+  "Dynamics tell you how loudly to play. P, piano, soft. F, forte, loud. M P and M F are medium soft and medium loud. Double p is very soft, double f very loud.": {
+   "f": "6f2d753112b9.mp3",
+   "d": 12.5
+  },
+  "Hairpins, the wedge shapes, mean get gradually louder, crescendo, or gradually softer, diminuendo.": {
+   "f": "53c8484da9d1.mp3",
+   "d": 6.17
+  },
+  "Now you can follow any road map a composer draws. Next, ornaments and octave signs.": {
+   "f": "9a2aeb74a99e.mp3",
+   "d": 5.59
+  }
+ }
+}

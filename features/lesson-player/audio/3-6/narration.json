@@ -1,0 +1,49 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Guitarists have their own notations alongside the staff: TAB, chord boxes and a set of special marks for slides, bends and more. They're quick to learn, and you'll see them everywhere.": {
+   "f": "331f9fc4aaf7.mp3",
+   "d": 11.52
+  },
+  "TAB has six lines, one for each string, with the thin high E on top, like looking down at the neck. The numbers are frets. Zero means open.": {
+   "f": "ac81eb374d9d.mp3",
+   "d": 9.71
+  },
+  "Numbers stacked vertically are played together, as a chord. TAB is great for showing where to play, but it usually doesn't show rhythm, which is why it's often printed under a staff.": {
+   "f": "4c456d71dfd1.mp3",
+   "d": 10.52
+  },
+  "A chord box shows the neck upright: vertical lines are strings, low E on the left; horizontal lines are frets. Dots are fingers, with numbers for which finger. O means open, and X means don't play.": {
+   "f": "abfb566fd41e.mp3",
+   "d": 13.42
+  },
+  "Chord charts and lead sheets just write the chord names above the lyrics or melody, with slashes for beats. You choose the strum.": {
+   "f": "7fdbcdd1234b.mp3",
+   "d": 7.74
+  },
+  "In TAB, h means hammer-on. Pick the first note, then bring a finger down hard to sound the second.": {
+   "f": "ed3039e76cf3.mp3",
+   "d": 6.17
+  },
+  "P means pull-off: pull the finger off sideways to sound the lower note.": {
+   "f": "6f3b1270ebb6.mp3",
+   "d": 4.16
+  },
+  "A slash means slide: keep pressing as you move the finger along the string.": {
+   "f": "6def34cccd0f.mp3",
+   "d": 4.27
+  },
+  "B means bend: push the string to raise the pitch. The number tells you how far, like a half or a full step. R means release the bend.": {
+   "f": "dddf8c300f36.mp3",
+   "d": 8.23
+  },
+  "And there are more: P M for palm mute, x for a dead note, a wavy line for vibrato, and angle brackets for harmonics.": {
+   "f": "2eded3ebd4bc.mp3",
+   "d": 7.57
+  },
+  "With TAB, chord boxes and these marks, you can read almost any guitar book. See you next time.": {
+   "f": "aae1635cc722.mp3",
+   "d": 5.82
+  }
+ }
+}

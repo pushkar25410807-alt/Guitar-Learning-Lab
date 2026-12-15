@@ -1,0 +1,33 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Ornaments are small decorations that make a melody more expressive: grace notes, trills, mordents and turns. Indian music has its own rich set too, which we'll meet later. And octave signs save writing lots of ledger lines.": {
+   "f": "79b86a9ab582.mp3",
+   "d": 14.74
+  },
+  "A grace note is a tiny note with a slash through its stem, played just before the main note, as quickly as possible. On guitar it's often a quick hammer-on or slide into the note.": {
+   "f": "800ee814791f.mp3",
+   "d": 11.11
+  },
+  "A trill, marked t r, is a rapid alternation between the written note and the one above it. On guitar, pick once and alternate with hammer-ons and pull-offs.": {
+   "f": "0099ee6b06da.mp3",
+   "d": 9.94
+  },
+  "A mordent is a short trill: the note, the note above, and back, very quickly. A turn wraps around the note: above, the note, below, the note. Like a small flourish.": {
+   "f": "69b9092fb843.mp3",
+   "d": 10.07
+  },
+  "When notes go very high, the score writes 8 v a over them, with a dotted line. It means play an octave higher than written. 8 v b, below the notes, means an octave lower.": {
+   "f": "c76c9a0ad747.mp3",
+   "d": 11.09
+  },
+  "And loco means go back to normal pitch.": {
+   "f": "b0e54b5a8ff3.mp3",
+   "d": 2.54
+  },
+  "Ornaments are the spice of melody. Use them with taste. See you next time.": {
+   "f": "fa6921d5e151.mp3",
+   "d": 4.14
+  }
+ }
+}
