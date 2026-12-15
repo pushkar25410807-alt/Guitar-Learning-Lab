@@ -107,3 +107,12 @@ export const ODE1=[N("E5"),N("E5"),N("F5"),N("G5"),N("G5"),N("F5"),N("E5"),N("D5
 export const MIN1=[N("D5"),N("G4","e"),N("A4","e"),N("B4","e"),N("C5","e"),N("D5"),N("G4"),N("G4"),N("E5"),N("C5","e"),N("D5","e"),N("E5","e"),N("F#5","e",{acc:false}),N("G5"),N("G4"),N("G4")];
 export const MIN2=[N("C5"),N("D5","e"),N("C5","e"),N("B4","e"),N("A4","e"),N("B4"),N("C5","e"),N("B4","e"),N("A4","e"),N("G4","e"),N("F#4","q",{acc:false}),N("G4","e"),N("A4","e"),N("B4","e"),N("G4","e"),N("A4","h.")];
 export const TWINKLE=[N("C4"),N("C4"),N("G4"),N("G4"),N("A4"),N("A4"),N("G4","h"),N("F4"),N("F4"),N("E4"),N("E4"),N("D4"),N("D4"),N("C4","h")];
+
+/* ---------- short demo phrases that adapt to guitar or bass (tone lessons) ---------- */
+export const TONE={
+  chord: async a=>{ if(a.bass){ await a.seq([[3,0],[2,2,1],[1,2,1],[2,2,1]],120,0); return; } await a.shape([0,2,2,1,0,0],[0,2,3,1,0,0],250); await a.chordStrum(); await a.sleep(900); await a.chordStrum(); await a.sleep(900); await a.clear(200); },
+  riff: async a=>{ if(a.bass){ await a.seq([[4,0],[4,0],[4,3,4],[4,5,1],[3,0],[4,3,4]],150,0); return; }
+    for(const f of [0,0,3,5,0,3]){ if(f) await a.shape([f,f+2,f+2,-1,-1,-1],[1,3,4,0,0,0],100); else await a.shape([0,2,2,-1,-1,-1],[0,1,2,0,0,0],100); await a.strum(6,4,true); await a.sleep(220); } await a.clear(200); },
+  lead: async a=>{ if(a.bass){ await a.seq([[2,5,1],[2,7,3],[1,5,1],[1,7,3],[1,9,4]],150,4); return; } await a.seq([[3,5,1],[3,7,3],[2,5,1],[2,8,4],[1,5,1]],150,4); await a.bend(1,8,2,3,true); },
+  note: async a=>{ if(a.bass){ await a.seq([[2,7,3]],60,6); return; } await a.seq([[2,8,3]],60,6); await a.vibrato(2,8,3,0.3,1200); }
+};

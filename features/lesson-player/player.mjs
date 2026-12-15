@@ -233,7 +233,7 @@ export async function open(lessonId, host){
 
   /* ---------- camera shots ---------- */
   const SH={ wide:{t:()=>V(0.04,1.12,0.05), o:V(0.05,0.12,2.25), lbl:""}, fret:{t:()=>G.localToWorld(V(Math.min(fx(1.6), LH.palmX+0.012),0,STR_Z)), o:V(-0.04,0.2,0.32), lbl:"Fretting hand", follow:true},
-    pick:{t:()=>G.localToWorld(V(-0.09,0,STR_Z)), o:V(0.06,0.16,0.48), lbl:"Picking hand"}, both:{t:()=>G.localToWorld(V(0.1,0.02,0)), o:V(0.02,0.16,1.32), lbl:"Both hands"}, face:{t:()=>V(0,1.5,0), o:V(0.02,0.05,1.0), lbl:""},
+    pick:{t:()=>G.localToWorld(V(-0.09,0,STR_Z)), o:V(0.06,0.16,0.48), lbl:"Picking hand"}, both:{t:()=>G.localToWorld(V(BASS?0.26:0.1,0.02,0)), o:V(0.02,0.16,BASS?1.95:1.32), lbl:"Both hands"}, face:{t:()=>V(0,1.5,0), o:V(0.02,0.05,1.0), lbl:""},
     head:{t:()=>G.localToWorld(V(NUT+0.1,0,0)), o:V(-0.02,0.14,0.42), lbl:"Headstock"}, neck:{t:()=>G.localToWorld(V(fx(6),0,STR_Z)), o:V(-0.02,0.2,0.62), lbl:"The neck"}, body:{t:()=>G.localToWorld(V(-0.17,0,0)), o:V(0.04,0.18,0.62), lbl:"The body"} };
   let camFrom=null, camTo=null, camT=1, camDur=1100; const camPos=V(0.05,1.24,2.3), camLook=V(0.04,1.12,0.05);
   let curShot="wide"; function shot(name, ms=1100){ curShot=name; const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
