@@ -58,7 +58,7 @@ export function score(o){ const clef=o.clef||"treble", notes=o.notes||[], ts=(o.
     x+=w; beat+=d; if(Math.abs(beat-beatsPerBar)<1e-6 || beat>beatsPerBar){ beat=0; if(i<notes.length-1){ svg+=`<line x1="${x-6}" x2="${x-6}" y1="${top}" y2="${bottom}" stroke="currentColor"/>`; x+=4; } } });
   svg+=`<line x1="${x-6}" x2="${x-6}" y1="${top}" y2="${bottom}" stroke="currentColor"/><line x1="${x-3}" x2="${x-3}" y1="${top}" y2="${bottom}" stroke="currentColor" stroke-width="2.4"/>`;
   let lines=""; for(let k=0;k<5;k++) lines+=`<line x1="4" x2="${x-3}" y1="${top+k*gap}" y2="${top+k*gap}" stroke="currentColor" stroke-opacity=".6"/>`;
-  return `<svg class="lp-score" viewBox="0 0 ${x+2} ${bottom+(notes.some(n=>n.lab)?36:24)}" width="100%" style="max-width:${Math.min(560,(x+2)*1.15)}px" role="img" aria-label="${o.label||"Music"}">${lines}${svg}</svg>`;
+  return `<svg class="lp-score" viewBox="0 0 ${x+2} ${bottom+Math.max(0,-Math.min(0,...notes.filter(n=>n.p&&n.p!=="r").map(n=>stepOf(n.p)))-3)*gap/2+(notes.some(n=>n.lab)?36:24)}" width="100%" style="max-width:${Math.min(560,(x+2)*1.15)}px" role="img" aria-label="${o.label||"Music"}">${lines}${svg}</svg>`;
 }
 /* tab: six (or four) lines with fret numbers: tab(["6:0","5:2",...], strings) */
 export function tab(cols, ns=6, label="TAB"){ const gap=11, top=14, w=Math.max(160, 30+cols.length*26); let s=`<svg class="lp-score" viewBox="0 0 ${w} ${top+gap*(ns-1)+14}" width="100%" style="max-width:${w*1.2}px" role="img" aria-label="${label}">`;
