@@ -1,0 +1,57 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Where a note sits on the staff tells you which note to play. Its shape tells you how long to hold it. In this lesson you'll learn the four basic note values, the rests, and how to count them out loud.": {
+   "f": "0fcf524ce928.mp3",
+   "d": 11.39
+  },
+  "Everything starts with the beat: the steady pulse you tap your foot to. Listen to the click, and count with me: one, two, three, four.": {
+   "f": "988987784dfe.mp3",
+   "d": 7.34
+  },
+  "Most music groups beats in fours. Each group of four is a bar, also called a measure. The time signature at the start, four over four, tells you: four beats in each bar, and each beat is a quarter note.": {
+   "f": "fb54854aaac3.mp3",
+   "d": 12.57
+  },
+  "The quarter note is a filled-in note head with a stem. It lasts one beat. Here's the open G string, four quarter notes per bar.": {
+   "f": "d1694f3db344.mp3",
+   "d": 7.79
+  },
+  "A half note is an open note head with a stem. It lasts two beats. Count: one, two, three, four.": {
+   "f": "54e3e32ae76f.mp3",
+   "d": 6.12
+  },
+  "A whole note is an open note head with no stem. It lasts the whole bar: four beats.": {
+   "f": "22bc2c577cb9.mp3",
+   "d": 5.31
+  },
+  "An eighth note has a flag on its stem, and lasts half a beat. Two eighth notes fit in one beat. We count them by adding and: one and, two and, three and, four and.": {
+   "f": "41442e1ea0a7.mp3",
+   "d": 9.92
+  },
+  "Say it out loud while you play: one and two and three and four and. The numbers fall on the beat, and the ands fall exactly halfway between.": {
+   "f": "0c18217e873b.mp3",
+   "d": 8.43
+  },
+  "Silence is part of music too. A rest tells you to be quiet for a certain length. There's a rest for each note value: a whole rest hangs below a line, a half rest sits on top of a line, and a quarter rest looks like a little squiggle.": {
+   "f": "dfe82ee243ab.mp3",
+   "d": 14.4
+  },
+  "Rests still get counted. Here: play, rest, play, rest, then a half note, then a half rest. Keep counting through the silences.": {
+   "f": "f67025bf59b8.mp3",
+   "d": 7.57
+  },
+  "Now a mix. Read the rhythm, count out loud, and listen.": {
+   "f": "38338624f6e3.mp3",
+   "d": 3.29
+  },
+  "Clapping rhythms is a brilliant way to practise without the guitar. Clap the notes, and say the beats.": {
+   "f": "0ab6112e1814.mp3",
+   "d": 5.74
+  },
+  "Steady counting is the secret skill behind every good musician. Next, we'll play our first notes on the top three strings.": {
+   "f": "b6ed1145b79c.mp3",
+   "d": 7.34
+  }
+ }
+}
