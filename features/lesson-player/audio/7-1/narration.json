@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Music comes written in many forms: a full score for an orchestra, a lead sheet for a band, a chord chart for a guitarist, and tab. Knowing what each one looks like, and how to find your way around it, makes you ready for any rehearsal.": {
+   "f": "418f61e682a1.mp3",
+   "d": 14.29
+  },
+  "A full score shows every instrument, stacked in systems, one above the other. A part shows only your instrument. A lead sheet has just the melody, chord symbols and lyrics. A chord chart has only chords and bar lines, and tab shows strings and frets.": {
+   "f": "ff335f99d1cf.mp3",
+   "d": 16.34
+  },
+  "For guitarists, the lead sheet is the most useful. Read the chord symbols above the staff, and strum them in the rhythm of the song, while the singer follows the melody.": {
+   "f": "4280ee259056.mp3",
+   "d": 9.62
+  },
+  "Scores also have a road map: repeat signs, first and second endings, D.S. and D.C., which send you back, and Coda, which jumps to the ending. Rehearsal letters, A, B, C, mark sections so the band can start anywhere.": {
+   "f": "33cc55278ed2.mp3",
+   "d": 14.34
+  },
+  "Once you know the map, no score will get you lost.": {
+   "f": "33a8090b18ea.mp3",
+   "d": 2.73
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Guitar music is written in the treble clef, but other instruments use other clefs, and some instruments read notes that sound different from what's written. In a band, that's useful to understand.": {
+   "f": "998777680016.mp3",
+   "d": 11.41
+  },
+  "First, a secret about the guitar itself: it sounds an octave lower than written. The written middle C sounds as the C below. That keeps guitar music within the staff, without endless ledger lines.": {
+   "f": "8ce4a4145c4a.mp3",
+   "d": 12.63
+  },
+  "The bass clef is used for bass guitar, cello, piano left hand and low voices. Its lines from the bottom are G, B, D, F, A. Its two dots surround the F line.": {
+   "f": "c4540b6fdeb0.mp3",
+   "d": 11.33
+  },
+  "Viola uses the alto clef, where the middle line is middle C. You may meet it in a full score.": {
+   "f": "f2028150703b.mp3",
+   "d": 5.82
+  },
+  "Some instruments are transposing: a trumpet or clarinet in B flat sounds a whole step lower than written, an alto sax in E flat sounds a major sixth lower. So when the trumpet player says C, it's your B flat. Always agree on concert pitch when talking about keys.": {
+   "f": "0543c9df3e32.mp3",
+   "d": 17.28
+  },
+  "Now you can talk keys with any musician in the band.": {
+   "f": "45c4c1b3e048.mp3",
+   "d": 2.82
+  }
+ }
+}

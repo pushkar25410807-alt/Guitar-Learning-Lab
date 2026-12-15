@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "High gain makes everything louder, including mistakes and noise. Great rock and metal players sound tight because they control every string that isn't meant to ring. Listen to a sloppy riff, then a tight one.": {
+   "f": "087eb637a549.mp3",
+   "d": 12.76
+  },
+  "Use less gain than you think. Too much turns chords to mush and adds hiss. Set it so chords are still clear, then add a noise gate if needed.": {
+   "f": "8aaf20a71484.mp3",
+   "d": 8.51
+  },
+  "The fretting hand mutes strings below and above the notes you play. The tip of the finger touches the next string down, and the underside of the fingers rests lightly on the higher strings. Lift slightly off a note to stop it instantly.": {
+   "f": "8e89206658ff.mp3",
+   "d": 13.82
+  },
+  "The picking hand palm rests on the low strings you aren't playing, and moves with you as you cross strings. Together, both hands cover every string.": {
+   "f": "caca3cb4391f.mp3",
+   "d": 8.68
+  },
+  "Silence between notes is as important as the notes. That's what makes it tight.": {
+   "f": "ee92509edc5b.mp3",
+   "d": 4.65
+  }
+ }
+}

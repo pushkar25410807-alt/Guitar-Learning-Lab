@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "The classical guitar is like a small orchestra. Where you pluck the string changes its colour, and slurs, called ligados, connect notes smoothly, like a singer.": {
+   "f": "99e249a0236c.mp3",
+   "d": 9.81
+  },
+  "Pluck near the bridge, and the sound is bright and metallic: ponticello. Pluck over the soundhole, and it's round and normal. Pluck near the neck, and it's warm and soft: tasto, or dolce.": {
+   "f": "e07c7c3b61c9.mp3",
+   "d": 11.67
+  },
+  "Use colour to contrast phrases. Repeat a phrase dolce, and it sounds like an echo.": {
+   "f": "b241438f8424.mp3",
+   "d": 5.33
+  },
+  "An ascending ligado is a hammer-on. Pluck the first note, then bring the finger down firmly and quickly on the higher fret, right behind it. The second note sounds without plucking.": {
+   "f": "897b07b195d1.mp3",
+   "d": 11.09
+  },
+  "A descending ligado is a pull-off. With both fingers down, pull the upper finger slightly sideways off the string, almost plucking it, so the lower note sounds.": {
+   "f": "87b2ea3b9ae0.mp3",
+   "d": 9.73
+  },
+  "Colour and slurs make your playing speak. Use them with taste.": {
+   "f": "d721f0ddc661.mp3",
+   "d": 3.43
+  }
+ }
+}

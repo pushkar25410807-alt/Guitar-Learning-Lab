@@ -1,0 +1,25 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "In jazz, chords change quickly, and a good soloist makes each change audible. The tool for that is the arpeggio: play the chord's own notes as it goes by.": {
+   "f": "428c89325d3a.mp3",
+   "d": 9.62
+  },
+  "Here's D minor seven: D, F, A, C. Then G seven: G, B, D, F. And C major seven: C, E, G, B. All in one area of the neck.": {
+   "f": "6e06926b1673.mp3",
+   "d": 10.15
+  },
+  "The most important notes are the thirds and sevenths. When the chord changes, land on the new chord's third. From D minor seven's C, step down to B, the third of G seven. From G seven's F, step down to E, the third of C major seven.": {
+   "f": "131a563cac4b.mp3",
+   "d": 15.55
+  },
+  "Over all three chords, the C major scale fits: D Dorian over D minor seven, G Mixolydian over G seven, C Ionian over C major seven. Use the scale to connect your arpeggio notes, landing on chord tones on the beat.": {
+   "f": "898e38416074.mp3",
+   "d": 15.38
+  },
+  "When you hear the chords in your solo, you're really playing jazz.": {
+   "f": "bd031d384b82.mp3",
+   "d": 3.24
+  }
+ }
+}
