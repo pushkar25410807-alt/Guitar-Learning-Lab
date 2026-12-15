@@ -40,6 +40,12 @@ views["guide"] = guide
 files_js = ["js/legacy.js", "js/app/core.js", "js/app/sound.js", "js/app/guitar.js", "js/app/rig.js", "js/app/course.js", "js/app/lessons.js", "js/app/technique.js",
             "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/session.js", "js/app/reading.js", "js/app/indian.js", "js/app/profiles.js", "js/app/rigui.js", "js/app/bass.js", "js/app/review.js", "js/app/a11y.js", "js/app/guitarart.js", "js/app/complete.js", "js/app/tuner.js", "js/app/users.js", "js/app/polish.js", "js/app/main.js"]
 files_css = ["css/legacy.css", "css/app.css"]
+# optional, self-contained features (see features/README.md): switched on by features/enabled.json
+_fe = os.path.join(ROOT, "features", "enabled.json")
+for _name in (json.load(open(_fe)) if os.path.exists(_fe) else []):
+    _man = os.path.join(ROOT, "features", _name, "feature.json")
+    if os.path.exists(_man):
+        _m = json.load(open(_man)); _i = files_js.index("js/app/main.js"); files_js[_i:_i] = _m.get("js", []); files_css += _m.get("css", [])
 h = hashlib.sha1()
 for f in files_js + files_css: h.update(open(os.path.join(ROOT, f), "rb").read())
 h.update(guide.encode())
@@ -74,8 +80,7 @@ html = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Music&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="css/legacy.css?v={VERSION}">
-<link rel="stylesheet" href="css/app.css?v={VERSION}">
+{chr(10).join(f'<link rel="stylesheet" href="{f}?v={VERSION}">' for f in files_css)}
 <script>window.APP_VERSION="{VERSION}";</script>
 </head>
 <body>

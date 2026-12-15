@@ -1,0 +1,39 @@
+/* Lesson videos (prototype) */
+.lp-entry{display:flex; align-items:center; gap:12px; width:100%; text-align:left; cursor:pointer; border:1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background:color-mix(in srgb, var(--accent) 7%, var(--surface)); color:var(--ink); font:inherit}
+.lp-entry .lp-thumb{width:46px; height:46px; border-radius:14px; background:var(--accent); color:#fff; display:grid; place-items:center; flex:none}
+.lp-entry .lp-et{flex:1; display:flex; flex-direction:column; gap:2px; min-width:0}
+.lp-entry .lp-et b{font-size:16px}
+.lp-entry .lp-et span{font-size:12.5px; color:var(--muted)}
+.lp-entry .mi{color:var(--accent); display:inline-flex}
+body.lp-open{overflow:hidden}
+.lp-root{position:fixed; inset:0; z-index:300; background:#0f141c; color:#fff; display:flex; flex-direction:column; padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0); --lp-bg:#fff}
+.lp-top{display:flex; align-items:center; gap:10px; padding:10px 14px}
+.lp-x{width:44px; height:44px; border-radius:14px; border:0; background:rgba(255,255,255,.1); color:#fff; display:grid; place-items:center; cursor:pointer; flex:none}
+.lp-t{display:flex; flex-direction:column; min-width:0}
+.lp-t span{font-size:12px; color:rgba(255,255,255,.6); font-weight:600}
+.lp-t b{font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lp-stage{position:relative; flex:1; min-height:0; margin:0 10px; border-radius:20px; overflow:hidden; background:#eef2f8}
+.lp-cv{width:100%; height:100%; display:block}
+.lp-shot{position:absolute; left:12px; top:12px; font-size:12px; font-weight:800; color:#1b2a44; background:rgba(255,255,255,.85); padding:5px 10px; border-radius:999px; opacity:0; transition:opacity .3s}
+.lp-shot.on{opacity:1}
+.lp-board{position:absolute; left:10px; right:10px; bottom:10px; background:rgba(255,255,255,.96); color:#1b2233; border-radius:18px; padding:12px; box-shadow:0 10px 30px rgba(0,0,0,.2); animation:lpUp .35s ease-out}
+.lp-board .lp-cards{display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap}
+.lp-note{font-size:13px; text-align:center; margin:6px 0 0; color:#3a4357}
+@keyframes lpUp{from{transform:translateY(20px); opacity:0} to{transform:none; opacity:1}}
+.lp-sub{min-height:66px; padding:10px 18px 4px; font-size:16px; line-height:1.4; text-align:center; color:#f1f4fa}
+.lp-sub.off{visibility:hidden}
+.lp-end{display:flex; gap:8px; justify-content:center; flex-wrap:wrap}
+.lp-scenes{display:flex; gap:6px; overflow-x:auto; padding:4px 14px 6px; scrollbar-width:none}
+.lp-scenes::-webkit-scrollbar{display:none}
+.lp-scenes button{flex:none; min-height:36px; padding:0 12px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:none; color:rgba(255,255,255,.75); font:600 13px var(--font, system-ui); cursor:pointer}
+.lp-scenes button.seen{color:#7fd7ad; border-color:rgba(127,215,173,.4)}
+.lp-scenes button.on{background:#fff; color:#0f141c; border-color:#fff}
+.lp-ctl{display:flex; justify-content:center; align-items:center; gap:14px; padding:6px 0 12px}
+.lp-ctl button{width:48px; height:48px; border-radius:50%; border:0; background:rgba(255,255,255,.1); color:#fff; display:grid; place-items:center; cursor:pointer; font:800 13px var(--font, system-ui)}
+.lp-ctl .lp-play{width:64px; height:64px; background:#2f7be5}
+.lp-ctl .lp-cc:not(.on){opacity:.45}
+@media (orientation: landscape) and (max-height: 520px){
+  .lp-root{display:grid; grid-template-columns:1fr 300px; grid-template-rows:auto 1fr auto auto; }
+  .lp-top{grid-column:1 / 3} .lp-stage{grid-row:2 / 5; margin:0 10px 10px} .lp-sub{grid-column:2; align-self:end} .lp-scenes{grid-column:2; flex-wrap:wrap} .lp-ctl{grid-column:2}
+}
+@media (prefers-reduced-motion: reduce){ .lp-board{animation:none} }
