@@ -123,3 +123,11 @@ export const NB=(p,d="q",x={})=>{ const P=BPOS[p]||[null]; return Object.assign(
 export const bscore=o=>score(Object.assign({clef:"bass"},o));
 /* a bar of bass notes on [string,fret,finger] at bpm, n per beat */
 export async function bline(a, notes, bpm=90, perBeat=1, pos=0){ await a.seq(notes, bpm*perBeat, pos); }
+/* bass scale boxes [string, fret, finger] (4-string numbering: 4=E 3=A 2=D 1=G) */
+export const BSC={
+  Cmaj:[[3,3,2],[3,5,4],[2,2,1],[2,3,2],[2,5,4],[1,2,1],[1,4,3],[1,5,4]],
+  Amin:[[4,5,1],[4,7,3],[4,8,4],[3,5,1],[3,7,3],[3,8,4],[2,5,1],[2,7,3]],
+  Ador:[[4,5,1],[4,7,3],[4,8,4],[3,5,1],[3,7,3],[2,4,1],[2,5,1],[2,7,3]],
+  Apent:[[4,5,1],[4,8,4],[3,5,1],[3,7,3],[2,5,1],[2,7,3],[1,5,1],[1,7,3]],
+  Ablues:[[4,5,1],[4,8,4],[3,5,1],[3,6,2],[3,7,3],[2,5,1],[2,7,3],[1,5,1]]
+};
