@@ -15,11 +15,11 @@ function onChord(pcs, cb){ return Mic.listen(e=>{ if(e.type!=="onset") return; s
   for(let i=2;i<N;i++){ const f=i*sr/an.fftSize; if(f<75||f>1600) continue; const db=d[i]; if(db<-75) continue; if(!(d[i]>=d[i-1]&&d[i]>=d[i+1])) continue; const m=Math.round(69+12*Math.log2(f/440)); ch[((m%12)+12)%12]+=Math.pow(10,db/20); }
   const mx=Math.max(...ch)||1, n=ch.map(v=>v/mx); const found=pcs.filter(pc=>n[pc]>0.12), extra=n.map((v,pc)=>[v,pc]).filter(([v,pc])=>!pcs.includes(pc)&&v>0.45);
   cb({ok:found.length===pcs.length && !extra.length, missing:found.length<pcs.length}); }, 260); }); }
-async function openVideo(id){
+async function openVideo(id, force){
   if(player) return; try{ ctx(); }catch(e){}
   try{
     const mod=await import(new URL(BASE+"player.mjs", location.href).href);
-    const host={ hasAudio:x=>!!(CAT[x]&&CAT[x].a), audioOf:x=>(CAT[x]&&CAT[x].au)||x, kind:()=>{ const t=window.Guitar&&Guitar.id; return t==='bass5'?'bass5':t==='bass4'?'bass4':t==='classical'?'classical':t==='twelve'?'twelve':/electric|hollow/.test(t||'')?'electric':'acoustic'; },
+    const host={ hasAudio:x=>!!(CAT[x]&&CAT[x].a), audioOf:x=>(CAT[x]&&CAT[x].au)||x, kind:()=>{ if(force) return force; const t=window.Guitar&&Guitar.id; return t==='bass5'?'bass5':t==='bass4'?'bass4':t==='classical'?'classical':t==='twelve'?'twelve':/electric|hollow/.test(t||'')?'electric':'acoustic'; },
       midi:(n)=>{ const m=/^([A-G])([#b♯♭]?)(-?\d)$/.exec(n); if(!m) return 60; return 12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(/[#♯]/.test(m[2])?1:/[b♭]/.test(m[2])?-1:0); },
       pickup:(p)=>{ try{ if(p===null){ if(host._pp){ Guitar.set({pickpos:host._pp}); host._pp=null; } return; } if(!host._pp) host._pp=Guitar.pickpos; Guitar.set({pickpos:p}); }catch(e){} },
       rig:(name)=>{ try{ if(!name){ Rig.temp(null); return; } if(Array.isArray(name)){ Rig.temp(name); return; } const pr=Rig.PRESETS[name]; if(pr) Rig.temp(pr.items); }catch(e){} }, art:(id,o)=>{ try{ return Guitar.art(id,o||{w:70,h:180}); }catch(e){ return ''; } }, icon:(n,s,w)=>icon(n,s,w), play:(m,t,d)=>play(m,t,d), ctx:()=>ctx(), micStart:()=>Mic.start(), micStop:()=>{ try{ Mic.stop(); }catch(e){} }, onChord:onChord, voice:()=>{ try{ return typeof pickVoice==="function"? pickVoice() : null; }catch(e){ return null; } },
@@ -36,9 +36,15 @@ ls.build=function(b,p,el){ lb.call(this,b,p,el); if(!on() || !HAS.includes(p)) r
     h("span",{class:"lp-thumb", html:vid}), h("span",{class:"lp-et"}, h("b",{text:"Watch the lesson"}), h("span",{text:`Animated teacher · about ${(CAT[p]||{}).m||6} min · preview`})), h("span",{class:"mi", html:icon("playf",20,2.4)}));
   b.insertBefore(c, b.firstChild); };
 /* guide chapters: a "Watch" row listing the lesson videos that teach each chapter */
-function guideLinks(){ if(!on()) return; const all=(window.GUITAR_COURSE||[]).concat(window.BASS_COURSE||[]).flatMap(l=>l.L); const bass=window.Inst&&Inst.isBass();
-  document.querySelectorAll("section.gch").forEach(sec=>{ if(sec.querySelector(".lp-watch")) return; const ls=all.filter(l=>HAS.includes(l.id) && (l.g||[]).includes(sec.id) && (bass? /^b|^bx/.test(l.id) : !/^b\d|^bx/.test(l.id))); if(!ls.length) return;
-    const row=h("div",{class:"lp-watch"}, h("span",{class:"lp-wl", html:vid+"<b>Watch</b>"}), ...ls.map(l=>h("button",{type:"button", class:"chip", onclick:()=>openVideo(l.id), text:`${l.id} · ${l.t}`})));
+function guideLinks(){ if(!on()) return; const all=(window.GUITAR_COURSE||[]).concat(window.BASS_COURSE||[]).flatMap(l=>l.L); const bass=!!(window.Inst&&Inst.isBass());
+  const isB=id=>/^b\d|^bx/.test(id), shared=id=>/^t-/.test(id);   // tone lessons suit both instruments
+  document.querySelectorAll("section.gch").forEach(sec=>{ const old=sec.querySelector(".lp-watch"); if(old){ if(old.dataset.bass===String(bass)) return; old.remove(); }
+    const ls=all.filter(l=>HAS.includes(l.id) && (l.g||[]).includes(sec.id)).filter((l,i,a)=>a.findIndex(x=>x.id===l.id)===i); if(!ls.length) return;
+    const mine=ls.filter(l=>shared(l.id) || isB(l.id)===bass);
+    // no video for this instrument: show the other instrument's videos, tagged, played on that instrument
+    const show=mine.length? mine : ls, other=!mine.length;
+    const row=h("div",{class:"lp-watch", "data-bass":String(bass)}, h("span",{class:"lp-wl", html:vid+"<b>Watch</b>"}),
+      ...show.map(l=>h("button",{type:"button", class:"chip", onclick:()=>openVideo(l.id, other? (isB(l.id)?"bass4":"acoustic") : null)}, document.createTextNode(`${l.id} · ${l.t}`), other? h("span",{class:"lp-tag", text: isB(l.id)?"bass":"guitar"}) : null)));
     const h2=sec.querySelector("h2"); if(h2) h2.after(row); else sec.prepend(row); }); }
 const gs=App.screens.guide; if(gs){ const gsh=gs.show; gs.show=function(){ const r=gsh&&gsh.apply(this,arguments); setTimeout(guideLinks,50); return r; }; const gb=gs.build; if(gb) gs.build=function(){ const r=gb.apply(this,arguments); setTimeout(guideLinks,50); return r; }; }
 /* settings: a switch */
