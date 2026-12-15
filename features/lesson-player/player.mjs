@@ -160,7 +160,7 @@ export async function open(lessonId, host){
     A.moving[i]=false; if(s){ A.held[i]={s,f}; MK[i].material.color.set(0x1f9d6b); } else { delete A.held[i]; MK[i].visible=false; } }
   function note(m,t,v){ try{ host.play(m,t,v); }catch(e){} }
   function pluck(s, v=0.6, when=0){ const f=fretted()[s]||0; note(OPEN[s]+f, when, v); if(KIND==="twelve") note(OPEN[s]+f+TWELVE_OCT[s], when+0.012, v*0.6); setTimeout(()=>{ strings[s-1].vib=1; }, when*1000); }
-  async function strum(from=6, to=1, down=true){ const list=[]; for(let s=from; down? s>=to : s<=to; s+= down?-1:1) list.push(s);
+  async function strum(from=6, to=1, down=true){ const list=[]; for(let s=from; down? s>=to : s<=to; s+= down?-1:1) if(!(A.mute||[]).includes(s)) list.push(s);
     RH.yWant= down? -0.04 : 0.045; const f=fretted(); list.forEach((s,k)=>{ const t=k*0.018/A.slow, m=OPEN[s]+(f[s]||0); note(m, t, 0.5); if(KIND==="twelve") note(m+TWELVE_OCT[s], t+0.006, 0.3); setTimeout(()=>{ strings[s-1].vib=1; }, t*1000); }); await sleep(160/sp()); }
   async function setChord(shape, ms=650){ const used=new Set(shape.map(x=>x.finger)); const jobs=[]; Object.keys(A.held).forEach(i=>{ if(!used.has(+i)) jobs.push(moveFinger(+i,null,null,ms*0.7)); });
     shape.forEach(x=>jobs.push(moveFinger(x.finger, x.s, x.f, ms))); await Promise.all(jobs); }
@@ -225,7 +225,11 @@ export async function open(lessonId, host){
   api.pickup=(p)=>{ try{ host.pickup(p); }catch(e){} };
   api.ns=NS; api.bass=BASS;
   const CH={ Em:[{finger:1,s:5,f:2},{finger:2,s:4,f:2}], Am:[{finger:1,s:4,f:2},{finger:2,s:3,f:2},{finger:0,s:2,f:1}] };
-  const PCS={ Em:[4,7,11], Am:[9,0,4] };
+  const PCS=new Proxy({},{get:(_,n)=>chordPcs(String(n))});
+  function chordPcs(n){ const m=/^([A-G])([#b♯♭]?)(.*)$/.exec(n); if(!m) return [4,7,11]; let r={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(/[#♯]/.test(m[2])?1:/[b♭]/.test(m[2])?-1:0); const q=m[3];
+    const iv= q==="m"?[0,3,7]: q==="7"?[0,4,7,10]: q==="maj7"?[0,4,7,11]: q==="m7"?[0,3,7,10]: q==="sus2"?[0,2,7]: q==="sus4"?[0,5,7]: q==="dim"?[0,3,6]: q==="add9"?[0,4,7,2]: [0,4,7];
+    return iv.map(i=>(r+i+12)%12); }
+  const chordName=n=>{ const m=/^([A-G][#b♯♭]?)(.*)$/.exec(n)||[0,n,""]; const q={m:" minor","":" major","7":"7",maj7:" major 7",m7:" minor 7",sus2:"sus2",sus4:"sus4"}[m[2]]; return m[1]+(q===undefined?m[2]:q); };
 
   /* ---------- camera shots ---------- */
   const SH={ wide:{t:()=>V(0.04,1.12,0.05), o:V(0.05,0.12,2.25), lbl:""}, fret:{t:()=>G.localToWorld(V(Math.min(fx(1.6), LH.palmX+0.012),0,STR_Z)), o:V(-0.04,0.2,0.32), lbl:"Fretting hand", follow:true},
@@ -275,9 +279,9 @@ export async function open(lessonId, host){
     const mic=t.querySelector(".lp-mic");
     if(mic) mic.onclick=async()=>{ if(turnUnsub){ endTurn(); t.hidden=false; mic.classList.remove("on"); mic.lastChild.textContent="Turn on mic to check"; return; }
       if(!(await host.micStart())) { fb.textContent="The microphone isn't available. You can still continue."; return; }
-      mic.classList.add("on"); mic.lastChild.textContent="Listening… tap to turn off"; fb.textContent=`Strum ${o.chord==="Am"?"A minor":"E minor"} once and let it ring.`;
+      mic.classList.add("on"); mic.lastChild.textContent="Listening… tap to turn off"; fb.textContent=`Strum ${chordName(o.chord)} once and let it ring.`;
       let good=0; turnUnsub=host.onChord(PCS[o.chord], r=>{ if(my!==gen) return;
-        if(r.ok){ good++; fb.innerHTML=`<span class="ok">Nice, that's a clean ${o.chord==="Am"?"A minor":"E minor"}! Every note rings.</span>`; if(good>=1){ setTimeout(()=>{ if(turnDone===fin) fin("heard"); }, 1800); } }
+        if(r.ok){ good++; fb.innerHTML=`<span class="ok">Nice, that's a clean ${chordName(o.chord)}! Every note rings.</span>`; if(good>=1){ setTimeout(()=>{ if(turnDone===fin) fin("heard"); }, 1800); } }
         else fb.textContent= r.missing? "Some notes are missing: arch your fingers so they don't touch the next string." : "An extra note is ringing: check which strings you strum."; }); };
   }); }
 

@@ -1,0 +1,49 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "So far we've used the natural notes: A, B, C, D, E, F and G. But there are notes in between, and on the guitar they're right there, one fret apart. In this lesson: sharps, flats and naturals.": {
+   "f": "5a8d2ae4b4ce.mp3",
+   "d": 13.23
+  },
+  "One fret is the smallest step in Western music: a half step, also called a semitone. Two frets make a whole step, or a tone.": {
+   "f": "ead451bb171a.mp3",
+   "d": 8.3
+  },
+  "Between most natural notes there's a whole step, so there's room for a note in between. But two pairs are only a half step apart: E to F, and B to C. There's no note between them.": {
+   "f": "8e74461ae18e.mp3",
+   "d": 10.97
+  },
+  "A sharp sign raises a note by one half step. On the guitar: one fret higher. F on the first string is fret one, so F sharp is fret two.": {
+   "f": "612b706b4cc6.mp3",
+   "d": 8.73
+  },
+  "C on the second string is fret one, so C sharp is fret two. The sharp sign sits just before the note on the staff, on the same line or space.": {
+   "f": "07e050ab64f6.mp3",
+   "d": 9.26
+  },
+  "A flat sign lowers a note by one half step: one fret lower. B on the third string is fret four, so B flat is fret three.": {
+   "f": "91c5201800bd.mp3",
+   "d": 7.85
+  },
+  "If a note is open, its flat lives on the string below. E flat is not on the open first string. Instead, play it on the second string, fourth fret.": {
+   "f": "fdc5bfedd0dc.mp3",
+   "d": 9.51
+  },
+  "F sharp and G flat are the same fret, the same sound. Notes like this are called enharmonic. Which name you see depends on the key of the music, which we'll learn about later.": {
+   "f": "5470b412bb7c.mp3",
+   "d": 10.92
+  },
+  "An accidental lasts until the end of the bar. If a sharp appears on F, every F after it in that bar is also sharp. The next bar goes back to normal.": {
+   "f": "362873fa6ff7.mp3",
+   "d": 10.05
+  },
+  "To cancel a sharp or flat inside the bar, you'll see a natural sign. It means: play the plain note again.": {
+   "f": "6dee71cc2c2b.mp3",
+   "d": 6.57
+  },
+  "Now every note on the staff, with or without a sharp or flat, has a home on your guitar. Well done.": {
+   "f": "6dc41bd14415.mp3",
+   "d": 5.99
+  }
+ }
+}
