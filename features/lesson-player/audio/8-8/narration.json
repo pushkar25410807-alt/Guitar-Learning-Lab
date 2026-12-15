@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "A vibrating string doesn't just make one pitch. It vibrates in halves, thirds and quarters too, creating overtones, called harmonics. They shape the colour of every note, and you can play them directly.": {
+   "f": "614c234bace5.mp3",
+   "d": 12.54
+  },
+  "Touch the string lightly directly above the twelfth fret wire, without pressing, and pluck. You hear a bell-like tone an octave higher. That's the string vibrating in two halves.": {
+   "f": "1dae042f69d6.mp3",
+   "d": 10.45
+  },
+  "Over the seventh fret, the string divides in three: an octave and a fifth higher. Over the fifth fret, in four: two octaves higher.": {
+   "f": "86224ee8e25f.mp3",
+   "d": 7.96
+  },
+  "Harmonics also help you tune. The harmonic at the fifth fret of one string matches the harmonic at the seventh fret of the next. If they beat, wobbling against each other, adjust until the beating stops.": {
+   "f": "0f9a2289447f.mp3",
+   "d": 12.82
+  },
+  "Modern instruments use equal temperament: twelve equal semitones, so every key sounds equally good. Indian music and the tanpura use just intonation, with pure intervals tuned by ear. That's why singing against a drone sounds so sweet, and why some notes in a raga sit slightly differently from the guitar's frets.": {
+   "f": "03bf1fe08ea3.mp3",
+   "d": 19.99
+  },
+  "Harmonics reveal the physics inside every note. Beautiful, isn't it?": {
+   "f": "6d0ff6548e0b.mp3",
+   "d": 4.05
+  }
+ }
+}
