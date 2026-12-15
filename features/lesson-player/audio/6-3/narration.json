@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "Analysis sounds academic, but it's a superpower. When you can see the numbers behind a song's chords, you can transpose it instantly, remember it easily, and understand why it sounds the way it does.": {
+   "f": "09e3dce44992.mp3",
+   "d": 12.2
+  },
+  "Step one: find the key. Usually the first and last chords are the home chord. Look for the chord the song keeps returning to. Take this progression: G, E minor, C, D, G.": {
+   "f": "f14f29d66505.mp3",
+   "d": 11.35
+  },
+  "Step two: write the Roman numerals. In G major, G is one, E minor is six, C is four, D is five. So the song is one, six, four, five, one. The famous fifties progression.": {
+   "f": "2ab55fbbf540.mp3",
+   "d": 12.07
+  },
+  "Step three: look for chords that don't belong to the key. They're the interesting bits. In G major, an E major chord instead of E minor is a secondary dominant, leading to A minor.": {
+   "f": "863b8063d542.mp3",
+   "d": 11.22
+  },
+  "A B flat chord in a G major song is borrowed from G minor, and it sounds bittersweet and cinematic.": {
+   "f": "93f69f7fc8bd.mp3",
+   "d": 6.42
+  },
+  "Once you see songs as numbers, you'll notice the same patterns everywhere.": {
+   "f": "411f20bcc790.mp3",
+   "d": 4.03
+  }
+ }
+}

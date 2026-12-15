@@ -1,0 +1,21 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "You're not limited to the songs in the app. You can import a photo or a PDF of sheet music, and practise it with all the same tools: playback, loops, tempo control and the five stages.": {
+   "f": "0e4b7a990384.mp3",
+   "d": 11.8
+  },
+  "For the best result, photograph the page flat, in good light, straight on, without shadows. One line or one page at a time works best. Clearly printed music is read far more reliably than handwriting.": {
+   "f": "7f48245d4c30.mp3",
+   "d": 13.1
+  },
+  "After importing, always listen back while following the page. If a note sounds wrong, tap it and fix it. Check the key signature and the time signature first; they affect everything else.": {
+   "f": "9157af0cea7d.mp3",
+   "d": 11.56
+  },
+  "Now any music you find can become a practice piece.": {
+   "f": "e04e006caf07.mp3",
+   "d": 3.07
+  }
+ }
+}

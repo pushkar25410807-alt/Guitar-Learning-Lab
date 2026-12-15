@@ -1,0 +1,29 @@
+{
+ "voice": "af_heart",
+ "lines": {
+  "In Indian music, every singer has their own Sa, their own scale, like safed char or kali paanch. Accompanying a singer means finding their Sa and playing the song in that key, comfortably.": {
+   "f": "8904dcef15c0.mp3",
+   "d": 11.88
+  },
+  "Ask the singer to sing Sa, and hold it. Find that note on the guitar by sliding up the fifth or sixth string until it matches. That note names the key.": {
+   "f": "f631a8fef766.mp3",
+   "d": 9.58
+  },
+  "The scale names map to keys: safed ek is C, safed do is D, safed teen is E, safed char is F, safed paanch is G, safed chhe is A, safed saat is B. Kali ek is C sharp, kali do is E flat, kali teen is F sharp, kali char is A flat, and kali paanch is B flat.": {
+   "f": "31d731c59b5e.mp3",
+   "d": 18.54
+  },
+  "If the song is in G with chords G, C and D, and the singer's Sa is A, put a capo at the second fret and play the same shapes. If their Sa is F, try C shapes with the capo at the fifth fret, or just play F with a barre.": {
+   "f": "2a34a31213ad.mp3",
+   "d": 14.25
+  },
+  "Accompaniment should support, not compete. Play softer during the singing, and fill in the gaps between phrases. Follow the singer's tempo, even if it changes. Watch and listen to them.": {
+   "f": "00589097d2f2.mp3",
+   "d": 11.22
+  },
+  "A guitarist who can follow any singer is always welcome at a gathering.": {
+   "f": "7a3350cef01f.mp3",
+   "d": 4.25
+  }
+ }
+}
