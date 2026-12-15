@@ -5,6 +5,8 @@ Only lines that are new or changed are rendered; files for lines no longer in th
 import sys, os, json, hashlib, subprocess, tempfile
 lesson=sys.argv[1]; voice=sys.argv[2] if len(sys.argv)>2 else "af_heart"
 here=os.path.dirname(os.path.abspath(__file__)); feat=os.path.dirname(here)
+au=subprocess.check_output(["node","-e",f"import('{os.path.join(feat,'scripts',lesson+'.mjs')}').then(m=>console.log(m.default.audio||''))"]).decode().strip()
+if au: print('uses the audio of', au); sys.exit(0)
 out=os.path.join(feat,"audio",lesson); os.makedirs(out, exist_ok=True)
 lines=json.loads(subprocess.check_output(["node","-e",f"import('{os.path.join(feat,'scripts',lesson+'.mjs')}').then(m=>console.log(JSON.stringify(m.default.scenes.flatMap(s=>s.steps.filter(x=>x.say).map(x=>x.say)))))"]))
 man_p=os.path.join(out,"narration.json"); man=json.load(open(man_p)) if os.path.exists(man_p) else {"voice":voice,"lines":{}}

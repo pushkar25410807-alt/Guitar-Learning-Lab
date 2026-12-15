@@ -30,3 +30,39 @@ export const countIn=async(a,bpm)=>{ for(let k=0;k<4;k++){ a.click(0,k===0); awa
 export const EM_BOX=()=>chordBox("Em",[0,2,2,0,0,0],[0,2,3,0,0,0]);
 export const AM_BOX=()=>chordBox("Am",[-1,0,2,2,1,0],[0,0,2,3,1,0]);
 export const EM_STAFF=()=>staff([{st:-5,n:"E"},{st:-1,n:"B"},{st:2,n:"E"},{st:4,n:"G"},{st:6,n:"B"},{st:9,n:"E"}],"E minor notes on the staff");
+
+/* ---------- notation: score({clef:"treble"|"bass", time:"4/4", key:0 (sharps +, flats -), notes:[{p:"E4", d:"q"|"h"|"w"|"e"|"s" (+"."), ...}], label})
+   pitches are WRITTEN pitches (guitar and bass sound an octave lower); p:"r" is a rest. Each note gets data-n for the playing cursor. */
+const LET={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
+export function score(o){ const clef=o.clef||"treble", notes=o.notes||[], ts=(o.time||"4/4").split("/").map(Number), key=o.key||0;
+  const gap=9, top=30, bottom=top+4*gap, ref= clef==="bass"? 2*7+4 : 4*7+2;   // bottom line: G2 (bass) or E4 (treble)
+  const stepOf=p=>{ const m=/^([A-G])([#b♯♭n]?)(-?\d)$/.exec(p); return m? (+m[3])*7+LET[m[1]]-ref : 0; };
+  const yOf=st=>bottom-st*gap/2; const D={w:4,h:2,q:1,e:0.5,s:0.25}; const beatsPerBar=ts[0]*(4/ts[1]);
+  let x=48; let svg=""; const kx=[];
+  // clef, key signature, time signature
+  svg+= clef==="bass"? `<text x="8" y="${top+gap*1.15}" font-size="34" font-family="Noto Music, serif" fill="currentColor">𝄢</text>` : `<text x="6" y="${bottom+7}" font-size="44" font-family="Noto Music, serif" fill="currentColor">𝄞</text>`;
+  const SH=clef==="bass"? [6,3,7,4,1,5,2] : [8,5,9,6,3,7,4], FL=clef==="bass"? [2,5,1,4,0,3,-1] : [4,7,3,6,2,5,1];
+  for(let k=0;k<Math.abs(key);k++){ const st= key>0? SH[k] : FL[k]; svg+=`<text x="${x+k*8}" y="${yOf(st)+5}" font-size="15" fill="currentColor">${key>0?"♯":"♭"}</text>`; }
+  x+=Math.abs(key)*8+4; svg+=`<text x="${x}" y="${top+gap*1.6}" font-size="17" font-weight="800" fill="currentColor">${ts[0]}</text><text x="${x}" y="${top+gap*3.6}" font-size="17" font-weight="800" fill="currentColor">${ts[1]}</text>`; x+=20;
+  let beat=0; notes.forEach((n,i)=>{ const d=(D[(n.d||"q")[0]]||1)*((n.d||"").includes(".")?1.5:1); const w=Math.max(24, 26*Math.sqrt(d)*1.1);
+    if(n.p==="r"){ const g={w:"𝄻",h:"𝄼",q:"𝄽",e:"𝄾",s:"𝄿"}[(n.d||"q")[0]]; svg+=`<g data-n="${i}" class="lp-nt"><text x="${x}" y="${top+gap*2.6}" font-size="24" font-family="Noto Music, serif" fill="currentColor">${g}</text></g>`; }
+    else { const st=stepOf(n.p), y=yOf(st), acc=(/^[A-G]([#b♯♭n])/.exec(n.p)||[])[1]; let g="";
+      for(let l=-2;l>=st;l-=2) g+=`<line x1="${x-4}" x2="${x+14}" y1="${yOf(l)}" y2="${yOf(l)}" stroke="currentColor"/>`; for(let l=10;l<=st;l+=2) g+=`<line x1="${x-4}" x2="${x+14}" y1="${yOf(l)}" y2="${yOf(l)}" stroke="currentColor"/>`;
+      if(acc && n.acc!==false) g+=`<text x="${x-13}" y="${y+5}" font-size="15" fill="currentColor">${/[#♯]/.test(acc)?"♯":/n/.test(acc)?"♮":"♭"}</text>`;
+      const open=/[wh]/.test((n.d||"q")[0]); g+=`<ellipse cx="${x+5}" cy="${y}" rx="5.6" ry="4.2" transform="rotate(-20 ${x+5} ${y})" fill="${open?"none":"currentColor"}" stroke="currentColor" stroke-width="1.6"/>`;
+      if((n.d||"q")[0]!=="w"){ const up=st<4; const sx=up? x+10.2 : x-0.2; g+=`<line x1="${sx}" x2="${sx}" y1="${y}" y2="${up? y-30 : y+30}" stroke="currentColor" stroke-width="1.3"/>`;
+        if(/[es]/.test((n.d||"q")[0])){ const fy=up? y-30 : y+30; g+=`<path d="M${sx} ${fy} q 8 ${up?8:-8} 7 ${up?18:-18}" fill="none" stroke="currentColor" stroke-width="1.6"/>`; if(n.d[0]==="s") g+=`<path d="M${sx} ${fy+(up?7:-7)} q 8 ${up?8:-8} 7 ${up?18:-18}" fill="none" stroke="currentColor" stroke-width="1.6"/>`; } }
+      if((n.d||"").includes(".")) g+=`<circle cx="${x+15}" cy="${y-(st%2===0?3:0)}" r="1.8" fill="currentColor"/>`;
+      if(n.lab) g+=`<text x="${x+5}" y="${bottom+28}" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".75">${n.lab}</text>`;
+      svg+=`<g data-n="${i}" class="lp-nt">${g}</g>`; }
+    x+=w; beat+=d; if(Math.abs(beat-beatsPerBar)<1e-6 || beat>beatsPerBar){ beat=0; if(i<notes.length-1){ svg+=`<line x1="${x-6}" x2="${x-6}" y1="${top}" y2="${bottom}" stroke="currentColor"/>`; x+=4; } } });
+  svg+=`<line x1="${x-6}" x2="${x-6}" y1="${top}" y2="${bottom}" stroke="currentColor"/><line x1="${x-3}" x2="${x-3}" y1="${top}" y2="${bottom}" stroke="currentColor" stroke-width="2.4"/>`;
+  let lines=""; for(let k=0;k<5;k++) lines+=`<line x1="4" x2="${x-3}" y1="${top+k*gap}" y2="${top+k*gap}" stroke="currentColor" stroke-opacity=".6"/>`;
+  return `<svg class="lp-score" viewBox="0 0 ${x+2} ${bottom+(notes.some(n=>n.lab)?36:24)}" width="100%" style="max-width:${Math.min(560,(x+2)*1.15)}px" role="img" aria-label="${o.label||"Music"}">${lines}${svg}</svg>`;
+}
+/* tab: six (or four) lines with fret numbers: tab(["6:0","5:2",...], strings) */
+export function tab(cols, ns=6, label="TAB"){ const gap=11, top=14, w=Math.max(160, 30+cols.length*26); let s=`<svg class="lp-score" viewBox="0 0 ${w} ${top+gap*(ns-1)+14}" width="100%" style="max-width:${w*1.2}px" role="img" aria-label="${label}">`;
+  for(let k=0;k<ns;k++) s+=`<line x1="4" x2="${w-4}" y1="${top+k*gap}" y2="${top+k*gap}" stroke="currentColor" stroke-opacity=".55"/>`; s+=`<text x="6" y="${top+gap*(ns-1)/2+4}" font-size="11" font-weight="800" fill="currentColor">TAB</text>`;
+  cols.forEach((c,i)=>{ String(c).split(" ").forEach(nt=>{ const [st,f]=nt.split(":"); if(!f) return; const y=top+(+st-1)*gap; s+=`<g data-n="${i}" class="lp-nt"><rect x="${36+i*26-6}" y="${y-7}" width="${f.length*7+6}" height="13" fill="#fff"/><text x="${36+i*26}" y="${y+4}" font-size="12" font-weight="800" fill="currentColor">${f}</text></g>`; }); });
+  return s+`</svg>`; }
+export const fig=(a,id,label)=>`<figure>${a.art(id,{w:62,h:170})}<span>${label}</span></figure>`;

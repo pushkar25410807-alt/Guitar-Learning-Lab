@@ -2,7 +2,7 @@
 import { chordBox, staff, four, countIn, EM_BOX, AM_BOX, EM_STAFF } from "../lib.mjs";
 
 
-export default { title:"First chords: E minor and A minor", minutes:8,
+export default { title:"First chords: E minor, A minor, E, A and D", minutes:10,
   scenes:[
    { label:"Welcome", shot:"wide", chord:null, steps:[
      { say:"Hi, and welcome! By the end of this lesson you'll play two real chords, E minor and A minor, and switch between them in time. Here's what that sounds like.", do:async a=>{ await a.sleep(5200); await a.setChord(a.chord("Em"),500); for(let r=0;r<2;r++){ await four(a,84,6); await a.setChord(a.chord("Am"),350); await four(a,84,5); await a.setChord(a.chord("Em"),350); } await a.setChord([],500); } },
@@ -43,6 +43,19 @@ export default { title:"First chords: E minor and A minor", minutes:8,
      { say:"", do:async a=>{ a.board(`<div class="lp-cards">${AM_BOX()}</div><p class="lp-note">× on the low E: start your strum from the A string. A minor = A C E.</p>`); await a.sleep(4200); a.board(""); } },
      { say:"Check it string by string, from the fifth string up.", shot:"fret", do:async a=>{ await a.sleep(1500); for(const s of [5,4,3,2,1]){ a.pluck(s); await a.sleep(620); } } },
      { turn:{ chord:"Am", title:"Play A minor", text:"Slide the E minor shape across one string, add your first finger, and strum from the A string. Turn on the mic for a check, or continue when you're ready." } } ]},
+   { label:"E major", shot:"fret", chord:"Em", steps:[
+     { say:"Now three more chords, and the first is a gift. E major is E minor plus one finger. Keep fingers two and three where they are, and add your first finger on the third string, the G string, at the first fret.", do:async a=>{ await a.sleep(5600); await a.moveFinger(0,3,1,900); a.pluck(3); } },
+     { say:"Strum all six strings. Listen to the difference: E minor sounds a little sad or thoughtful. E major sounds bright and happy. One finger changes the whole mood.", shot:"both", do:async a=>{ await a.sleep(1200); await a.strum(6,1); await a.sleep(1500); await a.moveFinger(0,null,null,500); await a.strum(6,1); await a.sleep(1500); await a.moveFinger(0,3,1,500); await a.strum(6,1); } },
+     { say:"", do:async a=>{ a.board(`<div class="lp-cards">${chordBox("E",[0,2,2,1,0,0],[0,2,3,1,0,0])}</div><p class="lp-note">E = E minor + finger 1 on the G string, fret 1.</p>`); await a.sleep(4000); a.board(""); } } ]},
+   { label:"A major", shot:"fret", chord:null, steps:[
+     { say:"A major uses the second fret of strings four, three and two, all in a row. Put your first finger on the D string, second finger on the G string, and third finger on the B string.", do:async a=>{ await a.sleep(5200); await a.shape([-1,0,2,2,2,0],[0,0,1,2,3,0],1000); } },
+     { say:"The three fingers are a bit squashed together. Angle them slightly, so each one fits just behind the fret, and make sure the open first string can still ring. Strum from the A string.", do:async a=>{ await a.sleep(5000); await a.chordStrum(); await a.sleep(1200); for(const s of [5,4,3,2,1]){ a.pluck(s); await a.sleep(500); } } },
+     { say:"", do:async a=>{ a.board(`<div class="lp-cards">${chordBox("A",[-1,0,2,2,2,0],[0,0,1,2,3,0])}</div>`); await a.sleep(3500); a.board(""); } } ]},
+   { label:"D major", shot:"fret", chord:null, steps:[
+     { say:"D major is a little triangle shape on the top three strings. First finger on the G string, second fret. Third finger on the B string, third fret. Second finger on the high E string, second fret.", do:async a=>{ await a.sleep(5000); await a.shape([-1,-1,0,2,3,2],[0,0,0,1,3,2],1100); } },
+     { say:"D starts from the open D string, the fourth string, so only strum four strings. Aim carefully: missing the low strings is a skill in itself.", do:async a=>{ await a.sleep(4200); await a.chordStrum(); await a.sleep(1200); await a.chordStrum(); } },
+     { say:"", do:async a=>{ a.board(`<div class="lp-cards">${chordBox("D",[-1,-1,0,2,3,2],[0,0,0,1,3,2])}</div>`); await a.sleep(3500); a.board(""); } },
+     { say:"Here's a progression using all three: A, D and E. Hundreds of songs are built from just these. Listen, and then try it slowly.", shot:"both", do:async a=>{ await a.sleep(5600); for(const [f,fi] of [[[-1,0,2,2,2,0],[0,0,1,2,3,0]],[[-1,-1,0,2,3,2],[0,0,0,1,3,2]],[[0,2,2,1,0,0],[0,2,3,1,0,0]],[[-1,0,2,2,2,0],[0,0,1,2,3,0]]]){ await a.shape(f,fi,420); await four(a,84,6); } await a.clear(); } } ]},
    { label:"Strumming", shot:"pick", chord:"Am", steps:[
      { say:"Now your right hand. Hold the pick between the pad of your thumb and the side of your first finger, with just a little tip showing. Hold it firmly enough not to drop it, but not tightly." },
      { say:"The strum comes from the wrist, not the whole arm. Imagine shaking water off your hand: a loose, relaxed flick downward through the strings.", do:async a=>{ await a.sleep(3600); await a.strum(5,1); await a.sleep(800); await a.strum(5,1); } },
@@ -61,6 +74,7 @@ export default { title:"First chords: E minor and A minor", minutes:8,
      { say:"Lovely. Now a little faster. Same pattern, keep it relaxed.", do:async a=>{ await a.sleep(3200); await countIn(a,76); for(let r=0;r<2;r++){ await four(a,76,6); await a.setChord(a.chord("Am"),320); await four(a,76,5); await a.setChord(a.chord("Em"),320); } } } ]},
    { label:"Recap", shot:"wide", chord:null, end:true, steps:[
      { say:"Let's recap. E minor: fingers two and three on the A and D strings, second fret, strum all six. A minor: the same shape one string lower, add finger one on the B string, first fret, and strum from the A string." },
+     { say:"E major is E minor plus finger one on the G string. A major is three fingers in a row on the second fret. And D major is the little triangle on the top strings." },
      { say:"Remember: arched fingers, press just behind the fret, and check chords string by string. Practise the change slowly every day, and it will become automatic sooner than you think." },
      { say:"When you're ready, try the lesson check: the app listens as you play each chord. Great work today. See you in the next lesson!", do:async a=>{ await a.sleep(5000); await a.setChord(a.chord("Em"),500); await a.strum(6,1); } } ]}
   ]};

@@ -69,3 +69,7 @@ body.lp-open{overflow:hidden}
 .lp-watch{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 12px}
 .lp-watch .lp-wl{display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-size:13px}
 .lp-watch .chip{min-height:36px}
+.lp-score{display:block; margin:0 auto; color:#1b2233}
+.lp-score .lp-nt.on{color:#2f7be5; fill:#2f7be5}
+.lp-score .lp-nt.on *{fill:#2f7be5; stroke:#2f7be5}
+.lp-score .lp-nt.on ellipse[fill="none"]{fill:none}
