@@ -1,25 +1,69 @@
 {
  "voice": "af_heart",
  "lines": {
-  "This is a quick review of every note and rest value, so you can read rhythms at a glance. Think of it as your rhythm cheat sheet.": {
-   "f": "69410f096a53.mp3",
-   "d": 7.49
+  "On the staff, the shape of a note tells you how long it lasts. Whole, half, quarter, eighth and sixteenth notes, each half as long as the one before. Every note has a matching rest, a silence of the same length. Let's see and hear each one.": {
+   "f": "0ad91bab74b6.mp3",
+   "d": 14.59
   },
-  "Start with a whole note: four beats. Split it in two: two half notes. Split again: four quarter notes. Again: eight eighths. And again: sixteen sixteenths. Each level is exactly half the one above.": {
-   "f": "544c2648cb9e.mp3",
-   "d": 12.97
+  "A whole note is an open oval with no stem. It lasts four beats: count one, two, three, four, and hold it all the way.": {
+   "f": "6286d5f38537.mp3",
+   "d": 7.57
   },
-  "Every note has a matching rest of the same length: whole rest, half rest, quarter rest, eighth rest and sixteenth rest. Rests are counted exactly like notes.": {
-   "f": "319f9781807c.mp3",
-   "d": 10.09
+  "A half note has an open head and a stem. Two beats each. Two half notes fill a bar of four.": {
+   "f": "c322856c88ec.mp3",
+   "d": 5.63
   },
-  "And a dot adds half again: dotted half is three beats, dotted quarter is one and a half, dotted eighth is three quarters of a beat.": {
-   "f": "0479d4f42d66.mp3",
-   "d": 7.59
+  "A quarter note has a filled head and a stem. One beat each. It's the beat you tap your foot to in four-four.": {
+   "f": "486067ea7d4b.mp3",
+   "d": 6.21
   },
-  "With these values automatic, every rhythm becomes simple arithmetic. Well done.": {
-   "f": "9908246f5378.mp3",
-   "d": 4.97
+  "An eighth note adds a flag. Two eighths fill one beat, so we count one and, two and. When eighths come in groups, the flags join into a beam, which shows you where each beat starts.": {
+   "f": "16d028cfdf01.mp3",
+   "d": 10.97
+  },
+  "A sixteenth note has two flags, or two beams. Four sixteenths fill one beat: one e and a, two e and a.": {
+   "f": "7f07de441b73.mp3",
+   "d": 6.81
+  },
+  "Here they are all together in one bar: a half note, a quarter, and two eighths. Count it as you listen.": {
+   "f": "35f4b751d21d.mp3",
+   "d": 5.89
+  },
+  "Every value has a rest. The whole rest hangs below the fourth line. The half rest sits on top of the middle line. A trick: the half rest looks like a hat, the whole rest like a hole.": {
+   "f": "d3d0f918a1c0.mp3",
+   "d": 11.01
+  },
+  "The quarter rest is a squiggle, the eighth rest looks like a seven, and the sixteenth rest has two hooks. In this example, listen to the silences. They are counted just like notes.": {
+   "f": "4004f92e25bd.mp3",
+   "d": 10.88
+  },
+  "When you reach a rest, stop the string. Lift the finger slightly, or touch the open string with your hand. A rest is part of the rhythm, not a pause to look at the next note.": {
+   "f": "5c8c32f773bb.mp3",
+   "d": 10.3
+  },
+  "Beams group notes into beats, so you can see the beat at a glance. In this bar, each beamed group is exactly one beat long: two eighths, then four sixteenths, then two eighths. Find the four beats by looking at the groups.": {
+   "f": "ed52b853dd8d.mp3",
+   "d": 13.31
+  },
+  "And in six-eight time, beams group eighths in threes, because the beat is a dotted quarter.": {
+   "f": "ec9f456f06c0.mp3",
+   "d": 5.42
+  },
+  "Now you read. The counts are hidden. Tap the beat, and count each bar in your head. Then the counts will appear and we'll play it together.": {
+   "f": "4c9d362bda69.mp3",
+   "d": 7.64
+  },
+  "Here's another, with sixteenths and rests.": {
+   "f": "3107efaddc73.mp3",
+   "d": 2.33
+  },
+  "And one more, a little longer.": {
+   "f": "493904223ecb.mp3",
+   "d": 1.77
+  },
+  "Note values are the alphabet of rhythm. Read them every day, and they'll become second nature.": {
+   "f": "114b0f351c80.mp3",
+   "d": 5.46
   }
  }
 }

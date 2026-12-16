@@ -1,37 +1,53 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Music uses a handful of Italian words to describe speed, volume and touch. Learn about twenty of them, and you'll understand almost every score.": {
-   "f": "82dcd53be167.mp3",
-   "d": 9.26
+  "The notes and rhythm tell you what to play. Tempo, dynamics and articulation tell you how to play it: how fast, how loud, and how each note is shaped. These marks turn correct notes into music. Let's see them on the staff and hear what they do.": {
+   "f": "1e272da56f3b.mp3",
+   "d": 15.25
   },
-  "Tempo words, from slow to fast: largo, very slow and broad. Adagio, slow. Andante, at a walking pace. Moderato, moderate. Allegro, fast and lively. Presto, very fast.": {
-   "f": "1baa51053c3c.mp3",
-   "d": 13.08
+  "Tempo is written above the first bar, as a word or a metronome mark, like quarter note equals sixty. Here's the same melody at three tempos. Adagio, slow and calm.": {
+   "f": "1a01647acd04.mp3",
+   "d": 11.39
   },
-  "Changing tempo: ritardando, or rit, means gradually slow down. Accelerando, gradually speed up. And a tempo means return to the original speed.": {
-   "f": "f202719401c1.mp3",
-   "d": 10.54
+  "Moderato, a moderate walking pace.": {
+   "f": "01db7acb045c.mp3",
+   "d": 2.3
   },
-  "Volume: piano, soft. Forte, loud. Mezzo means medium, so mezzo piano and mezzo forte sit in between. Crescendo, getting louder. Diminuendo, getting softer. And sforzando, a sudden strong accent.": {
-   "f": "ce06f4ce59e5.mp3",
-   "d": 14.25
+  "And allegro, fast and lively. Other words you'll see: andante, a walking pace; presto, very fast; ritardando, gradually slowing; and a tempo, back to the original speed.": {
+   "f": "4e4dab167d17.mp3",
+   "d": 11.58
   },
-  "Articulation is the touch. Staccato, a dot over the note: short and detached. Listen.": {
-   "f": "4500f1e8a798.mp3",
-   "d": 5.61
+  "Dynamics are the volume marks, written below the staff in bold italic letters. P means piano, soft. F means forte, loud. M for mezzo means moderately. So from softest to loudest: pianissimo, piano, mezzo piano, mezzo forte, forte, fortissimo.": {
+   "f": "47352b6a00f0.mp3",
+   "d": 18.15
   },
-  "Legato, a curved slur: smooth and connected.": {
-   "f": "cb4425255c9f.mp3",
-   "d": 2.92
+  "Listen to a phrase played softly, then loudly.": {
+   "f": "3ae217657779.mp3",
+   "d": 2.82
   },
-  "An accent, a wedge shape, means lean on that note. And tenuto, a short line, means hold it for its full value, slightly emphasised. Cantabile means in a singing style, and dolce, sweetly.": {
-   "f": "ef2c7544210e.mp3",
-   "d": 12.31
+  "Hairpins show gradual changes. An opening hairpin is a crescendo: get louder. A closing hairpin is a diminuendo: get softer. Sometimes the words cresc. or dim. are written instead. Listen to this phrase grow, then fade.": {
+   "f": "532070f6b56b.mp3",
+   "d": 15.17
   },
-  "These words turn notes into music. Follow them, and your playing comes alive.": {
-   "f": "5db2dc28011a.mp3",
-   "d": 4.61
+  "Articulation marks shape each note. A dot above or below the note is staccato: short and detached. On guitar, release the finger, or touch the string, just after you play.": {
+   "f": "b1c8c60376fa.mp3",
+   "d": 11.46
+  },
+  "Compare that with legato, smooth and connected, often shown with a slur over the notes.": {
+   "f": "738ded3c7979.mp3",
+   "d": 5.25
+  },
+  "An accent, the sideways V, means play that note stronger. A tenuto line means hold it for its full value, with a slight lean. And the marcato, an upside-down V, is a strong, sharp accent.": {
+   "f": "dff1b1feeed0.mp3",
+   "d": 12.57
+  },
+  "Real music combines all of these. Read this phrase: it starts softly and smoothly, grows, has two short accented notes, and ends with a held note. Take a moment to read every mark before it plays.": {
+   "f": "69af63fa53fa.mp3",
+   "d": 12.97
+  },
+  "The marks are the composer's voice on the page. Follow them, and your playing comes alive.": {
+   "f": "d7306451be6e.mp3",
+   "d": 5.23
   }
  }
 }

@@ -1,13 +1,29 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Let's read a complete song bass part in bass clef. This one follows the roots of Twinkle Twinkle Little Star, a traditional tune, with a cadence at the end.": {
-   "f": "45732c6e4f0f.mp3",
-   "d": 9.54
+  "Let's read complete bass parts for songs, in bass clef. We'll use traditional and public-domain tunes, each with a different style of bass line: roots, root and fifth, walking, and a groove.": {
+   "f": "35ad99b37882.mp3",
+   "d": 11.84
   },
-  "Read slowly with the click. Notice how the last bar goes D, G, C: a perfect cadence, five to one, that makes the end feel final.": {
-   "f": "0ff884d8880c.mp3",
-   "d": 8.55
+  "First, Twinkle Twinkle Little Star, a traditional tune. The bass plays the roots of the chords, C, F and G, in half notes. Notice the last line: G to C, a perfect cadence.": {
+   "f": "65cabb9f517b.mp3",
+   "d": 11.8
+  },
+  "Ode to Joy, by Beethoven, in the public domain. This bass part alternates root and fifth: C and G under C, G and D under G.": {
+   "f": "2ffb4a1365fb.mp3",
+   "d": 9.17
+  },
+  "When the Saints Go Marching In, a traditional spiritual, with a walking bass: one note per beat, walking between chords, with an approach note on beat four.": {
+   "f": "bea4682a9288.mp3",
+   "d": 9.24
+  },
+  "And a groove in A minor with a repeat and first and second endings, like a real song form. Trace the road map first.": {
+   "f": "26e75240264d.mp3",
+   "d": 7.02
+  },
+  "Your turn: a new bass part, in G major. Scan the key, the rhythm and the range, then read along.": {
+   "f": "297428a2e6b1.mp3",
+   "d": 5.99
   },
   "You're reading real bass parts now. Brilliant.": {
    "f": "9d63f78dc672.mp3",

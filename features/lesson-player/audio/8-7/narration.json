@@ -1,25 +1,49 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Indian music has its own written system, the Bhatkhande notation, using sargam letters with marks for octaves, komal and tivra notes, ornaments and the taal. Reading it opens up a huge world of film-song and classical notations.": {
-   "f": "c3267308e213.mp3",
-   "d": 15.15
+  "Film-song arrangers often write Indian ornaments and taals in staff notation, so that every musician in the studio can read them. In this lesson we'll see how meend, kan, murki and gamak are written on the staff, how taals fit into bars, and how Bhatkhande sargam notation compares.": {
+   "f": "945e3e6abd55.mp3",
+   "d": 18.54
   },
-  "A dot below a note means the lower octave; a dot above means the higher octave. A line under Re, Ga, Dha or Ni makes it komal. A vertical line above Ma makes it tivra. A dash extends a note, and an arc over notes shows a meend.": {
-   "f": "b5f9e0417c62.mp3",
-   "d": 16.04
+  "A meend, a smooth glide between notes, is written as a straight or curved line joining the two notes, often marked gliss. or meend. On guitar, slide or bend. Here, Ga glides up to Ma.": {
+   "f": "ba481bc4f90b.mp3",
+   "d": 12.71
   },
-  "Taals are marked below the notes. An X marks the sam, the first beat. Numbers mark the other talis, the clapped beats. A zero marks the khali, the wave. Teentaal has sixteen beats in four groups: clap, clap, wave, clap.": {
-   "f": "b1bda333ad4e.mp3",
-   "d": 14.83
+  "A kan is a touch of a neighbouring note before the main note. On the staff it's a grace note: a small note with a slash. Play it as a very quick hammer-on or pull-off.": {
+   "f": "7b8e1ec89fab.mp3",
+   "d": 10.11
   },
-  "Listen and clap along: the clapped beats are louder.": {
-   "f": "611fd8d75804.mp3",
-   "d": 2.94
+  "A murki is a fast, light cluster around a note. It's usually written out as small sixteenth or thirty-second notes, or as a turn sign. Here's a murki on Re, written as a turn, then written out.": {
+   "f": "08fe831270a3.mp3",
+   "d": 12.52
   },
-  "Now you can read the notations in song books and teaching materials.": {
-   "f": "ad6010650a5f.mp3",
-   "d": 3.95
+  "A gamak is a heavy shake between notes. It's often written as a trill sign with a wavy line, or with the word gamak above, sometimes with the two notes shown. Play it as a wide, strong oscillation, on guitar with a wide bend vibrato.": {
+   "f": "b4615f9f5b2f.mp3",
+   "d": 15.55
+  },
+  "Taals map onto Western time signatures. Keherwa, eight beats, is written as two bars of four-four, or one bar of eight-eight. The sam, the first beat, gets an X above it, and the khali, the empty beat, gets a zero.": {
+   "f": "d84e5b3682ae.mp3",
+   "d": 13.65
+  },
+  "Dadra, six beats, fits one bar of six-eight: dha dhi na, dha ti na. X on beat one, zero on beat four.": {
+   "f": "b3ca14cc7bbd.mp3",
+   "d": 8.64
+  },
+  "Teentaal, sixteen beats, fits four bars of four-four. Its markings are X, 2, 0, 3: clap, clap, wave, clap, on beats one, five, nine and thirteen.": {
+   "f": "cd22dea359c9.mp3",
+   "d": 10.37
+  },
+  "Bhatkhande notation writes the sargam letters themselves. A dot below means the lower octave, a dot above means the upper octave, a line under the note means komal, and a line above Ma means tivra. A dash holds the note. Here's a phrase in Bhatkhande, and below it, the same phrase on the staff with Sa on C.": {
+   "f": "4fb1a88abf76.mp3",
+   "d": 19.97
+  },
+  "And a phrase with komal notes: re and dha with a line under them. On the staff, with Sa on C, they become D flat and A flat.": {
+   "f": "40b5b740231f.mp3",
+   "d": 8.81
+  },
+  "Now you can read Indian music in two scripts, and move freely between them.": {
+   "f": "83285e52c53b.mp3",
+   "d": 4.29
   }
  }
 }

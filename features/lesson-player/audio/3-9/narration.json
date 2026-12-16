@@ -1,37 +1,53 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Sight-reading means playing music you've never seen before, at first sight. It's a skill of its own, and like any skill, it grows with a little daily practice. Here's how to do it well.": {
-   "f": "faa0cf91c835.mp3",
-   "d": 10.73
+  "Sight-reading means playing music you've never seen, at the first attempt, without stopping. It's not a talent; it's a skill built from a simple method and a little easy reading every day. In this lesson we'll learn the method, then practise it on six short pieces, from very easy to a bit harder.": {
+   "f": "7be6013255b2.mp3",
+   "d": 17.94
   },
-  "Take thirty seconds to scan the music before you play. Check the key signature, the time signature and the tempo. Look for the highest and lowest notes, any tricky rhythms, and the road map.": {
-   "f": "d0cc029a57fb.mp3",
-   "d": 11.67
+  "Before you play, take thirty seconds to scan. Check the key signature and time signature. Find the highest and lowest notes, so you know the range. Spot any tricky rhythms, accidentals and repeats. Then choose a tempo slow enough that you never have to stop.": {
+   "f": "384863801c13.mp3",
+   "d": 16.38
   },
-  "The golden rule: never stop. If you miss a note, keep the beat going and catch the next one. In sight-reading, rhythm is more important than every single note.": {
-   "f": "26bb30a75050.mp3",
-   "d": 9.56
+  "While you play, keep your eyes a little ahead of your hands, and keep going no matter what. A wrong note is fine. Stopping is not. If a bar is too hard, play just its first note, and catch the next bar.": {
+   "f": "c7fbf1b4075d.mp3",
+   "d": 12.07
   },
-  "Choose a slow tempo, one where you can keep going without stopping. Slow and steady beats fast and broken.": {
-   "f": "43e971868dd2.mp3",
-   "d": 6.49
+  "Good readers don't name every note. They read the shape. A step goes to the next line or space. A skip jumps over one. A repeated note stays put. Look at this line: step up, step up, skip down, repeat, step down.": {
+   "f": "7585a4c0fdbd.mp3",
+   "d": 13.99
   },
-  "Train your eyes to look one note, or even a beat, ahead of what you're playing. While your fingers play this note, your eyes are already finding the next.": {
-   "f": "897b1f3a6eff.mp3",
-   "d": 8.55
+  "Exercise one: quarter and half notes, in C major, in four-four. Scan it now. I'll give you a few seconds, then it will play. Play along if you have your guitar.": {
+   "f": "af717cfeb91e.mp3",
+   "d": 9.54
   },
-  "Read shapes, not just single notes: a step up, a skip down, a repeated note. Melodies move in patterns, and your eye will learn to spot them.": {
-   "f": "dfcebd6df708.mp3",
-   "d": 9.05
+  "Exercise two adds eighth notes and a rest. Find the beamed pairs before it plays.": {
+   "f": "10ccf43f10e3.mp3",
+   "d": 4.99
   },
-  "The best way to improve is a little new music every day: just five minutes. The app's Daily reading gives you fresh exercises at your level, every day, for melody and for rhythm.": {
-   "f": "676fec00c8d5.mp3",
-   "d": 11.24
+  "Exercise three is in three-four, with a dotted half note. Count in three.": {
+   "f": "72023022e859.mp3",
+   "d": 4.39
   },
-  "Sight-reading is a superpower that grows quietly, day by day. Keep at it.": {
-   "f": "931857c22360.mp3",
-   "d": 4.57
+  "Exercise four is in G major. Check the key signature: every F is sharp. There's also a dotted quarter.": {
+   "f": "e600fdf1603a.mp3",
+   "d": 6.95
+  },
+  "Exercise five has a repeat and an accidental. Look for the sharp, and remember it lasts until the bar line.": {
+   "f": "9b3a08e17d47.mp3",
+   "d": 6.7
+  },
+  "The last one mixes everything: a pickup, eighths, a tie and a dynamic. Scan carefully, and choose your tempo.": {
+   "f": "a225d4bbb3e8.mp3",
+   "d": 7.06
+  },
+  "Read something new for five minutes every day: easy songs, exercises, or the app's sight-reading drill. Read music that's easier than what you practise. The goal is flow, not perfection. In a few months, you'll be amazed how much you can read at first sight.": {
+   "f": "8452851188b1.mp3",
+   "d": 16.13
+  },
+  "Scan, choose a tempo, keep going. That's the whole secret.": {
+   "f": "f4f115f2729c.mp3",
+   "d": 3.5
   }
  }
 }

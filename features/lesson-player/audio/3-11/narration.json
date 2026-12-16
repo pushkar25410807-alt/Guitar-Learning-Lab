@@ -1,33 +1,57 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Not all music is in four. Waltzes are in three, many folk and film songs are in six-eight, and some music uses odd meters like five or seven. Let's learn to count them all.": {
-   "f": "f16952d4169e.mp3",
-   "d": 11.31
+  "The time signature is the pair of numbers after the clef. The top number tells you how many beats are in a bar. The bottom number tells you which note gets one beat: four means a quarter note, eight means an eighth note. Let's hear the common ones, and then the unusual ones.": {
+   "f": "1597fd4874e7.mp3",
+   "d": 16.04
   },
-  "Three-four means three quarter-note beats per bar: one, two, three. It's the waltz: strong, weak, weak.": {
-   "f": "a7b118d3fd42.mp3",
-   "d": 6.59
+  "Four-four, also called common time, has four quarter-note beats. Most pop and film songs use it. Feel the strong first beat.": {
+   "f": "5559b183f037.mp3",
+   "d": 7.94
   },
-  "Six-eight has six eighth notes per bar, but they're grouped in two sets of three. So it feels like two big beats, each divided into three: one two three, four five six. This is called compound time.": {
-   "f": "623dfe9fc2f7.mp3",
-   "d": 12.86
+  "Three-four has three beats per bar: the waltz feel. ONE two three, ONE two three.": {
+   "f": "bb4997ef6db6.mp3",
+   "d": 5.08
   },
-  "Dadra, the six-beat tala, has exactly this feel. Nine-eight is three groups of three, and twelve-eight is four groups of three, the rolling feel of slow blues.": {
-   "f": "6857cbfc4992.mp3",
-   "d": 9.77
+  "Two-four has two beats per bar: a march, or a quick folk tune.": {
+   "f": "fdaa50aa38d2.mp3",
+   "d": 3.75
   },
-  "Five-four has five beats, usually grouped three plus two, or two plus three. Listen: one two three, four five.": {
-   "f": "0d3f9a503ead.mp3",
-   "d": 7.1
+  "And two-two, also called cut time and sometimes written as a C with a line through it, counts the half note as the beat. It looks busy, but feels like two big beats.": {
+   "f": "61832d22f10f.mp3",
+   "d": 10.33
   },
-  "Seven-eight is seven quick beats, often two plus two plus three: one two, three four, five six seven. Indian music knows this well: Rupak tala has seven beats.": {
-   "f": "81d82738e7d4.mp3",
-   "d": 10.84
+  "In compound time, each beat divides into three, not two. Six-eight has six eighth notes per bar, grouped in two groups of three. So it has two beats, each a dotted quarter. Count one two three, four five six, with the stress on one and four.": {
+   "f": "72eea3a334e6.mp3",
+   "d": 15.32
   },
-  "Different meters are different ways of dancing. Feel the groups, and they'll come naturally.": {
-   "f": "0f7e19ae6679.mp3",
-   "d": 4.76
+  "Six-eight is the lilt of many lullabies, folk songs and dadra-style film songs. Here's a dotted-quarter and eighth pattern that's very typical.": {
+   "f": "7e0884cbf9df.mp3",
+   "d": 9.0
+  },
+  "Nine-eight has three of those beats, and twelve-eight has four. Twelve-eight is the slow blues and many ballads: four beats, each with a triplet feel.": {
+   "f": "f898862cc56a.mp3",
+   "d": 8.45
+  },
+  "Odd time signatures combine groups of two and three. Five-four is often felt as three plus two. Listen for the uneven, rolling feel.": {
+   "f": "b6876b749d49.mp3",
+   "d": 8.75
+  },
+  "Seven-eight is often two plus two plus three: a quick, dancing feel heard in Balkan music and some Indian rhythms like rupak, which has seven beats.": {
+   "f": "ef45343ae4e3.mp3",
+   "d": 9.49
+  },
+  "Your turn to read. Look at the time signature first, and decide how you'll count. Then count the bar in your head before the counts appear.": {
+   "f": "2617daa720d2.mp3",
+   "d": 7.77
+  },
+  "And this one in six-eight. Remember: two groups of three.": {
+   "f": "d7d03d13b978.mp3",
+   "d": 3.33
+  },
+  "Every time signature has its own feel. Count it, then feel it, and soon you won't need to count.": {
+   "f": "e7cf13548110.mp3",
+   "d": 5.31
   }
  }
 }

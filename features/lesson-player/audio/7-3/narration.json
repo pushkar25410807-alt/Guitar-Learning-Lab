@@ -1,25 +1,37 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Rhythm sections have their own notation. Reading drum charts and understanding tabla bols helps you lock in with the rhythm, whether in a rock band or a film-music ensemble.": {
-   "f": "202aff3806ad.mp3",
-   "d": 11.2
+  "Drums are written on a five-line staff too, but the lines and spaces mean different drums, not different pitches. The clef is two thick bars, the percussion clef. Once you can read a drum part, you can lock in with any drummer. And tabla rhythms can be written the same way, alongside their bols.": {
+   "f": "7bf8c34f2f11.mp3",
+   "d": 17.98
   },
-  "Drum music uses a five-line staff, but the lines mean drums, not pitches. The kick drum sits in the bottom space, the snare on the third space, and the hi-hat above the staff, written with x-shaped note heads.": {
-   "f": "90a48014de01.mp3",
-   "d": 13.38
+  "The kick drum, the bass drum, sits in the bottom space. The snare is in the third space up. The hi-hat sits above the staff, written with an x instead of a round note head. Cymbals also use x heads.": {
+   "f": "6efe93c8ab8e.mp3",
+   "d": 12.5
   },
-  "The basic rock beat: hi-hat eighth notes, kick on one and three, snare on two and four. Listen for the backbeat.": {
-   "f": "7efc8cab3f2f.mp3",
-   "d": 6.76
+  "The basic rock beat: hi-hat on every eighth note, kick on beats one and three, snare on beats two and four. The snare on two and four is called the backbeat. Watch the cursor and listen.": {
+   "f": "46c95ee88f4f.mp3",
+   "d": 11.35
   },
-  "Tabla rhythm is spoken in syllables called bols. Keherwa, eight beats: dha ge na ti, na ka dhi na. Dadra, six beats: dha dhi na, dha ti na. The first beat, the sam, is the strongest, and the khali, the empty beat, sounds lighter.": {
-   "f": "f03edec094c0.mp3",
-   "d": 17.41
+  "Variations move the kick around. Here the kick also plays on the and of three, a very common pop groove.": {
+   "f": "e6b48fe4df7e.mp3",
+   "d": 6.55
   },
-  "When you read the drummer's part, you'll groove with the band, not just beside it.": {
-   "f": "8214fa13458e.mp3",
-   "d": 4.07
+  "A fill leads into a new section, often with sixteenth notes on the snare and toms. And accents with a cymbal mark big hits the whole band plays together. As a guitarist, you'll often strum the hit with the drummer.": {
+   "f": "3fb0f5d1fe0e.mp3",
+   "d": 13.27
+  },
+  "Tabla parts can be written the same way: the bayan, the bass drum, in the lower space, and the dayan, the treble drum, higher up, with the bols written underneath. Here is keherwa: dha ge na ti, na ka dhi na.": {
+   "f": "ffeefdf73570.mp3",
+   "d": 13.89
+  },
+  "And dadra, in six-eight: dha dhi na, dha ti na.": {
+   "f": "836d0a46b7d9.mp3",
+   "d": 4.35
+  },
+  "Read the drum part, and you'll always know where the groove is.": {
+   "f": "24caf42e20e4.mp3",
+   "d": 3.11
   }
  }
 }

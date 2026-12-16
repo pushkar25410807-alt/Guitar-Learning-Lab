@@ -40,7 +40,7 @@ export function score(o){ const clef=o.clef||"treble", notes=o.notes||[], ts=(o.
   const yOf=st=>bottom-st*gap/2; const D={w:4,h:2,q:1,e:0.5,s:0.25}; const beatsPerBar=ts[0]*(4/ts[1]);
   let x=48; let svg=""; const kx=[];
   // clef, key signature, time signature
-  svg+= clef==="bass"? `<text x="8" y="${top+gap*1.15}" font-size="34" font-family="Noto Music, serif" fill="currentColor">𝄢</text>` : `<text x="6" y="${bottom+7}" font-size="44" font-family="Noto Music, serif" fill="currentColor">𝄞</text>`;
+  svg+= clef==="bass"? `<g fill="currentColor" stroke="currentColor"><circle cx="11" cy="${top+gap}" r="3.4" stroke="none"/><path d="M8.6 ${top+gap-1} C 8 ${top-4} 26 ${top-5} 25.5 ${top+gap*1.4} C 25 ${top+gap*2.8} 17 ${top+gap*3.6} 7 ${top+gap*4.2}" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="${top+gap*0.5}" r="1.9" stroke="none"/><circle cx="31" cy="${top+gap*1.5}" r="1.9" stroke="none"/></g>` : `<text x="6" y="${bottom+7}" font-size="44" font-family="Noto Music, serif" fill="currentColor">𝄞</text>`;
   const SH=clef==="bass"? [6,3,7,4,1,5,2] : [8,5,9,6,3,7,4], FL=clef==="bass"? [2,5,1,4,0,3,-1] : [4,7,3,6,2,5,1];
   for(let k=0;k<Math.abs(key);k++){ const st= key>0? SH[k] : FL[k]; svg+=`<text x="${x+k*8}" y="${yOf(st)+5}" font-size="15" fill="currentColor">${key>0?"♯":"♭"}</text>`; }
   x+=Math.abs(key)*8+4; svg+=`<text x="${x}" y="${top+gap*1.6}" font-size="17" font-weight="800" fill="currentColor">${ts[0]}</text><text x="${x}" y="${top+gap*3.6}" font-size="17" font-weight="800" fill="currentColor">${ts[1]}</text>`; x+=20;

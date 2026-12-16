@@ -1,25 +1,37 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Music comes written in many forms: a full score for an orchestra, a lead sheet for a band, a chord chart for a guitarist, and tab. Knowing what each one looks like, and how to find your way around it, makes you ready for any rehearsal.": {
-   "f": "418f61e682a1.mp3",
-   "d": 14.29
+  "Music is written in different forms for different jobs. A full score shows every instrument. A part shows just one. A lead sheet has the melody and chords. A chord chart has only chords, and TAB shows strings and frets. In this lesson you'll see each kind, and read a small band score that plays.": {
+   "f": "e92ac0a36335.mp3",
+   "d": 19.01
   },
-  "A full score shows every instrument, stacked in systems, one above the other. A part shows only your instrument. A lead sheet has just the melody, chord symbols and lyrics. A chord chart has only chords and bar lines, and tab shows strings and frets.": {
-   "f": "ff335f99d1cf.mp3",
-   "d": 16.34
+  "Here's a lead sheet: the melody with chord symbols above. A singer reads the melody, a guitarist reads the chords. This tune is Ode to Joy, a public-domain melody.": {
+   "f": "66d8d9f15fc4.mp3",
+   "d": 10.82
   },
-  "For guitarists, the lead sheet is the most useful. Read the chord symbols above the staff, and strum them in the rhythm of the song, while the singer follows the melody.": {
-   "f": "4280ee259056.mp3",
-   "d": 9.62
+  "And here's the bass part on its own. A part has only one instrument, so it's easy to read, but you can't see what the others are doing.": {
+   "f": "8c51f3f637a5.mp3",
+   "d": 7.94
   },
-  "Scores also have a road map: repeat signs, first and second endings, D.S. and D.C., which send you back, and Coda, which jumps to the ending. Rehearsal letters, A, B, C, mark sections so the band can start anywhere.": {
-   "f": "33cc55278ed2.mp3",
-   "d": 14.34
+  "A full score stacks every part, one above the other, aligned so that the same beat is in the same place. All the staves played together are called a system. Instruments are listed from high to low: melody instruments on top, then guitars and keys, then bass, and the drums at the bottom.": {
+   "f": "dee778456e47.mp3",
+   "d": 17.86
   },
-  "Once you know the map, no score will get you lost.": {
-   "f": "33a8090b18ea.mp3",
-   "d": 2.73
+  "Read down a vertical line, and you see what everyone plays at that moment. Here's the voice line on its own, with the cursor.": {
+   "f": "64c2a3bc4a97.mp3",
+   "d": 7.25
+  },
+  "Now the whole band together. Follow the melody, and listen to how the bass and drums fit under it.": {
+   "f": "c2d9f7f57e93.mp3",
+   "d": 5.82
+  },
+  "In a score, bar numbers at the start of each system and rehearsal letters help everyone find their place. When the conductor or band leader says, from bar five, every player finds bar five on their own staff, at the same moment.": {
+   "f": "22a2588365a4.mp3",
+   "d": 13.95
+  },
+  "Once you can read a score, you understand the whole song, not just your part.": {
+   "f": "5999fc305c48.mp3",
+   "d": 4.07
   }
  }
 }

@@ -36,10 +36,12 @@ ls.build=function(b,p,el){ lb.call(this,b,p,el); if(!on() || !HAS.includes(p)) r
     h("span",{class:"lp-thumb", html:vid}), h("span",{class:"lp-et"}, h("b",{text:"Watch the lesson"}), h("span",{text:`Animated teacher · about ${(CAT[p]||{}).m||6} min · preview`})), h("span",{class:"mi", html:icon("playf",20,2.4)}));
   b.insertBefore(c, b.firstChild); };
 /* guide chapters: a "Watch" row listing the lesson videos that teach each chapter */
+/* extra videos that teach a chapter beyond the course's own links (staff-reading chapters) */
+const EXTRA={ "g-rhythmvis":["3-13","3-2","3-3","3-12"], "g-rhythm2":["3-2"], "g-durations":["3-3"], "g-roadmap":["3-12"], "g-guitarnot":["3-10"], "g-b-read":["b1-2","b3-2","b3-5","b7-3"] };
 function guideLinks(){ if(!on()) return; const all=(window.GUITAR_COURSE||[]).concat(window.BASS_COURSE||[]).flatMap(l=>l.L); const bass=!!(window.Inst&&Inst.isBass());
   const isB=id=>/^b\d|^bx/.test(id), shared=id=>/^t-/.test(id);   // tone lessons suit both instruments
   document.querySelectorAll("section.gch").forEach(sec=>{ const old=sec.querySelector(".lp-watch"); if(old){ if(old.dataset.bass===String(bass)) return; old.remove(); }
-    const ls=all.filter(l=>HAS.includes(l.id) && (l.g||[]).includes(sec.id)).filter((l,i,a)=>a.findIndex(x=>x.id===l.id)===i); if(!ls.length) return;
+    const ls=all.filter(l=>HAS.includes(l.id) && ((l.g||[]).includes(sec.id) || (EXTRA[sec.id]||[]).includes(l.id))).filter((l,i,a)=>a.findIndex(x=>x.id===l.id)===i); if(!ls.length) return;
     const mine=ls.filter(l=>shared(l.id) || isB(l.id)===bass);
     // no video for this instrument: show the other instrument's videos, tagged, played on that instrument
     const show=mine.length? mine : ls, other=!mine.length;

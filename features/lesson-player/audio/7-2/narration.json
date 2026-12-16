@@ -1,29 +1,41 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Guitar music is written in the treble clef, but other instruments use other clefs, and some instruments read notes that sound different from what's written. In a band, that's useful to understand.": {
-   "f": "998777680016.mp3",
-   "d": 11.41
+  "Every instrument reads from a staff, but not every staff uses the same clef, and some instruments read notes that sound different from what's written. In a band, knowing this lets you talk about keys with everyone. Let's see each clef, and how the same melody looks to different players.": {
+   "f": "92d1fa4d79d6.mp3",
+   "d": 16.77
   },
-  "First, a secret about the guitar itself: it sounds an octave lower than written. The written middle C sounds as the C below. That keeps guitar music within the staff, without endless ledger lines.": {
-   "f": "8ce4a4145c4a.mp3",
-   "d": 12.63
+  "The treble clef, or G clef, curls around the second line, which is G. Guitar music uses the treble clef, but the guitar sounds an octave lower than written. Sometimes you'll see a small 8 under the clef to show this. Here's middle C as written for guitar, on the ledger line below the staff. Listen: the guitar plays it an octave lower than a piano would.": {
+   "f": "32e1dfd0ef8f.mp3",
+   "d": 22.06
   },
-  "The bass clef is used for bass guitar, cello, piano left hand and low voices. Its lines from the bottom are G, B, D, F, A. Its two dots surround the F line.": {
-   "f": "c4540b6fdeb0.mp3",
-   "d": 11.33
+  "The bass clef, or F clef, has two dots around the fourth line, which is F. Its lines from the bottom are G, B, D, F, A, and its spaces are A, C, E, G. Bass guitar, cello and the piano's left hand use it.": {
+   "f": "db2f5ec6b788.mp3",
+   "d": 14.34
   },
-  "Viola uses the alto clef, where the middle line is middle C. You may meet it in a full score.": {
-   "f": "f2028150703b.mp3",
-   "d": 5.82
+  "Here's the same melody written in treble clef and in bass clef, one octave apart. The shapes look different, but it's the same tune.": {
+   "f": "8077338f11ad.mp3",
+   "d": 8.11
   },
-  "Some instruments are transposing: a trumpet or clarinet in B flat sounds a whole step lower than written, an alto sax in E flat sounds a major sixth lower. So when the trumpet player says C, it's your B flat. Always agree on concert pitch when talking about keys.": {
-   "f": "0543c9df3e32.mp3",
-   "d": 17.28
+  "There are also C clefs, which mark middle C on whichever line they're centred on. The alto clef puts middle C on the middle line, and is used by the viola. The tenor clef puts it on the fourth line, and is used for high cello and trombone parts. You'll only meet them in full orchestral scores.": {
+   "f": "b6d97f6627ac.mp3",
+   "d": 18.45
   },
-  "Now you can talk keys with any musician in the band.": {
-   "f": "45c4c1b3e048.mp3",
-   "d": 2.82
+  "Some instruments are transposing: what they read is not what sounds. A trumpet, clarinet or tenor sax in B flat sounds a whole step lower than written. So when the trumpet reads D, the sound is C, which we call concert C.": {
+   "f": "bda89cc70468.mp3",
+   "d": 14.25
+  },
+  "An alto sax in E flat reads a major sixth higher than concert pitch. A French horn in F reads a fifth higher. That's why, in rehearsal, it's best to name chords and keys in concert pitch, so everyone agrees.": {
+   "f": "7e90685187a7.mp3",
+   "d": 14.17
+  },
+  "Try this. A B flat clarinet player reads the note G. What concert note sounds? Pause and think: one whole step lower. The answer is F.": {
+   "f": "11b881951bd4.mp3",
+   "d": 9.19
+  },
+  "Clefs and transposing instruments sound complicated, but a few rules cover almost everything you'll meet.": {
+   "f": "a789d27f9268.mp3",
+   "d": 6.29
   }
  }
 }

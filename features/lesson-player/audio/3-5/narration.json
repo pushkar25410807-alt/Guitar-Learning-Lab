@@ -1,33 +1,61 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Ornaments are small decorations that make a melody more expressive: grace notes, trills, mordents and turns. Indian music has its own rich set too, which we'll meet later. And octave signs save writing lots of ledger lines.": {
-   "f": "79b86a9ab582.mp3",
-   "d": 14.74
+  "Ornaments are small decorations on a note: trills, mordents, turns and grace notes. They're written as small symbols, to keep the page clean, and you play them as quick groups of notes. For each one, we'll see the symbol, then the notes it stands for, and hear it.": {
+   "f": "f95c50a4ea03.mp3",
+   "d": 15.4
   },
-  "A grace note is a tiny note with a slash through its stem, played just before the main note, as quickly as possible. On guitar it's often a quick hammer-on or slide into the note.": {
-   "f": "800ee814791f.mp3",
-   "d": 11.11
+  "A trill, marked t r, is a rapid alternation between the written note and the note above it in the key. On guitar, trills are played with hammer-ons and pull-offs.": {
+   "f": "f533262aba99.mp3",
+   "d": 10.05
   },
-  "A trill, marked t r, is a rapid alternation between the written note and the one above it. On guitar, pick once and alternate with hammer-ons and pull-offs.": {
-   "f": "0099ee6b06da.mp3",
-   "d": 9.94
+  "Here's the trill on the guitar: hammer on and pull off between the two frets, as fast and evenly as you can.": {
+   "f": "0a6040e8578b.mp3",
+   "d": 6.61
   },
-  "A mordent is a short trill: the note, the note above, and back, very quickly. A turn wraps around the note: above, the note, below, the note. Like a small flourish.": {
-   "f": "69b9092fb843.mp3",
-   "d": 10.07
+  "A mordent, a short squiggle, is one quick flick: the note, the note above, and back. With a line through it, it goes to the note below instead.": {
+   "f": "06b5641eec23.mp3",
+   "d": 8.43
   },
-  "When notes go very high, the score writes 8 v a over them, with a dotted line. It means play an octave higher than written. 8 v b, below the notes, means an octave lower.": {
-   "f": "c76c9a0ad747.mp3",
-   "d": 11.09
+  "A turn, the sideways S, wraps around the note: the note above, the note, the note below, and the note again.": {
+   "f": "de9196cb7718.mp3",
+   "d": 6.08
   },
-  "And loco means go back to normal pitch.": {
-   "f": "b0e54b5a8ff3.mp3",
-   "d": 2.54
+  "A grace note is a small note before the main note. With a slash through its stem, called an acciaccatura, it's crushed in as fast as possible, right on the beat. On guitar, it's usually a quick hammer-on or slide.": {
+   "f": "d4a0e76c6112.mp3",
+   "d": 13.5
   },
-  "Ornaments are the spice of melody. Use them with taste. See you next time.": {
-   "f": "fa6921d5e151.mp3",
+  "Without the slash, it's an appoggiatura: it leans, taking about half the main note's value. Listen to the difference: the lean is slower and more expressive.": {
+   "f": "79b97d4d239c.mp3",
+   "d": 9.54
+  },
+  "High notes need many ledger lines, which are hard to read. The sign 8 v a, with a dashed line, means: play everything under the line an octave higher than written. These notes look like they're in the staff, but they sound an octave up.": {
+   "f": "3f1b157d90e0.mp3",
+   "d": 14.46
+  },
+  "Here's what that saves you from writing: the same notes with ledger lines. Much harder to read!": {
+   "f": "202d4a994a68.mp3",
+   "d": 5.31
+  },
+  "8 v b, below the notes, means an octave lower. And the word loco means: back to normal.": {
+   "f": "a3f0b36fbbd3.mp3",
+   "d": 5.7
+  },
+  "A few more marks you'll meet. A comma above the staff is a breath mark: a tiny break. Two slanted lines, a caesura, is a full stop before continuing. A wavy line before a chord means arpeggiate it, rolling it from the bottom up.": {
+   "f": "520badf83cf7.mp3",
+   "d": 14.95
+  },
+  "Here's a rolled chord: notice how each note sounds just after the last.": {
+   "f": "c25283f455a1.mp3",
    "d": 4.14
+  },
+  "Now read a short melody with ornaments. Spot each one, then listen to how it's played.": {
+   "f": "fc82f9fd9f0a.mp3",
+   "d": 5.27
+  },
+  "Ornaments are the sparkle on a melody. Learn the symbols, and play them lightly.": {
+   "f": "362bc75bb272.mp3",
+   "d": 4.42
   }
  }
 }

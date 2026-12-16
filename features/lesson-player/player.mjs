@@ -3,6 +3,7 @@
    phone voice as a fallback), and the camera cuts between wide, fretting-hand, picking-hand and both-hands shots.
    Everything here is self-contained: delete features/lesson-player and the app is unchanged. */
 import * as THREE from "./three.module.min.js";
+import { mus, playOrder, durOf } from "./notation.mjs";
 
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const ease=t=>t<0.5? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
@@ -217,9 +218,24 @@ export async function open(lessonId, host){
   api.pattern=async(pat, bpm=80, bars=1, slots=8, opt={})=>{ const step=60000/bpm*4/slots; for(let b=0;b<bars;b++) for(let k=0;k<pat.length;k++){ const c=pat[k]; if(k%(slots/4)===0 && opt.click!==false) click(0,k===0); if(c==="D") await api.chordStrum(true); else if(c==="U") await api.chordStrum(false); else if(c==="x"){ api.chuck(); await sleep(60/sp()); } else if(c==="p"){ api.palmNote(NS); await sleep(60/sp()); } else { RH.yWant= k%2? -0.04:0.045; await sleep(60/sp()); } await sleep(Math.max(20,step-160)/sp()); } };
   /* notation on the board: a score spec (see lib.score) with a note cursor while it plays */
   api.score=(html)=>{ board.innerHTML=html; board.hidden=!html; };
-  api.playScore=async(notes, bpm=80, opts={})=>{ const q=60000/bpm, D={w:4,h:2,q:1,e:0.5,s:0.25}; let i=0; for(const n of notes){ const el=board.querySelector(`[data-n="${i}"]`); board.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); if(el) el.classList.add("on");
-      const d=(D[(n.d||"q")[0]]||1)*((n.d||"").includes(".")?1.5:1); if(opts.click && i===0) click(0,true); if(n.p && n.p!=="r"){ const m=(typeof n.m==="number")? n.m : host.midi(n.p)-12; note(m,0,0.6); if(n.s){ if(n.f>0) moveFinger(n.fi? n.fi-1 : fingerFor(n.f, opts.pos||0), n.s, n.f, Math.min(220,q*d*0.4)); strings[n.s-1].vib=1; RH.yWant=sy(n.s,-0.09)-0.008; } }
-      await sleep(q*d/sp()); i++; } board.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); };
+  api.playScore=async(notes, bpm=80, opts={})=>{ const q=60000/bpm; const DY={ppp:0.18,pp:0.25,p:0.34,mp:0.45,mf:0.55,f:0.7,ff:0.85,fff:0.95};
+    const order= opts.repeats? playOrder(notes) : notes.map((n,i)=>n&&n.p!==undefined? i : -1).filter(i=>i>=0);
+    let vol=opts.vol||0.6, prevTie=null, k=0;
+    for(const i of order){ const n=notes[i]; const el= opts.nohl? null : (opts.root? (board.querySelector(opts.root)||board) : board).querySelector(`[data-n="${i}"]`); if(!opts.nohl) board.querySelectorAll(opts.root? opts.root+" .on" : ".on").forEach(x=>x.classList.remove("on")); if(el){ el.classList.add("on"); try{ el.scrollIntoView({block:"nearest"}); }catch(e){} }
+      if(n.dyn && DY[n.dyn]) vol=DY[n.dyn]; let d= n.pdur!==undefined? n.pdur : durOf(n); if(n.art==="f") d*=1.8;
+      if(opts.click && (k===0 || opts.click==="all")) click(0,true); k++;
+      const ps=[].concat(n.p).filter(p=>p && p!=="r"); const v= Math.min(1, vol+(n.art===">"||n.art==="^"?0.15:0));
+      if(n.drum){ [].concat(n.drum).forEach(dr=>{ if(dr==="kick"){ deadNote(6); note(28,0,0.5); } else if(dr==="snare"){ deadNote(1); deadNote(2); click(0,true); } else click(0,false); }); }
+      else if(ps.length && n.sound!==false){ const tied= prevTie && ps.join()===prevTie;
+        if(!tied){ if(n.gr){ note(host.midi(n.gr)-12,0,v*0.8); await sleep(70/sp()); }
+          ps.forEach((p,j)=>{ const m=(typeof n.m==="number")? n.m+j : host.midi(p)-12; note(m,0,v); }); }
+        if(n.low && n.low.p && n.low.p!=="r" && !(n.low.held)) note(host.midi(n.low.p)-12,0,v*0.9);
+        if(n.s && !tied){ if(n.f>0) moveFinger(n.fi? n.fi-1 : fingerFor(n.f, opts.pos||0), n.s, n.f, Math.min(220,q*d*0.4)); strings[n.s-1].vib=1; RH.yWant=sy(n.s,-0.09)-0.008; } }
+      if(!ps.length && !n.drum && n.low && n.low.p && n.low.p!=="r") note(host.midi(n.low.p)-12,0,vol*0.9);
+      prevTie= n.tie? ps.join() : null;
+      await sleep(Math.max(0, q*d - (n.gr?70:0))/sp()); }
+    if(!opts.nohl) board.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); };
+  api.mus=(o)=>{ board.innerHTML=mus(o); board.hidden=false; };
   /* tone: try a rig preset for the length of a demo */
   api.rig=(name)=>{ try{ host.rig(name); }catch(e){} };
   api.pickup=(p)=>{ try{ host.pickup(p); }catch(e){} };

@@ -1,25 +1,37 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Besides standard notation, bassists read tab, chord charts and number charts. Each is useful in different situations, and a working bassist reads all of them.": {
-   "f": "d355ea235241.mp3",
-   "d": 10.22
+  "Besides the bass clef, bassists read TAB, chord charts and number charts. Each shows something different. In this lesson we'll read the same bass line in each, so you can move between them easily.": {
+   "f": "671fdd03aaed.mp3",
+   "d": 12.44
   },
-  "Bass tab has four lines, one per string, with G at the top and E at the bottom. The numbers are frets. Tab shows where to play, but usually not the rhythm, so listen to the song as well.": {
-   "f": "4e33b06f2a35.mp3",
-   "d": 11.63
+  "Bass TAB has four lines, one per string: G at the top, E at the bottom. Each number is a fret. Under the staff, the TAB tells you exactly where; the staff above tells you the rhythm.": {
+   "f": "9f71da0accd7.mp3",
+   "d": 12.46
   },
-  "A chord chart shows only the chords and bar lines, often with slashes for each beat. You make up the bass line: roots, fifths, and passing notes that fit the style.": {
-   "f": "120da3b6a5fa.mp3",
-   "d": 10.22
+  "TAB alone often leaves out the rhythm. Here's a line with eighths and a dotted note; without the staff, you'd have to know the song to play it right.": {
+   "f": "913a281a2a62.mp3",
+   "d": 8.94
   },
-  "Number charts, popular in Nashville and gospel, write chords as numbers: one, four, five, six minor. The band can change key instantly without rewriting anything. In C, one is C, four is F, five is G.": {
-   "f": "0346ee3b0949.mp3",
-   "d": 13.91
+  "A chord chart shows only chords and slashes for the beats. You make up the bass line: start with roots on beat one, then add rhythm and passing notes to suit the style. Here's a chart, and a simple root line from it.": {
+   "f": "a43c1355c0a3.mp3",
+   "d": 13.12
   },
-  "With all three, you'll be ready for any rehearsal.": {
-   "f": "0484acef86a5.mp3",
-   "d": 2.65
+  "And a more interesting line from the same chart: root, fifth and an approach note into each chord.": {
+   "f": "ce88e8e73bfa.mp3",
+   "d": 5.91
+  },
+  "Number charts write chords as numbers in the key: one, six minor, four, five. In C, that's C, A minor, F, G. Say the key, and you know every root. Change the key, and the same chart still works.": {
+   "f": "f582c5ae4a25.mp3",
+   "d": 12.39
+  },
+  "Here's that chart in C, then in G.": {
+   "f": "0c9bdd964850.mp3",
+   "d": 2.18
+  },
+  "Staff, TAB, chords and numbers: four ways into the same music. Use whichever the band hands you.": {
+   "f": "a6ff89a84226.mp3",
+   "d": 6.1
   }
  }
 }

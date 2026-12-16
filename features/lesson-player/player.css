@@ -74,3 +74,6 @@ body.lp-open{overflow:hidden}
 .lp-score .lp-nt.on *{fill:#2f7be5; stroke:#2f7be5}
 .lp-score .lp-nt.on ellipse[fill="none"]{fill:none}
 .lp-watch .lp-tag{margin-left:6px; padding:1px 6px; border-radius:8px; font-size:11px; background:var(--accent); color:#fff; opacity:.8}
+.lp-board{max-height:calc(100% - 20px); overflow-y:auto}
+.lp-mus{color:#1b2233}
+.lp-muslab{text-align:center; font-size:12px; font-weight:700; color:#5a6b85; margin-top:2px}

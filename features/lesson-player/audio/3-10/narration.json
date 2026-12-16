@@ -1,33 +1,45 @@
 {
  "voice": "af_heart",
  "lines": {
-  "So far you've read in first position, near the nut. But the same notes exist in several places on the neck. Reading in higher positions opens up the whole fretboard.": {
-   "f": "f4b56b6e1f39.mp3",
-   "d": 10.67
+  "On the guitar, most notes can be played in several places. The E at the top of the treble staff can be the open first string, the second string at the fifth fret, or the third string at the ninth fret. Same note, same sound, different place. Reading in every position means you can read the staff anywhere on the neck.": {
+   "f": "c7f538d74791.mp3",
+   "d": 18.75
   },
-  "The open high E sounds exactly the same as the fifth fret on the B string, and the ninth fret on the G string. Listen.": {
-   "f": "50e8d6670eac.mp3",
-   "d": 7.66
+  "A position is named after the fret where your first finger sits. In fifth position, finger one covers fret five, finger two fret six, three fret seven, and four fret eight. Your hand stays still, and you reach about four frets on every string.": {
+   "f": "79f8986a146f.mp3",
+   "d": 14.89
   },
-  "A position is named after the fret where your first finger sits. In fifth position, the first finger covers fret five, and the other fingers cover six, seven and eight.": {
-   "f": "23d9f2da259e.mp3",
-   "d": 10.09
+  "Here's a simple melody in first position, near the nut, using open strings. Read the staff, and check the TAB below.": {
+   "f": "e8c7cf4129d6.mp3",
+   "d": 7.62
   },
-  "Here's the C major scale in fifth position. Notice how the hand stays still while the fingers do the work.": {
-   "f": "554cf7727edb.mp3",
-   "d": 5.99
+  "The same melody in fifth position. The notes on the staff are identical, but the TAB changes: no open strings, and a warmer sound.": {
+   "f": "30ac1e3d9a27.mp3",
+   "d": 9.09
   },
-  "To read in fifth position, think of the notes under each finger. It's like learning a new map, but it's built from the same notes you already know.": {
-   "f": "7ce57966ec5a.mp3",
-   "d": 7.98
+  "And in seventh position, higher up the neck. Again, the same written notes.": {
+   "f": "aae50d010e6f.mp3",
+   "d": 4.44
   },
-  "Higher positions let you play melodies without big jumps, reach notes above the first-position range, and choose the tone: the same note sounds warmer on a thicker string higher up.": {
-   "f": "0183affa2f64.mp3",
-   "d": 10.88
+  "To read in a position, learn its map: which notes fall under your fingers on each string. Here's the C major scale in fifth position, across all six strings. Watch the staff and the TAB together.": {
+   "f": "39fd86d326cc.mp3",
+   "d": 12.57
   },
-  "Each new position you learn makes the neck a little more familiar. Take them one at a time.": {
-   "f": "13b706a8adf2.mp3",
-   "d": 5.1
+  "Notice the pattern: on each string, finger one plays fret five. The scale climbs across the strings without moving the hand.": {
+   "f": "02548d260a12.mp3",
+   "d": 7.7
+  },
+  "How do you choose? Pick the position where most of the piece fits under your hand, with the fewest shifts. High melodies suit fifth position or above. Pieces with open bass notes suit first position. Your teacher, or the fingering in the score, often tells you with a Roman numeral.": {
+   "f": "d8eef60459c4.mp3",
+   "d": 16.85
+  },
+  "Now read this new melody in fifth position, with TAB hidden. Use the map: finger one on fret five. Read it first, then listen and check.": {
+   "f": "c9682682d6f6.mp3",
+   "d": 9.22
+  },
+  "When you can read in several positions, the whole neck becomes your page.": {
+   "f": "c271de7a34c0.mp3",
+   "d": 3.97
   }
  }
 }

@@ -1,41 +1,85 @@
 {
  "voice": "af_heart",
  "lines": {
-  "Imagine a song where every F is sharp. Writing a sharp sign in front of every single F would be messy. So instead, musicians put the sharp once, at the start of every line. That's a key signature.": {
-   "f": "afd2e2df3515.mp3",
-   "d": 12.76
+  "Imagine a song where every F is sharp. Writing a sharp in front of every single F would clutter the page. So musicians write the sharp once, at the start of every line, right after the clef. That's a key signature. In this lesson we'll read lots of them, and play melodies in each key, so you see exactly how they work.": {
+   "f": "9ea67c728df6.mp3",
+   "d": 19.52
   },
-  "Here's a key signature with one sharp, on the top line, F. It means: every F, in every octave, is F sharp, unless a natural sign says otherwise. This is the key of G major.": {
-   "f": "1c541cfd2c01.mp3",
-   "d": 11.93
+  "Here are two ways to write the same scale. On the left, without a key signature, the F needs its own sharp sign.": {
+   "f": "9a2bc82b3fc9.mp3",
+   "d": 6.72
   },
-  "Listen: the F sharp near the top makes the scale sound complete, leading up to G. Without it, it would sound wrong.": {
-   "f": "4e49b2e26f6d.mp3",
-   "d": 6.81
+  "Now with the key signature. The sharp sits on the top line, which is F. There's no sign on the note itself, but it's still F sharp. It sounds exactly the same.": {
+   "f": "ef4d80d1372c.mp3",
+   "d": 9.92
   },
-  "Two sharps, F and C, is D major. Three sharps is A major. The sharps always appear in the same order: F, C, G, D, A, E, B. Some people remember: Father Charles Goes Down And Ends Battle.": {
-   "f": "5df9da5aa085.mp3",
-   "d": 13.48
+  "And the rule covers every octave. The sharp is written on the top-line F, but the F in the bottom space is sharp too. Listen to both F sharps in this little phrase.": {
+   "f": "7cefaf8b5e51.mp3",
+   "d": 10.47
   },
-  "Flat keys work the same way. One flat, B flat, is F major. The flats come in the reverse order: B, E, A, D, G, C, F. Battle Ends And Down Goes Charles' Father.": {
-   "f": "b781f56008dc.mp3",
-   "d": 11.52
+  "Sharps always appear in the same order: F, C, G, D, A, E, B. A handy sentence: Father Charles Goes Down And Ends Battle. One sharp is G major. Two sharps, F and C, is D major.": {
+   "f": "535566a9db9a.mp3",
+   "d": 12.89
   },
-  "Two quick tricks to name a key from its signature. For sharps: the last sharp is the seventh note of the scale, so go up one half step. Last sharp F sharp, the key is G. Last sharp C sharp, the key is D.": {
-   "f": "28fdb35c917c.mp3",
-   "d": 13.21
+  "Three sharps, F, C and G, is A major. Listen to the G sharp near the top, leading up to A.": {
+   "f": "467a3967f5e2.mp3",
+   "d": 6.25
   },
-  "For flats: the second-to-last flat is the key's name. B flat, E flat: the key is B flat. Just one flat? That's F major, which you simply remember.": {
-   "f": "14b43fc889aa.mp3",
-   "d": 9.77
+  "Four sharps is E major, and so on up to seven sharps for C sharp major, which you'll rarely meet on guitar.": {
+   "f": "d869c3cfaf20.mp3",
+   "d": 6.66
   },
-  "When you read in G major, glance at the signature, and remind yourself: every F is sharp. Here's a melody. Notice the F sharp on the first string, second fret.": {
-   "f": "5b83f1f0f2cf.mp3",
-   "d": 10.22
+  "Flats come in the reverse order: B, E, A, D, G, C, F. Battle Ends And Down Goes Charles' Father. One flat, B flat, is F major.": {
+   "f": "53eb82439899.mp3",
+   "d": 9.02
   },
-  "Key signatures are a small thing that saves a lot of ink, and once you know them, a lot of thinking too. See you next time.": {
-   "f": "bcd4ee19d5e7.mp3",
-   "d": 7.15
+  "Two flats, B and E, is B flat major.": {
+   "f": "cf361243efc8.mp3",
+   "d": 2.58
+  },
+  "Three flats, B, E and A, is E flat major. Notice each flat sits on the line or space of the note it flattens.": {
+   "f": "933bb2b92ec7.mp3",
+   "d": 7.55
+  },
+  "Two quick tricks name any key. For sharps: take the last sharp, and go up a half step. Last sharp C sharp: the key is D. Last sharp G sharp: the key is A.": {
+   "f": "68988a26dfc5.mp3",
+   "d": 10.15
+  },
+  "For flats: the second-to-last flat is the key. B flat, E flat, A flat: the second-last is E flat, so it's E flat major. One flat on its own is F major. And no sharps or flats at all means C major.": {
+   "f": "69888e880afd.mp3",
+   "d": 14.23
+  },
+  "Try these. Pause after each one and name the key before I do. First: two sharps.": {
+   "f": "f9e900e8313e.mp3",
+   "d": 5.23
+  },
+  "Next: two flats.": {
+   "f": "19338d2bc40d.mp3",
+   "d": 1.26
+  },
+  "And four sharps.": {
+   "f": "09a4d90f0dd9.mp3",
+   "d": 1.15
+  },
+  "Every key signature is shared by a major key and its relative minor, three half steps lower. One sharp is G major or E minor. To tell which, look at the last note, and the chords. This melody in one sharp ends on E, and sounds sad: it's E minor.": {
+   "f": "d85ff348830a.mp3",
+   "d": 16.62
+  },
+  "Sometimes a melody leaves the key for a moment. A natural sign cancels the key signature, but only until the bar line. In this example, the second F has a natural, so it's F, not F sharp. In the next bar, F is sharp again.": {
+   "f": "ffd3cd3a6817.mp3",
+   "d": 15.17
+  },
+  "Before you play any piece, look at the key signature and say the sharps or flats out loud. Then play. Here's a melody in D major. Remember: every F and every C is sharp.": {
+   "f": "73f5ba0158d8.mp3",
+   "d": 11.05
+  },
+  "And one in F major, where every B is B flat.": {
+   "f": "1becc1a0d76c.mp3",
+   "d": 3.07
+  },
+  "Key signatures save a lot of ink, and once you know them, a lot of thinking too. Always check the key signature first.": {
+   "f": "adcbcc3ad529.mp3",
+   "d": 6.89
   }
  }
 }
