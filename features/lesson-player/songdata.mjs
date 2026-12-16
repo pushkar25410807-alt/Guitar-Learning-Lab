@@ -1,0 +1,31 @@
+/* Public-domain melodies from the app's song library (a copy of SC_LIB, so the videos can be built and narrated offline). */
+export const SONGS=[
+ {id:"twinkle", title:"Twinkle, Twinkle, Little Star", by:"Traditional (French melody, 1761)", key:0, time:"4/4", tempo:96, pickup:0, level:1,
+  bars:"[C]q:C4 q:C4 q:G4 q:G4 | [F]q:A4 q:A4 [C]h:G4 | [F]q:F4 q:F4 [C]q:E4 q:E4 | [G]q:D4 q:D4 [C]h:C4 | [C]q:G4 q:G4 [F]q:F4 q:F4 | [C]q:E4 q:E4 [G]h:D4 | [C]q:G4 q:G4 [F]q:F4 q:F4 | [C]q:E4 q:E4 [G]h:D4 | [C]q:C4 q:C4 q:G4 q:G4 | [F]q:A4 q:A4 [C]h:G4 | [F]q:F4 q:F4 [C]q:E4 q:E4 | [G]q:D4 q:D4 [C]h:C4"},
+ {id:"mary", title:"Mary Had a Little Lamb", by:"Traditional (USA, 1830s)", key:0, time:"4/4", tempo:100, pickup:0, level:1,
+  bars:"[C]q:E4 q:D4 q:C4 q:D4 | q:E4 q:E4 h:E4 | [G]q:D4 q:D4 h:D4 | [C]q:E4 q:G4 h:G4 | q:E4 q:D4 q:C4 q:D4 | q:E4 q:E4 q:E4 q:E4 | [G]q:D4 q:D4 q:E4 q:D4 | [C]w:C4"},
+ {id:"london", title:"London Bridge Is Falling Down", by:"Traditional (England)", key:0, time:"4/4", tempo:100, pickup:0, level:1,
+  bars:"[C]q.:G4 e:A4 q:G4 q:F4 | q:E4 q:F4 h:G4 | [G]q:D4 q:E4 h:F4 | [C]q:E4 q:F4 h:G4 | q.:G4 e:A4 q:G4 q:F4 | q:E4 q:F4 h:G4 | [G]h:D4 [C]h:G4 | q:E4 h.:C4"},
+ {id:"frere", title:"Frère Jacques", by:"Traditional (France)", key:7, time:"4/4", tempo:100, pickup:0, level:1,
+  bars:"[G]q:G4 q:A4 q:B4 q:G4 | q:G4 q:A4 q:B4 q:G4 | q:B4 q:C5 h:D5 | q:B4 q:C5 h:D5 | e:D5 e:E5 e:D5 e:C5 q:B4 q:G4 | e:D5 e:E5 e:D5 e:C5 q:B4 q:G4 | q:G4 [D]q:D4 [G]h:G4 | q:G4 [D]q:D4 [G]h:G4"},
+ {id:"row", title:"Row, Row, Row Your Boat", by:"Traditional (USA, 1852)", key:0, time:"6/8", tempo:100, pickup:0, level:2,
+  bars:"[C]q.:C4 q.:C4 | q:C4 e:D4 q.:E4 | q:E4 e:D4 q:E4 e:F4 | h.:G4 | e:C5 e:C5 e:C5 e:G4 e:G4 e:G4 | e:E4 e:E4 e:E4 e:C4 e:C4 e:C4 | [G]q:G4 e:F4 q:E4 e:D4 | [C]h.:C4"},
+ {id:"ode", title:"Ode to Joy", by:"Ludwig van Beethoven (1824)", key:2, time:"4/4", tempo:104, pickup:0, level:2,
+  bars:"[D]q:F4 q:F4 q:G4 q:A4 | [A]q:A4 q:G4 q:F4 q:E4 | [D]q:D4 q:D4 q:E4 q:F4 | [A]q.:F4 e:E4 h:E4 | [D]q:F4 q:F4 q:G4 q:A4 | [A]q:A4 q:G4 q:F4 q:E4 | [D]q:D4 q:D4 q:E4 q:F4 | [A]q.:E4 e:D4 [D]h:D4 | [A]q:E4 q:E4 [D]q:F4 q:D4 | [A]q:E4 e:F4 e:G4 [D]q:F4 q:D4 | [A]q:E4 e:F4 e:G4 [D]q:F4 [A]q:E4 | [D]q:D4 q:E4 [A]h:A3 | [D]q:F4 q:F4 q:G4 q:A4 | [A]q:A4 q:G4 q:F4 q:E4 | [D]q:D4 q:D4 q:E4 q:F4 | [A]q.:E4 e:D4 [D]h:D4"},
+ {id:"birthday", title:"Happy Birthday to You", by:"Mildred and Patty Hill (tune, 1893)", key:0, time:"3/4", tempo:100, pickup:1, level:2,
+  bars:"e.:G4 s:G4 | [C]q:A4 q:G4 q:C5 | [G]h:B4 e.:G4 s:G4 | q:A4 q:G4 q:D5 | [C]h:C5 e.:G4 s:G4 | [C7]q:G5 q:E5 q:C5 | [F]q:B4 q:A4 e.:F5 s:F5 | [C]q:E5 q:C5 [G]q:D5 | [C]h:C5"},
+ {id:"jingle", title:"Jingle Bells (chorus)", by:"James Lord Pierpont (1857)", key:7, time:"4/4", tempo:116, pickup:0, level:2,
+  bars:"[G]q:B4 q:B4 h:B4 | q:B4 q:B4 h:B4 | q:B4 q:D5 q.:G4 e:A4 | w:B4 | [C]q:C5 q:C5 q.:C5 e:C5 | [G]q:C5 q:B4 q:B4 e:B4 e:B4 | [A7]q:B4 q:A4 q:A4 q:B4 | [D7]h:A4 h:D5 | [G]q:B4 q:B4 h:B4 | q:B4 q:B4 h:B4 | q:B4 q:D5 q.:G4 e:A4 | w:B4 | [C]q:C5 q:C5 q.:C5 e:C5 | [G]q:C5 q:B4 q:B4 e:B4 e:B4 | [D7]q:D5 q:D5 q:C5 q:A4 | [G]w:G4"},
+ {id:"auld", title:"Auld Lang Syne (verse)", by:"Traditional (Scotland)", key:5, time:"4/4", tempo:80, pickup:1, level:2,
+  bars:"[F]q:C4 | q.:F4 e:F4 q:F4 q:A4 | [C]q.:G4 e:F4 q:G4 q:A4 | [F]q.:F4 e:F4 q:A4 q:C5 | [B♭]h.:D5 q:D5 | [F]q.:C5 e:A4 q:A4 q:F4 | [C]q.:G4 e:F4 q:G4 q:A4 | [Dm]q.:F4 e:D4 [B♭]q:D4 [C]q:C4 | [F]h.:F4"},
+ {id:"amazing", title:"Amazing Grace", by:"Traditional tune “New Britain” (1829)", key:7, time:"3/4", tempo:80, pickup:1, level:2,
+  bars:"q:D4 | [G]h:G4 e:B4 e:G4 | h:B4 q:A4 | [C]h:G4 q:E4 | [G]h:D4 q:D4 | h:G4 e:B4 e:G4 | h:B4 q:A4 | [D]h.:D5~ | h:D5 q:B4 | [G]h:D5 e:B4 e:G4 | h:B4 q:A4 | [C]h:G4 q:E4 | [G]h:D4 q:D4 | h:G4 e:B4 e:G4 | [D]h:B4 q:A4 | [G]h.:G4~ | h:G4"},
+ {id:"silent", title:"Silent Night", by:"Franz Xaver Gruber (1818)", key:0, time:"3/4", tempo:72, pickup:0, level:2,
+  bars:"[C]q.:G4 e:A4 q:G4 | h.:E4 | q.:G4 e:A4 q:G4 | h.:E4 | [G]h:D5 q:D5 | h.:B4 | [C]h:C5 q:C5 | h.:G4 | [F]h:A4 q:A4 | q.:C5 e:B4 q:A4 | [C]q.:G4 e:A4 q:G4 | h.:E4 | [F]h:A4 q:A4 | q.:C5 e:B4 q:A4 | [C]q.:G4 e:A4 q:G4 | h.:E4 | [G]h:D5 q:D5 | q.:F5 e:D5 q:B4 | [C]h.:C5 | h.:E5 | q:C5 [G]q:G4 [C]q:E4 | [G]q.:G4 e:F4 q:D4 | [C]h.:C4~ | h.:C4"},
+ {id:"greensleeves", title:"Greensleeves", by:"Traditional (England, 16th century)", key:0, minor:true, time:"3/4", tempo:84, pickup:1, level:3,
+  bars:"q:A4 | [Am]h:C5 q:D5 | [G]q.:E5 e:F5 q:E5 | [F]h:D5 q:B4 | [E]q.:G4 e:A4 q:B4 | [Am]h:C5 q:A4 | q.:A4 e:G#4 q:A4 | [E]h:B4 q:G#4 | h:E4 q:A4 | [Am]h:C5 q:D5 | [G]q.:E5 e:F5 q:E5 | [F]h:D5 q:B4 | [E]q.:G4 e:A4 q:B4 | [Am]q.:C5 e:B4 q:A4 | [E]q.:G#4 e:F#4 q:G#4 | [Am]h.:A4~ | h:A4"},
+ {id:"elise", title:"Für Elise (opening)", by:"Ludwig van Beethoven (1810)", key:0, minor:true, time:"3/8", tempo:60, pickup:0.5, level:3,
+  bars:"s:E5 s:D#5 | s:E5 s:D#5 s:E5 s:B4 s:Dn5 s:C5 | [Am]e:A4 s:r s:C4 s:E4 s:A4 | [E]e:B4 s:r s:E4 s:G#4 s:B4 | [Am]e:C5 s:r s:E4 s:E5 s:D#5 | s:E5 s:D#5 s:E5 s:B4 s:Dn5 s:C5 | [Am]e:A4 s:r s:C4 s:E4 s:A4 | [E]e:B4 s:r s:E4 s:C5 s:B4 | [Am]q:A4"}
+];
+SONGS.push({id:"minuet", title:"Minuet in G", by:"Christian Petzold (1725), public domain", key:7, time:"3/4", tempo:96, pickup:0, level:3,
+  bars:"[G]q:D5 e:G4 e:A4 e:B4 e:C5 | q:D5 q:G4 q:G4 | [C]q:E5 e:C5 e:D5 e:E5 e:F#5 | [G]q:G5 q:G4 q:G4 | [C]q:C5 e:D5 e:C5 e:B4 e:A4 | [G]q:B4 e:C5 e:B4 e:A4 e:G4 | [D]q:F#4 e:G4 e:A4 e:B4 e:G4 | h.:A4 | [G]q:D5 e:G4 e:A4 e:B4 e:C5 | q:D5 q:G4 q:G4 | [C]q:E5 e:C5 e:D5 e:E5 e:F#5 | [G]q:G5 q:G4 q:G4 | [C]q:C5 e:D5 e:C5 e:B4 e:A4 | [G]q:B4 e:C5 e:B4 e:A4 e:G4 | [D]q:A4 e:B4 e:A4 e:G4 e:F#4 | [G]h.:G4"});

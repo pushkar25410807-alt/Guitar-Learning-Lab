@@ -9,7 +9,7 @@ const DRM=[...Array(16)].map((_,i)=>({p: i%2? "C5" : "F4", d:"q", head: i%2? und
 const staff=(id,name,o)=>`<div id="${id}" style="margin-bottom:4px"><div style="font:800 11px system-ui;color:#5a6b85;margin:0 0 -6px 4px">${name}</div>${mus(Object.assign({width:310,even:true,perLine:2},o))}</div>`;
 const M2=MEL.slice(0,8), G2=GTR.slice(0,8), B2=BAS.slice(0,4), D2=DRM.slice(0,8);
 const SCORE=()=>staff("s0","Voice / Flute",{notes:M2})+staff("s1","Guitar",{notes:G2})+staff("s2","Bass",{clef:"bass",notes:B2})+staff("s3","Drums",{clef:"perc",notes:D2});
-export default { title:"Score types and layout", minutes:11,
+export default { title:"Score types and layout", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Music is written in different forms for different jobs. A full score shows every instrument. A part shows just one. A lead sheet has the melody and chords. A chord chart has only chords, and TAB shows strings and frets. In this lesson you'll see each kind, and read a small band score that plays.",

@@ -3,7 +3,7 @@ import { tips } from "../lib.mjs";
 import { Bs, counts, show, readFirst } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({clef:"bass",notes,label},x);
 const tie=(arr,...i)=>{ i.forEach(k=>arr[k].tie=true); return arr; };
-export default { title:"Eighths, dots and ties", minutes:10,
+export default { title:"Eighths, dots and ties", minutes:14,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Eighth notes, dotted notes and ties create the long-short patterns that make bass lines bounce. Let's read each one in bass clef and hear it in a groove.",

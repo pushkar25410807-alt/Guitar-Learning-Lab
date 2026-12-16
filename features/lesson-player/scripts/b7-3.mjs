@@ -8,7 +8,7 @@ const DRM=[...Array(16)].map((_,i)=>({p: i%2? "C5" : "F4", d:"q", drum: i%2? "sn
 const staff=(id,name,o)=>`<div id="${id}" style="margin-bottom:4px"><div style="font:800 11px system-ui;color:#5a6b85;margin:0 0 -6px 4px">${name}</div>${mus(Object.assign({width:310,even:true,perLine:2},o))}</div>`;
 const M2=MEL.slice(0,8), B2=BAS.slice(0,8), D2=DRM.slice(0,8);
 const SCORE=()=>staff("s0","Melody",{notes:M2})+staff("s1","Bass (your part)",{clef:"bass",notes:B2})+staff("s2","Drums",{clef:"perc",notes:D2});
-export default { title:"Your part in the band score", minutes:9,
+export default { title:"Your part in the band score", minutes:13,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"A band score shows every instrument together. Your part is the bass clef staff, usually just above the drums. Reading it in context, with the melody above and the drums below, shows you how your line fits.",

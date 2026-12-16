@@ -3,7 +3,7 @@ import { tips } from "../lib.mjs";
 import { G, Gs, show } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label},x);
 async function pair(a, written, realised, label1, label2, bpm=72){ a.mus(M(written,label1)); await a.sleep(3500); a.mus(M(realised,label2)); await a.sleep(1200); await a.playScore(realised,bpm,{click:true}); }
-export default { title:"Ornaments and octave signs", minutes:11,
+export default { title:"Ornaments and octave signs", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Ornaments are small decorations on a note: trills, mordents, turns and grace notes. They're written as small symbols, to keep the page clean, and you play them as quick groups of notes. For each one, we'll see the symbol, then the notes it stands for, and hear it.",

@@ -3,7 +3,7 @@ import { tips, CHD } from "../lib.mjs";
 import { Gs } from "../rd.mjs";
 const PART=()=>{ const A=Gs("G4 B4 D5 B4 C5 A4 F#4 A4 G4w"), B=Gs("E5 D5 C5 B4 A4 B4 C5 D5 G4w"), C=Gs("D5 D5 E5 E5 D5h B4h G4w"); [A,B,C].forEach(x=>x.forEach(n=>{ if(n.p==="F#4") n.acc=false; })); B[0].ch="Em"; B[4].ch="Am"; B[8].ch="G"; A[0].ch="G"; A[4].ch="C"; A[6].ch="D"; C[0].ch="D"; C[2].ch="C"; C[4].ch="G"; return [{mark:"A"},...A,{bar:"||"},{mark:"B"},...B,{bar:"||"},{mark:"C"},...C]; };
 const bar=async(a,n,pat="D-DU-UDU",bpm=96)=>{ const c=CHD[n]; await a.shape(c[0],c[1],200); await a.pattern(pat,bpm,1,8,{click:false}); };
-export default { title:"Rehearse from letter B", minutes:6,
+export default { title:"Rehearse from letter B", minutes:8,
  scenes:[
   { label:"Welcome", shot:"wide", chord:null, steps:[
     { say:"In rehearsal, the leader says: let's take it from letter B, bar four. Everyone must find the spot and start together, instantly. It's a key professional skill, and you can practise it." } ]},

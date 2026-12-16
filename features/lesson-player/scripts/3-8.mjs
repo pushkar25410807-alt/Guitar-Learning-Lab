@@ -3,7 +3,7 @@ import { tips } from "../lib.mjs";
 import { G, Gs, show } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label,voices:true,tab:true},x);
 const L=(p,d,s,f)=>({p,d,s,f});
-export default { title:"Two voices on one staff", minutes:11,
+export default { title:"Two voices on one staff", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"In fingerstyle and classical guitar, you play a melody and a bass line at the same time. Both are written on one staff. The trick is the stems: the melody's stems point up, and the bass notes' stems point down. Read them as two separate lines that happen to share a staff.",

@@ -3,7 +3,7 @@ import { tips } from "../lib.mjs";
 import { G, Gs, counts, show, readFirst } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label},x);
 const tri=(arr,from,to)=>{ for(let i=from;i<=to;i++) arr[i].tri=true; return arr; };
-export default { title:"Subdivisions and syncopation", minutes:12,
+export default { title:"Subdivisions and syncopation", minutes:17,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Every rhythm sits on a grid. The beat can be split into two, three or four equal parts. If you can feel that grid, you can read any rhythm, however tricky it looks. Let's build the grid, then read real rhythms on it.",

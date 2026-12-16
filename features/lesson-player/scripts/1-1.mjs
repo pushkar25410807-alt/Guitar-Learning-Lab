@@ -1,11 +1,11 @@
-/* Lesson 1-1: notes on the staff. */
+/* Lesson 1-1: notes on the staff. */import { walk } from "../rd.mjs";
 import { tips, score } from "../lib.mjs";
 const LINES=[{p:"E4",lab:"E"},{p:"G4",lab:"G"},{p:"B4",lab:"B"},{p:"D5",lab:"D"},{p:"F5",lab:"F"}];
 const SPACES=[{p:"F4",lab:"F"},{p:"A4",lab:"A"},{p:"C5",lab:"C"},{p:"E5",lab:"E"}];
 const ALL=["E4","F4","G4","A4","B4","C5","D5","E5","F5"].map(p=>({p,lab:p[0]}));
 const POS={E4:[4,2,2],F4:[4,3,3],G4:[3,0],A4:[3,2,2],B4:[2,0],C5:[2,1,1],D5:[2,3,3],E5:[1,0],F5:[1,1,1]};
 const withPos=ns=>ns.map(n=>Object.assign({},n,POS[n.p]?{s:POS[n.p][0],f:POS[n.p][1],fi:POS[n.p][2]}:{}));
-export default { title:"Notes on the staff", minutes:8,
+export default { title:"Notes on the staff", minutes:11,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Welcome to Level one! From here on, we learn to read music, so you can play anything that's written down, not just what someone shows you. It's easier than it looks, and we'll go one small step at a time." },
@@ -20,6 +20,8 @@ export default { title:"Notes on the staff", minutes:8,
     { say:"The four spaces, from the bottom up, spell a word: F, A, C, E. Face. The spaces spell face.", do:async a=>{ a.score(score({notes:SPACES,label:"Spaces F A C E"})); await a.sleep(4500); await a.playScore(withPos(SPACES),66); } },
     { say:"Lines and spaces alternate as you go up: line, space, line, space. Each step up is the next letter of the musical alphabet, which only goes from A to G and then starts again." },
     { say:"So all together, from the bottom line: E, F, G, A, B, C, D, E, F. Listen to the whole staff, and watch the cursor.", do:async a=>{ a.score(score({notes:ALL,label:"Every line and space"})); await a.sleep(4500); await a.playScore(withPos(ALL),76); } } ]},
+  { label:"On the guitar", shot:"fret", chord:null, steps:[
+    { say:"Now let's find each of these notes on the guitar. Watch where each one sits on the staff, and where the finger goes on the fretboard.", do:async a=>{ await walk(a,{notes:withPos(ALL).map(n=>Object.assign(n,{d:"q",lab:undefined})),label:"Every line and space, on the guitar"},66,{tempo:100}); } } ]},
   { label:"Reading tips", shot:"face", chord:null, steps:[
     { say:"Here are three tips for reading fast. First, learn a few landmark notes really well: the G line, and the middle-line B. Then read other notes as steps from them.", do:async a=>{ a.board(tips("Reading tips",["Learn landmarks: G (2nd line) and B (middle line)","Count steps from the nearest landmark","Line to next line = skip one letter","Name every note out loud as you play"])); await a.sleep(9000); } },
     { say:"Second, a line to the next line is a skip: E to G skips F. A line to the next space is a step." },

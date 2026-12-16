@@ -23,7 +23,7 @@ export async function open(lessonId, host){
   /* ---------- DOM ---------- */
   const root=document.createElement("div"); root.className="lp-root"; root.setAttribute("role","dialog"); root.setAttribute("aria-label","Lesson video: "+S.title);
   root.innerHTML=`<div class="lp-top"><button class="lp-x" aria-label="Close">${host.icon("x",20,2.4)}</button><div class="lp-t"><span>Lesson video · preview</span><b>${S.title}</b></div></div>
-    <div class="lp-stage"><canvas class="lp-cv"></canvas><div class="lp-pip" hidden><span>Picking hand</span></div><div class="lp-shot"></div><div class="lp-slow" hidden>Slow motion · ½ speed</div><div class="lp-board" hidden></div><div class="lp-turn" hidden></div><div class="lp-notice" hidden></div></div>
+    <div class="lp-stage"><canvas class="lp-cv"></canvas><div class="lp-pip" hidden><span>Picking hand</span></div><div class="lp-shot"></div><div class="lp-ncap" hidden></div><div class="lp-slow" hidden>Slow motion · ½ speed</div><div class="lp-board" hidden></div><div class="lp-turn" hidden></div><div class="lp-notice" hidden></div></div>
     <div class="lp-sub" aria-live="polite"></div>
     <div class="lp-scenes" role="tablist"></div>
     <div class="lp-ctl"><button class="lp-prev" aria-label="Previous scene">${host.icon("back",20,2.4)}</button><button class="lp-play" aria-label="Play">${host.icon("playf",26,2.4)}</button><button class="lp-next" aria-label="Next scene">${host.icon("chev",20,2.4)}</button><button class="lp-rate" aria-label="Demo speed">1×</button><button class="lp-cc on" aria-label="Subtitles">CC</button></div>`;
@@ -235,7 +235,16 @@ export async function open(lessonId, host){
       prevTie= n.tie? ps.join() : null;
       await sleep(Math.max(0, q*d - (n.gr?70:0))/sp()); }
     if(!opts.nohl) board.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); };
+  /* a scene's code gets a guarded api: once the learner moves to another scene, its late calls do nothing (waits resolve at once) */
+  const guard=(my)=>new Proxy(api,{ get:(t,k)=>{ const v=t[k]; if(typeof v!=="function") return v; return (...args)=>{ if(my!==gen) return (k==="beat")? v(...args) : Promise.resolve(); return v(...args); }; } });
   api.mus=(o)=>{ board.innerHTML=mus(o); board.hidden=false; };
+  /* read-and-play view: staff in a window at the top, camera on the fretting hand, a caption for the current note */
+  api.readView=(on, sh)=>{ board.classList.toggle("lp-top", !!on); if(on){ api.pip(false); shot(sh||"read"); } else { $(".lp-ncap").hidden=true; } };
+  api.cap=(t)=>{ const c=$(".lp-ncap"); c.hidden=!t; c.textContent=t||""; };
+  api.hl=(i)=>{ board.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); const el=board.querySelector(`[data-n="${i}"]`); if(el){ el.classList.add("on"); try{ el.scrollIntoView({block:"nearest"}); }catch(e){} } };
+  api.say=(t)=>say(t, gen);
+  api.playNote=async(n, ms=700, opts={})=>{ const ps=[].concat(n.p).filter(p=>p&&p!=="r"); if(n.s && n.f>0){ moveFinger(n.fi? n.fi-1 : fingerFor(n.f, opts.pos||0), n.s, n.f, 260); await sleep(280/sp()); }
+    ps.forEach((p,j)=>{ const m=(typeof n.m==="number")? n.m+j : host.midi(p)-12; note(m,0,0.62); }); if(n.low&&n.low.p&&n.low.p!=="r") note(host.midi(n.low.p)-12,0,0.55); if(n.s){ strings[n.s-1].vib=1; RH.yWant=sy(n.s,-0.09)-0.008; } await sleep(ms/sp()); };
   /* tone: try a rig preset for the length of a demo */
   api.rig=(name)=>{ try{ host.rig(name); }catch(e){} };
   api.pickup=(p)=>{ try{ host.pickup(p); }catch(e){} };
@@ -250,6 +259,7 @@ export async function open(lessonId, host){
   /* ---------- camera shots ---------- */
   const SH={ wide:{t:()=>V(0.04,1.12,0.05), o:V(0.05,0.12,2.25), lbl:""}, fret:{t:()=>G.localToWorld(V(Math.min(fx(1.6), LH.palmX+0.012),0,STR_Z)), o:V(-0.04,0.2,0.32), lbl:"Fretting hand", follow:true},
     pick:{t:()=>G.localToWorld(V(-0.09,0,STR_Z)), o:V(0.06,0.16,0.48), lbl:"Picking hand"}, both:{t:()=>G.localToWorld(V(BASS?0.26:0.1,0.02,0)), o:V(0.02,0.16,BASS?1.95:1.32), lbl:"Both hands"}, face:{t:()=>V(0,1.5,0), o:V(0.02,0.05,1.0), lbl:""},
+    read:{t:()=>G.localToWorld(V(Math.min(fx(BASS?2.2:1.8), LH.palmX+0.02),0,STR_Z)).add(V(0,0.07,0)), o:V(-0.05,0.2,BASS?0.36:0.4), lbl:"", follow:true},
     head:{t:()=>G.localToWorld(V(NUT+0.1,0,0)), o:V(-0.02,0.14,0.42), lbl:"Headstock"}, neck:{t:()=>G.localToWorld(V(fx(6),0,STR_Z)), o:V(-0.02,0.2,0.62), lbl:"The neck"}, body:{t:()=>G.localToWorld(V(-0.17,0,0)), o:V(0.04,0.18,0.62), lbl:"The body"} };
   let camFrom=null, camTo=null, camT=1, camDur=1100; const camPos=V(0.05,1.24,2.3), camLook=V(0.04,1.12,0.05);
   let curShot="wide"; function shot(name, ms=1100){ curShot=name; const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
@@ -257,9 +267,10 @@ export async function open(lessonId, host){
 
   /* ---------- narration: recorded audio first, phone voice as fallback ---------- */
   let NARR=null, vbusy=null, speaking=false, level=0, analyser=null;
+  let BANK=null; try{ if(host.hasAudio("_notes")){ const r=await fetch(new URL("audio/_notes/narration.json", import.meta.url)); if(r.ok) BANK=await r.json(); } }catch(e){}
   const AUD=S.audio||host.audioOf(lessonId); if(host.hasAudio(lessonId)) try{ const r=await fetch(new URL("audio/"+AUD+"/narration.json", import.meta.url)); if(r.ok) NARR=await r.json(); }catch(e){}
   const bufs={};
-  function getBuf(text){ const e=NARR&&NARR.lines[text]; if(!e) return null; if(!bufs[text]) bufs[text]=fetch(new URL("audio/"+AUD+"/"+e.f, import.meta.url)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>host.ctx().decodeAudioData(b,ok,no))).catch(()=>null); return bufs[text]; }
+  function getBuf(text){ let e=NARR&&NARR.lines[text], dir=AUD; if(!e && BANK && BANK.lines[text]){ e=BANK.lines[text]; dir="_notes"; } if(!e) return null; if(!bufs[text]) bufs[text]=fetch(new URL("audio/"+dir+"/"+e.f, import.meta.url)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>host.ctx().decodeAudioData(b,ok,no))).catch(()=>null); return bufs[text]; }
   function prefetch(i){ const sc=S.scenes[i]; if(!sc) return; sc.steps.forEach(st=>{ if(st.say) getBuf(st.say); }); }
   let curSrc=null;
   function stopVoice(){ subT.forEach(clearTimeout); subT=[]; try{ curSrc&&curSrc.stop(); }catch(e){} curSrc=null; try{ if(speechSynthesis.speaking) speechSynthesis.cancel(); }catch(e){} speaking=false; }
@@ -326,14 +337,14 @@ export async function open(lessonId, host){
   /* ---------- scene engine ---------- */
   let gen=0, cur=-1, running=false;
   const scenesEl=$(".lp-scenes"); S.scenes.forEach((sc,i)=>{ const b=document.createElement("button"); b.type="button"; b.setAttribute("role","tab"); b.textContent=sc.label; b.onclick=()=>{ host.ctx(); prime(); run(i); }; scenesEl.appendChild(b); });
-  function reset(){ try{ host.rig(null); host.pickup(null); }catch(e){} stopVoice(); if(turnDone){ const f=turnDone; turnDone=null; f("leave"); } endTurn(); api.pip(false); api.slow(false); api.mark(null); }
+  function reset(){ try{ host.rig(null); host.pickup(null); }catch(e){} stopVoice(); if(turnDone){ const f=turnDone; turnDone=null; f("leave"); } endTurn(); api.pip(false); api.slow(false); api.mark(null); api.readView(false); }
   async function run(i){ gen++; const my=gen; reset(); if(i<0||i>=S.scenes.length) return;
     cur=i; [...scenesEl.children].forEach((b,k)=>{ b.classList.toggle("on",k===i); b.classList.toggle("seen",k<i); b.setAttribute("aria-selected",String(k===i)); }); scenesEl.children[i].scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
     const sc=S.scenes[i]; running=true; setPlayIcon(); board.hidden=!sc.board; if(sc.board) board.innerHTML=sc.board; shot(sc.shot); if(sc.pip) api.pip(true); prefetch(i); prefetch(i+1);
     if(sc.chord!==undefined) setChord(sc.chord? CH[sc.chord] : []);
     for(const st of sc.steps){ if(my!==gen) return;
       if(st.turn){ await yourTurn(st.turn); if(my!==gen) return; continue; }
-      await Promise.all([ st.say? say(st.say,my) : Promise.resolve(), st.do? st.do(api) : Promise.resolve() ]); if(my!==gen) return; if(st.shot) shot(st.shot); await sleep(300); }
+      await Promise.all([ st.say? say(st.say,my) : Promise.resolve(), st.do? st.do(guard(my)) : Promise.resolve() ]); if(my!==gen) return; if(st.shot) shot(st.shot); await sleep(300); }
     if(my!==gen) return; running=false; setPlayIcon();
     if(sc.end){ sub.innerHTML=""; host.endCard(sub, S); return; }
     if(i+1<S.scenes.length) run(i+1); }

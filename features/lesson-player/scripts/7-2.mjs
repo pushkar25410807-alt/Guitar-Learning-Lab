@@ -3,7 +3,7 @@ import { tips } from "../lib.mjs";
 import { mus } from "../notation.mjs";
 import { G, Gs, Bs } from "../rd.mjs";
 const two=(a1,a2)=>`<div id="t0">${mus(Object.assign({width:310},a1))}</div><div id="t1" style="margin-top:6px">${mus(Object.assign({width:310},a2))}</div>`;
-export default { title:"Clefs and transposing instruments", minutes:11,
+export default { title:"Clefs and transposing instruments", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Every instrument reads from a staff, but not every staff uses the same clef, and some instruments read notes that sound different from what's written. In a band, knowing this lets you talk about keys with everyone. Let's see each clef, and how the same melody looks to different players." } ]},

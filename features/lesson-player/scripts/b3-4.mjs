@@ -5,7 +5,7 @@ const M=(notes,label,x={})=>Object.assign({clef:"bass",notes,label},x);
 const sl=(ch)=>({p:"D3",d:"q",head:"/",ch,sound:false});
 const R={C:[3,3,4],G:[4,3,4],Am:[3,0,0],F:[4,1,1],D:[2,0,0],Em:[4,0,0]};
 async function roots(a,chords,bpm=100,per=4){ for(const c of chords){ const [s,f,fi]=R[c]; for(let i=0;i<per;i++){ await a.seq([[s,f,fi||1]],bpm,0); } } }
-export default { title:"Bass TAB, chord charts and number charts", minutes:11,
+export default { title:"Bass TAB, chord charts and number charts", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Besides the bass clef, bassists read TAB, chord charts and number charts. Each shows something different. In this lesson we'll read the same bass line in each, so you can move between them easily.",

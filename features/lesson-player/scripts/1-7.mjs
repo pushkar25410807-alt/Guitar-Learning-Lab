@@ -1,9 +1,9 @@
-/* Lesson 1-7: your first melody from sheet music (Ode to Joy, Beethoven, public domain). */
+/* Lesson 1-7: your first melody from sheet music (Ode to Joy, Beethoven, public domain). */import { walk } from "../rd.mjs";
 import { tips, score } from "../lib.mjs";
 const N=(p,d="q")=>{ const P={C5:[2,1,1],D5:[2,3,3],E5:[1,0],F5:[1,1,1],G5:[1,3,3],B4:[2,0]}[p]; return {p,d,s:P[0],f:P[1],fi:P[2]}; };
 const L1=[N("E5"),N("E5"),N("F5"),N("G5"),N("G5"),N("F5"),N("E5"),N("D5"),N("C5"),N("C5"),N("D5"),N("E5"),N("E5","q."),N("D5","e"),N("D5","h")];
 const L2=[N("E5"),N("E5"),N("F5"),N("G5"),N("G5"),N("F5"),N("E5"),N("D5"),N("C5"),N("C5"),N("D5"),N("E5"),N("D5","q."),N("C5","e"),N("C5","h")];
-export default { title:"Your first melody from sheet music", minutes:8,
+export default { title:"Your first melody from sheet music", minutes:11,
  scenes:[
   { label:"Welcome", shot:"wide", chord:null, steps:[
     { say:"Time to put it all together and play a real melody from sheet music: the Ode to Joy, by Beethoven. You've almost certainly heard it. Here's how it goes.", do:async a=>{ a.score(score({notes:L1,label:"Ode to Joy, line 1"})); await a.sleep(5500); await a.playScore(L1,104); } },
@@ -14,6 +14,9 @@ export default { title:"Your first melody from sheet music", minutes:8,
   { label:"The notes", shot:"face", chord:null, steps:[
     { say:"Now the note names. Read along: E, E, F, G, G, F, E, D, C, C, D, E, E, D, D.", do:async a=>{ await a.sleep(1500); await a.playScore(L1,80); } },
     { say:"It only uses five notes: C and D on the second string, and E, F and G on the first string. Here they are.", do:async a=>{ a.board(tips("Five notes",["C · string 2, fret 1, finger 1","D · string 2, fret 3, finger 3","E · string 1, open","F · string 1, fret 1, finger 1","G · string 1, fret 3, finger 3"])); await a.sleep(8000); a.score(score({notes:L1,label:"Ode to Joy, line 1"})); } } ]},
+  { label:"Note by note", shot:"fret", chord:null, steps:[
+    { say:"Now let's read line one note by note. For each note: where it sits on the staff, and where your finger goes. Then we'll play it slowly, and then at a good tempo.", do:async a=>{ await walk(a,{notes:L1,label:"Ode to Joy, line 1"},66,{tempo:104}); } },
+    { say:"And line two the same way. Only the last few notes are new.", do:async a=>{ await walk(a,{notes:L2,label:"Ode to Joy, line 2"},66,{tempo:104}); } } ]},
   { label:"Slowly", shot:"fret", pip:true, chord:null, steps:[
     { say:"Now slowly, with the fingers. Watch which finger plays each note, and keep the hand relaxed.", do:async a=>{ await a.sleep(3500); await a.playScore(L1,66,{click:true}); } },
     { say:"Notice how the melody moves mostly by step, to the very next note. That's what makes it so singable." } ]},

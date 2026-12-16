@@ -2,7 +2,7 @@
 import { tips } from "../lib.mjs";
 import { G, Gs, counts, show, readFirst } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label},x);
-export default { title:"Note and rest values at a glance", minutes:10,
+export default { title:"Note and rest values at a glance", minutes:14,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"On the staff, the shape of a note tells you how long it lasts. Whole, half, quarter, eighth and sixteenth notes, each half as long as the one before. Every note has a matching rest, a silence of the same length. Let's see and hear each one.",

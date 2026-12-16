@@ -3,7 +3,7 @@ import { tips } from "../lib.mjs";
 import { Bs, counts, show, readFirst } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({clef:"bass",notes,label},x);
 const tie=(arr,...i)=>{ i.forEach(k=>arr[k].tie=true); return arr; };
-export default { title:"Syncopation for bass", minutes:10,
+export default { title:"Syncopation for bass", minutes:14,
  scenes:[
   { label:"Welcome", shot:"both", chord:null, steps:[
     { say:"Syncopation means playing off the beat, on the ands and e's and a's between the numbers. Groove-based bass lines are full of it. Let's read syncopated rhythms in bass clef, one at a time.",

@@ -2,7 +2,7 @@
 import { tips } from "../lib.mjs";
 import { Bs, counts, show, readFirst } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({clef:"bass",notes,label},x);
-export default { title:"Songs in bass clef", minutes:11,
+export default { title:"Songs in bass clef", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Let's read complete bass parts for songs, in bass clef. We'll use traditional and public-domain tunes, each with a different style of bass line: roots, root and fifth, walking, and a groove." } ]},

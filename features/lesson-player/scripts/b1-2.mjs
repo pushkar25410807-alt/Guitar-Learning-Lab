@@ -2,7 +2,7 @@
 import { tips } from "../lib.mjs";
 import { Bs, counts, show, readFirst } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({clef:"bass",notes,label},x);
-export default { title:"Note values and counting", minutes:10,
+export default { title:"Note values and counting", minutes:14,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"For a bass player, rhythm is everything. The length of each note, and exactly when it stops, is the groove. On the staff, the shape of a note tells you its length. Let's read every value in bass clef, and play it.",

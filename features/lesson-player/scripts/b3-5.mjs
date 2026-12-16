@@ -2,7 +2,7 @@
 import { tips } from "../lib.mjs";
 import { Bs, counts, readFirst } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({clef:"bass",notes,label},x);
-export default { title:"Daily sight-reading", minutes:11,
+export default { title:"Daily sight-reading", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Sight-reading is playing music you've never seen before, at the first attempt, without stopping. For a bassist, it's a huge asset: you can walk into any session and play the part. It's a skill that grows with a few minutes of easy reading every day. Let's learn the method, and read six short bass lines." } ]},

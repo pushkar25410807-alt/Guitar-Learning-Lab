@@ -3,7 +3,7 @@ import { tips } from "../lib.mjs";
 import { G, Gs, show } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label},x);
 const bhat=(rows)=>`<div style="font:600 17px/1.7 ui-monospace,monospace;text-align:center">${rows.map(r=>`<div>${r}</div>`).join("")}</div>`;
-export default { title:"Indian ornaments and taals in notation", minutes:12,
+export default { title:"Indian ornaments and taals in notation", minutes:17,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Film-song arrangers often write Indian ornaments and taals in staff notation, so that every musician in the studio can read them. In this lesson we'll see how meend, kan, murki and gamak are written on the staff, how taals fit into bars, and how Bhatkhande sargam notation compares.",

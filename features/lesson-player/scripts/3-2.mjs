@@ -3,7 +3,7 @@ import { tips } from "../lib.mjs";
 import { G, Gs, counts, show, readFirst } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label},x);
 const tie=(arr,...idx)=>{ idx.forEach(i=>arr[i].tie=true); return arr; };
-export default { title:"Dots, ties and holds", minutes:11,
+export default { title:"Dots, ties and holds", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Note shapes give you whole, half, quarter and eighth lengths. But music needs other lengths too: one and a half beats, three beats, a note that crosses the bar line, or a note held longer than counted. Dots, ties and holds do that. We'll see each one on the staff, and hear it.",

@@ -35,6 +35,11 @@ ls.build=function(b,p,el){ lb.call(this,b,p,el); if(!on() || !HAS.includes(p)) r
   const c=h("button",{type:"button", class:"card lp-entry", onclick:()=>openVideo(p), "aria-label":"Watch the lesson video"},
     h("span",{class:"lp-thumb", html:vid}), h("span",{class:"lp-et"}, h("b",{text:"Watch the lesson"}), h("span",{text:`Animated teacher · about ${(CAT[p]||{}).m||6} min · preview`})), h("span",{class:"mi", html:icon("playf",20,2.4)}));
   b.insertBefore(c, b.firstChild); };
+/* song play-along: a card for the song's explainer video (guitar or bass version) */
+const pa=App.screens.playalong; if(pa && pa.build){ const pb=pa.build; pa.build=function(b,p,el){ const r=pb.call(this,b,p,el); try{ if(!on() || !/^lib-/.test(p||"")) return r; const bass=!!(window.Inst&&Inst.isBass()); const vid2=(bass?"bsong-":"song-")+p.slice(4); if(!HAS.includes(vid2)) return r;
+    const c=h("button",{type:"button", class:"card lp-entry", onclick:()=>openVideo(vid2), "aria-label":"Watch the song lesson video"},
+      h("span",{class:"lp-thumb", html:vid}), h("span",{class:"lp-et"}, h("b",{text:"Watch the song lesson"}), h("span",{text:`Read it and play it note by note · about ${(CAT[vid2]||{}).m||8} min`})), h("span",{class:"mi", html:icon("playf",20,2.4)}));
+    b.insertBefore(c, b.firstChild); }catch(e){} return r; }; }
 /* guide chapters: a "Watch" row listing the lesson videos that teach each chapter */
 /* extra videos that teach a chapter beyond the course's own links (staff-reading chapters) */
 const EXTRA={ "g-rhythmvis":["3-13","3-2","3-3","3-12"], "g-rhythm2":["3-2"], "g-durations":["3-3"], "g-roadmap":["3-12"], "g-guitarnot":["3-10"], "g-b-read":["b1-2","b3-2","b3-5","b7-3"] };

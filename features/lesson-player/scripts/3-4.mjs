@@ -2,7 +2,7 @@
 import { tips } from "../lib.mjs";
 import { Gs, show } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label},x);
-export default { title:"The road map: repeats, endings, dynamics", minutes:11,
+export default { title:"The road map: repeats, endings, dynamics", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Songs repeat a lot: verses, choruses, endings. Instead of writing everything out again, the score uses road signs that tell you where to jump. In this lesson, watch the blue cursor: it follows the road map exactly as you should.",

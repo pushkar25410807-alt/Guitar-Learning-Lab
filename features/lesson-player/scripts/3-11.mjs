@@ -2,7 +2,7 @@
 import { tips } from "../lib.mjs";
 import { Gs, counts, show, readFirst } from "../rd.mjs";
 const M=(time,notes,label,x={})=>Object.assign({time,notes,label},x);
-export default { title:"Compound and odd time signatures", minutes:10,
+export default { title:"Compound and odd time signatures", minutes:14,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"The time signature is the pair of numbers after the clef. The top number tells you how many beats are in a bar. The bottom number tells you which note gets one beat: four means a quarter note, eight means an eighth note. Let's hear the common ones, and then the unusual ones.",

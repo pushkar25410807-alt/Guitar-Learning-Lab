@@ -2,7 +2,7 @@
 import { tips, chordBox } from "../lib.mjs";
 import { G, Gs, show } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label,tab:true},x);
-export default { title:"TAB, chord charts and guitar marks", minutes:12,
+export default { title:"TAB, chord charts and guitar marks", minutes:17,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Guitar music has its own extra marks, because the same note can be played in several places on the neck. Fingering numbers, string numbers and position marks tell you where. Technique marks tell you how. And TAB, written under the staff, shows the exact string and fret. Let's read them all, one example at a time.",

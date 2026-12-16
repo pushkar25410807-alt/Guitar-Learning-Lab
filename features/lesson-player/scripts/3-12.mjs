@@ -4,7 +4,7 @@ import { Gs, show } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label},x);
 const set=(arr,key,vals)=>{ vals.forEach((v,i)=>{ if(v!==undefined && arr[i]) arr[i][key]=v; }); return arr; };
 const TUNE="C5 D5 E5 C5 D5 E5 F5 D5 E5 F5 G5 E5 C5w";
-export default { title:"Tempo, dynamics and articulation terms", minutes:11,
+export default { title:"Tempo, dynamics and articulation terms", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"The notes and rhythm tell you what to play. Tempo, dynamics and articulation tell you how to play it: how fast, how loud, and how each note is shaped. These marks turn correct notes into music. Let's see them on the staff and hear what they do.",

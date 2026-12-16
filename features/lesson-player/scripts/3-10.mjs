@@ -6,7 +6,7 @@ const at=(p,d,s,f,fi,x={})=>G(p,d,Object.assign({s,f,fi},x));
 const TUNE=[["E5","q"],["D5","q"],["C5","q"],["D5","q"],["E5","q"],["E5","q"],["E5","h"],["D5","q"],["D5","q"],["D5","h"],["E5","q"],["G5","q"],["G5","h"]];
 const POS={ I:{E5:[1,0,0],D5:[2,3,3],C5:[2,1,1],G5:[1,3,3]}, V:{E5:[2,5,1],D5:[3,7,3],C5:[3,5,1],G5:[2,8,4]}, VII:{E5:[3,9,3],D5:[3,7,1],C5:[4,10,4],G5:[2,8,2]} };
 const tune=(pos)=>TUNE.map(([p,d],i)=>{ const [s,f,fi]=POS[pos][p]; return at(p,d,s,f,fi, i===0? {pos:pos==="I"?undefined:"pos. "+pos} : {}); });
-export default { title:"Reading in every position", minutes:11,
+export default { title:"Reading in every position", minutes:15,
  scenes:[
   { label:"Welcome", shot:"neck", chord:null, steps:[
     { say:"On the guitar, most notes can be played in several places. The E at the top of the treble staff can be the open first string, the second string at the fifth fret, or the third string at the ninth fret. Same note, same sound, different place. Reading in every position means you can read the staff anywhere on the neck.",

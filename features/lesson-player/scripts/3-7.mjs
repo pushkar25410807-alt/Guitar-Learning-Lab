@@ -5,7 +5,7 @@ const M=(notes,label,x={})=>Object.assign({notes,label},x);
 const CH={C:[[-1,3,2,0,1,0],[0,3,2,0,1,0]],G:[[3,2,0,0,0,3],[2,1,0,0,0,3]],Am:[[-1,0,2,2,1,0],[0,0,2,3,1,0]],F:[[1,3,3,2,1,1],[1,3,4,2,1,1]],D:[[-1,-1,0,2,3,2],[0,0,0,1,3,2]],Em:[[0,2,2,0,0,0],[0,2,3,0,0,0]]};
 const sl=(ch)=>({p:"B4",d:"q",head:"/",ch,sound:false});
 async function strumBars(a, chords, bpm=96){ for(const c of chords){ await a.shape(CH[c][0],CH[c][1],220); for(let i=0;i<4;i++){ await a.chordStrum(); await a.sleep(Math.max(60,a.beat(bpm)-140)); } } await a.clear(); }
-export default { title:"Lead sheets, number charts and sargam to staff", minutes:12,
+export default { title:"Lead sheets, number charts and sargam to staff", minutes:17,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Most bands don't read full arrangements. They read a lead sheet: the melody on one staff, with chord symbols above and lyrics below. Or just a chart of chords. In this lesson you'll read a lead sheet, a slash chart and a number chart, and learn to turn sargam into staff notation.",

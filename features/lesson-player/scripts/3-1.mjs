@@ -3,7 +3,7 @@ import { tips } from "../lib.mjs";
 import { G, Gs, show } from "../rd.mjs";
 const K=(key,notes,label,x={})=>Object.assign({key,notes,label},x);
 const inKey=(str,key)=>Gs(str).map(n=>/[#b]/.test(n.p)? Object.assign(n,{acc:false}) : n);
-export default { title:"Key signatures", minutes:11,
+export default { title:"Key signatures", minutes:15,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Imagine a song where every F is sharp. Writing a sharp in front of every single F would clutter the page. So musicians write the sharp once, at the start of every line, right after the clef. That's a key signature. In this lesson we'll read lots of them, and play melodies in each key, so you see exactly how they work.",

@@ -2,7 +2,7 @@
 import { tips } from "../lib.mjs";
 import { G, Gs, counts, readFirst } from "../rd.mjs";
 const M=(notes,label,x={})=>Object.assign({notes,label},x);
-export default { title:"How to sight-read", minutes:12,
+export default { title:"How to sight-read", minutes:17,
  scenes:[
   { label:"Welcome", shot:"face", chord:null, steps:[
     { say:"Sight-reading means playing music you've never seen, at the first attempt, without stopping. It's not a talent; it's a skill built from a simple method and a little easy reading every day. In this lesson we'll learn the method, then practise it on six short pieces, from very easy to a bit harder." } ]},
