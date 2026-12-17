@@ -272,12 +272,14 @@ export async function open(lessonId, host){
   const bufs={};
   function getBuf(text){ let e=NARR&&NARR.lines[text], dir=AUD; if(!e && BANK && BANK.lines[text]){ e=BANK.lines[text]; dir="_notes"; } if(!e) return null; if(!bufs[text]) bufs[text]=fetch(new URL("audio/"+dir+"/"+e.f, import.meta.url)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>host.ctx().decodeAudioData(b,ok,no))).catch(()=>null); return bufs[text]; }
   function prefetch(i){ const sc=S.scenes[i]; if(!sc) return; sc.steps.forEach(st=>{ if(st.say) getBuf(st.say); }); }
-  let curSrc=null;
-  function stopVoice(){ subT.forEach(clearTimeout); subT=[]; try{ curSrc&&curSrc.stop(); }catch(e){} curSrc=null; try{ if(speechSynthesis.speaking) speechSynthesis.cancel(); }catch(e){} speaking=false; }
+  let curSrc=null, voiceQ=Promise.resolve();
+  function stopVoice(){ voiceQ=Promise.resolve(); subT.forEach(clearTimeout); subT=[]; try{ curSrc&&curSrc.stop(); }catch(e){} curSrc=null; try{ if(speechSynthesis.speaking) speechSynthesis.cancel(); }catch(e){} speaking=false; }
   /* subtitles one sentence at a time, timed by length */
   let subT=[]; function subtitles(text, secs){ subT.forEach(clearTimeout); subT=[]; const parts=text.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g)||[text]; const total=text.length; let acc=0;
     parts.forEach(pt=>{ const at=acc/total*secs*1000; subT.push(setTimeout(()=>{ sub.textContent=pt.trim(); }, at)); acc+=pt.length; }); }
-  async function say(text, my){ sub.textContent=""; const p=getBuf(text);
+  /* one voice at a time: every line waits for the line before it to finish (skipped if the learner has moved on) */
+  function say(text, my){ const p=voiceQ.then(async()=>{ if(my!==gen) return; const D=window.__lpDebug; if(D){ D.n++; D.max=Math.max(D.max,D.n); } try{ await sayNow(text, my); } finally { if(D) D.n--; } }); voiceQ=p.catch(()=>{}); return p; }
+  async function sayNow(text, my){ sub.textContent=""; const p=getBuf(text);
     if(p){ const buf=await p; if(my!==gen) return; if(buf){ const c=host.ctx(); const src=c.createBufferSource(); src.buffer=buf; const g=c.createGain(); g.gain.value=1.15; if(!analyser){ analyser=c.createAnalyser(); analyser.fftSize=512; analyser.connect(c.destination); } src.connect(g); g.connect(analyser); curSrc=src; speaking=true; subtitles(text, buf.duration);
         return new Promise(res=>{ src.onended=()=>{ if(curSrc===src){ curSrc=null; speaking=false; } res(); }; src.start(); }); } }
     subtitles(text, text.split(/\s+/).length*0.4); return speak(text, my); }
