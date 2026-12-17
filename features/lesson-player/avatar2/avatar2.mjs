@@ -123,6 +123,10 @@ export async function attach(ctx){
   function reachFinger(s, k, target){ resetFinger(s,k); B["wrist"+s].updateMatrixWorld(true); const {n}=palmFrame(s);
     spread(s,k,target,n); curl(s,k,target,8);
     for(let r=0;r<4;r++){ spread(s,k,target,n); curl(s,k,target,4); } }
+  /* finger spread: the hand sits a little further off the board so held fingers arch down onto the strings, and each
+     fingertip is staggered slightly along its fret space (index toward the nut, little finger toward the body),
+     as real hands do, so neighbouring fingers on the same fret do not merge. Tips stay inside their marker rings. */
+  const SPREAD={ fan:0.003, arch:0.022, drop:0 };
   /* ---------- morph targets (wrist correctives) ---------- */
   const morph=[]; meshes.forEach(m=>{ const d=m.morphTargetDictionary; if(d && ("wristfix_L" in d)) morph.push(m); });
   function setMorph(name, v){ morph.forEach(m=>{ const i=m.morphTargetDictionary[name]; if(i!=null) m.morphTargetInfluences[i]=v; }); }
@@ -149,7 +153,10 @@ export async function attach(ctx){
 
   /* ---------- cameras: the fixed shots follow the new teacher ---------- */
   const oldSH={ wide:SH.wide.t, face:SH.face.t, fretO:SH.fret.o.clone(), readO:SH.read.o.clone() };
-  SH.fret.o.set(0.03,0.3,0.26); SH.read.o.set(0.0,0.3,0.34);     // look down onto the fretboard so every fingertip shows
+  /* fretting-hand close-up: straight in front of the fretboard (along its normal), a little from above, so the fingers stand apart */
+  G.updateMatrixWorld(true); SH.fret.o.copy(new THREE.Vector3(0,0,1).transformDirection(G.matrixWorld).multiplyScalar(0.30)).add(new THREE.Vector3(0,0.04,0));
+  SH.read.o.set(0.0,0.3,0.34);
+  if(window.__lpCamO) window.__lpCamO(SH.fret.o, G, THREE);   // test hook only
   SH.wide.t=()=>W(B.spine01||B.head).add(V(0.02,-0.1,0)); SH.face.t=()=>W(B.head).add(V(0,0.07,0));
 
   /* ---------- per frame ---------- */
@@ -167,13 +174,13 @@ export async function attach(ctx){
   function update(t, dt, level, talking){
     dt=Math.min(Math.max(dt||0.016,0.001),0.1); G.updateMatrixWorld(true);
     /* fretting hand: wrist under the neck, eased to its new place when the hand moves along the neck */
-    const px=LH.palmX; const wlT=gl(px+OFF.L.dx, OFF.L.y, OFF.L.z); wlS=wlS? wlS.lerp(wlT, ease(0.11,dt)) : wlT.clone();
+    const px=LH.palmX; const wlT=gl(px+OFF.L.dx, OFF.L.y+SPREAD.drop, OFF.L.z+SPREAD.arch); wlS=wlS? wlS.lerp(wlT, ease(0.11,dt)) : wlT.clone();
     const bendL=solveArm("L", wlS, gl(px+0.1,-0.45,-0.25).add(V(0,-0.2,-0.1)), gd(0,1,OFF.L.fw), gd(1,0,0));
     for(let i=0;i<4;i++){ const k=FN[i];
       fw[i]+=((MK[i].visible?1:0)-fw[i])*ease(0.09,dt);
       resetFinger("L",k); curlFinger("L",k,[14,22,14]); const qi=snapFinger("L",k);
       let qs=qi;
-      if(fw[i]>0.01){ reachFinger("L", k, G.localToWorld(LH.tip[i].clone())); const qr=snapFinger("L",k); qs=qi.map((q,j)=>q.clone().slerp(qr[j], fw[i])); }
+      if(fw[i]>0.01){ reachFinger("L", k, G.localToWorld(LH.tip[i].clone().add(V(-(k-3.5)*SPREAD.fan,0,0)))); const qr=snapFinger("L",k); qs=qi.map((q,j)=>q.clone().slerp(qr[j], fw[i])); }
       const key="L"+k; if(qPrev[key]) qs=qs.map((q,j)=>qPrev[key][j].clone().slerp(q, ease(0.045,dt)));
       qPrev[key]=qs.map(q=>q.clone()); setFinger("L",k,qs); }
     resetFinger("L",1); curlFinger("L",1,[5,15,10]);
@@ -197,6 +204,6 @@ export async function attach(ctx){
   }
   function dispose(){ scene.remove(fill, fill.target); tags.forEach((sp,i)=>{ MK[i].remove(sp); sp.material.map.dispose(); sp.material.dispose(); }); scene.remove(AV); stoolParts.forEach(o=>scene.remove(o)); scene.remove(pickM); hidden.forEach(o=>o.visible=true); SH.wide.t=oldSH.wide; SH.face.t=oldSH.face; SH.fret.o.copy(oldSH.fretO); SH.read.o.copy(oldSH.readO);
     AV.traverse(o=>{ if(o.isMesh){ o.geometry.dispose(); [].concat(o.material).forEach(m=>{ if(m.map) m.map.dispose(); m.dispose(); }); } }); }
-  if(window.__lpAvDebug) window.__lpAvDebug.api={ B, W, tipOf, palmFrame, LH, G, MK, meshes };      // test hook (only when a test sets it)
+  if(window.__lpAvDebug) window.__lpAvDebug.api={ SPREAD, OFF, B, W, tipOf, palmFrame, LH, G, MK, meshes };      // test hook (only when a test sets it)
   return { update, dispose, bones:B };
 }
