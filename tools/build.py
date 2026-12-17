@@ -38,7 +38,7 @@ guide = guide.replace('data-part="Part VII · Reference"', 'data-part="Part VIII
 views["guide"] = guide
 
 files_js = ["js/legacy.js", "js/app/core.js", "js/app/sound.js", "js/app/guitar.js", "js/app/rig.js", "js/app/course.js", "js/app/lessons.js", "js/app/technique.js",
-            "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/session.js", "js/app/reading.js", "js/app/indian.js", "js/app/profiles.js", "js/app/rigui.js", "js/app/bass.js", "js/app/review.js", "js/app/a11y.js", "js/app/guitarart.js", "js/app/complete.js", "js/app/tuner.js", "js/app/users.js", "js/app/polish.js", "js/app/main.js"]
+            "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/session.js", "js/app/reading.js", "js/app/indian.js", "js/app/profiles.js", "js/app/rigui.js", "js/app/bass.js", "js/app/review.js", "js/app/a11y.js", "js/app/guitarart.js", "js/app/complete.js", "js/app/tuner.js", "js/app/users.js", "js/app/polish.js", "js/app/update.js", "js/app/main.js"]
 files_css = ["css/legacy.css", "css/app.css"]
 # optional, self-contained features (see features/README.md): switched on by features/enabled.json
 _fe = os.path.join(ROOT, "features", "enabled.json")
@@ -106,6 +106,7 @@ self.addEventListener("activate", e=>{{ e.waitUntil(caches.keys().then(ks=>Promi
 self.addEventListener("fetch", e=>{{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET") return;
+  if(u.pathname.endsWith("/version.json")) return;
   if(u.hostname==="api.anthropic.com" || u.pathname.endsWith("/v1/messages")) return;
   const cdn=/fonts\\.(googleapis|gstatic)\\.com|cdnjs\\.cloudflare\\.com/.test(u.hostname);
   if(u.origin===location.origin){{
@@ -116,6 +117,7 @@ self.addEventListener("fetch", e=>{{
 }});
 """
 open(os.path.join(ROOT, "sw.js"), "w").write(sw)
+open(os.path.join(ROOT, "version.json"), "w").write(json.dumps({"version": VERSION}) + "\n")
 
 manifest = {"name": "Guitar Learning Lab", "short_name": "Guitar Lab", "id": "./", "start_url": "./#today", "scope": "./",
             "display": "standalone", "orientation": "any", "background_color": "#FBFCFE", "theme_color": "#1F6FEB",

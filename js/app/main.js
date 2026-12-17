@@ -16,7 +16,7 @@ if(!S.get("onboarded",false)) setTimeout(()=>{ try{ Guitar.onboard(); }catch(e){
 // offline
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js").then(reg=>{
-    reg.addEventListener("updatefound",()=>{ const nw=reg.installing; nw && nw.addEventListener("statechange",()=>{ if(nw.state==="installed" && navigator.serviceWorker.controller){ const b=h("button",{type:"button", class:"bx pri sm", style:"position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 10px);z-index:120", html:icon("loop",16,2.2)+"New version ready · tap to update", onclick:()=>location.reload()}); document.body.appendChild(b); } }); });
+    /* updates: handled by update.js (refresh button on Today) */
   }).catch(()=>{});
 }
 // install hint for Safari (not yet installed)
