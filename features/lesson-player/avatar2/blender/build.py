@@ -282,7 +282,7 @@ if cfg.get("jacket") and AS.get("hidetee", True):
         co_ = np.zeros(len(o.data.vertices) * 3); o.data.vertices.foreach_get("co", co_); co_ = co_.reshape(-1, 3)
         jl_ = cfg["jacket"].get("len", 0.555)
         torso = (co_[:, 2] > (jl_ + 0.006) * H) & (co_[:, 2] < 0.86 * H) & (np.abs(co_[:, 0]) < 0.22)
-        hide = torso & ~((np.abs(co_[:, 0]) < ow_ + 0.012) & (co_[:, 1] < 0.0))
+        hide = torso & ~((np.abs(co_[:, 0]) < ow_ + cfg.get("tee_keep", 0.012)) & (co_[:, 1] < 0.0))
         hide |= (np.abs(co_[:, 0]) >= 0.2) & (co_[:, 2] > 0.7 * H)    # tee sleeves sit under the jacket sleeves
         g = o.vertex_groups.new(name="show"); g.add([int(i) for i in np.where(~hide)[0]], 1.0, 'REPLACE')
         mk = o.modifiers.new("hideunder", 'MASK'); mk.vertex_group = "show"

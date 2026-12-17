@@ -38,6 +38,23 @@ def bake_albedo(obj, img_name, res, target='IMAGE_TEXTURES'):
     sc.render.bake.margin = 6
     bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, use_clear=True)
     return img
+def bake_normal(obj, img_name, res):
+    for x_ in [y for y in bpy.data.objects if y]: x_.select_set(False)
+    obj.select_set(True); bpy.context.view_layer.objects.active = obj
+    img = bpy.data.images.new(img_name, res, res, alpha=False); img.colorspace_settings.name = 'Non-Color'
+    for m in obj.data.materials:
+        if not m or not m.use_nodes: continue
+        nn = m.node_tree.nodes.new("ShaderNodeTexImage"); nn.image = img; m.node_tree.nodes.active = nn; nn.select = True
+    sc.render.bake.target = 'IMAGE_TEXTURES'; sc.render.bake.normal_space = 'TANGENT'; sc.render.bake.margin = 6
+    bpy.ops.object.bake(type='NORMAL', use_clear=True)
+    return img
+def add_normal(m, img, strength=1.0):
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]; t = nt.nodes.new("ShaderNodeTexImage"); t.image = img
+    try: img.colorspace_settings.name = 'Non-Color'
+    except Exception: pass
+    nm_ = nt.nodes.new("ShaderNodeNormalMap"); nm_.inputs["Strength"].default_value = strength
+    nt.links.new(t.outputs["Color"], nm_.inputs["Color"]); nt.links.new(nm_.outputs["Normal"], b.inputs["Normal"])
+SPLIT = []
 def simple_mat(name, img=None, color=(0.8, 0.8, 0.8), rough=0.7, metal=0.0, alpha_img=False, vcol=None):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
@@ -58,11 +75,12 @@ def first_image(mat):
                 if r: return r
     return walk(mat.node_tree) if mat and mat.use_nodes else None
 def tinted_alpha_image(src, hexc, res, name):
-    im = src.copy(); im.name = name
-    if im.size[0] > res: im.scale(res, res)
+    tmp = src.copy()
+    if tmp.size[0] > res: tmp.scale(res, res)
+    im = bpy.data.images.new(name, tmp.size[0], tmp.size[1], alpha=True); im.pixels[:] = tmp.pixels[:]
     px = np.array(im.pixels[:]).reshape(-1, 4); c = lin(hexc)
     px[:, :3] = px[:, :3] * np.array(c) / max(1e-3, px[:, :3][px[:, 3] > 0.5].mean() if (px[:, 3] > 0.5).any() else 1)
-    px[:, :3] = np.clip(px[:, :3], 0, 1); im.pixels[:] = px.ravel().tolist(); return im
+    px[:, :3] = np.clip(px[:, :3], 0, 1); im.pixels[:] = px.ravel().tolist(); im.pack(); return im
 if h.data.shape_keys:
     for k in h.data.shape_keys.key_blocks:
         if k.name.startswith("wristfix"): k.value = 0.0
@@ -116,13 +134,143 @@ for o, n in exported:
         mt = None
     elif "teeth" in nm:
         mt = simple_mat(n.name + "_m", color=lin("e9e2d4"), rough=0.3)
+    elif "suit" in nm:
+        mt = None; SPLIT.append((o, n))
     else:
-        res = 1024 if (o is h or "suit" in nm) else 512
+        res = cfg.get("body_res", 2048) if o is h else 512
         img = bake_albedo(o, n.name + "_c", res)
         mt = simple_mat(n.name + "_m", img, rough=0.55 if o is h else 0.8)
+        if o is h and cfg.get("body_normal", True):
+            try:
+                nimg = bake_normal(o, n.name + "_n", 1024); add_normal(mt, nimg, 0.6)
+            except Exception as e: print("normal bake failed", e)
     if mt:
         n.data.materials.clear(); n.data.materials.append(mt)
         for p in n.data.polygons: p.material_index = 0
+# ---- outfit: split into tee and jeans by texture colour; jeans keep the original denim, tee becomes plain white with a print decal
+import bmesh
+EXTRA = []
+_split_ids = {id(n) for _, n in SPLIT}
+exported = [(o, n) for o, n in exported if id(n) not in _split_ids]
+def load_px(img, maxres=1024, name=None):
+    tmp = img.copy()
+    if tmp.size[0] > maxres: tmp.scale(maxres, maxres)
+    im = bpy.data.images.new(name or (img.name + "_s"), tmp.size[0], tmp.size[1], alpha=True); im.pixels[:] = tmp.pixels[:]; im.pack()
+    w_, h_ = im.size; px = np.array(im.pixels[:], dtype=np.float32).reshape(h_, w_, 4); return px, im
+for o, n in SPLIT:
+    src = first_image(o.data.materials[0]); px, small = load_px(src, 1024); H_, W_ = px.shape[:2]
+    nrm_src = next((i for i in bpy.data.images if i.name.lower().startswith(src.name.lower().split("_diffuse")[0]) and "normal" in i.name.lower()), None)
+    if nrm_src is None:
+        p_ = os.path.join(os.path.dirname(bpy.path.abspath(src.filepath)), os.path.basename(src.filepath).replace("_diffuse", "_normal"))
+        nrm_src = bpy.data.images.load(p_) if os.path.exists(p_) else None
+    me = n.data; uvl = me.uv_layers.active.data
+    rz = np.zeros(len(me.vertices)); me.attributes["restz"].data.foreach_get("value", rz)
+    tee_faces = []
+    def samp(uv): return px[min(H_ - 1, max(0, int(uv[1] * H_))), min(W_ - 1, max(0, int(uv[0] * W_)))][:3]
+    for p in me.polygons:
+        uvs = [np.array(uvl[li].uv[:]) for li in p.loop_indices]; cen = np.mean(uvs, axis=0)
+        pts = [cen] + [cen * 0.5 + u * 0.5 for u in uvs]
+        c = np.mean([samp(u) for u in pts], axis=0); sat = c.max() - c.min()
+        tee_faces.append(bool(sat < 0.07 and c.mean() > 0.55 and not (c[2] - c[0] > 0.04)))
+    # neighbours vote, to remove stray faces
+    adj = {}
+    ek = {}
+    for p in me.polygons:
+        for e in p.edge_keys: ek.setdefault(e, []).append(p.index)
+    for fl in ek.values():
+        for a in fl:
+            adj.setdefault(a, set()).update(x for x in fl if x != a)
+    for _ in range(2):
+        nt_ = list(tee_faces)
+        for i in range(len(tee_faces)):
+            nb = adj.get(i, ());
+            if len(nb) >= 2:
+                k = sum(tee_faces[j] for j in nb)
+                if k >= len(nb) - 0 and not tee_faces[i]: nt_[i] = True
+                if k == 0 and tee_faces[i]: nt_[i] = False
+        tee_faces = nt_
+    tee_faces = np.array(tee_faces)
+    zc = cfg.get("tee_cut", 0.565) * H
+    if cfg.get("waist_straight"):  # one straight waistline: everything above the cut is tee, everything below is denim
+        _fzc = np.array([np.mean([rz[v] for v in p.vertices]) for p in me.polygons])
+        _hi = _fzc >= zc; _was = tee_faces.copy(); tee_faces = _hi | (tee_faces & ~_hi)
+    def make_part(name, keep_fn, mat, srcobj=None):
+        srcobj = srcobj or n
+        x = srcobj.copy(); x.data = srcobj.data.copy(); x.name = name; bpy.context.collection.objects.link(x)
+        bm = bmesh.new(); bm.from_mesh(x.data); bm.faces.ensure_lookup_table()
+        dele = [f for f in bm.faces if not keep_fn(f.index, f)]
+        bmesh.ops.delete(bm, geom=dele, context='FACES'); bm.to_mesh(x.data); bm.free()
+        x.data.materials.clear(); x.data.materials.append(mat)
+        for p in x.data.polygons: p.material_index = 0
+        return x
+    fz = lambda f: np.mean([rz[v.index] for v in f.verts])
+    jimg = small
+    jm = simple_mat("jeans_m", jimg, rough=0.85)
+    tm = simple_mat("tee_m", color=lin(AS.get("uppercolor", "f2f0ec")), rough=0.9)
+    if nrm_src:
+        _, nsm = load_px(nrm_src, 1024, "outfit_n"); nsm.colorspace_settings.name = 'Non-Color'
+        add_normal(jm, nsm, 0.8); add_normal(tm, nsm, 0.6)
+    # tee faces that become denim (below the waist cut) take their texture from the nearest real denim face
+    _cen = np.array([p.center[:] for p in me.polygons]); _uvc = np.array([np.mean([uvl[li].uv[:] for li in p.loop_indices], axis=0) for p in me.polygons])
+    _den = np.where(~tee_faces)[0]
+    for p in me.polygons:
+        if tee_faces[p.index] and np.mean([rz[v] for v in p.vertices]) < zc:
+            j = _den[np.argmin(((_cen[_den] - _cen[p.index]) ** 2).sum(1))]
+            for li in p.loop_indices:
+                uvl[li].uv = tuple(_uvc[j] + (np.array(uvl[li].uv[:]) - _uvc[p.index]) * 0.3)
+    jeans = make_part("jeans", lambda i, f: (not tee_faces[i]) or fz(f) < zc, jm)  # straight waistline: tee faces below the cut become denim
+    tee = make_part("tee", lambda i, f: tee_faces[i] and fz(f) >= zc, tm)
+    # tuck the tee into the jeans: its lowest band slides just inside the waistband (no overlap flicker, clean line)
+    tz = np.zeros(len(tee.data.vertices)); tee.data.attributes["restz"].data.foreach_get("value", tz)
+    bm = bmesh.new(); bm.from_mesh(tee.data); bm.normal_update(); bm.verts.ensure_lookup_table()
+    top = cfg.get("tuck_top", 0.585) * H
+    for v in bm.verts:
+        z_ = tz[v.index]
+        if z_ < top: v.co -= v.normal * min(1.0, (top - z_) / 0.02) * cfg.get("tuck_depth", 0.007)
+    bm.to_mesh(tee.data); bm.free()
+    EXTRA += [(o, jeans), (o, tee)]
+    # print decal: front chest faces of the tee, lifted 2 mm, with a front-projected UV
+    TPx = AS.get("teeprint")
+    if TPx:
+        x0, x1, z0, z1 = TPx["rect"]; ybd = float(P[bodyidx][(P[bodyidx, 2] > 0.6 * H) & (P[bodyidx, 2] < 0.8 * H), 1].mean())
+        rx = np.zeros(len(tee.data.vertices)); ry = np.zeros(len(tee.data.vertices)); rz2 = np.zeros(len(tee.data.vertices))
+        tee.data.attributes["restx"].data.foreach_get("value", rx); tee.data.attributes["resty"].data.foreach_get("value", ry); tee.data.attributes["restz"].data.foreach_get("value", rz2)
+        pad = 0.01
+        def inrect(i, f):
+            vs = [v.index for v in f.verts]
+            return all(x0 - pad <= rx[j] <= x1 + pad and z0 * H - pad <= rz2[j] <= z1 * H + pad and ry[j] < ybd for j in vs)
+        dimg = bpy.data.images.load(TPx["img"]); dimg.name = "teeprint"
+        dm = simple_mat("print_m", dimg, alpha_img=True, rough=0.9)
+        dec = make_part("teeprint", inrect, dm, tee)
+        bm = bmesh.new(); bm.from_mesh(dec.data); bm.normal_update()
+        for v in bm.verts: v.co += v.normal * 0.0022
+        bm.to_mesh(dec.data); bm.free()
+        while dec.data.uv_layers: dec.data.uv_layers.remove(dec.data.uv_layers[0])
+        uv = dec.data.uv_layers.new(name="print")
+        drx = np.zeros(len(dec.data.vertices)); drz = np.zeros(len(dec.data.vertices))
+        dec.data.attributes["restx"].data.foreach_get("value", drx); dec.data.attributes["restz"].data.foreach_get("value", drz)
+        for p in dec.data.polygons:
+            for li in p.loop_indices:
+                vi = dec.data.loops[li].vertex_index
+                uv.data[li].uv = ((drx[vi] - x0) / (x1 - x0), (drz[vi] - z0 * H) / ((z1 - z0) * H))
+        EXTRA.append((o, dec))
+        print("DECAL faces", len(dec.data.polygons))
+    print("SPLIT tee faces", int(tee_faces.sum()), "of", len(tee_faces), "-> tee", len(tee.data.polygons), "jeans", len(jeans.data.polygons))
+    bpy.data.objects.remove(n, do_unlink=True)
+exported = exported + EXTRA
+# ---- upper-body clothes follow the hips, not the thighs (so seated thighs don't drag the jacket hem or tee down)
+def legs_to_hips(obj):
+    names = {g.index: g.name for g in obj.vertex_groups}
+    tgt = {"L": obj.vertex_groups.get("pelvis.L") or obj.vertex_groups.new(name="pelvis.L"), "R": obj.vertex_groups.get("pelvis.R") or obj.vertex_groups.new(name="pelvis.R")}
+    moved = 0
+    for v in obj.data.vertices:
+        for g in list(v.groups):
+            nm_ = names.get(g.group, "")
+            if nm_.startswith(("upperleg", "lowerleg")) and g.weight > 0:
+                sd = nm_[-1] if nm_[-1] in "LR" else "L"; tgt[sd].add([v.index], g.weight, 'ADD'); obj.vertex_groups[nm_].remove([v.index]); moved += 1
+    return moved
+for o, n in exported:
+    if n.name.startswith(("jacket", "tee", "teeprint")): print("LEGS->HIPS", n.name, legs_to_hips(n))
 # ---- static attachments -> meshes parented to bones
 def bone_parent(o, bone):
     mw = o.matrix_world.copy(); o.parent = rig; o.parent_type = 'BONE'; o.parent_bone = bone
@@ -155,7 +303,8 @@ for o in list(bpy.data.objects):
 # ---- finalize skinned exports: armature modifier + parent to rig, drop originals
 for o, n in exported:
     n.parent = rig; am = n.modifiers.new("Armature", 'ARMATURE'); am.object = rig
-for o, n in exported: bpy.data.objects.remove(o, do_unlink=True)
+for o in {id(o): o for o, _ in exported}.values():
+    if o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
 for o in list(bpy.data.objects):
     if o.type in ('CAMERA', 'LIGHT', 'EMPTY'): bpy.data.objects.remove(o, do_unlink=True)
 # bone rest data for the app (three.js coords)

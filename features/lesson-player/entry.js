@@ -1,7 +1,7 @@
 /* Lesson videos (prototype) — the only piece loaded with the app. It adds a "Watch the lesson" card to lessons that
    have a video script and a switch in Settings. The 3D player itself (player.mjs + three.js, ~0.7 MB) loads only when
    a video is opened. Nothing else in the app depends on this feature.
-   Trial: lessons whose script says  avatar:"v2"  (currently 1-5) use the rigged teacher in avatar2/ (~1.3 MB, loaded
+   Trial: lessons whose script says  avatar:"v2"  (currently 1-5) use the rigged teacher in avatar2/ (~0.9 MB, v2b, loaded
    only when that video opens; the standard teacher is used if it can't load). Remove the flag to go back. */
 (function(){
 "use strict";

@@ -14,8 +14,15 @@ export async function attach(ctx){
     fetch(new URL("teacher.json", base)).then(r=>{ if(!r.ok) throw new Error("teacher.json"); return r.json(); }) ]);
   const AV=gltf.scene; AV.position.y=-info.feet_y;
   const B={}; const meshes=[];
-  AV.traverse(o=>{ if(o.isBone) B[o.name.replace(/[.\s]/g,"")]=o; if(o.isMesh){ o.frustumCulled=false; meshes.push(o);
-      const ms=[].concat(o.material); ms.forEach(m=>{ if(m.map) m.map.anisotropy=4; if(m.alphaTest===0 && m.transparent){ m.alphaTest=0.4; m.transparent=false; } }); } });
+  AV.traverse(o=>{ if(o.isBone) B[o.name.replace(/[.\s]/g,"")]=o; if(o.isMesh){ o.frustumCulled=false; meshes.push(o); [].concat(o.material).forEach(m=>{ if(m.map) m.map.anisotropy=4; }); } });
+  /* hair: a solid core that writes depth, plus a blended copy for the soft edges (so the fringe shows, as in Blender) */
+  for(const m of meshes.slice()){ const mat=[].concat(m.material)[0], nm=(mat.name||"")+" "+(m.name||"");
+    if(/hair/i.test(nm) && m.isSkinnedMesh){ mat.transparent=false; mat.alphaTest=0.5; mat.depthWrite=true;
+      const soft=mat.clone(); soft.transparent=true; soft.alphaTest=0.03; soft.depthWrite=false;
+      const m2=new THREE.SkinnedMesh(m.geometry, soft); m2.position.copy(m.position); m2.quaternion.copy(m.quaternion); m2.scale.copy(m.scale);
+      m.parent.add(m2); m2.bind(m.skeleton, m.bindMatrix); m2.frustumCulled=false; m2.renderOrder=2; }
+    else if(/eyebrow|eyelash|print/i.test(nm)){ mat.transparent=true; mat.alphaTest=0.03; mat.depthWrite=false; m.renderOrder=2;
+      if(/print/i.test(nm)){ mat.polygonOffset=true; mat.polygonOffsetFactor=-2; mat.polygonOffsetUnits=-2; } } }
   const need=["upperarm01L","lowerarm01L","lowerarm02L","wristL","upperarm01R","lowerarm01R","lowerarm02R","wristR","upperleg01L","upperleg01R","lowerleg01L","lowerleg01R","head"];
   need.forEach(n=>{ if(!B[n]) throw new Error("avatar bone missing: "+n); });
 
@@ -120,9 +127,25 @@ export async function attach(ctx){
   const morph=[]; meshes.forEach(m=>{ const d=m.morphTargetDictionary; if(d && ("wristfix_L" in d)) morph.push(m); });
   function setMorph(name, v){ morph.forEach(m=>{ const i=m.morphTargetDictionary[name]; if(i!=null) m.morphTargetInfluences[i]=v; }); }
 
+  /* ---------- telling the fingers apart: coloured fingertip caps and numbered markers in the same colours ---------- */
+  const FCOL=[0xe5484d, 0x2f7be5, 0x1f9d6b, 0xf5a524];         // 1 index, 2 middle, 3 ring, 4 little
+  const caps=[];
+  FN.forEach((k,i)=>{ const b=B[`finger${k}-3L`]; if(!b) return; const {n}=palmFrame("L"); const back=n.clone().negate().applyQuaternion(WQ(b).invert()).normalize();
+    const ax3=(boneAxis[b.name]||V(0,1,0)).clone(); const L3=len(`finger${k}-3.L`);
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(0.0042,16,10), new THREE.MeshStandardMaterial({color:FCOL[i], roughness:0.4}));
+    cap.scale.set(1,1,1); cap.position.copy(ax3.multiplyScalar(L3*0.62)).add(back.multiplyScalar(0.0052)); b.add(cap); caps.push(cap); });
+  const mkSaved=MK.map(m=>({ geo:m.geometry, children:m.children.slice() }));
+  const label=(txt,col)=>{ const c=document.createElement("canvas"); c.width=c.height=64; const g=c.getContext("2d"); g.fillStyle="#"+col.toString(16).padStart(6,"0"); g.beginPath(); g.arc(32,32,30,0,7); g.fill();
+    g.fillStyle="#fff"; g.font="bold 40px system-ui,sans-serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillText(txt,32,34); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t, depthTest:false, transparent:true})); sp.scale.set(0.0075,0.0075,1); sp.renderOrder=7; return sp; };
+  const tags=MK.map((m,i)=>{ const sp=label(String(i+1), FCOL[i]); sp.position.set(0.012,0.0,0.004); m.add(sp); return sp; });
+
   /* ---------- a pick in the strumming hand ---------- */
   const pickM=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.0014,20), new THREE.MeshStandardMaterial({color:0xb0322a, roughness:0.35}));
   scene.add(pickM);
+
+  /* a soft front fill so the face reads like the renders */
+  const fill=new THREE.DirectionalLight(0xfff1e6, 0.55); fill.position.set(-0.6,1.6,2.4); fill.target.position.set(0,1.1,0); scene.add(fill, fill.target);
 
   /* ---------- cameras: the fixed shots follow the new teacher ---------- */
   const oldSH={ wide:SH.wide.t, face:SH.face.t, fretO:SH.fret.o.clone(), readO:SH.read.o.clone() };
@@ -132,26 +155,48 @@ export async function attach(ctx){
   /* ---------- per frame ---------- */
   const gl=(x,y,z)=>G.localToWorld(V(x,y,z)), gd=(x,y,z)=>V(x,y,z).applyQuaternion(G.getWorldQuaternion(Q())).normalize();
   const jaw=B.jaw||null, jawRest=jaw? jaw.quaternion.clone() : null; const head=B.head, headRest=head.quaternion.clone();
-  const OFF={ L:{dx:0.03, y:-0.12, z:BOARD_Z+0.005, fw:0.6}, R:{x:-0.11, y:0.065, z:0.09} };
+  const OFF={ L:{dx:0.03, y:-0.12, z:BOARD_Z+0.005, fw:0.6}, R:{x:-0.11, dy:0.07, z:0.09, px:-0.105, sy:1.0, by:-0.004, pz:0.004} };
+  /* smoothing state */
+  const fw=[0,0,0,0];                        // 0 = resting finger, 1 = reaching its target
+  const qPrev={};                            // last finger/arm rotations, for easing between frames
+  let wlS=null, pickOff=V(0,0,0);
+  const ease=(k,dt)=>1-Math.exp(-dt/k);
+  function snapFinger(s,k){ return [1,2,3].map(j=>B[`finger${k}-${j}${s}`].quaternion.clone()); }
+  function setFinger(s,k,qs){ [1,2,3].forEach((j,i)=>B[`finger${k}-${j}${s}`].quaternion.copy(qs[i])); B[`finger${k}-1${s}`].updateMatrixWorld(true); }
+  function pickPos(){ const a=W(B["finger1-3R"]||B["finger1-2R"]), b=W(B["finger2-2R"]); return a.lerp(b,0.5); }
   function update(t, dt, level, talking){
-    G.updateMatrixWorld(true);
-    /* fretting hand: wrist under the neck, knuckles just in front of its lower edge, fingers arching onto the strings */
-    const px=LH.palmX; const wl=gl(px+OFF.L.dx, OFF.L.y, OFF.L.z);
-    const bendL=solveArm("L", wl, gl(px+0.1,-0.45,-0.25).add(V(0,-0.2,-0.1)), gd(0,1,OFF.L.fw), gd(1,0,0));
-    for(let i=0;i<4;i++){ if(MK[i].visible) reachFinger("L", FN[i], G.localToWorld(LH.tip[i].clone())); else { resetFinger("L",FN[i]); curlFinger("L",FN[i],[14,22,14]); } }
+    dt=Math.min(Math.max(dt||0.016,0.001),0.1); G.updateMatrixWorld(true);
+    /* fretting hand: wrist under the neck, eased to its new place when the hand moves along the neck */
+    const px=LH.palmX; const wlT=gl(px+OFF.L.dx, OFF.L.y, OFF.L.z); wlS=wlS? wlS.lerp(wlT, ease(0.11,dt)) : wlT.clone();
+    const bendL=solveArm("L", wlS, gl(px+0.1,-0.45,-0.25).add(V(0,-0.2,-0.1)), gd(0,1,OFF.L.fw), gd(1,0,0));
+    for(let i=0;i<4;i++){ const k=FN[i];
+      fw[i]+=((MK[i].visible?1:0)-fw[i])*ease(0.09,dt);
+      resetFinger("L",k); curlFinger("L",k,[14,22,14]); const qi=snapFinger("L",k);
+      let qs=qi;
+      if(fw[i]>0.01){ reachFinger("L", k, G.localToWorld(LH.tip[i].clone())); const qr=snapFinger("L",k); qs=qi.map((q,j)=>q.clone().slerp(qr[j], fw[i])); }
+      const key="L"+k; if(qPrev[key]) qs=qs.map((q,j)=>qPrev[key][j].clone().slerp(q, ease(0.045,dt)));
+      qPrev[key]=qs.map(q=>q.clone()); setFinger("L",k,qs); }
     resetFinger("L",1); curlFinger("L",1,[5,15,10]);
-    /* strumming hand: back of the hand out, palm to the strings, rides with the strum */
-    const sy_=OFF.R.y+(RH.y-0.035)*1.0; const wr=gl(OFF.R.x, sy_, OFF.R.z);
-    const bendR=solveArm("R", wr, gl(-0.38,0.9,0.25), gd(0.15,-1,-0.25), gd(1,0,0));
-    resetFinger("R",2); curlFinger("R",2,[45,70,45]); [3,4,5].forEach(k=>{ resetFinger("R",k); curlFinger("R",k,[30,45,30]); }); resetFinger("R",1); curlFinger("R",1,[5,25,15]);
+    /* strumming hand: steer the wrist so the pick itself follows the strum, from above string 6 to below string 1 */
+    const pickT=gl(OFF.R.px, RH.y*OFF.R.sy+OFF.R.by, STR_Z+OFF.R.pz);
+    const fdirR=gd(0.15+RH.rot*0.06, -1, -0.25);
+    let bendR=0;
+    for(let pass=0; pass<2; pass++){ const wr=gl(OFF.R.x, RH.y*OFF.R.sy+OFF.R.by+OFF.R.dy, OFF.R.z).add(pickOff);
+      bendR=solveArm("R", wr, gl(-0.38,0.9,0.25), fdirR, gd(1,0,0));
+      resetFinger("R",2); curlFinger("R",2,[45,70,45]); [3,4,5].forEach(k=>{ resetFinger("R",k); curlFinger("R",k,[30,45,30]); }); resetFinger("R",1); curlFinger("R",1,[5,25,15]);
+      const err=pickT.clone().sub(pickPos()); pickOff.add(err.multiplyScalar(pass===0?0.9:0.5)); if(pickOff.length()>0.12) pickOff.setLength(0.12); }
     { const a=W(B["finger1-3R"]||B["finger1-2R"]), b=W(B["finger2-2R"]); pickM.position.copy(a).lerp(b,0.5); pickM.quaternion.setFromUnitVectors(V(0,1,0), a.clone().sub(b).normalize()); }
     setMorph("wristfix_L", Math.min(1, bendL/38)); setMorph("wristfix_R", Math.min(1, bendR/22));
+    /* finger colours on the markers */
+    MK.forEach((m,i)=>{ m.material.color.setHex(FCOL[i]); m.material.opacity=0.95; });
     /* head and jaw */
     head.quaternion.copy(headRest); rotWorld(head, V(0,1,0), Math.sin(t*0.6)*0.05); rotWorld(head, V(1,0,0), Math.sin(t*0.9)*0.025+(talking?Math.sin(t*3.1)*0.015:0)+0.06);
     if(jaw){ jaw.quaternion.copy(jawRest); const open=talking? Math.min(1,level)*0.22 : 0; if(open>0) rotWorld(jaw, V(1,0,0), open); }
+    if(window.__lpAvDebug){ const D=window.__lpAvDebug; (D.log=D.log||[]).push({t, pick:G.worldToLocal(pickPos()).toArray(), want:G.worldToLocal(pickT.clone()).toArray(), rhy:RH.y,
+      tips:FN.map(k=>G.worldToLocal(tipOf("L",k)).toArray()), tgt:LH.tip.map(v=>v.toArray()), vis:MK.map(m=>m.visible), wr:W(B.wristL).toArray(), q:FN.map(k=>B[`finger${k}-1L`].quaternion.toArray())}); if(D.log.length>4000) D.log.shift(); }
   }
-  function dispose(){ scene.remove(AV); stoolParts.forEach(o=>scene.remove(o)); scene.remove(pickM); hidden.forEach(o=>o.visible=true); SH.wide.t=oldSH.wide; SH.face.t=oldSH.face; SH.fret.o.copy(oldSH.fretO); SH.read.o.copy(oldSH.readO);
+  function dispose(){ scene.remove(fill, fill.target); tags.forEach((sp,i)=>{ MK[i].remove(sp); sp.material.map.dispose(); sp.material.dispose(); }); scene.remove(AV); stoolParts.forEach(o=>scene.remove(o)); scene.remove(pickM); hidden.forEach(o=>o.visible=true); SH.wide.t=oldSH.wide; SH.face.t=oldSH.face; SH.fret.o.copy(oldSH.fretO); SH.read.o.copy(oldSH.readO);
     AV.traverse(o=>{ if(o.isMesh){ o.geometry.dispose(); [].concat(o.material).forEach(m=>{ if(m.map) m.map.dispose(); m.dispose(); }); } }); }
-  if(window.__lpAvDebug) window.__lpAvDebug.api={ B, W, tipOf, palmFrame, LH, G, MK };      // test hook (only when a test sets it)
+  if(window.__lpAvDebug) window.__lpAvDebug.api={ B, W, tipOf, palmFrame, LH, G, MK, meshes };      // test hook (only when a test sets it)
   return { update, dispose, bones:B };
 }
