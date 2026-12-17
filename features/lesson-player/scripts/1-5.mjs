@@ -2,7 +2,7 @@
 import { chordBox, staff, four, countIn, EM_BOX, AM_BOX, EM_STAFF } from "../lib.mjs";
 
 
-export default { title:"First chords: E minor, A minor, E, A and D", minutes:10,
+export default { title:"First chords: E minor, A minor, E, A and D", minutes:10, avatar:"v2",   // trial: the rigged teacher (avatar2/). Remove this flag to go back to the standard teacher.
   scenes:[
    { label:"Welcome", shot:"wide", chord:null, steps:[
      { say:"Hi, and welcome! By the end of this lesson you'll play two real chords, E minor and A minor, and switch between them in time. Here's what that sounds like.", do:async a=>{ await a.sleep(5200); await a.setChord(a.chord("Em"),500); for(let r=0;r<2;r++){ await four(a,84,6); await a.setChord(a.chord("Am"),350); await four(a,84,5); await a.setChord(a.chord("Em"),350); } await a.setChord([],500); } },

@@ -45,6 +45,7 @@ export async function open(lessonId, host){
   const floor=new THREE.Mesh(new THREE.CircleGeometry(2.2,48), mat.floor); floor.rotation.x=-Math.PI/2; scene.add(floor);
 
   /* teacher */
+  let AVT=null;                                   // the trial teacher (avatar2/), when a lesson asks for it
   const T=new THREE.Group(); scene.add(T);
   const add=(geo,m,p,par=T)=>{ const o=new THREE.Mesh(geo,m); if(p) o.position.copy(p); par.add(o); return o; };
   add(new THREE.CylinderGeometry(0.22,0.24,0.06,32), mat.chair, V(0,0.5,-0.02)); add(new THREE.CylinderGeometry(0.025,0.025,0.5,12), mat.chair, V(0,0.25,-0.02));
@@ -186,7 +187,8 @@ export async function open(lessonId, host){
   const FM=[]; api.fretMark=(list)=>{ FM.forEach(m=>G.remove(m)); FM.length=0; (list||[]).forEach(n=>{ const x= n===0? NUT+0.003 : fx(n); const m=new THREE.Mesh(new THREE.PlaneGeometry(0.004,0.07), new THREE.MeshBasicMaterial({color:0x8b5cf6, transparent:true, opacity:0.9, depthTest:false})); m.renderOrder=7; m.position.set(x,0,BOARD_Z+0.006); G.add(m); FM.push(m); }); };
   api.harmonic=async(s, fret=12)=>{ const add={12:12,7:19,5:24}[fret]||12; note(OPEN[s]+add, 0, 0.45); strings[s-1].vib=0.5; await sleep(650/sp()); };
   api.art=(id,o)=>host.art(id,o);
-  let stool=null; api.posture=async(kind, ms=1400)=>{ const to= kind==="classical"? {p:V(0.1,1.0,0.2), r:V(-0.05,0.1,0.62)} : {p:V(0.0,0.93,0.2), r:V(-0.08,0.12,0.2)};
+  let stool=null; api.posture=async(kind, ms=1400)=>{ if(AVT) return sleep(ms/sp());   // the trial teacher keeps his playing position
+    const to= kind==="classical"? {p:V(0.1,1.0,0.2), r:V(-0.05,0.1,0.62)} : {p:V(0.0,0.93,0.2), r:V(-0.08,0.12,0.2)};
     if(kind==="classical" && !stool){ stool=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.12,0.22), mat.chair); stool.position.set(0.11,0.06,0.42); T.add(stool); } if(kind!=="classical" && stool){ T.remove(stool); stool=null; }
     const fp=G.position.clone(), fr=V(G.rotation.x,G.rotation.y,G.rotation.z), t0=performance.now(); await new Promise(res=>{ const st=()=>{ const k=Math.min(1,(performance.now()-t0)/(ms/sp())), e=ease(k); G.position.copy(fp).lerp(to.p,e); G.rotation.set(fr.x+(to.r.x-fr.x)*e, fr.y+(to.r.y-fr.y)*e, fr.z+(to.r.z-fr.z)*e); if(k<1&&alive) requestAnimationFrame(st); else res(); }; st(); }); };
   api.kind=KIND;
@@ -265,6 +267,9 @@ export async function open(lessonId, host){
   let curShot="wide"; function shot(name, ms=1100){ curShot=name; const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
   const cam2=new THREE.PerspectiveCamera(38, 1.2, 0.02, 20);
 
+  /* trial: lessons flagged avatar:"v2" use the rigged teacher in avatar2/ (falls back to this one if it can't load) */
+  if(S.avatar==="v2"){ try{ AVT=await (await import("./avatar2/avatar2.mjs")).attach({THREE, scene, T, G, SH, LH, RH, limbs, fx, STR_Z, BOARD_Z, MK}); }catch(e){ console.warn("avatar v2 unavailable, using the standard teacher", e); AVT=null; } }
+
   /* ---------- narration: recorded audio first, phone voice as fallback ---------- */
   let NARR=null, vbusy=null, speaking=false, level=0, analyser=null;
   let BANK=null; try{ if(host.hasAudio("_notes")){ const r=await fetch(new URL("audio/_notes/narration.json", import.meta.url)); if(r.ok) BANK=await r.json(); } }catch(e){}
@@ -329,7 +334,7 @@ export async function open(lessonId, host){
     strings.forEach(s=>{ if(s.vib>0.001){ s.vib*=Math.pow(0.02,dt); s.m.scale.x=s.m.scale.z=1+s.vib*2.2; s.m.position.z=(s.a.z+s.b.z)/2+Math.sin(t*90)*0.0007*s.vib; } });
     { const ks=Object.keys(A.held).map(Number); const want= ks.length? ks.reduce((acc,i)=>acc+LH.tip[i].x-(1.5-i)*0.019+0.004,0)/ks.length : LH.palmX; LH.palmX+=(want-LH.palmX)*Math.min(1,dt*6); }
     for(let i=0;i<4;i++){ if(!A.held[i] && !(A.moving&&A.moving[i])) LH.tip[i].lerp(restTip(i), Math.min(1,dt*6)); }
-    poseLeft(); poseRight(t);
+    poseLeft(); poseRight(t); if(AVT) AVT.update(t, dt, level, !!curSrc||speaking);
     const SZ=R.getSize(new THREE.Vector2()); R.setScissorTest(false); R.setViewport(0,0,SZ.x,SZ.y); R.render(scene,cam);
     if(A.pip){ const pw=Math.round(SZ.x*0.42), ph=Math.round(pw*0.8), x=SZ.x-pw-10, y=SZ.y-ph-10; const tg=SH.pick.t(); cam2.position.copy(tg).add(V(0.06,0.16,0.44)); cam2.lookAt(tg); cam2.aspect=pw/ph; cam2.updateProjectionMatrix();
       R.setScissorTest(true); R.setScissor(x,y,pw,ph); R.setViewport(x,y,pw,ph); R.render(scene,cam2); R.setScissorTest(false); const pe=$(".lp-pip"); pe.style.width=pw+"px"; pe.style.height=ph+"px"; }
@@ -355,7 +360,7 @@ export async function open(lessonId, host){
   $(".lp-prev").onclick=()=>{ host.ctx(); prime(); run(Math.max(0,cur-1)); }; $(".lp-next").onclick=()=>{ host.ctx(); prime(); run(Math.min(S.scenes.length-1,cur+1)); };
   $(".lp-rate").onclick=e=>{ A.speed= A.speed===1? 0.75 : A.speed===0.75? 1.25 : 1; e.currentTarget.textContent=A.speed+"×"; };
   $(".lp-cc").onclick=e=>{ e.currentTarget.classList.toggle("on"); sub.classList.toggle("off"); };
-  function close(){ alive=false; gen++; reset(); cancelAnimationFrame(raf); removeEventListener("resize",resize); ro.disconnect(); R.dispose(); root.remove(); document.body.classList.remove("lp-open"); }
+  function close(){ alive=false; gen++; reset(); if(AVT){ try{ AVT.dispose(); }catch(e){} AVT=null; } cancelAnimationFrame(raf); removeEventListener("resize",resize); ro.disconnect(); R.dispose(); root.remove(); document.body.classList.remove("lp-open"); }
   $(".lp-x").onclick=close; root.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
   shot("wide",1); setChord([],1); prefetch(0);
   sub.textContent= NARR? "Press play to start." : "Press play to start. Turn your sound on (and the silent switch off for the voice).";
