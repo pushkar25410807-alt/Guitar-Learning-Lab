@@ -157,11 +157,16 @@ function animT(){ return waiting? WAIT_T : now()-t0-shift; }
 function finish(){ if(done) return; done=true; el.remove(); off(); try{ if(src) src.stop(); }catch(e){} setTimeout(()=>{ try{ ac&&ac.close(); }catch(e){} }, 200); removeEventListener("resize", size); }
 function skip(){ if(skipAt!=null||done) return; skipAt=now(); el.style.transition="opacity .35s ease"; el.style.opacity="0";
   if(gain&&ac){ try{ gain.gain.setTargetAtTime(0, ac.currentTime, 0.08); }catch(e){} } setTimeout(finish, 380); }
-function begin(){ if(!waiting) return; waiting=false; shift+=now()-waitStart; begunAt=now();       // the touch is the strum: time runs on from the soundhole
-  try{ const p=ac.resume(); (p&&p.then? p : Promise.resolve()).then(()=>playAt(WAIT_T)).catch(()=>{}); }catch(e){} }
-function touch(e){ if(waiting){ begin(); return; } if(begunAt>0 && now()-begunAt<1.0) return; skip(); }
+function begin(){ if(!waiting) return; waiting=false; shift+=now()-waitStart; begunAt=now(); unlock(); }   // the touch is the strum: time runs on from the soundhole
+/* Phones allow sound only from a finished touch (finger lifted) or a click, not from the moment a finger lands, so the
+   sound is unlocked on every one of those events; the music joins at the point the animation has reached. */
+function unlock(){ if(!ac || done || waiting) return;
+  try{ const b=ac.createBuffer(1,1,22050), s0=ac.createBufferSource(); s0.buffer=b; s0.connect(ac.destination); s0.start(0); }catch(e){}   // older iPhones need a sound started inside the touch
+  const go=()=>{ if(!src && ac.state==="running") playAt(animT()); };
+  if(ac.state==="running") go(); else { try{ const p=ac.resume(); if(p&&p.then) p.then(go).catch(()=>{}); }catch(e){} } }
+function touch(e){ if(waiting){ begin(); return; } if(begunAt>0 && now()-begunAt<1.2) return; skip(); }
 el.addEventListener("pointerdown", touch);
-el.addEventListener("click", ()=>{ if(ac && ac.state!=="running" && src) try{ ac.resume(); }catch(e){} });     // some phones unlock sound only on the release
+["pointerup","touchend","click"].forEach(ev=>el.addEventListener(ev, unlock, {passive:true}));
 function loop(){ if(done) return; let t=animT();
   if(!waiting && begunAt<0 && t>=WAIT_T && wantSound && !canHear()){ waiting=true; waitStart=now(); t=WAIT_T; }
   if(t>=DUR){ finish(); return; }
