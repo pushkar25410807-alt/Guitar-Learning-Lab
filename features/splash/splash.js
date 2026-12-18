@@ -113,6 +113,7 @@ function frame(t){
 }
 
 /* ---------------- "Strum to begin" (only where sound needs a touch first) ---------------- */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 const WAIT_T=1.24, PER=2.4, GL=0.5;                     // the soundhole is complete at 1.24 s; the fingertip glides 1.2 s, then rests
 const STRX=i=>HX-62+i*24.8, X0=STRX(0)-34, X1=STRX(5)+34;
 const colAt=fx=>{ const f=cl((fx-STRX(0))/(STRX(5)-STRX(0)))*5; const i=Math.min(4,Math.floor(f)); return mix(SC[5-i],SC[4-i],f-i); };
@@ -132,41 +133,56 @@ function prompt(x,r,a){ x.save(); x.globalAlpha=a; finger(x,r);
   x.fillStyle='rgba(8,11,16,0.78)'; x.strokeStyle=`rgba(242,178,77,${0.35+0.25*Math.sin(r*2.6)})`; x.lineWidth=1.5; x.beginPath(); x.roundRect? x.roundRect(200-w/2,y-20,w,40,20) : x.rect(200-w/2,y-20,w,40); x.fill(); x.stroke();
   x.fillStyle=sweepFill(x,r,200-tw/2,200+tw/2); x.textAlign='center'; x.fillText('Strum to begin',200,y+7);
   // the gesture hint below it, with one arrow pointing the way
-  const txt='Swipe across the strings', hy=HY+153; x.font=`600 14px ${FONT}`; const sw=x.measureText(txt).width, aw=26, pw=sw+aw+34, left=200-pw/2;
+  const txt= (nudgeAt>0 || IOS)? 'Tap the strings to strum' : 'Swipe across the strings', hy=HY+153; x.font=`600 14px ${FONT}`; const sw=x.measureText(txt).width, aw= txt==='Swipe across the strings'? 26 : -8, pw=sw+aw+34, left=200-pw/2;
   x.fillStyle='rgba(8,11,16,0.7)'; x.beginPath(); x.roundRect? x.roundRect(left,hy-15,pw,30,15) : x.rect(left,hy-15,pw,30); x.fill();
   const tx0=left+16, f=sweepFill(x,r,tx0,tx0+sw+8+aw); x.fillStyle=f; x.strokeStyle=f; x.textAlign='left'; x.fillText(txt,tx0,hy+5);
+  if(txt!=='Swipe across the strings'){ x.restore(); return; }
   const nud=(r%PER)/PER<GL? prog(r)*6 : 6*(1-restFade(r)), ax0=tx0+sw+8, ax1=ax0+aw-6+nud*0.6;
   x.lineWidth=2; x.lineCap='round'; x.lineJoin='round'; x.beginPath(); x.moveTo(ax0,hy); x.lineTo(ax1,hy); x.moveTo(ax1-6,hy-5.5); x.lineTo(ax1,hy); x.lineTo(ax1-6,hy+5.5); x.stroke(); x.restore(); }
 
 /* ---------------- sound ---------------- */
-let ac=null, src=null, gain=null, buf=null, wantSound=false;
+// The music plays through the app's own audio (legacy ctx()), so unlocking it here also turns "Phone sound" on.
+// While the startup plays, the phone's silent mode is respected (iPhone "ambient"); the app's usual setting comes back after.
+let ac=null, shared=false, src=null, gain=null, buf=null, wantSound=false, prevSession=null;
 const SRC=(document.currentScript&&document.currentScript.src? document.currentScript.src.replace(/splash\.js.*$/,"") : "features/splash/")+"startup.mp3";
 function playAt(off){ if(!ac||!buf||src||off>DUR-0.3) return; src=ac.createBufferSource(); src.buffer=buf; gain=ac.createGain(); src.connect(gain).connect(ac.destination);
   try{ gain.gain.setValueAtTime(0, ac.currentTime); gain.gain.linearRampToValueAtTime(1, ac.currentTime+0.06); }catch(e){} src.start(0, Math.min(off, buf.duration-0.05)); }
 function initSound(){ if(!SND()) return; const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-  try{ if(navigator.audioSession) navigator.audioSession.type="ambient"; }catch(e){}       // iPhone: stay quiet when the phone is on silent
-  try{ ac=new AC(); }catch(e){ return; } wantSound=true;
-  fetch(SRC).then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>{ buf=b; if(ac.state==="running" && !waiting) playAt(animT()); }).catch(()=>{ wantSound=false; });
+  try{ if(!window.APP_MUTED && typeof window.ctx==="function"){ ac=window.ctx(); shared=!!ac; } }catch(e){ ac=null; }
+  if(!ac){ try{ ac=new AC(); }catch(e){ return; } }
+  try{ if(navigator.audioSession){ prevSession=navigator.audioSession.type; navigator.audioSession.type="ambient"; } }catch(e){}
+  wantSound=true;
+  fetch(SRC).then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>{ buf=b; if(ac.state==="running" && !waiting && begunAt<0) playAt(animT()); }).catch(()=>{ wantSound=false; });
   try{ const p=ac.resume(); if(p&&p.then) p.catch(()=>{}); }catch(e){} }
 const canHear=()=> wantSound && ac && ac.state==="running";
+function endSound(){ try{ if(src) src.stop(); }catch(e){} try{ if(navigator.audioSession && prevSession!=null) navigator.audioSession.type=prevSession||"auto"; }catch(e){}
+  if(!shared) setTimeout(()=>{ try{ ac&&ac.close(); }catch(e){} }, 200); try{ window.onSoundState&&window.onSoundState(); }catch(e){} }
 
 /* ---------------- run ---------------- */
 let done=false, skipAt=null, t0=0, waiting=false, waitStart=0, begunAt=-1, shift=0;
 const now=()=>performance.now()/1000;
 function animT(){ return waiting? WAIT_T : now()-t0-shift; }
-function finish(){ if(done) return; done=true; el.remove(); off(); try{ if(src) src.stop(); }catch(e){} setTimeout(()=>{ try{ ac&&ac.close(); }catch(e){} }, 200); removeEventListener("resize", size); }
+function finish(){ if(done) return; done=true; el.remove(); off(); endSound(); removeEventListener("resize", size); }
 function skip(){ if(skipAt!=null||done) return; skipAt=now(); el.style.transition="opacity .35s ease"; el.style.opacity="0";
   if(gain&&ac){ try{ gain.gain.setTargetAtTime(0, ac.currentTime, 0.08); }catch(e){} } setTimeout(finish, 380); }
-function begin(){ if(!waiting) return; waiting=false; shift+=now()-waitStart; begunAt=now(); unlock(); }   // the touch is the strum: time runs on from the soundhole
-/* Phones allow sound only from a finished touch (finger lifted) or a click, not from the moment a finger lands, so the
-   sound is unlocked on every one of those events; the music joins at the point the animation has reached. */
-function unlock(){ if(!ac || done || waiting) return;
+function begin(){ if(!waiting) return; waiting=false; shift+=now()-waitStart; begunAt=now(); playAt(WAIT_T); }   // the touch is the strum: time and music run on from the soundhole
+/* Phones allow sound only from a finished touch or a click; iPhones refuse it when the finger slid (a swipe).
+   So the strum is taken when the finger lifts: if sound really starts, the animation and music go on together;
+   if the phone refused (a swipe on iPhone), the strings shimmer and the hint asks for a tap instead. */
+let tried=0, nudgeAt=-1;
+function attempt(){ if(done) return;
+  if(!waiting){ return; }
+  if(!ac || !wantSound){ begin(); return; }
   try{ const b=ac.createBuffer(1,1,22050), s0=ac.createBufferSource(); s0.buffer=b; s0.connect(ac.destination); s0.start(0); }catch(e){}   // older iPhones need a sound started inside the touch
-  const go=()=>{ if(!src && ac.state==="running") playAt(animT()); };
-  if(ac.state==="running") go(); else { try{ const p=ac.resume(); if(p&&p.then) p.then(go).catch(()=>{}); }catch(e){} } }
-function touch(e){ if(waiting){ begin(); return; } if(begunAt>0 && now()-begunAt<1.2) return; skip(); }
-el.addEventListener("pointerdown", touch);
-["pointerup","touchend","click"].forEach(ev=>el.addEventListener(ev, unlock, {passive:true}));
+  if(ac.state==="running"){ begin(); return; }
+  tried++; let ok=false;
+  try{ const p=ac.resume(); if(p&&p.then) p.then(()=>{ if(ac.state==="running"){ ok=true; begin(); } }).catch(()=>{}); }catch(e){}
+  setTimeout(()=>{ if(!ok && waiting){ if(ac.state==="running") begin(); else nudgeAt=now(); } }, 350); }
+let downAt=0;
+el.addEventListener("pointerdown", ()=>{ downAt=now(); if(!waiting && begunAt>0 && now()-begunAt>1.2) skip(); else if(!waiting && begunAt<0) skip(); });
+el.addEventListener("touchend", attempt, {passive:true});
+el.addEventListener("click", attempt);
+el.addEventListener("pointerup", e=>{ if(e.pointerType==="mouse") attempt(); });
 function loop(){ if(done) return; let t=animT();
   if(!waiting && begunAt<0 && t>=WAIT_T && wantSound && !canHear()){ waiting=true; waitStart=now(); t=WAIT_T; }
   if(t>=DUR){ finish(); return; }
@@ -182,5 +198,5 @@ function loop(){ if(done) return; let t=animT();
   requestAnimationFrame(loop); }
 root.classList.add("splash-on"); off();      // the overlay now covers the screen, so the plain cover can go
 t0=now(); initSound(); requestAnimationFrame(loop);
-window.__splash={ skip, frame, P, state:()=>({ac:ac&&ac.state, playing:!!src, buf:!!buf, waiting, t:animT(), glow, sparse}) };          // test hook
+window.__splash={ skip, frame, P, state:()=>({ac:ac&&ac.state, shared, playing:!!src, buf:!!buf, waiting, nudged:nudgeAt>0, t:animT(), glow, sparse}) };          // test hook
 })();
