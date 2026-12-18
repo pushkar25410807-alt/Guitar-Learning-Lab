@@ -1,0 +1,65 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Sight-reading means playing music you've never seen, at the first attempt, without stopping. It's not a talent; it's a skill built from a simple method and a little easy reading every day. In this lesson we'll learn the method, then practise it on six short pieces, from very easy to a bit harder.": {
+   "f": "4d8055ab895f.mp3",
+   "d": 16.38,
+   "v": "0X,1B,14D,21B,91A,99C,117B,159C,166B,180G,194C,208G,215B,250C,264A,276B,288C,302B,323C,337A,346F,362B,369C,376B,397C,404A,412C,426B,440C,468B,517C,524B,531C,545E,552H,559B,580C,594B,622C,650A,658B,686G,693A,701B,719A,727E,742A,751C,762B,769C,804B,818G,825B,874F,881B,902C,930G,937B,944C,979B,993C,1014B,1035C,1049B,1063H,1070C,1077B,1091F,1126B,1147C,1154A,1162B,1191C,1198A,1206C,1228A,1241B,1281D,1300C,1305B,1323C,1330B,1351E,1358A,1366B,1400C,1407B,1435G,1442B,1449A,1458B,1463C,1474B,1530F,1558A,1566C,1573B,1579D,1600B,1607C,1628B,1635X"
+  },
+  "Before you play, take thirty seconds to scan. Check the key signature and time signature. Find the highest and lowest notes, so you know the range. Spot any tricky rhythms, accidentals and repeats. Then choose a tempo slow enough that you never have to stop.": {
+   "f": "cd9c38681962.mp3",
+   "d": 14.89,
+   "v": "0X,4B,10G,23E,30B,37H,51C,65B,72C,93B,114C,121B,149A,157B,200C,242B,249C,263B,277C,291B,298A,306B,376C,390B,411D,430C,435B,460C,481B,495C,502B,509C,523B,530G,544C,551B,558A,566D,587C,593B,625C,653B,674C,688B,723C,758B,765C,772F,786C,793B,828C,856B,863A,871E,879F,886G,893B,942F,949B,963C,970A,980B,989C,996F,1015E,1020C,1038B,1045C,1052H,1066B,1073F,1087A,1095B,1119A,1134B,1153C,1174A,1182C,1203B,1238C,1252A,1260E,1278B,1299C,1306F,1313B,1320C,1334E,1341G,1348B,1362F,1376C,1390G,1397C,1411B,1446E,1460F,1467A,1479B,1488X"
+  },
+  "While you play, keep your eyes a little ahead of your hands, and keep going no matter what. A wrong note is fine. Stopping is not. If a bar is too hard, play just its first note, and catch the next bar.": {
+   "f": "c35e3d26676c.mp3",
+   "d": 11.46,
+   "v": "0X,1F,8C,15B,22A,30H,43C,50B,78F,103A,105B,113A,121C,134B,155F,169C,176B,197G,204F,218C,253B,302C,337B,344C,365B,372E,379F,393E,400B,421C,449B,456C,470A,478E,500B,507C,521B,556D,563A,574C,580B,627A,635C,646B,674C,681E,688B,709C,737B,751A,759D,782C,788B,827D,855F,862A,870C,897B,911C,918B,953C,967B,974C,995B,1016A,1024C,1041B,1062C,1083B,1090A,1098D,1136B,1143X"
+  },
+  "Good readers don't name every note. They read the shape. A step goes to the next line or space. A skip jumps over one. A repeated note stays put. Look at this line: step up, step up, skip down, repeat, step down.": {
+   "f": "f28a09234d10.mp3",
+   "d": 12.42,
+   "v": "0B,59C,66B,73C,87B,94A,102C,117G,124B,131C,152B,180F,194B,229C,250B,257C,285B,299A,307B,350C,371B,434A,442C,458B,486C,514B,563C,570A,579B,599G,606C,613F,620E,634C,641B,648C,677A,679C,686A,693B,714A,722C,742B,770C,777B,784A,792D,813F,820B,834C,862B,869F,890B,911C,918H,925C,932B,960A,968D,978C,983A,998B,1013A,1021D,1031C,1035A,1048B,1082C,1096E,1110F,1117A,1125B,1144A,1158B,1176C,1183B,1197C,1211E,1225C,1232B,1239X"
+  },
+  "Exercise one: quarter and half notes, in C major, in four-four. Scan it now. I'll give you a few seconds, then it will play. Play along if you have your guitar.": {
+   "f": "e047c48d8210.mp3",
+   "d": 8.92,
+   "v": "0B,46C,53B,60F,74D,81C,95F,114E,119C,144D,172B,179C,200B,256A,265C,271B,297C,311B,318G,332F,346G,353E,367F,388B,402C,423B,437C,451E,465A,473C,501B,508C,522B,543F,557G,571B,641F,655A,663C,689B,717C,724B,731C,752E,759C,773G,787B,794C,808G,815F,829B,836C,857D,878B,885X"
+  },
+  "Exercise two adds eighth notes and a rest. Find the beamed pairs before it plays.": {
+   "f": "25b51ca30840.mp3",
+   "d": 5.21,
+   "v": "0X,3C,10B,51C,58B,79F,93C,114B,128C,142B,163C,184B,226F,233C,247B,275C,289G,303B,324A,332B,359A,367C,395B,402A,411B,415G,426E,433B,440A,448H,457C,471B,513X"
+  },
+  "Exercise three is in three-four, with a dotted half note. Count in three.": {
+   "f": "ba450a5292ff.mp3",
+   "d": 4.63,
+   "v": "0X,5B,42C,49B,56F,84B,154G,168B,238G,245D,266H,273B,280C,294B,322C,336A,344C,364B,392F,420C,427B,455X"
+  },
+  "Exercise four is in G major. Check the key signature: every F is sharp. There's also a dotted quarter.": {
+   "f": "3625d5bc95d8.mp3",
+   "d": 6.61,
+   "v": "0X,1B,7C,12B,40C,54B,61A,69F,81E,88B,151A,159C,166B,186C,200B,207C,221B,242C,249B,263C,270B,340C,368G,375B,389C,396A,404G,411C,418B,439D,449C,453A,473C,485B,506E,520F,527B,541F,548H,555C,562B,590E,618C,632B,653X"
+  },
+  "Exercise five has a repeat and an accidental. Look for the sharp, and remember it lasts until the bar line.": {
+   "f": "8fda223ea259.mp3",
+   "d": 6.63,
+   "v": "0X,1B,38C,45B,66G,80H,87C,101B,108G,115C,122B,129F,136A,144B,177C,198B,205C,226B,247C,275B,282E,296C,329E,334F,352B,359G,366B,387D,397C,401A,411C,437A,445F,450C,461A,469F,479B,493C,507E,514B,535C,549B,556E,563F,570A,578D,610C,617D,631B,659X"
+  },
+  "The last one mixes everything: a pickup, eighths, a tie and a dynamic. Scan carefully, and choose your tempo.": {
+   "f": "9f3498369260.mp3",
+   "d": 6.81,
+   "v": "0X,4B,9C,14H,21D,35B,49F,56B,63A,71B,108C,122G,129B,143C,150B,164C,192A,204C,208A,216C,229A,237C,263B,291C,298B,305D,330C,337B,361D,382B,389C,403A,411C,423B,437C,444B,451C,514G,521B,591F,612B,619C,633A,642F,672X"
+  },
+  "Read something new for five minutes every day: easy songs, exercises, or the app's sight-reading drill. Read music that's easier than what you practise. The goal is flow, not perfection. In a few months, you'll be amazed how much you can read at first sight.": {
+   "f": "8ad95174a4d2.mp3",
+   "d": 14.63,
+   "v": "0B,29A,36C,53B,88G,95B,102G,116C,123B,144C,151B,165C,172G,179B,193C,214B,228X,248B,295E,323B,337C,344B,372C,379B,421E,428A,436B,450C,457A,474B,561C,568E,589C,617F,631B,680A,688C,700B,742C,763B,770A,778F,784B,797A,814B,871C,892B,906E,927F,934H,941B,955G,962B,969C,976B,983C,990D,997A,1005F,1022B,1036A,1044B,1079C,1107B,1121C,1128G,1142B,1149A,1158D,1165C,1179F,1193A,1201B,1214C,1249B,1270C,1277E,1284A,1295C,1300B,1318F,1346B,1374G,1381B,1416E,1423C,1430B,1458X"
+  },
+  "Scan, choose a tempo, keep going. That's the whole secret.": {
+   "f": "f38e589e2525.mp3",
+   "d": 3.39,
+   "v": "0X,1B,12C,40B,82C,96A,104F,115B,143C,171H,178B,185A,193C,214B,221C,228E,242F,249B,326X"
+  }
+ }
+}

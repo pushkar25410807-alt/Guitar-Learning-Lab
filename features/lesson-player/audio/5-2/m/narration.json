@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Every key has seven chords, built on each note of its scale. Learn them, and you'll know which chords will sound right together, and you'll start predicting the chords of songs by ear.": {
+   "f": "4ce3a6d772bf.mp3",
+   "d": 11.2,
+   "v": "0B,6G,19B,61C,75B,89C,103B,117E,145B,180X,205B,212E,218B,225E,232F,239B,274C,281E,288F,302G,309B,330C,351B,365E,372F,379B,386X,432B,437F,463B,470C,477A,490B,498X,521B,527F,547C,554E,561F,575B,589E,617B,638F,652B,666C,673E,680A,687B,708C,715B,729C,748E,753F,771B,806C,813F,834B,841D,851C,855A,863F,878B,885C,899B,934E,962B,983G,990B,1004E,1011F,1032A,1040C,1067B,1116X"
+  },
+  "In any major key, the chords follow one pattern: one is major, two is minor, three is minor, four is major, five is major, six is minor, and seven is diminished. Musicians write them in Roman numerals: capitals for major, small letters for minor.": {
+   "f": "ae5e7c4e37f5.mp3",
+   "d": 17.05,
+   "v": "0B,5C,9A,17B,25A,33C,40B,102X,116B,122E,156B,170G,184F,191E,198F,212B,219A,227C,255A,263B,288C,311B,318E,325B,346A,357C,364B,371F,392B,413F,447A,458C,465B,471C,485B,547A,557D,566B,611G,625E,653B,660A,668C,675B,695C,709B,716X,730B,735G,739D,753C,760B,767G,774B,788A,798C,805B,812F,840B,896A,907D,914B,921C,942B,949X,967B,999C,1006G,1013B,1062A,1072B,1077C,1089B,1124X,1162B,1237C,1244B,1265A,1274B,1280C,1292E,1306A,1314B,1335F,1342A,1350E,1372B,1393X,1426B,1433C,1439A,1449B,1453G,1457E,1464F,1478G,1485B,1492A,1501C,1508B,1515F,1536G,1543B,1550X,1562B,1576A,1584E,1600H,1607B,1649A,1660D,1666E,1671B,1678C,1685E,1699X"
+  },
+  "In G major, that gives G, A minor, B minor, C, D and E minor. Listen how they all belong together.": {
+   "f": "10cb7c2d6111.mp3",
+   "d": 7.42,
+   "v": "0B,24C,31A,40C,46B,51F,79B,86X,108B,116F,137G,144B,221A,235C,242B,248C,262G,269B,297A,310C,321B,328E,349B,384A,396B,462A,474D,480E,485B,513X,525B,533A,554B,577C,598E,605G,612B,626E,633F,640A,648F,660A,669D,678B,685C,706A,721B,736X"
+  },
+  "The three major chords, one, four and five, are the backbone. Thousands of songs use just these three. Add the six minor, and you have the most popular progression of all: one, five, six, four.": {
+   "f": "d14c171e4c61.mp3",
+   "d": 12.86,
+   "v": "0B,33A,41C,48B,54F,68E,96B,143E,156C,170G,184E,212G,226D,247B,254G,268X,284B,295A,303C,321B,328A,336F,389B,421C,434E,441B,490E,497F,546B,560C,567B,658X,697B,702C,706B,762A,773E,783B,790C,811B,825X,837B,843F,855C,869G,876B,883A,892E,899B,905A,913D,921C,925A,933B,945H,952A,960F,969C,990B,1018G,1025E,1039F,1046H,1067B,1103E,1117C,1131G,1145C,1159B,1173G,1180B,1229G,1243E,1278B,1285X"
+  },
+  "Next time you hear a song, try to guess: is that the four chord, or the five?": {
+   "f": "b71c5c54f5d5.mp3",
+   "d": 5.08,
+   "v": "0X,1B,6C,17B,31E,38C,45F,87E,94B,108E,122F,136B,164C,171B,178C,213B,234X,267B,292C,299A,308B,313G,331E,373B,439G,453D,474C,481G,495B,502X"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A song written for one singer might be too high or too low for another. Transposing means moving the whole song to a new key. As a guitarist, you'll do it all the time.": {
+   "f": "9f886a830315.mp3",
+   "d": 9.88,
+   "v": "0X,1B,22E,36F,57B,85G,92A,100F,107B,127C,150A,152C,160A,167B,179C,200F,207D,228C,235B,242E,249B,256C,305G,319C,340D,354B,361C,368B,375C,403B,410C,424B,431A,439C,451B,514C,521B,535C,549D,563H,584B,598E,605F,633B,661A,669B,719C,754B,761C,768B,782D,810E,817B,845F,859B,887E,901F,915B,929C,943E,950C,957B,985X"
+  },
+  "To transpose, move every chord by the same number of steps in the musical alphabet. Up two semitones: G becomes A, C becomes D, D becomes E. Minor stays minor, seventh stays seventh.": {
+   "f": "3fa9843e0d1f.mp3",
+   "d": 11.95,
+   "v": "0X,2F,13B,27D,41B,48A,59B,71F,92A,100C,105B,110G,117C,131G,138B,145E,173B,180A,188C,197B,225C,239B,253A,261C,276B,290C,297B,367E,381C,395E,402G,409A,417C,431B,445C,473B,487A,495B,525C,532A,540B,546C,565B,615A,621C,627A,635C,648A,657B,669C,690B,718A,726C,753A,762B,820A,828B,835C,855A,865B,910C,931B,938A,949C,956B,983C,997B,1011A,1020B,1032C,1046B,1067C,1074G,1081B,1116C,1123B,1144C,1151G,1158C,1165A,1176G,1184B,1191X"
+  },
+  "An even easier way: think in numbers. G, C, D in G major is one, four, five. In A major, one, four, five is A, D, E. The numbers stay the same; only the key changes.": {
+   "f": "ac5394ed88b7.mp3",
+   "d": 10.67,
+   "v": "0X,5B,48C,69B,83F,97C,104B,139C,160A,168C,175B,196C,224B,280C,301B,329A,337C,344B,350F,364E,371B,392F,399D,406A,415G,431F,445G,459E,466C,473B,480C,487B,501C,536B,550C,557B,578F,592D,599A,607G,618B,632G,646A,654C,660B,665G,672B,686C,700B,728A,739B,779C,786D,793A,805B,865C,872B,886A,895B,918C,922B,950A,958B,998C,1005B,1061X"
+  },
+  "Ask the singer to sing the highest part of the song. If they strain, go down a step or two. If it sounds weak and low, go up. Try a few keys quickly: the right one feels effortless.": {
+   "f": "6457c462508e.mp3",
+   "d": 10.35,
+   "v": "0B,5E,16B,23A,34B,52C,59B,115D,134C,139B,157A,165D,181B,188C,202B,230E,251A,263C,290B,297G,304B,339C,353B,360C,381B,388C,402E,409B,430A,438F,449B,456C,491B,498C,505B,519G,526B,540C,547E,554A,562B,571F,585C,634B,641F,648E,662F,669H,676D,683A,705C,721B,735G,742C,749B,756G,770B,826C,833B,861C,875B,882C,889A,898C,905B,912F,919B,933G,940B,961C,975G,982B,989H,996C,1010B,1031X"
+  },
+  "Remember the capo too. A capo lets you keep easy shapes and change the key. We'll go deeper into that in the capo lesson.": {
+   "f": "fda0a0d020e2.mp3",
+   "d": 7.38,
+   "v": "0X,1B,4X,5A,8C,26A,36C,43B,50D,64C,71A,79F,93B,114C,121B,128F,142C,170D,184C,191A,199E,212F,219C,226B,275C,303B,331C,338B,387C,394B,471C,492F,506C,527B,548A,556F,569B,597C,611B,632D,646C,653A,661F,683C,690B,704C,732X"
+  },
+  "Being able to transpose makes you the musician every singer wants to work with.": {
+   "f": "6036cba40bd7.mp3",
+   "d": 4.59,
+   "v": "0X,8B,17C,38A,46F,54C,68B,89C,96B,103A,111C,129B,136F,157C,164B,213C,234B,262C,290G,297B,325E,339F,395B,416F,423B,451X"
+  }
+ }
+}

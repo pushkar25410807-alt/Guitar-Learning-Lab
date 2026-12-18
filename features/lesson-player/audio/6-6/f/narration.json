@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Most people practise a piece by playing it from the beginning again and again. The start gets very good, and the hard bits stay hard. Smart practice targets the weakest bars.": {
+   "f": "8e4ea38583d5.mp3",
+   "d": 9.9,
+   "v": "0X,1B,17A,25B,38A,46B,54A,69B,100A,108B,138A,144C,150A,158C,205B,212G,219B,261C,317B,324C,359B,366C,394B,415D,436C,464B,478G,485C,492B,499F,520B,527C,555D,574C,579B,597C,604B,632C,639B,646E,681B,695C,716B,737D,747C,751A,774B,817D,836C,841B,880F,894B,915A,923D,962C,967B,985X"
+  },
+  "Find the bar where you stumble. Loop just that bar, slowly, five times in a row correctly. Then raise the tempo slightly.": {
+   "f": "fee3aa5bb085.mp3",
+   "d": 7.32,
+   "v": "0X,2B,7G,18B,25A,33D,63F,77B,105C,119A,128E,145C,166B,180C,187A,204B,210C,215B,236A,244D,276C,284B,336G,350A,359C,365B,377C,398B,419C,433F,440C,447F,472E,479C,503B,517C,566A,575C,581B,615C,629A,637B,675F,682B,724X"
+  },
+  "Then chain it: play the bar before plus the hard bar. Then add the bar after. The joins between bars are where most mistakes happen, so practising the joins matters.": {
+   "f": "3d01e9701812.mp3",
+   "d": 9.83,
+   "v": "0X,2C,23B,37C,44B,51C,58B,65A,73H,86C,93A,107D,119C,125A,142B,147G,151F,158A,166C,184B,205D,219B,226A,234D,259C,266B,273C,280A,288C,320A,327C,333A,339C,345A,353D,371C,379A,400B,404G,408B,415C,429B,443C,471B,499E,506B,569A,577E,586D,607B,614E,621F,635C,642B,656C,663B,712C,719B,733C,747B,796A,812B,855C,869B,876E,890B,918C,932B,981X"
+  },
+  "Another trick is backward chaining: learn the last bar first, then the last two, and so on. That way, you're always playing towards music you know well, and the ending is your strongest part.": {
+   "f": "7449eafc8fd6.mp3",
+   "d": 10.52,
+   "v": "0X,1B,6C,11D,18F,32B,46C,53B,74A,88B,95F,115B,136C,143B,150C,157B,178C,199B,206C,248A,252B,260A,268D,288H,295G,302B,344C,358B,372A,382B,392C,413B,420F,427C,441B,455C,469F,476E,490C,497A,508C,540B,547C,561F,568C,582B,589F,596B,603E,617F,631B,645A,656B,662C,667B,674F,702B,772C,786B,793F,807C,814E,821C,849B,863C,898B,912F,940B,954D,968C,982B,989A,997D,1017C,1022B,1047X"
+  },
+  "Ten minutes of smart practice beats an hour of playing from the top.": {
+   "f": "7fec5b205585.mp3",
+   "d": 3.93,
+   "v": "0X,1B,5C,23A,33B,39C,44B,58C,65B,79A,87D,95A,116B,121C,125B,139C,153B,167A,176B,206C,234E,248B,255A,263C,285B,306G,313F,320B,334E,362A,373G,383X"
+  }
+ }
+}

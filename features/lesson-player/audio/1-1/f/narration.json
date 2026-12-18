@@ -1,0 +1,100 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Welcome to Level one! From here on, we learn to read music, so you can play anything that's written down, not just what someone shows you. It's easier than it looks, and we'll go one small step at a time.": {
+   "f": "349015c4b0b3.mp3",
+   "d": 11.22,
+   "v": "0B,6F,11C,18B,46C,53A,61C,70G,77B,91F,98D,112C,119B,126A,134F,147B,182D,196C,203F,210B,217H,224C,238F,252A,260B,312C,319B,361F,375A,383C,397B,411C,418B,446A,454C,466B,508C,529E,543C,550D,564B,578C,585B,592F,599C,613B,627A,635E,641B,667C,674B,716C,744B,779C,800B,828C,835A,843F,864B,906F,913B,920C,941F,955B,983A,991F,1007B,1014A,1022C,1041B,1062C,1090B,1118X"
+  },
+  "Music is written on a staff: five lines and the four spaces between them. Each line and each space is a different note. The higher a note sits on the staff, the higher it sounds.": {
+   "f": "a3ffae38793c.mp3",
+   "d": 10.35,
+   "v": "0X,1B,55F,62B,83D,97B,118C,132E,139G,153B,160G,174C,181B,188G,195F,202D,216C,223B,244C,258G,272E,286B,307C,314B,377C,391A,399B,408C,429B,464E,471F,478B,506C,534B,555C,562B,618G,632C,667B,681C,709B,723D,744C,751F,765C,786B,814C,821A,831B,837D,843A,852B,873D,887C,894G,908C,936B,943F,950B,957A,967B,981C,995E,1002A,1013B,1030X"
+  },
+  "At the start of the staff is a clef. Guitar music uses the treble clef, also called the G clef. Its curl wraps around the second line from the bottom, and tells you that line is the note G.": {
+   "f": "d732bbfdb98a.mp3",
+   "d": 11.58,
+   "v": "0X,1C,7A,12C,22B,36E,43F,50B,57C,71B,113G,127B,141A,149C,183G,204C,238B,246C,260E,267D,274B,302C,309B,365C,372B,386A,397H,402C,434G,441A,449E,468F,475B,482C,496B,559C,601G,615C,636B,664C,692E,706A,714C,718B,743A,750C,756A,764B,783A,791B,805F,812D,826B,840G,847F,854B,861A,871B,886C,893A,901B,906C,932B,939C,953E,960B,1009C,1016H,1023C,1030B,1065C,1093B,1121C,1128B,1156X"
+  },
+  "Here's something special about the guitar: it sounds one octave lower than it's written. That's why you sometimes see a little eight under the clef. It doesn't change how you read. It just explains why the guitar sounds deeper than the same notes on a piano.": {
+   "f": "e4b91faf5ced.mp3",
+   "d": 14.53,
+   "v": "0B,17C,24B,38A,46B,71A,79C,94B,108F,115C,122B,129C,136E,143B,164C,185E,206C,220A,228C,240B,254C,261E,268A,276B,283F,304B,318E,325B,353G,360F,367C,374F,388C,395B,402C,416B,430F,437B,472C,514B,528F,535E,542B,577A,585B,592C,605B,640C,647B,654F,675C,689B,703C,717B,731C,766G,787C,794A,803B,825C,839B,867C,874B,895C,909E,916F,937B,979C,1013B,1063A,1074B,1080C,1085B,1113F,1120C,1127A,1137B,1148C,1169D,1183B,1197C,1204E,1211C,1218B,1239A,1247C,1258B,1307C,1342B,1370E,1377C,1384A,1399C,1412E,1419C,1433B,1447X"
+  },
+  "The five lines, from the bottom up, are E, G, B, D and F. A famous way to remember them: Every Good Boy Deserves Fruit.": {
+   "f": "c0bf90394f45.mp3",
+   "d": 7.62,
+   "v": "0X,5C,12G,26D,33C,40G,47F,54D,61H,68B,89G,96B,110A,121B,131A,139D,147A,155D,173E,180B,229C,257B,313C,355G,369C,390B,404C,411G,425B,432A,440B,456F,463C,470F,489E,494C,519B,533C,540A,548C,589G,596B,603F,617A,625E,643B,678C,692G,699B,706G,713B,755X"
+  },
+  "Let's hear them again, and this time look at where each one is on the guitar.": {
+   "f": "e5406f92b6e5.mp3",
+   "d": 4.12,
+   "v": "0B,6C,18B,46C,53B,67C,123B,151C,165B,172A,180F,188B,216F,223C,237E,244B,279F,286B,307D,314A,322B,340C,361E,368D,382C,389B,403X"
+  },
+  "The four spaces, from the bottom up, spell a word: F, A, C, E. Face. The spaces spell face.": {
+   "f": "dcdb895f0fee.mp3",
+   "d": 5.59,
+   "v": "0X,5B,9A,17F,40A,48C,58B,107A,121B,136A,144D,149B,160A,168C,189E,195F,217E,224C,255B,269C,276B,339G,353C,367B,409A,417C,427B,462A,470C,482H,489G,503C,510B,552X"
+  },
+  "Lines and spaces alternate as you go up: line, space, line, space. Each step up is the next letter of the musical alphabet, which only goes from A to G and then starts again.": {
+   "f": "622a1127c83b.mp3",
+   "d": 10.99,
+   "v": "0C,13B,76C,83B,111E,118F,125A,133B,140C,160B,167C,181B,195E,216F,223D,230A,251C,279D,286H,293B,335C,342B,370H,377D,384H,391B,433C,440B,475C,496B,547A,555D,565A,573C,585B,606C,620B,634C,648F,669B,718F,732C,746E,753G,760A,768C,779B,786F,814B,821C,835B,856E,870F,891B,898A,906B,970C,977B,984C,1005B,1012C,1019D,1040B,1047C,1089B,1096X"
+  },
+  "So all together, from the bottom line: E, F, G, A, B, C, D, E, F. Listen to the whole staff, and watch the cursor.": {
+   "f": "45c831dfa021.mp3",
+   "d": 6.81,
+   "v": "0B,11E,18F,25E,32B,46C,67B,74C,81G,88B,102A,110B,133A,141C,153H,160C,167B,188C,195A,205B,231C,245A,253B,289C,296B,359C,394B,415C,429G,443B,492E,513F,520B,534C,548E,555G,569B,576F,590C,597B,611C,639B,653C,660B,674X"
+  },
+  "Now let's find each of these notes on the guitar. Watch where each one sits on the staff, and where the finger goes on the fretboard.": {
+   "f": "564ce1b0eb26.mp3",
+   "d": 7.57,
+   "v": "0X,1B,5C,23E,30C,44B,58G,65B,86C,114B,156C,177B,191A,198D,204A,212B,231C,252D,266C,280B,287C,315F,329C,343B,350F,357C,364B,406F,413B,434C,441B,462A,471B,494C,501E,515G,536C,557F,564C,571B,613C,641B,655E,662A,671B,675G,686B,693A,701E,722F,736B,750X"
+  },
+  "Here are three tips for reading fast. First, learn a few landmark notes really well: the G line, and the middle-line B. Then read other notes as steps from them.": {
+   "f": "d5e50b43806c.mp3",
+   "d": 9.22,
+   "v": "0B,22D,36B,71C,85B,120F,127B,155G,162E,183B,204C,225G,239C,253B,267G,274B,281C,302G,316B,330C,337D,351C,358F,365D,372C,400B,414F,428B,449F,456C,470H,484B,526C,540H,547C,575B,596E,610H,624D,631B,638A,646B,683C,704B,718C,725F,739B,753C,760H,767B,774C,802B,823C,830B,872G,879B,893C,900A,909B,917X"
+  },
+  "Second, a line to the next line is a skip: E to G skips F. A line to the next space is a step.": {
+   "f": "11e7c1c22f12.mp3",
+   "d": 6.36,
+   "v": "0B,15A,23C,56H,70B,105C,126B,140H,147E,154B,161C,175B,224A,251B,298C,312B,354C,382G,403C,431B,438H,445D,452C,459B,487C,501B,515A,523C,540B,596C,603B,610A,620B,628X"
+  },
+  "And third, say the note names out loud. Reading is like learning a new alphabet: the more you say it, the faster it becomes automatic.": {
+   "f": "2067c07a9d2b.mp3",
+   "d": 8.0,
+   "v": "0X,3B,28C,42B,70C,77B,91C,112B,133C,140B,161C,168A,177B,190C,204E,218B,232C,260F,274B,316H,323C,330H,351C,358B,400F,414C,428E,435G,442A,450C,463B,470C,491B,505A,513E,518F,522B,571C,578B,599G,613D,620C,627F,648B,662C,683A,692B,705E,712B,733A,741C,747B,759C,780B,794X"
+  },
+  "Let's try a few. I'll show a note, you name it before I say it.": {
+   "f": "1ff8e10fe2c4.mp3",
+   "d": 3.65,
+   "v": "0X,1B,32C,46B,53C,60B,74F,102A,110D,126H,133B,147E,154F,161C,175B,210C,217B,224A,232B,247G,261E,268B,275C,282B,303C,310B,324C,331B,352X"
+  },
+  "Middle line: B.": {
+   "f": "416a7f8fe598.mp3",
+   "d": 1.6,
+   "v": "0X,1B,9C,23E,37H,58C,65B,93C,107B,149X"
+  },
+  "First space: F. As in face.": {
+   "f": "2cca14642441.mp3",
+   "d": 2.26,
+   "v": "0X,1B,8G,15D,29B,50C,57B,85C,92A,118B,148G,155C,169B,211X"
+  },
+  "Fourth line: D. Every Good Boy Deserves.": {
+   "f": "304c2cfe126b.mp3",
+   "d": 2.9,
+   "v": "0B,6G,12E,19F,33G,40F,47D,54C,61B,124C,138G,145B,152F,166A,174E,188F,202B,251G,258B,279X"
+  },
+  "Top space: E. Well done!": {
+   "f": "bfc70bf9496c.mp3",
+   "d": 1.96,
+   "v": "0X,4B,11C,18A,29B,46C,60B,102F,116C,137D,151C,165B,179X"
+  },
+  "Five minutes of the reading drill each day, and in two weeks you'll read these notes without thinking. Next, we'll learn how long each note lasts.": {
+   "f": "38382e20718d.mp3",
+   "d": 8.19,
+   "v": "0X,2G,15A,23C,27B,38C,59B,73G,80B,87F,94B,136C,143E,150B,185C,234B,255C,269B,276F,290B,297F,332B,381C,395F,416B,423C,430A,438B,456C,484B,505C,526B,533F,540C,561B,582F,589B,596H,610C,645E,652B,659E,680B,722C,736B,750H,757C,764E,778B,813X"
+  }
+ }
+}

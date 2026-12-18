@@ -1,0 +1,90 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Hello, and welcome to the Guitar Learning Lab! I'm your teacher for these lesson videos. Before we play a single note, let me show you how this app works, so you always know what to do next.": {
+   "f": "10537f8f1161.mp3",
+   "d": 11.56,
+   "v": "0B,6C,12E,40F,54C,75F,82E,89C,103A,111B,148D,168C,176A,184F,199B,227C,234B,262X,304B,323E,330A,338B,376C,383G,397B,425H,432C,439B,460G,467B,488F,495A,507B,523X,563B,568G,579E,586F,593A,601H,611C,618B,653E,674C,681E,695B,716X,742B,752A,760B,780E,787F,806E,811C,829G,836B,857C,871F,906B,934X,953B,959F,965B,972F,979E,1000F,1007B,1021C,1028E,1035F,1049C,1056B,1063F,1089E,1094C,1112B,1154X"
+  },
+  "Learning the guitar is a bit like learning a language. A little every day beats a lot once a week. Twenty minutes a day, done well, will take you a very long way.": {
+   "f": "17f13040f397.mp3",
+   "d": 10.3,
+   "v": "0B,5F,16B,58D,90C,97B,121A,129B,142A,150H,163C,170F,191B,212A,220H,227B,240F,254B,282X,316B,329C,336G,343E,350C,364G,371B,385C,399B,406A,414B,447E,454A,466E,479C,486G,493F,500B,521E,528F,542B,563G,570B,611F,629B,643A,651B,678C,713B,734X,748B,753E,758F,779E,793F,807B,852C,866B,873F,901G,915C,922B,936F,943A,951E,961F,989C,996B,1003C,1017B,1024X"
+  },
+  "Everything in this app is built around one idea: you learn something, you see it, you try it, you check it, and then you come back to it later so it sticks.": {
+   "f": "b0a91d3d429a.mp3",
+   "d": 9.83,
+   "v": "0B,6C,12G,19B,89C,96A,105B,133A,141F,164E,178B,185C,199E,213F,227A,235D,241E,246B,302X,340B,347F,375B,389E,396A,404B,438F,459B,508X,530B,535F,540B,547E,575B,603X,624B,649C,656B,742F,756D,770C,777A,788C,798F,833B,840A,851C,856B,861C,882B,896F,910B,931C,945B,980X"
+  },
+  "Every lesson follows the same five steps. First, Explain: a short piece of reading, with the key ideas at a glance.": {
+   "f": "0da012eb7cde.mp3",
+   "d": 8.17,
+   "v": "0B,10G,17B,31H,38C,45F,73G,80E,87F,94E,101F,115B,136C,143B,150A,162G,177C,184B,191G,198B,212C,219A,236B,256X,293B,299G,304F,318G,325B,346X,361B,378A,386H,398C,412B,489E,503A,511B,544G,551F,565B,625F,636B,671D,685B,734F,744E,748H,762C,776E,790B,811X"
+  },
+  "Second, Watch: an animated demonstration, or one of these videos, so you can see and hear exactly what to do.": {
+   "f": "7ddf70cc3158.mp3",
+   "d": 7.66,
+   "v": "0B,10C,17B,45F,66E,73A,84B,94G,108X,136B,141C,159A,167B,174A,184C,190B,216C,230A,238B,271C,278B,292C,320X,347B,361F,368A,376B,381G,385B,434F,469X,492B,501F,522B,557C,578B,606E,613B,620C,634B,655C,662B,683F,697B,704C,718F,739A,754B,762X"
+  },
+  "Third, Try: every lesson links to a practice tool, like the chord explorer, the metronome or a strumming pattern. Take your time here. This is where the real learning happens.": {
+   "f": "912b803e5adb.mp3",
+   "d": 11.33,
+   "v": "0X,1B,6F,38B,66D,80C,94B,119G,132B,139H,146C,153B,202F,223A,236B,242F,311C,325A,336C,357B,371E,399B,420A,428F,442E,463B,484X,498B,506A,515C,522F,535C,549E,556F,563A,580E,596B,603C,610B,624D,634C,638A,645B,651A,659C,676B,683C,690A,702B,747C,758B,765F,786E,807H,814B,821A,829B,852E,866B,873X,911B,925F,960B,981F,995B,1002E,1009F,1016A,1024F,1036B,1050C,1071A,1085B,1127X"
+  },
+  "Fourth, Check: a short quiz, or a check where the app listens through the microphone while you play. Pass it at eighty percent and the lesson is marked as mastered.": {
+   "f": "b9ff6faea21b.mp3",
+   "d": 9.86,
+   "v": "0X,1B,6G,10E,17F,31B,38A,49B,56C,77B,112F,138E,145B,159F,166B,180F,201B,238E,250B,271C,285B,299F,313B,327C,341A,349B,404F,432A,440E,451C,465G,479E,486F,493A,503F,509E,515F,529A,537H,553C,567B,581X,623B,628D,639B,653F,667C,688B,695A,703C,718B,725C,746B,760X,788B,807A,815C,824B,859A,871D,880F,915A,926D,940B,982X"
+  },
+  "And fifth, Review: a few days later the lesson comes back for a quick refresh. That's called spaced repetition, and it's the most reliable way to remember things for good.": {
+   "f": "250ddadbb203.mp3",
+   "d": 11.07,
+   "v": "0B,12G,33B,61F,75G,82F,117B,124X,155B,162G,175F,182B,189C,203B,217H,224C,231F,252B,281C,286H,293C,300B,314C,321E,343A,345B,352A,358C,383B,397G,404B,411A,419B,446F,453B,460G,474B,481C,495B,523X,564B,583F,618B,625A,633C,645B,673A,681C,689B,724C,745B,773C,780B,815A,824E,829F,834B,862H,869D,876E,883A,891E,900F,921C,928F,963A,973C,981A,994B,1038G,1045F,1087B,1101X"
+  },
+  "Nothing is ever locked. You can jump to any lesson, any time, and skip what you already know.": {
+   "f": "7016ab9024bb.mp3",
+   "d": 5.87,
+   "v": "0X,1B,5C,9D,16B,37F,51B,65C,72G,79B,86A,98E,112A,120B,141X,173B,219A,227B,231C,242B,263H,270C,277B,346E,367B,381A,394B,433C,447A,455F,491E,505B,533C,540E,561F,575B,582X"
+  },
+  "Each day, the Today screen gives you a plan: a warm-up, a lesson, some reading and a short practice. It's a vertical line of steps. Tap a step to open it, and tick the circle when you've finished.": {
+   "f": "9faf50aeefa6.mp3",
+   "d": 12.39,
+   "v": "0X,1B,31C,45B,80C,94B,157G,164F,178A,186H,208C,243B,277C,281B,309A,319D,327B,348X,364B,368E,372H,386C,393B,407C,428B,454E,461A,476F,481B,507C,521A,529B,552E,566F,573A,584B,590F,654B,669X,681B,700G,714F,728B,735E,756A,765D,771E,777B,791G,798B,812C,819A,835B,856X,886B,892C,898A,908B,930F,951B,958E,965A,973F,987B,1015X,1038B,1080C,1087F,1108E,1129F,1164G,1185C,1199B,1234X"
+  },
+  "Your plan stays the same until every step is ticked, even if that takes a few days. So there's never any pressure to rush.": {
+   "f": "477bd488aee9.mp3",
+   "d": 7.51,
+   "v": "0X,1B,5F,9A,17H,31C,52B,73C,80B,115C,129B,136A,162B,169E,183F,190C,197G,204B,232A,240B,264C,285B,320X,335B,348G,355B,369A,377D,387C,391A,403B,409C,428B,442G,449F,456B,463C,484B,519X,555B,562E,568B,589C,610G,617E,624B,638A,651B,657C,663B,670C,677F,698B,705D,719B,747X"
+  },
+  "If you'd like to be guided, press Start session. The app will walk you through each step, one after another, with a timer.": {
+   "f": "868dab52ef4a.mp3",
+   "d": 7.66,
+   "v": "0B,9F,23B,30H,37C,44B,58A,66B,75C,82D,101C,106B,195E,202A,215B,229C,236B,257A,269B,280X,327B,340C,347A,355F,448B,490C,497A,515B,523X,535B,539E,557A,565C,570D,586C,590B,609C,623F,651B,658X,675B,680F,685B,699C,713E,720B,727A,737B,763X"
+  },
+  "Here are four habits that make practice work. One: go slowly. If you can play something slowly and cleanly, speed comes by itself. If you rush, you practise mistakes.": {
+   "f": "f3f3013f7623.mp3",
+   "d": 11.33,
+   "v": "0B,27D,37C,41G,55E,69C,83A,91B,129A,138C,149A,164B,198F,233B,247X,283B,290E,303A,333B,342E,349F,370E,391F,398B,461G,466B,487A,495H,510B,531A,539B,571E,592F,599B,648H,662C,690B,697A,705B,733E,755A,757B,764A,771D,784E,791B,819C,833H,847G,861X,896B,901G,906F,927B,934D,948B,976X,992B,996F,1004A,1007B,1015A,1023B,1050A,1058C,1063B,1081C,1102B,1130X"
+  },
+  "Two: say things out loud. Name the notes, the chords and the fingers as you play. It builds a map in your head much faster than playing in silence.": {
+   "f": "ffe58b211840.mp3",
+   "d": 9.51,
+   "v": "0B,6F,33B,47C,54B,96C,103A,111H,126C,147B,168X,199B,206A,212C,217B,249C,256E,263B,305X,326B,333E,368B,417G,431B,473F,487A,495H,510C,524B,580A,588F,609B,626A,630C,638A,646B,665C,672E,679B,686C,700B,714A,724C,731B,744G,751D,765F,807B,814H,835C,842B,884D,898B,947X"
+  },
+  "Three: short, regular sessions. Fifteen to thirty minutes, most days, is perfect. Your fingers and your memory both grow while you rest.": {
+   "f": "01eebf5e87c8.mp3",
+   "d": 9.05,
+   "v": "0X,1B,57E,64B,85F,112E,120H,127C,134B,141C,155B,197X,231B,265F,300B,321A,330B,358A,379E,384F,396B,410C,424B,473A,486B,506G,513C,527B,548X,560B,593F,607G,621B,670C,691E,698A,708C,716A,726B,738A,746E,760F,767G,774E,809F,823C,830F,851B,858C,865B,900X"
+  },
+  "And four: be kind to your hands. Sore fingertips are normal for the first two or three weeks. Take breaks, and never play through sharp pain.": {
+   "f": "3e0c01839719.mp3",
+   "d": 8.77,
+   "v": "0B,13G,27E,41F,48A,56B,70D,91C,98B,112C,126E,133C,161A,176B,192X,222B,235E,249G,263B,312F,319C,333E,347A,355E,372F,386B,393G,400F,421A,429F,469B,497F,504B,546X,579B,586C,599A,614B,620C,633B,661X,681B,687C,706G,713A,721H,731C,738B,745F,773B,787D,801B,808A,816C,839B,874X"
+  },
+  "That's it for this first lesson. Next, we'll tune your guitar, because a guitar in tune sounds wonderful, and one out of tune makes everything sound wrong. See you there!": {
+   "f": "8f7719cfc600.mp3",
+   "d": 11.03,
+   "v": "0C,5A,13B,44G,51F,58B,79G,93E,100F,110E,114H,128C,135B,142C,149A,157B,172X,200B,207A,214C,224B,275F,321C,328E,335C,342B,349D,391B,398X,425B,453C,467D,492C,499B,537F,558B,572C,579E,586A,594B,599F,617B,631G,645B,673C,693B,701A,710E,720A,728C,736F,750G,764B,778F,799A,807C,814B,828C,842G,849B,898C,905E,912C,919B,926E,975B,982X,1014B,1045F,1059B,1066C,1087B,1101X"
+  }
+ }
+}

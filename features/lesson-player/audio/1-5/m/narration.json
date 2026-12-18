@@ -1,0 +1,255 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Hi, and welcome! By the end of this lesson you'll play two real chords, E minor and A minor, and switch between them in time. Here's what that sounds like.": {
+   "f": "2954ae58166c.mp3",
+   "d": 10.07,
+   "v": "0G,7D,20C,27B,62F,72E,76H,83C,104A,112B,125X,160B,165C,169G,176B,211G,218B,232H,239C,246B,260F,274A,282H,294C,301B,308F,343B,357F,364E,406B,434X,454B,469A,483C,489B,495C,509A,526B,539A,549D,557B,564C,585B,599X,613B,637F,644B,686F,693B,721A,732B,752D,780C,787B,808X,845B,878F,885A,893C,905B,933C,940E,947A,955B,962H,969C,976B,1004X"
+  },
+  "These two chords are the easiest on the guitar, and they're best friends: one shape slides straight into the other. Hundreds of songs use just these two, often with a couple more chords you'll meet soon.": {
+   "f": "3fbd0c31f3bd.mp3",
+   "d": 12.44,
+   "v": "0B,17F,38E,66B,94F,101B,164D,174C,178A,186C,224D,245B,252X,282B,298A,306C,325B,339G,353B,360C,388B,416C,438B,444F,450B,478C,485A,500B,515H,522D,529E,536B,585C,592B,641D,648B,676X,711B,718D,725F,746B,760G,767B,781E,788F,809B,816F,844B,858C,865B,893F,942B,956X,974B,978E,989G,996F,1024C,1038A,1046E,1054F,1061A,1069E,1111B,1125F,1153A,1163B,1200F,1235B,1242X"
+  },
+  "We'll take it step by step: how to sit, each chord finger by finger, how to fix the two most common problems, how to read the chords on paper, then strumming, the change, and finally playing along with me.": {
+   "f": "260b59f7d8d9.mp3",
+   "d": 13.27,
+   "v": "0B,7C,28F,42B,63A,71E,97B,118C,125A,142B,150X,184B,190C,195A,203C,216B,265X,280B,300E,328A,336G,350C,364A,372C,385B,392G,406B,413C,434B,465C,477B,498G,512C,519B,540C,547F,568A,577E,584F,591B,598D,612C,619A,626B,632A,640E,654A,665B,673A,686B,709C,742E,749B,756F,770B,784C,791E,819B,833E,840A,848C,865A,881B,902X,934B,982D,989A,997B,1033C,1040B,1060C,1074B,1145G,1159C,1166B,1173C,1180B,1194A,1202H,1218C,1225B,1246A,1254E,1261F,1281B,1288A,1296B,1321X"
+  },
+  "First, sit comfortably near the front of a chair, with the waist of the guitar resting on your right leg. Keep the neck slightly raised, so your left hand can reach it without bending your wrist too much.": {
+   "f": "a947a1904a6c.mp3",
+   "d": 12.33,
+   "v": "0X,2B,6G,10F,38B,66E,88A,94B,100A,108B,132F,153G,167B,188G,195F,202B,223C,230B,237C,244B,258X,290B,303C,310F,324C,331B,359G,366B,387D,429H,436E,440F,450C,457B,485F,513B,520C,527B,534H,548C,562B,583X,631B,657C,685B,706H,713C,720A,728B,742F,749B,763C,770B,812X,832B,852E,859H,866C,873B,880C,915B,943F,950B,1006X,1021B,1032C,1039A,1047B,1101C,1108E,1115F,1129B,1157F,1179A,1185D,1193A,1205B,1230X"
+  },
+  "Your left thumb goes behind the neck, roughly opposite your middle finger. Don't grip the neck like a tennis racket: the thumb only gives your fingers something to squeeze against.": {
+   "f": "7850d68b06dc.mp3",
+   "d": 10.82,
+   "v": "0B,6E,11F,18C,25B,53F,60A,68F,92A,102C,108E,127B,155C,169B,190X,215B,224D,231G,245B,259E,266A,274B,296F,324A,334B,340E,345F,352G,373C,401B,415X,454B,460E,466F,473B,494C,501B,508C,536B,557F,564C,578B,585C,613B,732E,739F,746A,762B,778E,785F,791B,826G,833F,854G,861B,875E,889B,917E,924A,932B,979F,986B,1014C,1049B,1077X"
+  },
+  "Now the most important habit: arch your fingers. Press with the very tip of each finger, so the joints bend like a little bridge. That way each finger touches only its own string and leaves the others free to ring.": {
+   "f": "86f6b71c92d4.mp3",
+   "d": 13.93,
+   "v": "0X,1B,8C,14E,21G,28B,35A,43E,50B,71A,79E,105G,112C,133A,141C,150B,195D,214E,219F,251G,265B,314X,350B,364C,371B,385F,406B,413G,420C,427B,455A,463C,480G,487B,515G,522B,536E,550B,599F,613B,634E,641B,662A,670C,702H,716C,723B,744F,758A,776B,785C,792B,827X,869B,875C,880F,894C,908B,943G,950B,957C,978B,985D,992A,1000B,1039E,1046F,1053B,1095E,1102F,1116B,1144C,1151B,1236G,1243B,1264E,1271F,1278B,1285F,1299G,1306B,1320F,1341B,1390X"
+  },
+  "Keep your nails short on this hand. Long nails stop the fingertips from pressing straight down.": {
+   "f": "37cad1335624.mp3",
+   "d": 5.99,
+   "v": "0B,13A,26C,33E,39C,53B,60E,67F,102E,109D,123B,144C,179B,200X,237B,241G,245D,259C,287B,294E,301F,315B,336C,357B,427G,434B,441A,458B,464C,470B,519C,526B,547C,561E,575A,584B,595X"
+  },
+  "Let's build E minor. Count the strings from the thinnest: string one is the thin high E, string six is the thick low E. E minor uses strings five and four.": {
+   "f": "fc69d2b2a66f.mp3",
+   "d": 10.62,
+   "v": "0B,36E,43F,50B,78A,89D,95E,101B,129X,156B,162C,168E,175A,183B,248A,256B,261G,272B,382E,403A,411B,462C,469D,489C,497A,505B,544X,560B,613C,627B,704A,729E,747F,754B,796X,832B,846A,856C,861B,865A,873C,879F,898B,961G,968D,982C,989G,996B,1010G,1024E,1052B,1059X"
+  },
+  "Put your second finger, your middle finger, on the fifth string, the A string, in the second fret. That's the space between the first and second metal frets.": {
+   "f": "30aab3b02953.mp3",
+   "d": 9.58,
+   "v": "0X,1B,7F,12B,19E,26B,40C,47B,82C,103B,117X,137B,144E,151A,161B,166E,177F,184G,198C,248B,256A,266F,273G,293B,328C,335B,356C,377B,425C,432B,495C,502B,530G,537B,551C,558B,579X,601B,631C,636G,643B,664A,672C,693B,749A,757E,772F,786B,793C,821B,863A,871B,877E,890G,904B,911C,918A,930B,953X"
+  },
+  "Place it just behind the second fret wire, not in the middle of the space. Close to the fret, you need much less pressure to get a clean note.": {
+   "f": "1eaac60ce572.mp3",
+   "d": 8.7,
+   "v": "0B,6H,11C,18B,53F,60A,68B,82C,103B,166G,180B,194F,208D,215E,222B,229C,236B,274C,281E,294B,315A,326B,336F,350G,357B,385C,399B,434X,473E,490F,525G,539B,546C,553B,574X,603B,637A,645C,651B,664H,671C,678B,685A,701B,709F,730B,772C,779B,807C,821E,828F,835A,843B,865X"
+  },
+  "Now your third finger, your ring finger, goes right next to it on the fourth string, the D string, also in the second fret.": {
+   "f": "e6617d9a124d.mp3",
+   "d": 7.79,
+   "v": "0B,5C,16E,23C,37F,79G,86B,93C,114B,144E,149F,163B,177G,191B,198F,219B,233C,254B,259F,277B,284C,291A,299C,320E,325F,357D,367C,371A,379B,386G,400E,414G,421B,449C,456B,484X,516B,573C,580B,621F,634B,641E,648F,662B,690C,697B,718G,739C,746B,774X"
+  },
+  "Both fingers sit side by side, like two people standing in a queue. Strum all six strings, and that's E minor.": {
+   "f": "04a1334e6dd3.mp3",
+   "d": 7.7,
+   "v": "0B,4E,8F,15G,22A,30B,44C,65B,107E,114C,121B,128A,136C,153B,174E,181C,195B,216X,235B,241C,247B,254F,275A,283B,299A,312B,337C,344B,393F,414A,426B,434X,471B,493D,500A,513E,537B,593C,621B,635X,657B,676G,683B,711A,721D,727E,732B,767X"
+  },
+  "Here's a habit that will make you sound good fast. Before you strum, check the chord one string at a time, from the thick string to the thin one. Every string should ring clearly.": {
+   "f": "bc1a723dd530.mp3",
+   "d": 11.05,
+   "v": "0B,22C,43A,51B,86F,93B,100A,110C,117B,123F,144B,158E,165A,172B,178F,204G,218D,232C,239B,267X,308B,315G,328B,335F,356B,377D,387C,391A,408B,416X,435B,444C,451B,465C,472E,500A,508F,519B,561C,575F,582B,589D,624B,631A,644B,660X,677B,682A,690B,712C,719B,768F,796B,831A,839E,850C,871X,909B,914C,919G,926B,961C,968B,989F,996A,1004B,1038H,1052C,1066B,1101X"
+  },
+  "If a string sounds dull or buzzes, don't worry. Just find the finger that's causing it, adjust, and try again. Let's look at the two usual suspects.": {
+   "f": "ba48967bd87a.mp3",
+   "d": 9.81,
+   "v": "0B,6G,12C,19B,75C,82E,89A,99B,107E,135F,149E,156A,164E,189F,231X,244B,249E,253F,281D,288B,358C,365B,372G,386C,393B,407G,421B,449F,463B,470E,491B,540X,557B,581D,591C,595G,602B,623X,638B,648E,669C,711A,724B,734X,770B,795H,802C,823B,830F,900B,914F,921A,929C,943B,978X"
+  },
+  "Problem one: a buzz. That happens when the finger is too far from the fret, or not pressing quite enough. Listen.": {
+   "f": "21c285f7697b.mp3",
+   "d": 7.13,
+   "v": "0B,11A,21B,29A,42E,59C,66A,75C,79A,87E,109F,123B,144X,172B,178C,198A,206F,231B,252G,266B,280C,287E,294B,315F,336G,350D,360C,364G,371B,378A,386B,393G,406B,413C,420B,441X,462B,468F,474D,481A,499B,504C,509B,523E,551B,565C,572D,586C,593G,614X,650B,675C,682A,690B,709X"
+  },
+  "Slide the finger up, right behind the fret, and press a little harder. Clean.": {
+   "f": "81f9439a1ff6.mp3",
+   "d": 5.08,
+   "v": "0B,9E,23C,30B,44G,58F,79B,86D,93A,111B,148A,156B,170E,184F,191B,205G,212B,219C,226B,275A,286B,307A,315B,330H,337D,363E,368F,386B,400X,437B,505X"
+  },
+  "Problem two: a muted string. Here my third finger is leaning over and touching the third string, so the G can't ring. It just goes thunk.": {
+   "f": "f0ae6c9edc37.mp3",
+   "d": 9.15,
+   "v": "0X,3B,7A,15F,84C,98A,108F,130B,193X,231B,250A,259C,264B,268F,296B,303G,317F,338B,387E,401F,429B,450D,457A,465B,500F,535B,563C,570B,622C,628F,642B,670D,705B,712F,719B,726C,733B,761X,791B,813C,820B,827E,841F,862B,869D,883B,911X"
+  },
+  "The fix is to arch that finger more, so it comes down on its tip. Now the third string rings again.": {
+   "f": "0ab6c31cc4a6.mp3",
+   "d": 6.55,
+   "v": "0X,1B,6C,10G,24B,59F,73A,81D,104C,110B,135G,149B,170A,180E,208B,215X,234B,246C,253D,267C,274A,283B,291C,305E,312A,320E,327A,334B,354C,368B,375A,388B,396X,437B,443C,456E,463G,470B,477F,519B,603C,638B,652X"
+  },
+  "Whenever a chord doesn't sound right, play it string by string, find the culprit, and fix just that finger.": {
+   "f": "f28c23b28b4d.mp3",
+   "d": 6.78,
+   "v": "0B,4F,8B,15C,22G,29E,36C,43E,71B,85E,92F,106B,127C,134E,141A,152B,160D,167B,188X,214B,219H,224C,231B,287A,295C,311B,381X,396B,400G,411C,418B,432E,446F,453A,461F,493X,519B,549C,556B,577E,584F,598B,619G,626B,675X"
+  },
+  "Here's E minor as a chord box. Think of it as looking straight at the neck: the six lines are the strings, thick low E on the left, and the horizontal lines are the frets.": {
+   "f": "806e1a3ad43c.mp3",
+   "d": 11.11,
+   "v": "0B,51A,63C,74B,81C,95A,104B,118E,146A,154E,188B,216X,252B,285C,306F,320A,328B,379C,386B,393C,400B,407C,428A,447B,455X,491C,498B,539H,546D,553B,581E,588F,595B,630C,658B,672X,697B,709F,730B,737E,751F,765B,786D,793A,801B,809A,819C,835B,870X,882B,934E,941B,962A,971D,983E,990B,1025D,1032B,1046G,1060B,1067C,1074B,1109X"
+  },
+  "The dots show where to press, and the numbers inside tell you which finger: two and three. The open circles above the strings mean play that string open, without pressing anything.": {
+   "f": "3aa55851257a.mp3",
+   "d": 11.16,
+   "v": "0X,1B,6E,25A,38B,58E,65F,79B,100A,114B,123C,130B,158X,184B,202C,209D,216A,224F,232B,274D,288C,295B,302E,323F,372G,379B,386C,407B,442F,479B,500C,514B,528X,575B,590E,597A,605F,658B,686A,694E,706G,713B,776A,788B,800A,808H,825C,832B,839C,846A,855B,884E,905A,915F,943B,987C,994A,1016B,1023C,1029B,1057C,1071B,1113X"
+  },
+  "On the staff, the same chord is six notes stacked up: E, B, E, G, B and E. The small eight under the treble clef reminds you that guitar sounds one octave lower than it's written.": {
+   "f": "66dd9a4326f7.mp3",
+   "d": 12.52,
+   "v": "0B,7A,13B,24A,32D,57C,71B,99C,106B,113E,148B,204C,211E,218B,232A,240C,255B,262D,272C,276A,291B,299X,336B,343C,349B,370A,378C,397B,477C,484B,505A,513B,535C,549E,556B,563C,570B,591X,641B,662A,670E,683C,711B,725A,739B,773A,781E,790C,818G,832B,846A,859B,867A,875D,881E,886B,900F,928B,963C,977D,998B,1012C,1019E,1026A,1034B,1041F,1054E,1061A,1069B,1076E,1090F,1125A,1133E,1139F,1144E,1151B,1158F,1165B,1249X"
+  },
+  "You don't need to read every note yet. Just notice that a chord is several notes played together, and that the chord symbol, E m, is the short way of writing all of them.": {
+   "f": "82208878bb04.mp3",
+   "d": 10.88,
+   "v": "0B,11E,18F,25B,39F,60B,102C,109G,116B,130C,137E,144B,151C,172B,200X,242B,258F,272C,286E,293B,335C,342B,349E,377B,440C,447G,454E,461C,475E,482B,489A,497H,510C,517B,538C,552B,559C,580B,615C,643B,650E,678B,706A,720E,734F,741B,748X,768B,790C,811A,827B,838X,863B,902E,923F,937C,944B,958G,972B,979C,986B,1000E,1028F,1042G,1049B,1056C,1063A,1073B,1081X"
+  },
+  "Now for the best trick in this lesson. Keep the E minor shape, and move both fingers across by one string, toward the floor.": {
+   "f": "fb63e40730aa.mp3",
+   "d": 7.85,
+   "v": "0C,20E,27G,34F,41A,49C,71B,106C,127B,155H,162B,176C,183A,192B,203X,242B,246A,254B,292A,304C,310B,343C,350B,357A,366B,374X,398B,410A,418F,431A,439E,452F,459B,473G,480B,501F,515E,543B,550A,558C,568B,575F,589B,624C,631B,672F,691E,698A,706C,719G,733F,740E,747F,754H,775B,782X"
+  },
+  "Your second finger is now on the D string and your third finger on the G string, both still in the second fret. Same shape, just one string lower.": {
+   "f": "447f20e113fd.mp3",
+   "d": 9.86,
+   "v": "0X,1B,6E,10F,17B,59G,66F,87B,108C,129E,136D,143A,151B,165C,186B,242X,259B,265F,319B,326G,340E,361B,368E,375A,383B,405C,419B,482X,497B,503F,515G,522B,536F,564B,627G,641B,676X,719B,734C,741B,776C,783B,790A,803B,811X,832B,840C,847B,861F,875B,931A,939E,946F,953E,960B,981X"
+  },
+  "Then add your first finger on the second string, the B string, in the first fret. Curl it so it doesn't touch the open first string below it.": {
+   "f": "2ecda592db8e.mp3",
+   "d": 8.73,
+   "v": "0B,11C,37E,42F,60G,74F,88B,102G,109B,116F,130B,137D,144A,152B,221C,228B,256X,275B,283A,290B,341C,348B,376X,394B,412G,426F,447B,454G,468B,475C,482B,503X,543F,571B,599F,606E,620F,634B,641D,660C,665B,690E,697A,706F,724G,738F,752G,759B,801A,811B,819A,827E,834F,847B,868X"
+  },
+  "One important difference: A minor starts from the fifth string. Don't strum the thick low E. Aim your strum at the A string instead.": {
+   "f": "e14dafdd91fe.mp3",
+   "d": 8.45,
+   "v": "0B,7E,14A,22C,26B,30A,39E,53B,95G,102B,137X,160B,168A,180C,191B,212A,220D,232B,253G,260A,268B,337C,365B,372X,396B,402E,407F,414B,442D,449A,459B,488A,502E,530F,537B,579X,609B,616C,623B,637C,644E,651F,665B,686D,693A,703C,710B,807C,814B,842X"
+  },
+  "Check it string by string, from the fifth string up.": {
+   "f": "d539c894d4d6.mp3",
+   "d": 3.29,
+   "v": "0B,9C,16F,30B,72A,80C,95B,165X,180B,188A,198B,231G,245B,280D,290C,294A,311B,325X"
+  },
+  "Now three more chords, and the first is a gift. E major is E minor plus one finger. Keep fingers two and three where they are, and add your first finger on the third string, the G string, at the first fret.": {
+   "f": "727e40064979.mp3",
+   "d": 13.29,
+   "v": "0X,1B,7C,12E,19B,47A,55E,104B,132X,144B,166G,173F,194B,257G,264B,285X,327B,340A,350C,356B,362F,383B,418A,429C,436B,443A,451D,469B,483F,490B,518C,539B,553X,589B,603A,615G,622B,649F,691B,719F,733C,740B,754C,761B,768E,796B,830C,858F,872G,893F,907B,921G,928F,949B,956D,963A,971B,977F,1011B,1039C,1046B,1074X,1098B,1122C,1136B,1199X,1211B,1228G,1242F,1256G,1263B,1277G,1284B,1291C,1298B,1326X"
+  },
+  "Strum all six strings. Listen to the difference: E minor sounds a little sad or thoughtful. E major sounds bright and happy. One finger changes the whole mood.": {
+   "f": "05257d2f8496.mp3",
+   "d": 10.79,
+   "v": "0X,1B,23D,30A,41E,56F,63B,161X,193B,222F,236B,264G,278B,313X,340B,353A,363C,369B,374C,388B,402C,409E,416C,423B,437G,444F,458B,472C,486A,499B,504E,523B,544E,558C,565G,572B,607X,624B,640A,650C,657B,698C,705A,713B,721A,737B,741D,752B,759C,773A,781C,791A,799B,869F,875C,889G,896B,903F,924B,938C,945B,980A,988C,993E,1012F,1019A,1049B,1073X"
+  },
+  "A major uses the second fret of strings four, three and two, all in a row. Put your first finger on the D string, second finger on the G string, and third finger on the B string.": {
+   "f": "a6fa33597ff0.mp3",
+   "d": 11.54,
+   "v": "0B,6A,15C,24B,45C,52F,73B,94A,102C,110B,152G,166B,229G,243E,271B,306F,355B,362X,375B,380E,391F,398C,405E,426B,433E,440F,447B,461X,509B,525E,532G,546F,574G,581B,588F,602B,609D,616A,624B,636C,657B,706X,731B,744A,752B,782F,803D,810A,818B,876C,904B,918X,933B,948F,983B,990G,997B,1011E,1018F,1025G,1032B,1048E,1055C,1061A,1069B,1123C,1144B,1151X"
+  },
+  "The three fingers are a bit squashed together. Angle them slightly, so each one fits just behind the fret, and make sure the open first string can still ring. Strum from the A string.": {
+   "f": "5a5de83d1e6c.mp3",
+   "d": 11.88,
+   "v": "0X,1B,6C,10B,38G,52B,107E,111A,119B,150E,171B,185C,213B,241X,279B,288E,309F,323A,332B,344H,351C,358A,366B,423E,435B,463F,477B,491G,498B,533E,540F,547A,563C,584B,598G,612B,668C,682A,690C,696F,730E,737G,744B,758E,765A,774F,796G,810F,838B,915F,943B,992X,1026B,1055D,1062A,1078G,1085B,1092A,1105B,1115F,1129B,1150C,1157B,1185X"
+  },
+  "D major is a little triangle shape on the top three strings. First finger on the G string, second fret. Third finger on the B string, third fret. Second finger on the high E string, second fret.": {
+   "f": "9f73a5f4dc05.mp3",
+   "d": 13.16,
+   "v": "0B,15A,23C,29B,35F,56B,98G,105E,112B,133D,140B,147C,161B,196C,203B,224X,239B,244F,248B,262D,272C,276A,292B,342C,363B,384X,421B,427E,432F,446B,453G,460B,467E,488D,495A,504F,509B,555C,562B,604C,611B,632G,646B,653C,660B,688C,708E,713F,730B,737G,744B,751E,765F,772E,781A,783C,789A,795B,842C,863B,882F,908B,915G,922B,929C,936B,957X,991B,1028G,1035B,1049E,1077A,1087D,1114B,1121C,1128B,1177C,1205X,1219B,1231C,1238B,1266G,1280C,1287B,1315X"
+  },
+  "D starts from the open D string, the fourth string, so only strum four strings. Aim carefully: missing the low strings is a skill in itself.": {
+   "f": "f2aca60e9796.mp3",
+   "d": 9.54,
+   "v": "0B,31D,45C,52G,66B,73A,82B,90E,104A,114F,125B,174C,195B,202X,219B,224G,243E,257B,341E,355F,362A,370B,398D,405A,422G,428E,447B,510X,557B,561C,572B,586C,621G,628B,687A,693B,727A,737E,742F,746A,754B,816C,823B,844C,858F,872B,907C,921E,928B,949X"
+  },
+  "Here's a progression using all three: A, D and E. Hundreds of songs are built from just these. Listen, and then try it slowly.": {
+   "f": "ffa2cfc835ae.mp3",
+   "d": 8.62,
+   "v": "0B,21A,29F,41B,55C,62B,76F,97B,111E,132F,139B,167C,181B,195X,212B,218C,230B,237A,245B,288C,295B,358C,365D,375C,379A,387B,416G,423B,437E,451F,458B,465A,473E,499G,506B,513A,522B,529E,536B,606X,642B,671C,692B,699X,716B,762D,769B,804E,818F,825B,860X"
+  },
+  "Now your right hand. Hold the pick between the pad of your thumb and the side of your first finger, with just a little tip showing. Hold it firmly enough not to drop it, but not tightly.": {
+   "f": "46f4ae331bbe.mp3",
+   "d": 11.31,
+   "v": "0X,1B,8C,22E,29F,36C,43E,57B,64C,71B,78C,113B,167E,184F,191B,198A,206C,216B,223A,231B,265A,273C,301B,308F,329B,343D,353C,357A,383C,396B,417D,424C,431B,445G,452F,459G,480F,501G,515B,522C,550B,571X,583B,606C,613B,620C,634B,641G,648F,655B,676A,689B,705E,712F,719E,726B,754X,793B,802E,809A,817F,824B,831G,845F,859A,872B,881C,895D,902G,909C,916D,923B,951E,958A,966B,999X,1024B,1034C,1041D,1048A,1059B,1066D,1080C,1087B,1129X"
+  },
+  "The strum comes from the wrist, not the whole arm. Imagine shaking water off your hand: a loose, relaxed flick downward through the strings.": {
+   "f": "247c3a8f410a.mp3",
+   "d": 9.09,
+   "v": "0X,1C,8B,35D,42A,50E,72A,80B,88G,95A,103B,108C,113F,120B,162X,184B,190F,196A,208C,212E,237F,244E,265F,279A,292B,300X,340B,348A,357C,368B,410C,417B,438E,459B,466E,487G,501F,508H,515C,543A,551B,579X,595B,600C,605A,616F,645B,674E,678H,692C,699B,720G,734C,741B,762E,769F,776A,784F,794B,801F,822B,857C,885B,906X"
+  },
+  "We'll strum four steady down strums in each bar, one on every beat. Count out loud with me: one, two, three, four.": {
+   "f": "7f13ea5488c2.mp3",
+   "d": 7.7,
+   "v": "0B,14E,35A,46G,60E,74B,116C,130F,144B,151E,172A,184B,225A,233D,262C,270B,303E,309A,314E,319A,326C,341G,348B,355A,363B,410X,443B,448C,460B,467C,481A,489H,505C,512E,519A,527F,550A,558C,574B,581X,605B,612E,619C,633B,640F,689B,710G,724E,759B,766X"
+  },
+  "Keep the strums even in volume and evenly spaced, like a clock. The click helps you. If you're rushing, slow down: steady is better than fast.": {
+   "f": "fa28ed510391.mp3",
+   "d": 9.3,
+   "v": "0B,60D,67A,78B,134G,141E,148B,155F,169A,178F,183B,215A,224B,254C,261B,308A,315F,333E,368C,375B,389X,428B,434C,440B,454E,482B,510F,524B,538C,560B,571G,578E,592B,662E,676F,683B,690C,718E,725A,737B,746X,763B,812A,820C,835G,842C,849B,863G,877D,891C,898B,926X"
+  },
+  "Here's the change, close up. Watch how fingers two and three lift just a little, move across together, and land as a pair, while the first finger drops into place.": {
+   "f": "894d65753492.mp3",
+   "d": 10.5,
+   "v": "0B,39C,46B,60C,74B,102A,110E,129F,136B,150D,157A,177B,185X,229B,235F,241B,255C,262E,269G,283B,311F,360B,444F,451C,465B,500C,526E,531F,549G,556E,584B,598C,617E,622F,640B,647X,671B,688H,695C,709B,737A,745C,769B,776C,790B,804X,829B,834D,839B,846G,860F,888G,902B,909F,930B,944A,952B,974C,981A,989H,1003C,1010B,1045X"
+  },
+  "Let's see that in slow motion. Lift, hover just above the strings, then land.": {
+   "f": "9da15a2e0080.mp3",
+   "d": 5.29,
+   "v": "0B,46C,53B,95E,109F,116A,126E,133F,139B,153C,174B,181X,212B,234G,241B,269A,277D,292B,313E,320F,327A,335E,349G,356B,391C,398B,460H,481C,495A,503B,524X"
+  },
+  "Don't lift your fingers high off the strings. The shorter the trip, the faster and cleaner the change.": {
+   "f": "eb7ac9af4afe.mp3",
+   "d": 6.34,
+   "v": "0X,1B,5E,9F,16B,37G,44B,51C,58E,65G,79B,114D,135E,142B,149E,163G,170B,212C,240B,254X,289B,313E,320B,327C,341F,348B,376A,390B,398X,421B,427G,440D,454F,482B,524C,538G,545B,552C,559B,573C,587B,629X"
+  },
+  "Now in rhythm: four strums of E minor, change, four strums of A minor. Make the change during the last beat, so the new chord is ready on beat one.": {
+   "f": "6b6fbbeeed23.mp3",
+   "d": 10.01,
+   "v": "0B,7C,14E,28B,42F,49B,70A,81B,89X,112B,118G,123E,130F,144E,165A,176B,187G,194B,215A,228C,235B,242C,256B,291C,298B,333X,345B,349G,353E,367B,395D,402A,414B,424G,431B,438A,449D,456B,491X,531B,536C,548B,583C,590B,618F,639B,653C,660H,667C,681B,688A,696B,769E,775F,810E,845B,880A,888B,906E,913C,920A,928B,947F,961E,975C,982B,996X"
+  },
+  "A great daily exercise is one-minute changes. Set a timer for one minute, and count how many clean changes you can make between E minor and A minor. Write the number down, and try to beat it tomorrow.": {
+   "f": "d36281b8f56c.mp3",
+   "d": 13.38,
+   "v": "0B,5H,24C,31B,51C,58B,79C,93B,107C,114B,128D,142C,149B,191F,205A,223B,260C,267B,274F,329B,367C,374G,381C,409A,417B,421G,432F,446E,453C,460A,468B,500X,529B,534C,559E,566G,573C,587E,594A,602F,609B,664C,671B,678F,727B,748A,756C,763B,770A,785B,838A,848C,854B,860C,881B,888X,908B,925A,936D,941E,946B,960G,974B,981X,1029B,1037C,1044B,1065C,1072E,1079A,1087F,1092B,1097C,1125E,1132C,1146B,1160X,1174B,1197D,1204C,1211B,1218A,1226B,1248F,1269B,1283A,1291E,1321F,1328B,1335X"
+  },
+  "Let's play together. I'll count you in at a slow tempo. Two bars of E minor and A minor, round and round. Ready? Here we go.": {
+   "f": "d0f5c7b98eca.mp3",
+   "d": 8.55,
+   "v": "0B,16A,24H,38C,45B,52C,80B,101X,126B,131E,135B,142C,161E,166F,191B,233E,240F,254C,275A,283E,293F,307B,340F,355A,363D,391C,399B,430A,443C,449B,455C,469B,497A,507D,514E,520C,534G,541B,562C,576E,583B,625C,660B,674X,709B,727C,766B,789F,796E,831F,845B,852X"
+  },
+  "Lovely. Now a little faster. Same pattern, keep it relaxed.": {
+   "f": "d1d610ead2d4.mp3",
+   "d": 4.07,
+   "v": "0B,5A,10E,16G,22B,50C,71E,78F,92B,113G,127D,141B,162G,169B,176X,201B,211C,218B,232A,240C,292B,313A,323B,340H,354D,361C,368B,403X"
+  },
+  "Let's recap. E minor: fingers two and three on the A and D strings, second fret, strum all six. A minor: the same shape one string lower, add finger one on the B string, first fret, and strum from the A string.": {
+   "f": "eb798151aa25.mp3",
+   "d": 13.74,
+   "v": "0X,1B,8F,27E,32C,57A,77B,85X,112B,126A,136D,143E,150B,178X,203B,237F,279B,307E,314A,322B,390C,411B,467G,474B,530D,537A,545E,568B,624X,660B,668A,679D,687E,694C,708G,715B,722X,746B,750C,754B,768C,775B,803C,810B,824F,831B,880A,888E,894F,899E,906B,955C,962B,976G,983B,990E,1004F,1018A,1025E,1032A,1039B,1045A,1051B,1133G,1140F,1154B,1168G,1175B,1203X,1221B,1243E,1264A,1274G,1279B,1284A,1292B,1372X"
+  },
+  "E major is E minor plus finger one on the G string. A major is three fingers in a row on the second fret. And D major is the little triangle on the top strings.": {
+   "f": "3ed5d485619d.mp3",
+   "d": 11.71,
+   "v": "0X,1B,12A,20C,28B,42E,63B,98A,111C,119B,126C,133A,141D,159B,173G,187E,208F,222E,236A,248B,256X,268B,272E,276A,284F,312B,375X,415B,423A,433C,439B,445F,466B,522G,536B,585C,592E,627F,641E,648A,656B,705G,719B,754X,771B,832A,840C,847B,853F,867E,881B,895X,909B,945F,959B,980D,987E,994B,1001C,1008E,1022F,1036B,1043E,1050A,1058B,1071D,1081C,1085A,1099B,1169X"
+  },
+  "Remember: arched fingers, press just behind the fret, and check chords string by string. Practise the change slowly every day, and it will become automatic sooner than you think.": {
+   "f": "946a648a29ad.mp3",
+   "d": 11.61,
+   "v": "0B,9A,16C,24A,38B,58E,79B,93G,107B,156X,177B,223F,230A,244C,248E,266B,287G,294B,301C,308B,343X,356B,382C,389B,396E,424B,480A,488C,500B,542C,570B,577X,623B,691C,705B,740E,754F,761B,782C,796G,803B,810C,831B,866X,884B,899F,906A,914B,921E,942A,950E,976B,983A,993C,998B,1017F,1045C,1052E,1059F,1066B,1073F,1101B,1157X"
+  },
+  "When you're ready, try the lesson check: the app listens as you play each chord. Great work today. See you in the next lesson!": {
+   "f": "b31b1cd2d23f.mp3",
+   "d": 7.59,
+   "v": "0B,6F,12C,19E,26F,33B,82D,89C,96B,110A,118C,124B,158C,172B,200X,214B,227C,234A,242B,309C,323F,330A,338H,353C,360B,381E,416B,437X,474B,483F,490C,497F,525B,532C,539B,546C,567B,588X,603B,633F,647B,661C,682B,696H,703C,710B,724C,731A,748B,756X"
+  }
+ }
+}

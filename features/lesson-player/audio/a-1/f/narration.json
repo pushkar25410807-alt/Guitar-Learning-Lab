@@ -1,0 +1,60 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Here's a set of chords that makes any acoustic guitar sound bigger and more professional. They all share one secret: two fingers that never move. Listen.": {
+   "f": "a0f954ee41e5.mp3",
+   "d": 8.87,
+   "v": "0B,13C,20B,41C,48B,62F,97B,118A,126C,133B,147C,154B,161A,169B,211C,218B,232C,246D,260B,274C,281E,288A,297C,344A,350E,358A,374B,380G,386C,393A,401B,414C,421E,435C,456A,468C,480B,487E,494F,508B,522C,536F,550B,632C,643B,650G,664B,706C,727D,734G,741C,748A,759B,783G,797B,855C,876B,883X"
+  },
+  "Put your third finger on the second string, third fret, and your little finger on the first string, third fret. These are your anchor fingers. They stay in place for every chord in this lesson.": {
+   "f": "48582bfcb35c.mp3",
+   "d": 10.37,
+   "v": "0X,5B,11F,23B,44C,58B,65G,72B,86E,100F,107A,115B,132A,140B,167C,181B,216C,223B,230G,244B,251C,258B,272C,286F,307A,315B,322E,328F,335G,349B,363E,377F,384A,393B,417C,431B,487C,508G,522B,529C,536B,557C,578B,613C,634E,641A,649F,664E,668C,687B,743C,764A,772C,780B,801C,808B,822A,830H,843C,850B,871C,899G,906B,913E,934F,941B,962C,969B,983C,997B,1032X"
+  },
+  "Because the top two strings play the same notes, D and G, in every chord, the chords seem to flow into each other, with a ringing shimmer on top.": {
+   "f": "d45fa2eb392d.mp3",
+   "d": 8.47,
+   "v": "0X,6B,13C,34B,48D,58C,62A,70B,110C,117B,138A,151B,193C,200B,207A,215C,242B,293C,314B,370C,391G,398B,405E,426B,433F,440B,461E,489B,531G,545C,552B,608D,615G,622B,636C,650A,662B,678C,685A,697B,754A,762C,773D,780A,788B,793E,812A,834B,842X"
+  },
+  "First, G with the anchor. Second finger on the sixth string, third fret. First finger on the fifth string, second fret. Strum all six.": {
+   "f": "122461e32fb9.mp3",
+   "d": 7.89,
+   "v": "0X,1B,6G,11C,32B,67F,74B,95C,130B,137A,145C,160B,174C,181B,202G,209B,223E,230B,237D,244A,252B,271C,278B,313C,320B,348C,362B,369G,383C,390B,411C,432B,439C,453B,474F,495D,502A,510F,516B,529G,536B,550C,564B,599A,607B,625G,632B,639C,646B,674D,684C,688A,696B,735C,756B,784X"
+  },
+  "To get to C add nine, move the second and first fingers down one string each: second finger to the fifth string, third fret; first finger to the fourth string, second fret. Skip the low E.": {
+   "f": "562f0b7380a6.mp3",
+   "d": 10.69,
+   "v": "0X,2B,7C,25B,67C,88H,109C,116B,144G,151B,172A,180B,217G,224B,287C,294E,301F,322A,330B,413C,434B,448C,455B,525G,546B,630G,637B,644C,651B,665C,679G,686D,700B,763G,770E,791B,812C,819B,847A,855B,877G,884B,891C,898B,912C,940B,982C,1010F,1017B,1066X"
+  },
+  "That's the same shape, just moved across. The anchor fingers didn't move at all.": {
+   "f": "d33fc9d7f8e9.mp3",
+   "d": 4.63,
+   "v": "0X,3B,9C,22B,50C,57B,85C,92B,99A,113B,122C,129B,136A,147C,153B,165C,172E,207B,235C,242A,250B,264C,299B,355A,363B,377A,385C,391B,396G,403F,413E,417H,452X"
+  },
+  "For D sus two, lift the second finger off, and put your first finger on the third string, second fret. Strum from the open D string.": {
+   "f": "cc72e7c7b9a3.mp3",
+   "d": 7.98,
+   "v": "0X,2B,7F,12B,47E,54F,61B,110A,118B,127G,134B,155A,163B,181G,188C,195E,230G,244C,251A,259F,289A,297C,319B,326A,335B,351E,358F,365D,372A,380F,387B,401C,408B,485A,493B,518G,532B,539C,546B,560C,581B,609D,623C,630A,641G,647B,674C,681B,688F,702B,758C,765B,793X"
+  },
+  "And E minor seven: first and second fingers on the second fret of strings five and four, just like E minor, with the anchor still on top. All six strings.": {
+   "f": "cec397c5b619.mp3",
+   "d": 9.47,
+   "v": "0X,5B,9C,13B,41A,51C,58B,85C,92G,99C,113A,123C,136G,150C,164B,199A,207B,277E,284A,292B,310A,318B,338G,345B,380C,387B,408A,416H,431B,438G,445B,452G,466E,487F,494B,515C,522B,529H,543B,578A,589B,607C,614B,628F,635A,643B,660C,695B,709C,723E,737B,744E,772A,789C,811F,825E,832F,846B,860C,867B,881C,902B,944X"
+  },
+  "Now let's play them in a row: G, C add nine, D sus two, E minor seven. Use a relaxed strum: down, down up, up down up. One bar each.": {
+   "f": "24542bcc644d.mp3",
+   "d": 8.23,
+   "v": "0X,3B,9C,14E,21F,28C,42A,50C,66B,101G,108C,115B,185C,192A,200C,221B,263C,270B,312A,322B,352C,359G,366C,394B,429A,437C,450B,499D,506A,514B,519C,544E,551C,558B,565C,579E,586C,593D,600A,611B,619A,632B,643C,650E,657C,664D,671A,684B,691C,711F,725B,732A,740E,762B,818X"
+  },
+  "Hear how the top notes ring right through every change? That's the sound of countless unplugged pop and film songs.": {
+   "f": "490807945415.mp3",
+   "d": 6.49,
+   "v": "0X,1B,15C,36E,43B,57D,64A,72C,93B,135A,143B,181C,202G,209B,230C,251B,279C,321B,356C,363B,377A,385C,409E,416B,444C,458A,466C,484B,491A,499D,514F,528B,570A,580B,595E,602F,623B,644X"
+  },
+  "Once these feel easy, try them with a capo on different frets. The same shapes will fit almost any singer. See you next time.": {
+   "f": "b2f171ff1e37.mp3",
+   "d": 7.4,
+   "v": "0X,1B,5F,9B,72C,100B,142C,149B,156G,163C,170F,177B,184C,191D,205C,212A,220E,230F,244B,265G,272B,286G,300C,307A,322B,339C,367B,395C,409B,437C,444B,472G,486B,493E,507F,514A,522B,575C,596B,638F,652C,666B,680C,694E,701C,708B,736X"
+  }
+ }
+}

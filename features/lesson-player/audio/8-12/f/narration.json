@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Playing for others is the goal of all practice, and it's a skill of its own. Memorising your music securely, and handling nerves, make performing a joy rather than a fear.": {
+   "f": "ab92aa1b3eff.mp3",
+   "d": 9.83,
+   "v": "0X,3B,8C,26B,40G,47B,61C,68B,124E,145F,152B,159G,166E,180A,196B,202C,207B,249C,270B,312C,340B,347G,354B,375C,389B,417C,445B,459C,466A,475B,482C,489B,524A,532B,577F,605B,626C,654B,675C,710G,717B,724C,738B,752C,759A,773B,778G,790F,797A,805B,846E,853B,874F,881D,895B,923G,944B,958C,972B,979X"
+  },
+  "Memorise in layers. The ear: can you sing it? The hands: can you play it without looking? The eyes: can you picture the score or the shapes? And the mind: do you know the chords and form? The more layers, the more secure.": {
+   "f": "b0d7f666e67a.mp3",
+   "d": 10.97,
+   "v": "0X,3B,9C,15A,23B,37C,44B,65C,93B,100C,107B,121C,135A,146B,178C,185A,207B,241C,255B,269C,318B,346A,362B,375A,383B,397C,404B,425C,439B,446A,454B,470C,484B,533A,541B,567F,588B,616H,644B,672C,679B,686A,697B,711C,725B,732A,741D,749C,763B,784C,812B,819F,847B,868G,882E,903A,915B,932A,940E,951B,958H,965C,972B,1007A,1015E,1022B,1043F,1071E,1085B,1092X"
+  },
+  "Practise starting from any section, not just the beginning. If you slip, you'll be able to jump back in.": {
+   "f": "e69a28160419.mp3",
+   "d": 5.91,
+   "v": "0X,1A,5C,39B,60D,74B,95G,102B,109A,117C,125B,153C,160B,181C,202E,209B,230H,237B,258C,293B,314C,342B,356G,363B,391C,398B,405A,413F,428A,436B,447A,455F,477B,491C,498A,506C,555B,583X"
+  },
+  "Before you perform, do run-throughs as if it's real: no stopping, no matter what. Record them. Nerves are normal; slow breathing and a steady first phrase help. And remember: listeners want you to do well.": {
+   "f": "e34f03adbee4.mp3",
+   "d": 11.56,
+   "v": "0X,6B,13G,27E,34B,41A,55B,62G,75F,89A,97B,118F,125G,132C,146B,209G,216B,237F,244B,258E,265F,280B,286C,299B,313C,320A,328C,334B,340C,361B,396F,410E,424B,438C,459B,466A,475C,480F,506B,520C,534B,541C,590G,597B,604C,625F,632A,640B,669C,676A,692F,698B,704C,732B,781G,795C,809B,823G,830C,837B,858C,872H,879A,897C,933F,947A,955C,991B,1005C,1012B,1026C,1040B,1054F,1061C,1068B,1110F,1124C,1131E,1138F,1145B,1152X"
+  },
+  "Share your music. That's what it's for.": {
+   "f": "385639ae160b.mp3",
+   "d": 2.22,
+   "v": "0X,1B,14C,28B,35F,49A,58B,76C,118B,125A,133C,140B,167E,174F,195B,209X"
+  }
+ }
+}

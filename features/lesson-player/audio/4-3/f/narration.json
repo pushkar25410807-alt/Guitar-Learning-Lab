@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The major scale is the backbone of Western music, and of most film songs too. In sargam, it's Sa Re Ga Ma Pa Dha Ni Sa, Bilawal thaat. Listen to G major.": {
+   "f": "74e3a1e77495.mp3",
+   "d": 10.3,
+   "v": "0X,5B,12C,25B,53C,74E,81B,109A,117C,129A,137C,155B,169G,176B,239C,253B,260C,281B,288G,295A,303C,309B,342E,349A,359B,374F,395B,402C,423B,430F,437B,444C,458B,500C,528A,536B,543C,556B,577D,587C,591A,599B,606D,620C,627A,629D,636A,643E,654B,675D,694C,699B,724C,731D,738A,746C,767B,774E,788F,802B,809D,835C,840B,858C,872A,883C,896B,966A,974C,979B,1004C,1018B,1025X"
+  },
+  "Every major scale follows the same pattern of steps: whole, whole, half, whole, whole, whole, half. A whole step is two frets, a half step is one.": {
+   "f": "bb0cf84d38c5.mp3",
+   "d": 8.66,
+   "v": "0B,13G,20B,27A,35C,40B,72C,93H,100G,114C,128B,163C,177A,185C,192B,226A,234C,249B,294E,301F,322E,350F,357B,364D,378H,385G,399E,413F,427E,448F,462E,483F,504E,525F,532G,539B,553C,585B,591C,597E,618F,632B,639C,646B,695G,709C,716B,737C,744D,765H,772B,793A,801B,817A,825E,840C,854B,861X"
+  },
+  "See it on one string: start on any note, and follow the pattern. Here's C major along the fifth string.": {
+   "f": "2c9350aee6c1.mp3",
+   "d": 5.89,
+   "v": "0X,1B,24D,34C,38A,46F,52B,57A,65B,91C,98B,140E,147B,154D,168C,175B,189C,203B,231G,238E,252C,259B,266A,274E,284B,305C,319B,326C,354B,389G,396B,410A,419C,424B,435F,456C,463H,470B,533C,554B,582X"
+  },
+  "Playing along one string is great for understanding, but for playing, we use positions. Here's G major in second position, two octaves, starting on the sixth string, third fret, with the second finger.": {
+   "f": "8b2aadff3a96.mp3",
+   "d": 12.05,
+   "v": "0X,4B,11C,31B,45C,52D,59C,66F,80B,108C,129B,157C,164B,178G,185E,192D,199B,220A,228C,247B,254C,261B,282C,289A,299F,311G,325A,338B,343C,347B,354C,361B,382F,389B,410A,418B,454C,475B,568A,576B,603A,612C,619B,626F,640B,675C,682B,696A,708B,719C,726B,772C,777B,784F,791E,805B,833G,840B,847C,861B,875C,882B,903C,910D,917A,925B,941C,955B,1011C,1018B,1053G,1060B,1067C,1074B,1088F,1095B,1151G,1158C,1165B,1172C,1193B,1200X"
+  },
+  "And back down. Use alternate picking, and keep the fingers close to the strings.": {
+   "f": "2accf9f2b75f.mp3",
+   "d": 4.46,
+   "v": "0X,8C,12A,20D,34C,38B,57C,71E,78C,106B,127E,134F,141C,169A,177C,214B,228C,235B,270G,277B,312H,326C,333B,389C,396B,438X"
+  },
+  "Each note of the scale has a number, called a degree: one is the root, home. Three and five, with one, make the major chord. Seven wants to rise to eight, and four wants to fall to three. These pulls are what make melodies feel the way they do.": {
+   "f": "ad22c674bb1a.mp3",
+   "d": 13.23,
+   "v": "0B,25C,39B,46C,60B,81C,102H,109C,123B,130C,137D,144A,152C,162F,183B,211F,225B,253C,267F,281C,295B,316G,330B,344C,379B,400C,414B,456G,463D,477B,484G,491F,512D,526C,547B,561C,575B,596E,624F,631B,652C,666B,687C,694G,701B,708F,722C,729B,743G,757C,764B,785C,806B,820C,841G,855E,869F,876C,883B,904G,918B,1002C,1023B,1051A,1059F,1099B,1106F,1127A,1135C,1141B,1161C,1168B,1203G,1210B,1224A,1232B,1239F,1245C,1252B,1280C,1294B,1315X"
+  },
+  "Practise the scale with the metronome, first in quarter notes, then eighths. Say the degree numbers, or the sargam, as you play. In the app's scale practice, you can see every note light up.": {
+   "f": "b487369a78df.mp3",
+   "d": 10.62,
+   "v": "0X,1B,10A,18B,61A,69C,86E,93F,107B,121A,129C,136F,157C,171B,185G,199C,213B,227E,255B,269C,283B,318C,346B,353A,371B,389C,417B,431C,438B,487C,501A,512B,539E,546F,560B,581C,609E,616A,627C,633B,646A,654H,666C,687B,701C,722B,757C,764B,785C,806H,813A,826B,869C,883B,932C,946G,953B,967C,981B,1023C,1030A,1050B,1058X"
+  },
+  "The major scale is your musical home base. Everything else is measured from it.": {
+   "f": "009cfc031eaa.mp3",
+   "d": 4.65,
+   "v": "0X,5B,10C,14A,22C,29B,57C,85B,106F,127A,140B,170H,177C,191B,198A,210C,223B,244C,258B,271C,285B,292A,300B,313C,334E,341G,348B,362C,383B,404G,418A,426C,430B,455X"
+  }
+ }
+}

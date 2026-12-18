@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Bends, vibrato, slides, hammer-ons and pull-offs: these are the techniques that make a guitar talk. In this lesson we'll refine each one, so they sound musical, in tune and controlled.": {
+   "f": "93f17100a139.mp3",
+   "d": 10.79,
+   "v": "0X,7C,34B,55A,69B,74D,79B,100C,107B,114F,135D,149B,156C,163B,177C,191A,200B,208D,222B,236A,244F,266C,280H,294B,315C,336B,364C,371B,385C,399B,455A,463C,470B,498D,512C,519A,527F,558B,579C,600B,656C,663B,677F,691B,705F,712G,726A,734B,766F,773D,780B,808C,815B,836C,843E,850B,878F,899B,969C,990B,1032E,1039F,1053B,1074X"
+  },
+  "A bend must reach a real note. First play the target note two frets higher, then bend up to match it. Use three fingers together, and push with the wrist, not just the finger.": {
+   "f": "993bed671e10.mp3",
+   "d": 9.92,
+   "v": "0B,4A,8C,31A,39B,50A,58C,65F,85B,92F,127B,134E,141F,148B,155C,169B,183C,197A,208F,221C,228B,235A,243H,254C,261B,275D,294C,299B,317F,324C,338B,373G,387C,394A,404B,409C,435B,442A,450C,464A,472C,491B,498D,505A,513B,528A,540B,591C,626B,682G,689B,717C,773A,781F,815B,829C,836F,843C,850B,871C,885E,892B,962C,983B,990X"
+  },
+  "Practise half-step bends, whole-step bends, and the release back down, all in pitch.": {
+   "f": "fe03fbc9b2e2.mp3",
+   "d": 4.93,
+   "v": "0X,1A,8C,18B,46D,67H,74B,88A,96C,140B,147E,168F,175B,189C,196A,204C,242B,270F,284B,305A,315B,343C,357E,364C,378E,392F,399E,406H,413B,420A,428C,449B,484X"
+  },
+  "Vibrato is a regular, even wobble in pitch. Narrow and fast sounds intense; wide and slow sounds vocal. Keep it in time with the music.": {
+   "f": "bf9932f45e27.mp3",
+   "d": 9.02,
+   "v": "0X,4B,8A,16D,31B,52C,59B,66H,73B,80C,87G,101B,129C,136B,185F,192A,200H,217B,224A,232C,254B,289C,310B,324C,352B,359F,373G,380D,387A,397B,425C,432E,439A,447B,470C,505B,519C,526F,547C,554B,561C,568B,603H,610C,624B,645C,652E,659B,673C,680F,708B,736A,744B,777D,798B,812F,819B,861C,882B,896X"
+  },
+  "Hammer-ons, pull-offs and slides connect notes without picking. The goal is that every note is as loud as a picked note. Hammer firmly; pull off with a slight downward pluck.": {
+   "f": "63237ff77a68.mp3",
+   "d": 9.98,
+   "v": "0A,4C,16A,24D,36E,50B,57A,65F,88C,95H,109B,144C,158H,165B,193C,207B,228C,247E,252F,270C,277A,285C,326B,347C,368B,375E,403F,410C,417B,438C,459G,466B,480C,494B,543C,564B,585A,593C,611B,618C,646B,667C,681B,688A,696C,711A,719C,725B,738C,766B,787A,795E,808A,816E,820F,831G,838F,845B,873D,880B,908C,915E,922F,936A,944D,958C,962B,981G,988B,995X"
+  },
+  "Control is what turns technique into music. Take your time with these.": {
+   "f": "43499c9e1e2f.mp3",
+   "d": 4.63,
+   "v": "0X,4F,28B,35D,49B,84F,91A,99B,106C,134B,148C,155A,163B,185C,206B,248C,262B,276C,290B,297C,318B,325C,332E,339B,346D,367B,374F,381A,389C,409B,458X"
+  }
+ }
+}

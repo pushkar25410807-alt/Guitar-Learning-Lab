@@ -1,0 +1,65 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "So far we've used the natural notes: A, B, C, D, E, F and G. But there are notes in between, and on the guitar they're right there, one fret apart. In this lesson: sharps, flats and naturals.": {
+   "f": "623060577b7c.mp3",
+   "d": 11.46,
+   "v": "0X,1B,12C,26G,40E,54F,61B,68G,75B,96C,110B,131E,138F,145C,152B,180C,201B,208A,216B,250C,271B,334C,348B,383C,390B,418C,432A,447C,451A,459C,474B,481C,502B,551F,558B,579C,593B,600C,607A,616B,633D,661B,668C,675B,682G,689C,696B,717C,731F,752B,759G,773B,787A,795D,811C,815B,841C,862B,883C,897B,911C,918B,932C,953B,974D,984C,988A,1003B,1011A,1025B,1057C,1085B,1106E,1120B,1141X"
+  },
+  "One fret is the smallest step in Western music: a half step, also called a semitone. Two frets make a whole step, or a tone.": {
+   "f": "9905b66a1bad.mp3",
+   "d": 8.11,
+   "v": "0X,1B,6F,11C,18A,27G,38C,45B,101A,109F,122C,129B,150C,164B,185F,192C,199B,255C,269B,283C,311D,332H,339B,346A,354C,364A,372E,387F,401B,422F,436B,471C,478A,486B,491C,517B,524A,533C,552B,587G,594B,622C,636B,643E,664F,671B,678A,686C,698A,711B,721E,735F,742C,777B,805X"
+  },
+  "Between most natural notes there's a whole step, so there's room for a note in between. But two pairs are only a half step apart: E to F, and B to C. There's no note between them.": {
+   "f": "09e50f0000a2.mp3",
+   "d": 10.18,
+   "v": "0X,7B,37C,58B,65C,79B,100E,107F,114C,128B,156C,163B,170E,184F,198B,219C,226B,247C,254B,268F,289B,303G,310B,317C,338B,359A,367C,372B,384F,398B,426C,440A,452C,465B,486A,494C,523B,530D,544B,572C,579D,600H,607B,621A,627F,633A,641D,659C,664B,710C,745G,759C,766A,774B,844C,858A,869C,885B,892C,934B,962F,969B,976C,997A,1005B,1013X"
+  },
+  "A sharp sign raises a note by one half step. On the guitar: one fret higher. F on the first string is fret one, so F sharp is fret two.": {
+   "f": "acf5e91543bb.mp3",
+   "d": 8.17,
+   "v": "0X,1B,24D,31A,43B,51E,58C,65B,79A,87C,93B,120C,141B,148A,156C,172F,186C,193D,214H,221B,242C,249A,273C,292B,299E,306B,334E,362F,383B,397G,404B,418C,439B,460C,495H,502G,509F,516A,524B,541C,555B,569C,583B,611G,618B,632F,639C,653B,667H,674C,681G,688B,702D,709A,717B,740G,747B,754C,761B,810X"
+  },
+  "C on the second string is fret one, so C sharp is fret two. The sharp sign sits just before the note on the staff, on the same line or space.": {
+   "f": "e81ca0c22a96.mp3",
+   "d": 8.73,
+   "v": "0X,1B,30D,37A,45B,63A,71B,96C,110B,117C,124B,138G,145B,159F,173D,180C,187B,194C,201B,250D,257A,265C,273B,287G,294B,301C,308B,322C,336B,343F,350B,357C,385B,420D,427A,441B,453A,461C,468B,489C,496A,505B,524C,531B,545A,556B,572C,593B,600E,614A,623B,647A,655D,661G,681B,688E,695A,703B,726C,733B,740C,747D,754H,761C,768B,775C,782E,789F,796B,817C,831B,866X"
+  },
+  "A flat sign lowers a note by one half step: one fret lower. B on the third string is fret four, so B flat is fret three.": {
+   "f": "92a6331b39b3.mp3",
+   "d": 7.53,
+   "v": "0X,5B,12G,25D,32F,39B,53C,60B,67C,95B,116C,130B,137A,145C,161F,175B,182D,203H,210B,231C,238A,261C,268F,282B,296G,303B,310A,318B,332C,339F,346C,360B,367C,381A,393B,427A,435B,452C,459B,480C,494B,522G,529C,536A,544G,558H,579B,586A,594B,619G,633C,640B,675G,682C,689A,701B,748X"
+  },
+  "If a note is open, its flat lives on the string below. E flat is not on the open first string. Instead, play it on the second string, fourth fret.": {
+   "f": "57e6c0c28827.mp3",
+   "d": 8.85,
+   "v": "0X,1B,14C,35B,63C,70A,78F,92B,127G,134F,141C,155D,169C,176B,190E,197A,207B,242A,250C,261H,268C,282B,289F,296B,303C,332B,351G,358B,365C,372B,379C,386B,414G,421F,428A,436B,448C,455B,462F,483G,497C,511B,567C,595B,630C,637B,644A,652H,667C,674B,688E,702A,710B,728A,736B,795G,809B,830G,837B,844C,851B,879X"
+  },
+  "F sharp and G flat are the same fret, the same sound. Notes like this are called enharmonic. Which name you see depends on the key of the music, which we'll learn about later.": {
+   "f": "98ce31e8f1e9.mp3",
+   "d": 10.28,
+   "v": "0X,1B,6C,11G,18B,32D,39A,47B,89G,103B,110C,124B,131C,138B,166C,173B,187G,194B,201C,208B,243C,250B,278C,299E,306B,327C,348B,355C,376B,390H,397C,404B,418C,425B,439C,453B,481C,502D,522C,530A,539E,548C,562B,583C,604B,611F,618B,639C,653B,709A,717C,744B,751F,758A,760B,766A,771B,800F,807B,849C,863B,870F,877B,891F,898B,905H,912C,933A,941C,953A,967B,985C,1020X"
+  },
+  "An accidental lasts until the end of the bar. If a sharp appears on F, every F after it in that bar is also sharp. The next bar goes back to normal.": {
+   "f": "a14fedab3b18.mp3",
+   "d": 9.54,
+   "v": "0X,3B,7C,25B,46C,67B,74E,81F,88H,95C,116B,158E,165F,172B,186C,200B,221A,229D,252C,266B,273C,301B,308G,315B,336D,343A,354B,358A,366B,395E,402B,409C,430B,458C,472G,479B,486C,507G,514C,521A,529F,547C,554B,568C,582A,590D,621B,628C,635B,649F,663B,698D,708C,712A,728B,741C,762B,776C,790B,797A,805D,825C,846B,853A,861C,878B,899C,906E,913F,920A,928B,949X"
+  },
+  "To cancel a sharp or flat inside the bar, you'll see a natural sign. It means: play the plain note again.": {
+   "f": "71237a4cc753.mp3",
+   "d": 6.44,
+   "v": "0X,1B,7A,13C,30B,51E,58H,65C,72B,86D,96C,100A,111E,137C,158B,193C,200B,214A,222E,250F,264B,292C,306F,334B,355A,365C,378B,392C,406B,483A,492C,505B,512A,520H,532C,539B,553C,574B,588C,623B,637X"
+  },
+  "Here's a short melody with sharps and a flat. Let's read it note by note, then play it slowly and at tempo. Remember: each accidental lasts to the end of its bar.": {
+   "f": "64eb13b1600a.mp3",
+   "d": 9.92,
+   "v": "0B,15C,22B,50E,57A,78C,83B,108F,115B,136D,146C,150A,166B,191G,205B,212D,219B,240C,254A,266C,282B,324C,338B,345A,353E,364B,371C,392B,420C,427A,439B,485C,499F,506B,527C,548B,555C,576A,585F,601C,608B,615C,648E,653F,671C,678A,686B,693C,706B,749C,763B,784C,805B,812E,819F,826H,833C,840E,847B,854G,861B,889C,903B,917G,924B,931A,939D,980B,987X"
+  },
+  "Now every note on the staff, with or without a sharp or flat, has a home on your guitar. Well done.": {
+   "f": "a1399a2584f2.mp3",
+   "d": 5.74,
+   "v": "0X,2B,8C,21E,28C,49G,56B,63C,77B,84E,98A,106B,129C,150G,164F,171B,185E,192F,199B,255A,269B,279G,293D,307B,314C,335B,342C,363B,370A,378C,385F,399B,420C,434E,441D,448A,465C,490F,504C,511B,518C,532E,539B,567X"
+  }
+ }
+}

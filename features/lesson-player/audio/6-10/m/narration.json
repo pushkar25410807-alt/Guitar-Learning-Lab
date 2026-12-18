@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Everything you've learned, scales, chords, rhythm, form, comes together when you write your own music. It doesn't have to be grand. A simple eight-bar melody is a wonderful start.": {
+   "f": "5aa57ad2fbc6.mp3",
+   "d": 11.37,
+   "v": "0X,1B,10G,17B,38F,59G,66F,101B,129C,150B,164E,171F,192B,199E,234B,297A,310G,327E,348A,364B,378C,385D,395C,399A,408B,414C,441B,448E,455F,490B,497C,504F,539E,546F,553B,657C,668B,710A,718B,751C,779B,793X,836B,865A,873E,888A,897C,906B,913A,921D,937C,945A,955C,961F,966B,1015C,1022A,1033F,1040B,1060G,1067B,1081A,1089D,1103C,1107B,1133X"
+  },
+  "One easy way: choose a progression you like, say C, A minor, F, G. Loop it, and hum over it until a little tune appears. Record your humming on the phone so you don't lose it.": {
+   "f": "4c28b9dbadfc.mp3",
+   "d": 11.39,
+   "v": "0B,65F,72C,93B,120F,147A,159B,178C,185B,192F,213A,221C,230B,251C,265B,314X,333B,341A,352D,366B,380C,387B,406C,418G,425A,433B,494F,508A,516B,570C,584D,594C,598A,606E,616F,623G,630B,644C,665B,693A,701F,713B,741F,748C,755A,763B,822X,867B,874E,902B,916E,923D,933C,937A,945B,951C,957D,964A,972B,979G,992E,1006F,1027B,1041F,1055E,1069F,1076A,1084F,1092A,1100B,1135X"
+  },
+  "Melodies often work as question and answer. A four-bar phrase that ends away from home, on a note like D, asks a question.": {
+   "f": "b0683072e7be.mp3",
+   "d": 8.38,
+   "v": "0X,1B,4X,5A,8C,11A,17F,23A,28B,52E,73B,80F,101B,136F,143C,150B,171C,218E,223F,241B,255X,303B,307G,325E,332A,340D,356C,363G,377B,384C,398B,433C,447F,482C,489G,496B,503A,511E,535F,542A,557B,584E,588A,596B,603C,609E,616A,624H,638C,645B,701X,722B,727C,732E,739B,760C,767F,795B,837X"
+  },
+  "Then a four-bar phrase that starts similarly and ends on the home note, C, answers it.": {
+   "f": "c8ec121d50dd.mp3",
+   "d": 5.61,
+   "v": "0B,8C,22G,43E,50A,58D,76C,84G,98B,105C,112B,119F,140B,147A,155D,163C,167A,180B,199A,207C,219B,247X,266B,270C,309B,316F,323A,331C,335E,353A,361C,374E,381B,409X,437B,463A,475C,506B,513C,520B,555X"
+  },
+  "Every great songwriter started with a first little tune. This is yours.": {
+   "f": "c7c28f30c714.mp3",
+   "d": 4.8,
+   "v": "0X,1C,8G,14B,42C,49B,70E,77F,91B,105C,126B,140D,161B,168F,196G,203F,231B,238A,246F,323X,359B,411C,418E,446A,454B,474X"
+  }
+ }
+}

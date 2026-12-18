@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Every key has seven chords, built on each note of its scale. Learn them, and you'll know which chords will sound right together, and you'll start predicting the chords of songs by ear.": {
+   "f": "22d215d8cb90.mp3",
+   "d": 10.05,
+   "v": "0B,4C,8G,15F,22B,92C,99G,106F,134E,141B,183A,191B,196E,201B,243C,257B,278C,285B,306C,320B,327E,334A,348C,378B,392C,446E,451F,469C,483B,490F,497B,511E,532F,539B,546F,574B,588C,595E,602F,612E,616H,623D,630B,644C,665B,672C,679B,686C,719E,724F,742B,749D,759C,763A,779B,784C,803B,901E,922B,929C,936B,978C,992B,999X"
+  },
+  "In any major key, the chords follow one pattern: one is major, two is minor, three is minor, four is major, five is major, six is minor, and seven is diminished. Musicians write them in Roman numerals: capitals for major, small letters for minor.": {
+   "f": "9f403ce46e73.mp3",
+   "d": 14.98,
+   "v": "0B,8C,15A,22B,29A,37C,42B,103F,131B,138A,146D,162C,169F,183D,190A,199C,220B,227C,241B,248C,262F,276C,283B,339C,346B,360C,367B,374F,381B,395A,403C,409B,414C,428B,477A,486B,502C,516G,537E,551B,572C,586B,607C,621G,635A,643C,649B,655G,662B,676C,690B,711C,725B,774A,784C,790B,795C,809A,820B,849C,856B,898C,905B,912C,926B,954C,982B,1017F,1038B,1059C,1066B,1080C,1101B,1164A,1173E,1193B,1207C,1228B,1237A,1245C,1254A,1263B,1270C,1277H,1291B,1305A,1313C,1317B,1342C,1349B,1370C,1377E,1384B,1391H,1398A,1406B,1446A,1455B,1472C,1486B,1493X"
+  },
+  "In G major, that gives G, A minor, B minor, C, D and E minor. Listen how they all belong together.": {
+   "f": "2271a8aff8d5.mp3",
+   "d": 6.66,
+   "v": "0X,6B,41A,49C,55B,75A,83C,98B,126A,137B,146C,153B,174C,181A,194H,200C,205B,212C,226B,247A,256B,263C,284B,357C,364B,392A,404B,414C,435B,442C,470B,498C,526E,533B,540C,547B,561A,569F,587D,601C,608B,615C,629B,657X"
+  },
+  "The three major chords, one, four and five, are the backbone. Thousands of songs use just these three. Add the six minor, and you have the most popular progression of all: one, five, six, four.": {
+   "f": "abdc309d5094.mp3",
+   "d": 11.31,
+   "v": "0X,4B,41A,49C,57B,71F,106B,127F,134D,141C,148G,162E,183C,190G,204E,211C,225B,239C,246B,253A,262B,297C,304B,325C,346G,360C,367E,381B,423D,437C,444B,486C,493B,500G,507B,577C,591A,602C,617A,625B,652C,659B,673A,682C,689B,696C,724B,738C,752G,759B,773C,780B,787A,795D,804C,808A,816F,828C,835A,851C,875B,889C,896G,903B,910H,924B,938C,959F,973D,980C,994G,1008H,1015B,1022C,1029B,1050C,1064B,1085G,1092E,1106F,1127X"
+  },
+  "Next time you hear a song, try to guess: is that the four chord, or the five?": {
+   "f": "90eb4a9e504b.mp3",
+   "d": 4.54,
+   "v": "0X,2B,8C,20B,34C,48B,62F,90B,111E,125B,146C,153B,160C,202B,216C,244B,286G,300B,314F,349B,356E,370F,377B,384G,398C,405H,412B,419C,426B,433G,447X"
+  }
+ }
+}

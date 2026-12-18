@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Add one more note to a triad, and you get richer colours. Sevenths, suspended and added chords appear in pop, blues, jazz and film music. Listen.": {
+   "f": "93508cd501a4.mp3",
+   "d": 10.11,
+   "v": "0X,1C,6A,14F,36A,47E,56C,63E,77F,105E,126C,133B,147C,154B,182X,196B,228F,261E,266C,284E,298F,326B,356G,369C,376G,383C,397B,452A,460C,470B,505A,513C,532B,539E,574B,595A,603B,623F,630B,644A,652D,663C,668A,682B,706F,759B,780D,794C,801B,822G,836E,843A,851B,880C,887B,908X,950B,973C,1008X"
+  },
+  "A dominant seventh, like G7, adds the flat seventh to a major chord. It sounds bluesy and wants to resolve. G7 pulls strongly to C.": {
+   "f": "5be8cd3a048a.mp3",
+   "d": 10.05,
+   "v": "0B,4E,22A,30B,63C,70G,77C,91B,105X,127B,132C,137B,193C,200G,207B,255C,262B,296G,303H,310C,317B,338C,345G,352B,366F,387B,394A,405C,411B,416F,430E,472B,486X,524B,535G,549C,556E,563C,570A,578F,600B,635C,642A,653E,659F,686B,707E,721H,742G,749X,784B,819C,833G,840B,847A,855E,868F,882B,889E,917F,931B,1001X"
+  },
+  "A major seventh, like C major 7, adds the natural seventh. It's soft and dreamy. A minor seventh, like A minor 7, is mellow and smooth.": {
+   "f": "4c81cfcb0931.mp3",
+   "d": 10.07,
+   "v": "0B,6A,15C,22B,56C,63G,70B,91G,103B,110A,116C,123B,158A,166C,172B,206C,213G,220B,267C,281B,309C,334E,341F,365B,372C,386B,421X,456B,485E,499G,506C,534B,569A,578B,601X,638B,646A,657E,663B,690C,697G,704C,725B,732F,739B,753A,763D,770B,798C,805G,812B,840X,855B,871A,884C,893E,914F,928B,949A,957F,975A,985G,998B,1005X"
+  },
+  "In a sus chord, the third is replaced by the second or the fourth. With no third, it's neither major nor minor; it's suspended, open and waiting. Listen how D sus four resolves to D.": {
+   "f": "e52c3f9c8ebc.mp3",
+   "d": 12.78,
+   "v": "0X,1B,29D,36G,43E,71B,107C,112G,126F,133B,168A,176H,187C,194B,208A,216C,227B,255C,262B,321E,328B,335G,356E,377G,391B,398X,411B,444F,456C,463E,470A,478F,521B,535X,549B,565C,572D,586B,600A,610C,621B,642C,649E,663A,675C,680B,712X,740B,773A,781C,797B,839X,852B,856E,860A,868F,904E,909C,927F,934C,941B,955C,962B,1043C,1064B,1113E,1120F,1134G,1141E,1169B,1183E,1190F,1204G,1211B,1274X"
+  },
+  "An add nine chord keeps the triad, and adds the ninth on top. C add nine is a favourite of acoustic players: it shimmers.": {
+   "f": "254f18690f4b.mp3",
+   "d": 8.94,
+   "v": "0B,7A,13C,24A,43C,48E,60B,74E,102B,130A,141B,174D,181E,188B,251C,271B,306C,320E,327B,348E,355F,362A,373B,385E,392A,411B,419X,461B,488C,502A,520C,529E,536B,543C,550B,598G,612C,619B,626F,633G,640B,661G,668F,675B,689A,698B,713A,721H,735C,742B,749F,777B,784X,807B,844A,852B,890X"
+  },
+  "Try swapping a plain chord for one of these in a song you know. It's instant colour.": {
+   "f": "364f472c82b5.mp3",
+   "d": 5.23,
+   "v": "0B,13C,20B,34F,41A,49B,67A,75H,89C,96B,110E,145B,152G,159B,166F,173B,243C,257B,271E,278F,313C,320E,334F,348B,355X,390B,462C,483E,490H,497C,504B,518X"
+  }
+ }
+}

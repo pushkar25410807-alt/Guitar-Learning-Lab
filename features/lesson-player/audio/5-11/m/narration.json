@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Playing with a backing track is the closest thing to playing in a band. You'll learn to keep time, change on the beat, and listen while you play. Let's take the most famous progression: one, five, six, four.": {
+   "f": "d6658fe4c7a6.mp3",
+   "d": 13.1,
+   "v": "0B,7C,21B,28F,42A,50C,62B,104C,118B,132X,149B,171E,199F,206B,255A,263H,278C,285B,306A,314C,350B,416F,449B,477A,485B,491D,517C,531A,545B,567C,581B,602A,610B,617A,624B,667X,689B,746F,760E,767F,781A,789H,803C,824B,838X,879B,883H,887B,908C,922B,936A,944E,949F,953B,967G,981B,988A,996B,1004A,1017B,1035C,1042B,1084C,1108B,1113E,1125C,1139G,1160D,1174C,1181B,1188G,1195B,1251G,1265E,1300B,1307X"
+  },
+  "The rule is simple: the new chord must land exactly on beat one. To make that happen, start moving on the last upstroke of the bar, and let those last strums be open strings. Nobody will notice.": {
+   "f": "2b9f48a8e2fa.mp3",
+   "d": 13.31,
+   "v": "0B,5C,9A,17F,29B,71A,86B,110X,138B,148F,169E,197A,216D,223B,230H,244C,265B,272C,286B,300C,307B,335F,342A,350B,370F,384E,419X,459B,467A,475C,483B,497C,504G,511C,518A,526F,556B,563X,581B,591D,601C,605A,629F,640B,647C,654D,661A,669B,675C,680H,687C,701B,736F,771G,778A,786D,825C,833B,864C,871H,885E,893F,920B,927H,934C,955B,990D,997A,1005B,1012A,1019B,1034E,1048A,1056F,1075B,1103C,1110B,1152X,1187B,1193E,1199A,1207F,1213B,1239F,1246E,1253C,1267A,1274B,1295G,1302B,1330X"
+  },
+  "If a change is too hard, simplify: strum only on beat one of each bar, then add more strums as it gets easier.": {
+   "f": "7736522985cc.mp3",
+   "d": 7.81,
+   "v": "0B,5F,17B,31C,38B,66F,101D,120C,125B,178F,192G,206D,220C,227B,241X,278B,298D,305A,313E,331F,338B,359F,366A,374B,403F,417B,424G,431B,445A,453D,485H,492B,540C,554A,577E,592B,599E,620F,627A,643B,714C,735B,777X"
+  },
+  "The same progression in C major is C, G, A minor, F. Same numbers, different chords. Practising one progression in several keys teaches your ear and your hands the pattern.": {
+   "f": "cd81bc05bf64.mp3",
+   "d": 12.07,
+   "v": "0X,1B,6C,10B,17C,31B,80C,108B,129A,138C,145B,152F,166E,173B,236X,251B,315A,327D,340B,377C,397G,426B,464C,471B,478C,492E,499A,507E,515F,543B,557G,564B,571C,578E,613F,620B,641X,656B,663C,669X,683B,725E,753A,769B,789C,796B,845C,852G,859E,873B,936C,950B,978C,985E,992B,1070C,1077E,1091C,1133B,1140A,1148C,1170B,1177C,1198B,1205X"
+  },
+  "Keep going even when you slip. The band never stops, and neither do you.": {
+   "f": "2f7dcd5540e5.mp3",
+   "d": 4.65,
+   "v": "0B,9E,44B,79G,86F,134E,142H,149C,156A,167B,179X,202B,209A,216C,265G,272C,279B,293E,300F,307A,317B,337X,350B,357C,370D,384B,391F,405B,433F,447B,461X"
+  }
+ }
+}

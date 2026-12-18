@@ -1,0 +1,50 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Fingerstyle means plucking with your fingers instead of a pick. It lets you play a bass note and a melody at the same time, and gives a soft, intimate sound. Listen.": {
+   "f": "57cc5d77e715.mp3",
+   "d": 10.86,
+   "v": "0X,1B,5G,9B,30A,38D,59E,66F,73A,83B,96A,104D,119C,123B,170C,177E,184G,198B,275C,282B,289G,296A,304C,324A,335B,395H,409B,416F,430A,438H,453B,460A,468C,490B,504C,511E,525B,546X,562B,579A,590C,595H,600A,608B,628C,635B,656C,663B,684D,712B,719A,731B,744X,758B,784G,791C,798B,819E,840B,861X,874B,899A,907F,911B,929C,943E,957A,965B,982X,1024B,1048C,1055A,1063B,1084X"
+  },
+  "The picking fingers have letters from Spanish. P, pulgar, is the thumb. I, indice, is the index. M, medio, is the middle. A, anular, is the ring finger. The little finger usually rests.": {
+   "f": "357fb8b61517.mp3",
+   "d": 12.44,
+   "v": "0X,1B,2X,4A,6F,22B,43G,50B,64E,78F,85B,99G,106A,116B,123C,137B,144G,151A,159B,167A,175C,193A,201B,253A,261B,279A,291E,308F,329B,385D,395C,399A,416B,451C,464B,492C,506B,541A,549B,580C,594B,643X,655B,661C,673A,698B,723E,737F,744B,768A,770B,776A,782E,804B,811X,838B,845C,851B,858C,872F,886E,900F,907B,935C,942B,970G,984C,1012B,1026X,1056B,1061C,1066B,1073G,1080C,1087H,1094G,1101B,1115C,1122B,1129F,1164B,1185C,1199B,1241X"
+  },
+  "A simple rule to start with: the thumb plays the three bass strings, and i, m and a each own one of the top three strings. Your hand stays still, and each finger has its home.": {
+   "f": "ab48ea3a905f.mp3",
+   "d": 11.48,
+   "v": "0B,18A,25E,40F,61B,75C,82B,89A,97D,112B,126F,133B,154X,186B,206D,216C,220A,229H,251C,258F,279B,300A,308C,323B,386X,414B,422D,450B,457C,471B,493C,505A,527C,532B,586E,600F,628A,636B,641G,645B,659D,669C,673A,689B,742C,763B,827E,833B,840C,868B,882C,896B,917F,952B,959X,981B,1024G,1031C,1066B,1087E,1115F,1122A,1136B,1144X"
+  },
+  "Rest your forearm on the guitar and let the hand hang over the sound hole, with the wrist slightly arched. The thumb sits a little ahead of the fingers, toward the neck, so they don't collide.": {
+   "f": "85f68166b618.mp3",
+   "d": 11.8,
+   "v": "0X,1B,8C,15F,43G,57E,71B,78D,88C,92A,105B,133C,147D,175B,182X,199B,207A,215H,220C,225B,239C,302E,330F,337B,365C,379E,386C,393E,414F,435B,456X,468B,473F,477B,484C,491F,498B,554H,561C,568A,576B,595D,609C,623B,658X,701B,721D,731C,735A,752B,786C,793B,800H,821B,863G,870B,941F,961E,968A,977B,984C,1011A,1021G,1030X,1049B,1093C,1100B,1121H,1128D,1147C,1152B,1177X"
+  },
+  "Pluck by moving each finger from the big knuckle, toward your palm. The thumb moves forward and down, separately from the fingers.": {
+   "f": "32cf44daec07.mp3",
+   "d": 8.0,
+   "v": "0B,5H,10D,17B,24A,32C,40B,47A,56F,74B,116G,123B,144G,151A,158B,165A,172C,189B,196D,210E,224F,238B,263F,280B,294F,301B,315A,323D,366C,380B,387X,431B,436C,441G,448D,458C,462A,487F,513G,527E,541F,555B,576C,604E,611C,625B,632X,650B,667A,680B,713A,721B,727G,740B,796X"
+  },
+  "Here's the classic pattern: p, i, m, a, m, i. Thumb on the bass note of the chord, then up the top strings and back down. On C, the thumb plays the fifth string.": {
+   "f": "e7e17a4ed63f.mp3",
+   "d": 10.6,
+   "v": "0B,68A,76C,95B,150A,158B,196D,210B,217C,238A,267B,273C,279B,286C,307A,324D,352C,359B,402F,409A,411D,418A,424B,430A,436C,448B,469C,476E,483F,490B,504E,546B,574C,588B,616D,623A,637B,698A,706C,722B,736C,750E,771B,778X,817B,823A,831B,900F,907A,923H,939C,946B,967G,981B,1030C,1051B,1058X"
+  },
+  "Make the bass note a little stronger, and let all the notes ring together, like a harp.": {
+   "f": "d0c1fea17e75.mp3",
+   "d": 5.57,
+   "v": "0X,1B,5A,8C,15B,29A,37C,56B,70C,84E,91B,98C,112B,126G,133B,168D,175C,196B,210X,241B,247H,259B,266E,301B,308C,322E,329B,357F,371B,399C,418E,423F,441B,448X,460B,467A,474C,480B,499G,506E,520A,544B,552X"
+  },
+  "Now through C, A minor, G and E minor. The thumb moves to each chord's root: fifth string for C and A minor, sixth string for G and E minor.": {
+   "f": "cc58a2b24578.mp3",
+   "d": 9.64,
+   "v": "0B,6C,12E,19G,26B,40F,47B,68C,82B,113A,123D,133B,140F,161B,203A,211B,225A,236D,247B,275X,317B,326G,333D,343C,347A,368F,385B,434E,462F,504B,612C,619B,661A,669C,677A,687D,694E,701C,715B,729X,750B,828G,835B,905A,916D,923E,929B,957X"
+  },
+  "Next: Travis picking, where the thumb keeps a steady alternating bass. It's one of the most beautiful sounds on the guitar.": {
+   "f": "a352b76072a5.mp3",
+   "d": 8.17,
+   "v": "0B,3A,6C,20B,41A,49B,63C,70B,84A,92C,110B,152C,179B,219D,229C,233A,252B,262A,272B,277C,288B,337E,358B,365C,386B,407A,415C,432B,467X,506B,524F,531E,538A,546B,552G,558B,565A,573E,578F,583A,591F,616B,630G,637E,644B,658C,672E,679C,693B,707X,720B,728A,736B,764D,792E,806B,813X"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The CAGED system connects the whole neck using five chord shapes you already know: C, A, G, E and D. Each shape is a window onto one area of the neck, and together they cover everything.": {
+   "f": "bb557af65fa2.mp3",
+   "d": 11.11,
+   "v": "0X,4B,11C,31B,73C,115B,122A,131C,137E,156F,163C,177B,226G,240A,248C,255F,289B,303C,310B,317F,345E,359F,366B,380C,401B,415C,422B,471C,485B,513C,541B,583C,590B,618C,639B,681C,688A,696B,716E,723F,737B,765E,772F,786A,798F,807C,835B,842F,849B,856G,863B,870C,891A,902B,917C,938B,945C,973E,987C,994A,1002C,1016E,1023G,1030C,1051G,1065B,1079C,1086B,1107X"
+  },
+  "Here's a C major chord in five places. First the open C shape.": {
+   "f": "80427d1261a5.mp3",
+   "d": 4.57,
+   "v": "0X,1B,19C,26B,33C,40B,68A,77C,83B,89F,103E,131B,152G,166C,173B,180A,188H,203B,224C,231B,252C,273G,287B,322C,341E,346F,364B,406C,420B,427A,440B,448X"
+  },
+  "Move up, and C becomes the A shape, barred at the third fret.": {
+   "f": "6c25b99bd86c.mp3",
+   "d": 3.46,
+   "v": "0X,2B,18G,25C,32A,49B,79A,87C,113A,122B,163C,177A,201F,220B,227C,234B,255C,276G,290B,297C,304A,318B,334X"
+  },
+  "Then the G shape around the fifth fret, the E shape barred at the eighth fret, and the D shape around the tenth fret. After that, the C shape again, an octave higher at fret twelve. C, A, G, E, D, and round again.": {
+   "f": "b1c9bb7b042a.mp3",
+   "d": 12.22,
+   "v": "0X,5B,11C,17A,26F,32B,66C,73A,81F,99C,106A,114B,135C,142B,156G,163C,170B,233C,240A,248D,268B,275C,282A,288B,294A,302C,311B,332G,339C,346B,367C,381B,423C,430A,438E,449F,456C,463A,471B,480C,508B,515G,522B,529C,536B,557C,578B,592C,599B,627C,634B,690C,746B,753D,760B,788D,809C,816B,830A,839G,848B,855C,862B,876F,883C,890H,904G,918C,946B,988C,1002B,1058C,1086B,1128C,1142B,1149C,1163B,1170C,1212B,1219X"
+  },
+  "Around each chord shape sits a scale position. The chord tones are the strong notes, and the scale fills in between. So when you know where the chord is, you know where the scale is.": {
+   "f": "cd6c8ff58f1c.mp3",
+   "d": 9.79,
+   "v": "0X,1B,7A,15C,22B,57F,92B,106C,113A,128B,137A,145B,166C,180B,187A,195B,216C,223B,237C,251B,265C,286B,300E,321B,328C,370B,377E,384F,398B,412D,433C,461B,482C,496B,510C,531F,538G,552B,573C,580B,587A,596B,611F,618B,646C,674B,688C,695F,702B,716C,744F,758C,765B,772E,786F,793B,800C,814B,842C,863F,877C,884B,898C,926H,933C,947B,975X"
+  },
+  "Here's the C major scale built around the A shape at the third fret.": {
+   "f": "d92ed95f3efa.mp3",
+   "d": 4.07,
+   "v": "0B,19C,26B,75A,84C,89B,122C,143E,150F,157B,178C,193A,200C,206A,214B,244C,251B,258A,266C,280A,293B,326C,333B,340G,354B,361C,368B,396X"
+  },
+  "Learn one position at a time. Spend a week with each: play the chord, the arpeggio and the scale, and find the root notes. Then link two neighbouring positions together.": {
+   "f": "42bfddaa25ba.mp3",
+   "d": 9.17,
+   "v": "0X,2B,12C,26A,39D,47A,56B,98C,105B,126C,140E,147C,154B,161A,169B,177C,191B,198A,206C,213B,226F,240B,247F,268B,310A,321B,327C,333B,347E,368F,375B,403A,411C,452F,459B,494C,522H,529C,543G,557C,564B,585G,592B,613C,627B,655C,683B,697C,704H,718B,739C,774A,782B,795C,816B,865C,886B,914X"
+  },
+  "CAGED turns the fretboard from a mystery into a map. Take it one shape at a time.": {
+   "f": "42a7e0a4a4d9.mp3",
+   "d": 5.03,
+   "v": "0X,4C,25B,53C,81B,95G,109C,116A,133F,152G,159A,167F,172B,226F,254A,268C,277A,290B,306C,320B,334C,341B,362F,369B,397C,404A,412C,419B,433D,468C,475B,496X"
+  }
+ }
+}

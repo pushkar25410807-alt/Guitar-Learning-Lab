@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "An interval is the distance between two notes. Every melody and every chord is built from intervals, so learning to see them on the neck and hear them by ear is one of the most useful things you'll ever do.": {
+   "f": "d8b8125b1fc0.mp3",
+   "d": 13.03,
+   "v": "0X,1B,7C,19B,33G,40E,54F,68C,75B,205F,233C,240E,254B,289X,329C,342G,349B,356A,365C,372B,399C,434G,448E,476F,483E,490B,518A,526E,546C,553G,560B,567A,576B,598G,605E,612F,633B,682F,689A,699F,714B,777A,784D,792A,802C,829B,850X,874B,922A,932D,946C,953B,981C,988B,1023X,1037B,1052F,1059A,1067B,1071G,1075B,1082A,1092E,1098F,1110B,1117F,1145G,1152E,1159G,1166B,1208C,1215E,1222F,1229C,1236G,1243F,1278A,1291B,1299X"
+  },
+  "On one string, intervals are just fret counts. One fret is a minor second. Two frets, a major second. Three frets, a minor third. Four frets, a major third. Listen to each from C.": {
+   "f": "b2d8711a5a2d.mp3",
+   "d": 12.76,
+   "v": "0B,16F,23B,58C,65B,121G,128E,135F,156B,170E,177B,191G,205B,212A,220C,245E,252C,259B,323F,334B,341G,355B,390A,400C,404B,450A,458B,498F,527G,534B,583C,590A,601C,608B,643C,671B,685X,703B,734G,741B,748C,755B,776A,784E,797A,807C,814B,820C,827F,869B,906G,913E,926G,940B,975A,990B,998A,1008C,1016B,1023F,1086B,1100X,1126B,1163C,1184B,1212A,1220B,1273X"
+  },
+  "Five frets is a perfect fourth. Six is the tritone, the most unstable interval. Seven is a perfect fifth, and twelve is the octave.": {
+   "f": "3fc9c03e2bd8.mp3",
+   "d": 9.79,
+   "v": "0X,1B,7G,12C,19B,26G,47B,96A,110B,115F,126G,140B,154G,168E,189G,203B,210X,243B,291F,312B,326D,333C,340B,347E,354F,375B,403A,411E,418F,424D,445C,459B,466C,480A,488E,501F,508B,536G,543B,571X,601B,612C,619G,626B,668A,682B,689E,695F,702G,709B,730G,737B,751G,772B,779X,799B,805C,811B,825F,832E,846F,853G,867B,912E,919B,947F,954G,968B,975X"
+  },
+  "Each interval has its own character. A trick for recognising them is to link each one to the start of a famous tune.": {
+   "f": "b136ef7bca44.mp3",
+   "d": 7.98,
+   "v": "0B,47G,54E,61F,68C,82B,110E,124F,138C,159B,166F,194B,208X,250B,290G,297E,304B,339D,353B,388C,395A,411B,426X,438B,454C,468B,531F,538E,545A,553F,574B,602E,609B,637X,658B,665G,685B,692C,699B,706A,716B,754F,789B,796X"
+  },
+  "A perfect fifth sounds open and strong, like the first two notes of Twinkle Twinkle. A major third sounds bright and happy. A minor third, a bit sad.": {
+   "f": "33e8827a7201.mp3",
+   "d": 10.5,
+   "v": "0C,6A,11E,30G,44C,51B,58G,72B,114C,121E,128A,136B,143E,150F,157A,165F,175C,210B,224E,266B,280X,293B,299C,304B,318G,332F,346A,354F,380C,394B,436F,443B,471F,485B,571A,580C,585B,610F,645B,666C,673E,680A,685B,693A,709B,715D,720C,762A,770B,806X,843B,851A,862C,867B,885F,927B,956A,962B,995C,1016B,1044X"
+  },
+  "Across strings, intervals become shapes. A perfect fifth: from a note on the sixth or fifth string, one string up and two frets higher. That's the power-chord shape.": {
+   "f": "dc72d99b1698.mp3",
+   "d": 10.39,
+   "v": "0B,6D,23C,27B,95X,107B,112F,130E,137F,144A,152E,178A,186B,199C,206B,248X,284B,288A,296F,318G,325C,332B,346G,360B,367G,374B,395X,420B,428A,436B,443C,450E,464B,471D,481C,485A,493B,531A,539E,547F,561G,568B,575G,582B,610C,617B,658F,662B,704C,711D,718A,726F,777G,784B,805C,812E,826C,833B,887C,892G,899B,906A,914C,936E,971F,978B,992C,999B,1013A,1028B,1036X"
+  },
+  "A perfect fourth: the next string, same fret. A major third: the next string, one fret lower. Learn these shapes, and you can see intervals anywhere on the neck.": {
+   "f": "3da5010c3741.mp3",
+   "d": 10.41,
+   "v": "0B,5A,9C,26G,40C,47B,61G,68E,96G,110X,134B,140C,152B,187C,194B,229C,236B,250G,264B,271C,278B,299X,335B,343A,353C,359B,365F,421B,435X,458B,464C,476B,511C,518B,532A,543E,558A,569G,578B,585A,593E,619F,626B,654C,679B,688E,695F,709B,744C,751A,767B,847C,861B,875F,882A,890B,910C,924B,938F,952C,959B,966D,973A,981B,985C,1038X"
+  },
+  "Intervals are the atoms of music. The better you know them, the easier everything else becomes.": {
+   "f": "40838a9e2524.mp3",
+   "d": 6.14,
+   "v": "0X,1B,25E,39F,46B,60D,81B,95C,109B,116C,130A,142B,149C,155G,162A,174F,189B,196E,210C,224X,252B,260A,268C,281B,302F,316C,323E,330F,337G,344B,351A,366B,380X,393B,439F,446B,453C,467G,474B,495C,516H,523B,530A,543D,562C,570A,588B,609X"
+  }
+ }
+}

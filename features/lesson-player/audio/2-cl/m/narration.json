@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "On the classical guitar, the right hand plays with the fingers, and two strokes do almost all the work: the free stroke and the rest stroke. Let's learn both, and make sure the posture supports them.": {
+   "f": "97f3634843d1.mp3",
+   "d": 12.52,
+   "v": "0B,7A,13F,18B,30C,37F,65B,79C,93E,121B,128X,146B,152C,157B,164D,171C,178B,185C,213A,221H,232C,239B,246F,274G,295B,309C,316E,323B,417E,438C,445F,480A,489E,493F,504E,525F,532H,539C,546F,581B,632C,637G,644B,672E,707C,714B,752C,759B,766C,773B,801E,822F,836B,857X,898B,920F,948A,956E,969F,976A,984B,1008X,1026B,1036A,1044C,1050B,1055F,1090B,1104A,1112D,1132E,1137F,1155B,1169A,1177E,1198B,1226A,1249X"
+  },
+  "In a free stroke, called tirando, the finger plucks the string and moves into the air above the next string, without touching it. It's light and lets everything ring, perfect for arpeggios and chords.": {
+   "f": "e7947d80d99d.mp3",
+   "d": 13.03,
+   "v": "0X,1B,17G,24B,52E,87C,101B,119E,135F,142A,150B,156E,168F,175B,182C,196B,203E,217F,224B,273G,280B,287C,301A,309D,325C,329B,348C,355B,376C,383B,411C,432A,440F,457B,499C,506B,513C,520B,527A,535E,549G,556B,563C,577B,619C,626B,654X,670B,683C,690A,702B,708D,721B,777X,831F,847E,855H,862D,869C,876B,917H,929B,950C,964G,971B,1020C,1027B,1079A,1087F,1101G,1115B,1136G,1143B,1150A,1158C,1176E,1181F,1220B,1227E,1262B,1297X"
+  },
+  "In a rest stroke, apoyando, the finger plucks through the string and comes to rest on the next string down. It's fuller and louder, and it's how classical players make a melody sing out.": {
+   "f": "b8092e215f28.mp3",
+   "d": 11.75,
+   "v": "0X,1B,6C,10E,17B,31C,38B,59E,94C,108B,129A,137E,148B,162C,176F,204B,218C,238B,244C,250G,257B,264C,278A,286D,303B,310F,338B,373C,380B,431E,452A,461F,479B,493C,500B,514E,528A,536B,543C,564B,627C,655E,676B,683X,728B,748G,755F,776A,784C,802A,810C,818F,839B,853X,879B,900E,921C,935B,970A,978H,992C,999B,1006F,1027A,1035B,1055A,1057C,1063A,1069F,1075A,1081B,1121C,1142B,1170X"
+  },
+  "Alternate i and m for melodies: index, middle, index, middle. Never pluck twice in a row with the same finger.": {
+   "f": "ec13098a87f6.mp3",
+   "d": 7.77,
+   "v": "0B,17C,31A,39B,46D,74C,81B,95C,123A,133G,139B,144A,153C,158F,163A,171B,208X,242B,259C,280B,321A,328B,338E,352F,359B,380C,401B,415A,436B,440G,444E,451F,458B,500C,521A,529H,538C,552B,566F,573E,580B,601C,608E,636F,671B,692C,699B,706A,715G,729C,757B,771X"
+  },
+  "Both strokes need the hand to hang freely: forearm on the edge of the guitar, wrist gently arched, fingers moving from the big knuckles. The guitar should sit steady on four points without any help from the hands.": {
+   "f": "88c6804495f7.mp3",
+   "d": 13.44,
+   "v": "0B,6E,11F,25B,32E,53C,60B,95C,123B,130C,151B,172G,186B,235X,269B,274G,285E,299B,306D,316C,320A,328B,336A,344B,361C,368F,389B,410C,424E,431D,452B,459X,483B,512G,532B,574D,584C,588A,605B,627C,654B,660G,665B,700A,711F,721G,728B,749A,757B,764A,771C,788B,795C,802D,809E,830F,858X,901B,917C,938D,952F,987B,1043E,1050C,1057G,1071E,1085A,1093E,1111B,1178C,1185B,1213C,1227H,1241G,1248B,1255A,1267C,1318B,1339X"
+  },
+  "Next, we'll practise both strokes in detail in the classical track.": {
+   "f": "ec721ae5c98e.mp3",
+   "d": 4.25,
+   "v": "0X,1B,6C,25B,53F,60E,67A,79B,108A,116E,139F,146B,160E,174B,237C,244B,251F,265B,272X,296B,325C,332B,360A,368B,384D,391C,398B,419X"
+  }
+ }
+}

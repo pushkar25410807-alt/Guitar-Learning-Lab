@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Being able to hear a tune and play it back is one of the most rewarding skills. It's how most film songs are learned by guitarists. It starts with call and response: hear it, sing it, play it.": {
+   "f": "5fc6d5c3650c.mp3",
+   "d": 11.01,
+   "v": "0X,6B,18C,25F,39B,53F,81B,123C,137A,145C,159B,187C,201B,229F,236B,306F,313E,320B,348C,369E,376F,390B,397C,432B,446C,460E,467A,476C,481B,493A,501C,513F,520A,529B,540E,561B,575C,596B,603A,611C,626B,640C,654E,661D,668B,710C,738B,766D,785E,790F,808E,829F,850B,857A,864B,870A,878E,896A,904B,920C,939E,944F,969C,976A,989B,1005C,1026B,1040C,1054B,1061C,1068B,1096X"
+  },
+  "Listen to this short phrase. Then sing it back. Then find it on the guitar.": {
+   "f": "45fb79e61192.mp3",
+   "d": 4.35,
+   "v": "0B,14F,42B,77E,91C,98G,112C,133B,168C,182B,217D,238C,252B,280C,294G,308B,336E,350A,358B,373C,394D,429X"
+  },
+  "Find the first note first, by sliding up a string until it matches. Then ask: does the next note go up or down? By a step, or a leap?": {
+   "f": "55a95f82be40.mp3",
+   "d": 7.94,
+   "v": "0G,13C,20B,41C,55B,62C,83B,90G,97B,125A,133E,148B,169D,176B,190D,197A,207B,281C,288B,295A,303B,332C,339B,360C,395B,402C,416D,441C,448B,493C,507B,521C,556H,563A,571E,586B,593C,614E,621F,628A,636C,651B,686C,693A,709F,718E,732B,739A,747B,762A,781B,791X"
+  },
+  "To transcribe a song, loop a short section, slow it down without changing the pitch, and find the notes one by one. Write them down as you go, in tab, sargam or notation. Start with the melody of the chorus.": {
+   "f": "5481f823ab5b.mp3",
+   "d": 12.33,
+   "v": "0X,2B,24C,59A,67B,90E,104B,132A,140F,151B,172E,179F,186B,249C,263H,270C,277B,284C,298E,305F,312B,319C,326B,382A,390C,404B,446G,460B,481C,502B,523F,530B,537A,547E,553C,558B,572F,579E,586C,593B,600C,635A,647C,653B,658A,668B,681C,702E,709C,723B,737C,765F,772B,821C,828B,856C,884A,892B,897E,909F,916C,930B,944C,958B,1000C,1028B,1049D,1063B,1070F,1077C,1084B,1091C,1119B,1147G,1154B,1161E,1189B,1196C,1203B,1231X"
+  },
+  "Every melody you work out by ear makes the next one easier.": {
+   "f": "895e78bb31fd.mp3",
+   "d": 3.58,
+   "v": "0X,5B,9C,13G,27B,34A,42C,49B,77F,96E,101C,126A,136C,152B,180C,187A,196C,202B,222C,243B,257F,278B,327C,341B,348X"
+  }
+ }
+}

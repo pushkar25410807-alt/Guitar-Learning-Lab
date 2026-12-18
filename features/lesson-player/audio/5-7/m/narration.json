@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "An arpeggio is a chord played one note at a time. It's how you outline chords in a melody or solo, and it's the secret of beautiful picking patterns.": {
+   "f": "61fcc11c22fd.mp3",
+   "d": 10.05,
+   "v": "0X,1B,9D,16A,24C,39E,43F,97B,104E,139B,146A,154H,170C,184F,203E,208C,233B,240C,261B,275D,303C,310B,331X,374B,388C,402E,409F,437C,444A,461H,466D,470E,477B,484E,512B,554A,562C,570A,578B,603E,617B,638E,645F,652A,660E,673F,680B,770C,784B,819X,832B,836A,844F,865B,879G,886A,894F,904B,925A,933C,951G,958B,1000X"
+  },
+  "Hold a C chord, and pick the notes from low to high: C, E, G, C, E. Then try A minor. Keep each note ringing.": {
+   "f": "eda0c4a9e128.mp3",
+   "d": 7.79,
+   "v": "0E,15A,23C,36B,57E,92B,106X,124B,128A,136B,166C,173E,180B,201G,208A,221E,235B,256D,284B,291C,298B,305X,339B,395F,413B,469C,476A,484C,497B,558E,572B,579A,589E,596B,657A,665B,699C,706E,713B,776X"
+  },
+  "For soloing, arpeggios are played as single notes in a position, without holding the chord. Here's a C major arpeggio from the fifth string, third fret: root, third, fifth, and so on up.": {
+   "f": "3f68e2033e25.mp3",
+   "d": 12.57,
+   "v": "0C,7B,21E,28F,35A,43E,50B,56C,70D,77A,85C,101B,108C,122F,129B,136A,144H,156C,163B,205E,219F,226C,233E,240F,247A,255B,273A,281B,341C,368B,380C,387E,415A,423B,441E,483F,490B,504X,551B,583C,590B,625A,633C,638B,649F,663B,670A,678C,693B,714E,721G,728B,735A,743B,750G,764B,771G,778B,806C,813B,854F,881B,888G,902B,909C,916B,937X,964B,970F,990B,1011X,1024B,1029F,1061B,1075G,1096B,1110G,1117B,1138X,1156B,1179E,1186F,1193E,1207A,1215D,1223A,1246B,1255X"
+  },
+  "Because the shape is movable, you can slide it anywhere. At the fifth fret, it's D major.": {
+   "f": "5634338b25d8.mp3",
+   "d": 5.95,
+   "v": "0B,5C,23B,58C,65B,93A,104F,114G,121A,132B,216H,223C,230B,244C,265B,279F,293C,307B,321X,355B,360C,364B,378G,392B,399G,420B,462X,479B,523A,533C,542B,549F,570D,584B,591X"
+  },
+  "When each string has one note, let the pick fall through the strings in one motion. That's called sweep picking. Start very slowly, keeping each note separate.": {
+   "f": "d41f891389f3.mp3",
+   "d": 10.01,
+   "v": "0X,1B,7F,12B,54C,89B,96F,103E,110C,124E,138B,159X,181B,207A,215C,231B,238G,252E,259F,301B,371A,379E,390A,405E,411F,416B,437A,446B,503C,509G,516E,537F,551B,579A,587C,602B,689D,699C,703A,717G,725C,732B,767E,781F,788B,823X,844B,848A,856B,901C,908E,915B,943C,950A,966B,971C,975B,996X"
+  },
+  "Arpeggios link chords and melody. They'll make your solos sound intentional.": {
+   "f": "079157f824c5.mp3",
+   "d": 5.21,
+   "v": "0X,1B,6A,11C,24B,31C,45E,52F,73B,101E,143B,171C,185A,193C,198B,238X,272B,277C,282A,290C,297B,303C,310E,317B,331E,338F,345A,353F,375B,389C,403E,410B,445C,473B,487C,494E,501F,508B,515X"
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Level two is all about the picking hand: the hand that makes the sound. A relaxed, accurate picking hand is what makes playing sound clean and confident. We start with the pick itself.": {
+   "f": "744b3d9170a4.mp3",
+   "d": 10.79,
+   "v": "0X,1B,10C,17G,24E,31B,73C,80B,94E,101F,108A,116D,126C,130A,132B,138A,143C,158B,179C,221B,228C,235A,253C,270E,277B,298A,306C,317B,352C,366E,380B,401C,422B,429C,436B,443F,450B,457D,464C,478B,492C,506A,514B,520F,539C,546A,554B,583C,611B,618C,625B,632F,653A,661C,668B,674A,682H,691C,705B,733C,740E,754B,803C,817D,831C,838A,846G,852B,885C,899A,910B,931C,945D,952F,973A,981C,999B,1034C,1041E,1055G,1076X"
+  },
+  "Curl your first finger loosely, and lay the pick on the side of its last joint, pointing away from you. Then bring your thumb down flat on top of it.": {
+   "f": "05d01af73c27.mp3",
+   "d": 8.38,
+   "v": "0C,17E,24F,45B,66C,73B,87G,94B,115A,123B,151C,158B,172C,193B,207C,214B,221A,229C,250E,255F,273A,281B,298E,305C,312B,326C,333B,347C,354E,368B,396E,403B,417A,425E,447B,468E,482F,489C,496B,503G,510F,517A,525B,552C,586B,591C,602A,612B,653E,660A,668B,673C,684E,691C,698G,712B,719C,726B,733E,754B,761D,771C,775A,783F,797C,804B,832X"
+  },
+  "Only a few millimetres of the tip should show. If too much sticks out, the pick flaps and catches the strings. If too little, you'll miss notes.": {
+   "f": "d51775757974.mp3",
+   "d": 7.77,
+   "v": "0B,4E,8F,15B,43G,50B,64A,73C,86A,94B,119C,126G,133B,140C,154A,162F,188B,216E,230C,258B,293A,301D,306B,332C,339B,346C,360A,373C,377A,385C,403B,410G,417D,427C,431A,441B,456A,464C,479B,535C,556B,570C,591B,619C,633B,654E,668C,682F,689A,698C,704B,716C,730B,772X"
+  },
+  "Grip just firmly enough that someone could pull the pick out with a little tug. A tight grip makes your whole arm tense and your tone harsh.": {
+   "f": "cd85860636b4.mp3",
+   "d": 7.89,
+   "v": "0X,4B,9H,14C,21B,42C,49B,70C,84B,105C,119E,126G,133B,161C,168A,178B,184F,197A,205F,227B,234A,242C,274B,295F,302B,309C,323F,337B,344D,365C,372B,386C,414B,421C,428B,463H,477C,484B,505F,526E,554F,561H,568C,575D,596B,603C,638B,652C,659F,678E,683C,708B,715C,722D,754C,761B,785X"
+  },
+  "Hold the pick nearly flat to the strings, tilted just slightly. A slight tilt helps it glide through the string instead of snagging. Listen to a smooth, even stroke.": {
+   "f": "ce6dfa8687d3.mp3",
+   "d": 9.79,
+   "v": "0D,12C,17A,23C,29A,37C,58B,93G,107C,114B,156C,170B,205F,219B,261C,268G,289E,303B,345C,366B,373C,387B,401D,408B,429C,443E,450F,457B,464C,478B,492C,499B,506F,520D,527B,597C,625B,653G,660B,674C,681A,689C,710B,724C,752B,780F,808B,836C,843B,850F,857B,934C,941B,976X"
+  },
+  "Thicker picks give more control and a fuller tone for single notes. Thinner picks are easier for strumming. Medium is a good place to start.": {
+   "f": "06441996b7cf.mp3",
+   "d": 8.11,
+   "v": "0B,15C,22A,30C,48B,76G,83A,92E,99F,126B,140D,154H,175B,189G,203F,210B,224C,245B,308C,315H,322C,343B,364C,378A,390B,402C,409A,417C,439B,495C,509G,516B,537D,547C,551A,559C,564B,583C,604B,639C,660B,667A,675F,692A,700H,717C,724B,759C,766D,780B,808X"
+  },
+  "Where does the hand rest? Your forearm rests on the edge of the guitar body. For single notes, many players lightly touch the bridge or the strings behind the bridge with the side of the palm. That's called anchoring.": {
+   "f": "0b74fe0a573f.mp3",
+   "d": 11.69,
+   "v": "0X,1B,38C,59B,80C,87B,128F,141G,148E,162B,169D,179C,183A,193B,199C,212B,254C,268B,317C,331D,338A,346E,356B,391C,412B,440E,461F,468C,489B,510C,531B,538A,546H,556C,563B,570C,577B,598D,605B,668A,679B,684C,688B,716E,723B,751C,765B,800C,814B,821C,828A,839B,845C,851B,872F,879C,886B,907C,921B,942A,950D,977C,985A,993B,1005C,1033B,1047C,1061B,1096C,1117E,1145B,1166X"
+  },
+  "An anchor gives your hand a reference point, so it always knows where the strings are. Keep it light, so the hand can still glide across the strings.": {
+   "f": "ca4298961a49.mp3",
+   "d": 8.02,
+   "v": "0X,1B,7C,48B,69G,76F,90C,111B,118A,126C,138G,152B,159A,167E,187B,215E,222F,229E,250F,264B,278C,299B,313F,320C,327B,383C,390H,404A,420C,453B,466A,474C,482B,503D,510B,552C,559B,566C,594B,643A,656B,667A,675C,680B,692D,711C,716B,748C,755B,797X"
+  },
+  "Some players float the hand without touching anything. Both are fine. What matters is that the hand stays relaxed and repeatable.": {
+   "f": "a8c67f35de1a.mp3",
+   "d": 7.55,
+   "v": "0B,14F,21A,31C,49B,56C,63B,77C,91A,106C,127E,132F,150C,157E,164F,171B,178D,185B,206C,227B,248C,255B,276C,297B,337E,344G,365H,379C,386B,400C,414F,428A,446C,453B,516C,565B,579C,586B,600F,614C,642B,656C,670F,684A,692B,715A,723E,735F,742B,749X"
+  },
+  "Keep the motion small. The pick only needs to travel a few millimetres past the string. Big movements waste time and lose accuracy. Watch how little the hand moves.": {
+   "f": "ce15e53b2ed4.mp3",
+   "d": 9.75,
+   "v": "0X,4B,31A,39C,46B,88A,96E,105F,126B,140A,148C,164B,171C,192B,241C,255B,269C,276G,283C,297G,311B,318A,327C,331B,370A,378C,391E,398B,468C,482A,493C,511B,518A,527C,531B,563F,577B,598D,626B,633A,641C,666B,680A,696B,713C,720B,741C,755B,762C,783F,797C,804B,811C,832E,839B,846F,860A,868C,899B,913A,921C,928B,935F,942G,949B,970X"
+  },
+  "Next up: alternate picking, down and up, the engine of all single-note playing.": {
+   "f": "ecddf2e3512a.mp3",
+   "d": 4.76,
+   "v": "0X,4B,8C,19B,40D,47A,59B,64E,75B,82C,103B,110A,118C,150B,164C,185E,192C,213A,225C,233A,240B,254C,268B,289C,303G,317E,324F,345B,373H,387C,401B,408A,419C,448B,469X"
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The time signature is the pair of numbers after the clef. The top number tells you how many beats are in a bar. The bottom number tells you which note gets one beat: four means a quarter note, eight means an eighth note. Let's hear the common ones, and then the unusual ones.": {
+   "f": "49cd9c8f7bd7.mp3",
+   "d": 16.75,
+   "v": "0B,8C,29B,92E,99G,106B,142A,150C,179B,186G,193C,200E,207A,216F,227B,241D,255F,275E,283H,304C,318G,339X,376C,383B,390D,397A,410B,419A,427B,433E,459F,480C,494E,501A,510B,520A,528B,565D,579B,593A,601D,641B,655X,667B,695A,702D,716C,720B,739A,747C,754B,760E,781F,844C,851E,858B,865C,886B,900F,914B,921A,929B,992G,1006E,1020A,1031B,1055E,1076F,1090C,1104E,1111B,1132X,1150B,1154C,1158B,1165A,1183B,1223C,1237B,1251G,1258C,1272E,1279B,1364C,1385B,1392D,1406C,1413A,1421B,1435E,1449C,1463B,1477X,1501B,1517C,1538B,1566F,1629E,1650B,1671X"
+  },
+  "Four-four, also called common time, has four quarter-note beats. Most pop and film songs use it. Feel the strong first beat.": {
+   "f": "c236a46e94bb.mp3",
+   "d": 8.53,
+   "v": "0X,1B,6G,10E,24G,38E,66B,87C,94F,115A,123D,140C,148A,156B,166C,194B,201A,210B,218X,236B,253G,267E,309C,330B,337A,345B,401X,423B,430A,437E,443F,449A,457D,471C,478A,495B,507G,521E,528F,535A,545B,558E,565F,607B,676G,683B,690E,697F,704B,739D,746C,760G,774F,788B,795A,803B,849X"
+  },
+  "Three-four has three beats per bar: the waltz feel. ONE two three, ONE two three.": {
+   "f": "6a0f743d72f6.mp3",
+   "d": 5.55,
+   "v": "0X,1B,21G,35E,56B,98A,106B,130A,138C,151A,159D,193C,200B,226E,233F,246E,253B,267G,281B,295F,316B,323X,351B,355F,359E,366F,408B,443F,457E,464A,472F,515B,522C,536B,550X"
+  },
+  "Two-four has two beats per bar: a march, or a quick folk tune.": {
+   "f": "327def10dd98.mp3",
+   "d": 4.27,
+   "v": "0F,22G,29E,36B,57F,85A,93B,113A,121F,133A,141D,181B,188X,212B,220A,232E,241A,254B,292E,304B,318F,325B,339G,346E,360B,388F,416B,423X"
+  },
+  "And two-two, also called cut time and sometimes written as a C with a line through it, counts the half note as the beat. It looks busy, but feels like two big beats.": {
+   "f": "841cfb5409a7.mp3",
+   "d": 11.33,
+   "v": "0B,8F,78E,85F,92B,106E,141D,160C,165B,183C,190E,197C,204B,211A,224B,245C,259B,273A,281B,288C,301B,378C,385B,392C,399B,434F,441B,448C,455H,462D,469E,476B,490F,518B,570C,586E,593C,600B,607A,616D,636C,644G,651C,658E,665B,714A,722B,772X,816B,825F,839B,846A,854B,910X,937B,942G,961B,968E,975F,982B,989H,996C,1003A,1011F,1035A,1043C,1057A,1065B,1129X"
+  },
+  "In compound time, each beat divides into three, not two. Six-eight has six eighth notes per bar, grouped in two groups of three. So it has two beats, each a dotted quarter. Count one two three, four five six, with the stress on one and four.": {
+   "f": "5b585520eae3.mp3",
+   "d": 15.89,
+   "v": "0X,1B,9D,23C,30A,38C,53E,60B,67C,88B,95C,102A,111B,119X,132B,152A,160B,195G,202C,209B,237C,244B,286C,293D,300A,308F,350A,361X,402B,437C,444B,514C,521B,542C,549E,556B,563A,571C,583A,591D,627C,634B,659F,675B,703F,752B,766G,773B,794C,808B,859F,866B,887F,908A,916B,994F,1008E,1029B,1036E,1078F,1085G,1092B,1099X,1136C,1149E,1156A,1166E,1172F,1220B,1269G,1276E,1297G,1311C,1318B,1325G,1332B,1388X,1408B,1415F,1421B,1449C,1463B,1470E,1484A,1498F,1505E,1511A,1521B,1535G,1549E,1577B,1584X"
+  },
+  "Six-eight is the lilt of many lullabies, folk songs and dadra-style film songs. Here's a dotted-quarter and eighth pattern that's very typical.": {
+   "f": "08cd31b59336.mp3",
+   "d": 9.81,
+   "v": "0B,34C,41B,48C,62B,90F,111B,132G,139A,150C,156B,175A,186C,191E,195A,203C,218B,225C,232B,253X,273B,278G,283E,290C,304B,318E,325F,346B,397D,418C,425B,439D,446B,453A,461D,477E,484G,498F,512A,522B,533E,540F,568B,582X,626B,649F,656B,663E,684B,691E,719F,745E,750C,768B,775A,783C,807B,828C,842A,861B,882C,896B,903F,924A,936B,978X"
+  },
+  "Nine-eight has three of those beats, and twelve-eight has four. Twelve-eight is the slow blues and many ballads: four beats, each with a triplet feel.": {
+   "f": "98274b35af4d.mp3",
+   "d": 9.24,
+   "v": "0B,6D,18C,32B,39C,60B,95F,102B,109E,116F,123A,131B,181X,201B,222F,229H,243G,250C,257B,292G,306E,313F,334B,341X,378B,385F,392H,399A,407C,417B,480E,501A,511F,542A,550B,569A,577B,586A,594C,609E,623B,676G,689E,696A,704B,763X,777B,805F,812B,819C,826B,840A,848F,866G,880B,894E,901F,915B,922X"
+  },
+  "Odd time signatures combine groups of two and three. Five-four is often felt as three plus two. Listen for the uneven, rolling feel.": {
+   "f": "b8ce45292645.mp3",
+   "d": 9.37,
+   "v": "0B,21C,42B,49A,57B,76C,90B,139A,147D,159C,166F,194B,215G,222F,250B,355G,359C,366B,373G,394E,408B,429E,443G,450B,464G,478E,485B,516C,520B,548A,556D,576B,583F,611A,623B,631X,668B,716G,723B,744D,758B,786G,793F,814B,836E,849F,870B,884G,891B,933X"
+  },
+  "Seven-eight is often two plus two plus three: a quick, dancing feel heard in Balkan music and some Indian rhythms like rupak, which has seven beats.": {
+   "f": "bd93c57e20d6.mp3",
+   "d": 10.28,
+   "v": "0B,13C,20G,27C,41B,76E,90G,97F,132A,143E,156F,191A,199D,219C,224B,277X,314B,319C,324F,338B,366X,390B,397C,403B,438G,445B,459F,487B,508A,516E,532B,567F,581B,616C,637B,659A,667B,716F,730B,744A,756B,766H,773C,780E,794F,808A,816D,834C,839B,857X,886B,906C,920B,941C,948G,955B,962A,970B,985A,999B,1026X"
+  },
+  "Your turn to read. Look at the time signature first, and decide how you'll count. Then count the bar in your head before the counts appear.": {
+   "f": "a3e3c65e3b94.mp3",
+   "d": 8.7,
+   "v": "0X,1B,6F,73B,115X,140B,147A,153F,178B,185D,204C,209B,248A,256B,264F,278G,292F,313G,320B,341X,364B,396E,403C,410B,424C,438E,445F,459C,480E,487F,494B,515X,531B,543X,557B,563C,568B,582C,603E,610B,617A,625D,654B,661C,668B,675C,682E,689B,717A,725B,735G,749E,756B,763C,784E,791C,798B,812A,820B,866X"
+  },
+  "And this one in six-eight. Remember: two groups of three.": {
+   "f": "f23a32fe4cd9.mp3",
+   "d": 3.93,
+   "v": "0X,1B,9A,18B,37F,44E,58A,70B,109C,116B,137C,144B,172X,198B,209A,218C,226A,234C,256B,270F,311B,353C,367B,374C,381B,388X"
+  },
+  "Every time signature has its own feel. Count it, then feel it, and soon you won't need to count.": {
+   "f": "435ca014762d.mp3",
+   "d": 6.36,
+   "v": "0X,1B,7C,12G,19B,26D,54B,61A,69B,127C,148B,176E,183F,190A,198G,213B,220F,248X,277B,284C,291E,298B,333X,355B,378G,392B,399F,420B,434X,455B,461F,523E,530F,537B,572C,593E,600A,608B,622G,629X"
+  }
+ }
+}

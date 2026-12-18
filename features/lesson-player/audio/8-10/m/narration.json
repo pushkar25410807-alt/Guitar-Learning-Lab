@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Imagine hearing a song and knowing its chords straight away. That's possible, because most songs use the same few chord functions. Training your ear to recognise them is a huge step.": {
+   "f": "d5513f718e8d.mp3",
+   "d": 12.35,
+   "v": "0B,6A,16C,23B,64F,71B,113E,120F,141B,148X,165B,173C,187E,201B,229E,264B,292C,299F,325E,330C,348B,362X,407B,411C,415B,422A,430D,450B,457A,465E,474F,488B,495X,520B,547A,557E,563F,575B,596E,603F,659B,680C,687B,708G,715F,729E,757A,766G,777D,784C,791F,826B,894C,901B,922C,929E,936B,964F,992B,1013D,1027C,1034B,1062A,1073B,1081X,1104B,1146F,1153A,1164B,1197C,1204A,1223B,1233X"
+  },
+  "The secret is to listen to the bass, the lowest note. Sing it. Does it go up four steps from home? That's the four chord. Up five? That's five. Down to the sixth note, a minor sound? That's six minor.": {
+   "f": "45022c077e37.mp3",
+   "d": 12.74,
+   "v": "0X,1B,27F,48B,69C,83B,104F,125A,133C,149B,184C,191H,198C,205F,219B,226C,247F,261B,339X,354B,387E,408F,415A,427G,436E,450B,471C,478B,499A,507E,527F,534A,551B,576C,583G,590B,611G,625E,674B,695X,708B,716A,726G,739D,760C,767B,774G,781B,788X,808B,827G,841D,862C,869B,876G,883B,890X,912B,917C,928E,935F,956B,1005C,1012E,1019B,1026C,1040A,1051E,1057B,1083C,1104E,1111B,1159F,1172B,1214A,1227D,1231E,1235B,1270X"
+  },
+  "Home, one: stable and settled.": {
+   "f": "fff06ae01743.mp3",
+   "d": 2.37,
+   "v": "0A,3E,24F,31C,38E,66C,80B,111C,118A,126F,154C,168B,182C,189G,196E,210B,231X"
+  },
+  "Four: a step away, warm and open.": {
+   "f": "fcd699e5809d.mp3",
+   "d": 2.69,
+   "v": "0X,1B,7G,13E,27A,45B,65A,73F,98C,105B,133X,149B,159E,173F,180A,191C,212E,217F,242B,263X"
+  },
+  "Five: tension, leaning back home.": {
+   "f": "f0c6066979b9.mp3",
+   "d": 2.56,
+   "v": "0X,1B,6G,10D,24B,38G,45C,64E,69F,108B,115X,131B,159A,167C,181E,216F,223A,238B,249X"
+  },
+  "Six minor: the sad cousin of home.": {
+   "f": "6a10fc8db7cd.mp3",
+   "d": 2.65,
+   "v": "0B,31A,42E,49B,56C,70B,84X,100B,119C,133B,140E,161F,175C,196G,203E,224F,259X"
+  },
+  "Start with just one and five. When you can tell them apart every time, add four, then six minor. In real songs, listen for when the chord changes first, then work out which one it is.": {
+   "f": "5a007bc2c583.mp3",
+   "d": 12.37,
+   "v": "0B,10D,31F,45B,59C,66B,80F,87E,94A,102B,113G,127D,141C,148B,155G,169X,204B,209F,214B,249E,256F,270A,281D,299B,313C,327G,334B,355C,376B,383A,394B,402X,424B,430C,435B,449G,470E,498B,505X,520B,581A,592D,599B,606C,613E,627B,634X,677B,695F,702B,716F,723B,737E,744F,772B,793X,805B,840G,847E,854F,875E,910B,931C,938B,973G,980F,994G,1001B,1022C,1051B,1066F,1085E,1090C,1112E,1119F,1164B,1234X"
+  },
+  "Soon you'll hear the chords in every song you love.": {
+   "f": "e50e285ea114.mp3",
+   "d": 3.31,
+   "v": "0B,6F,33C,40E,47F,54B,68C,75B,82E,124B,145X,159B,165C,184G,191B,219E,226F,254B,261F,271E,275H,282D,296C,303G,324X"
+  }
+ }
+}

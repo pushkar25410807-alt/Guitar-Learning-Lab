@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A band is a team. Everyone listens, everyone keeps time, and everyone knows where they are in the song. Here's how musicians stay together, even when things go wrong.": {
+   "f": "d6e10394a35e.mp3",
+   "d": 9.92,
+   "v": "0X,1B,4X,5A,8E,33C,40B,75C,159G,166B,173F,180C,201B,250C,264G,271B,278F,285B,313A,323B,329C,342E,349H,356B,363A,372C,377B,382C,403G,410A,418D,437C,458B,472F,479C,486B,500C,507D,526C,531B,570E,598C,640B,661C,668B,675C,689E,696B,766C,773B,780C,822B,871F,878B,920C,941G,948E,983B,990X"
+  },
+  "Songs start with a count-in: one, two, three, four. Whoever counts sets the tempo, so count clearly and at the right speed. During the song, musicians use cues: a nod for the next section, a raised hand to stop, a look to the drummer for the ending.": {
+   "f": "1ef2c28b7532.mp3",
+   "d": 14.02,
+   "v": "0X,1B,17E,24F,45C,52D,66F,80C,108E,115B,122C,136F,164B,234G,248E,255F,269B,283C,290A,307F,312C,316G,323A,331C,356E,363B,377C,384B,405C,419F,440C,447B,461A,469C,491B,505C,540B,554C,568B,575A,583B,590G,597C,604B,618A,626B,671C,685B,692F,706B,741E,755B,804C,811B,853C,895B,909C,923B,930C,958F,965B,972G,979B,986C,1007B,1014G,1028C,1035B,1063C,1091B,1098C,1105B,1126C,1147B,1182E,1196A,1209B,1232F,1253B,1281D,1295C,1302A,1310C,1316F,1335B,1349C,1363B,1370C,1377B,1398X"
+  },
+  "Lock in with the drummer's kick and snare, and the bass. Don't follow the singer's rhythm too closely; they float, and the rhythm section stays steady. If you get lost, listen for the next chorus or the drum fill that marks a new section, and jump back in on beat one.": {
+   "f": "40a8d6b1791d.mp3",
+   "d": 14.36,
+   "v": "0X,1B,7D,12C,26B,33A,45F,61B,75E,82A,90B,102C,123B,165C,200B,214A,222C,245B,273C,301B,315C,322G,336E,343C,350B,399F,427B,455C,476B,539G,553C,567B,581A,593B,606C,613F,620B,648C,655B,697C,704B,767C,788B,809G,816B,823C,837B,851E,872B,900C,907B,921C,935B,949C,970B,984E,1012F,1019C,1026B,1040E,1054B,1068D,1078C,1082A,1091G,1104B,1118A,1126C,1139A,1148D,1154B,1209C,1216B,1244C,1279B,1293A,1299B,1304A,1309C,1327B,1348C,1355F,1362A,1370B,1398F,1405E,1419C,1426B,1433X"
+  },
+  "In a band, less is more. If the keyboard is playing full chords, play a smaller part: a triad on the top strings, or a rhythmic chop. Each instrument should have its own space in the sound.": {
+   "f": "2e3b60553e64.mp3",
+   "d": 10.9,
+   "v": "0X,1B,9A,17D,35C,40B,65C,79B,107A,116E,121F,132B,146C,173B,209A,223B,243A,251C,269B,290G,297E,304F,346B,353A,361C,377B,405A,413F,421H,428A,436D,455C,460B,478C,506B,520D,527B,534C,541B,548E,562A,570B,576D,585C,589A,599B,607C,621B,656E,670C,677A,685B,710C,717B,738C,745A,758B,765C,799B,857A,865C,881B,909G,916B,930C,937B,1035C,1049E,1063C,1070B,1084X"
+  },
+  "The best band musicians are great listeners first.": {
+   "f": "e83ededff65e.mp3",
+   "d": 3.14,
+   "v": "0X,4C,8A,16C,39B,53C,67B,95C,102B,137E,165C,172B,186A,194B,213C,227B,234A,249B,302X"
+  }
+ }
+}

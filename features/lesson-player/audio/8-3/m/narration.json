@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Improvising is making up music on the spot. It's like a conversation: you don't need many words to say something meaningful. Let's start with a few notes and some simple ideas.": {
+   "f": "7e280e590a15.mp3",
+   "d": 11.48,
+   "v": "0B,6A,12E,25G,32C,39B,95A,103C,109B,128C,142F,170B,184E,205C,212B,226A,234E,253B,324G,331F,345D,366C,373B,394C,401B,457X,471B,479E,493F,500B,514A,532C,537B,549F,584B,619C,626B,647E,654A,662B,722G,729B,750X,791B,816A,824D,834C,838A,846F,869B,876G,883F,897C,904E,918B,953X,971B,994E,1001A,1011B,1035A,1043E,1056F,1063D,1070B,1077A,1085B,1107F,1142X"
+  },
+  "Play a short phrase: the call. Then respond with a similar phrase that ends differently: the answer. Leave silence between them.": {
+   "f": "dcb18c2a456f.mp3",
+   "d": 8.6,
+   "v": "0B,6H,11B,25F,46E,60C,67G,74B,81C,95B,147F,167C,174H,202B,216C,238B,245C,258B,272A,280E,298A,308F,328B,356A,364B,380G,394B,401C,408B,443C,478B,506G,513E,520A,528H,540C,554B,561X,582B,593C,621B,628E,635F,642B,656X,688B,707G,714B,728D,742B,770A,779B,793F,800B,828C,835A,849B,857X"
+  },
+  "Limit yourself to three notes from the pentatonic scale. With fewer choices, you focus on rhythm and expression. Repeat an idea, change its rhythm, add a bend.": {
+   "f": "4ad86c20e8de.mp3",
+   "d": 10.75,
+   "v": "0X,1B,11A,19C,39F,46B,53E,60F,67G,74B,116C,123E,137B,158G,165A,173B,180A,187C,207B,228D,235A,243B,259C,280B,294F,308B,346X,359B,365F,371A,379F,408B,422E,429B,505G,512E,519B,547E,561C,568F,582B,596A,604C,620B,641A,649C,664B,706X,725B,751A,759B,789D,803B,831C,845G,852B,882C,889B,952A,966B,974X,987B,993C,998B,1005A,1013C,1057B,1071X"
+  },
+  "End phrases on notes from the current chord, especially the root. That makes your solo sound connected to the song, rather than floating above it.": {
+   "f": "1f0aa69edb19.mp3",
+   "d": 9.51,
+   "v": "0B,29G,43B,50C,57B,85E,99C,120E,127B,155A,163B,170D,198B,205E,247B,261X,285B,297A,305C,321F,335B,363F,384A,392B,414X,463B,470C,477B,484A,492C,497F,523B,537E,544F,551A,559E,564F,569B,583C,590E,597A,604B,624F,638C,652B,659F,694B,715E,722F,747E,754C,778F,785B,792D,806F,827B,834G,848F,855B,883A,891D,905C,912G,919B,947X"
+  },
+  "There are no wrong notes, only notes you haven't learned to resolve yet. Keep playing.": {
+   "f": "ecaee836160c.mp3",
+   "d": 5.03,
+   "v": "0B,4C,15B,22C,36E,85C,99E,106A,114B,146X,160B,167F,173B,187C,201F,229C,243B,250A,263F,304B,318E,325F,339G,346C,360B,381X,413B,426A,434H,457C,471B,499X"
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "There are three main kinds of guitar: acoustic, classical and electric. They're all tuned and played the same way, so everything in this course works on each one. What changes is the feel under your fingers, the sound, and a few techniques that suit each guitar best.": {
+   "f": "a637458f0ced.mp3",
+   "d": 14.89,
+   "v": "0X,2C,9D,28C,33B,65C,79B,86C,107B,121A,129B,140C,161E,168B,196A,204B,245C,252B,271C,276A,284B,296F,306E,310H,317C,324B,331C,352B,373C,387B,401C,422B,443E,457B,513A,521C,536B,571C,578B,592F,599C,606B,634F,641C,655G,662B,725E,753B,767F,788B,795D,802B,837F,844D,858B,872C,900F,914B,935C,942B,984C,991B,1019C,1033H,1047B,1068F,1089G,1103B,1117C,1138B,1173C,1194E,1201B,1208C,1229B,1257C,1278B,1285C,1299B,1362C,1383B,1404C,1418D,1425A,1433C,1457B,1485X"
+  },
+  "The acoustic guitar has steel strings. It's bright and loud, made for strumming and for accompanying a singer. Most unplugged Bollywood playing is on this guitar.": {
+   "f": "731290a4480b.mp3",
+   "d": 9.34,
+   "v": "0X,4B,57C,71B,78C,92D,111C,116B,155F,169B,232C,253B,274A,282F,299B,320C,355E,362F,369B,376A,385C,392B,406G,413B,427D,437C,441A,449C,481G,488C,495A,503C,521A,529B,591C,612B,619C,647B,661C,668B,682D,692C,696A,708D,731B,738A,754B,775A,783C,812B,840E,847A,855B,888C,902E,930X"
+  },
+  "Steel strings need more pressure. Sore fingertips in the first two or three weeks are completely normal. Play ten or fifteen minutes a few times a day, rather than one long session, until little calluses form.": {
+   "f": "a7356f653c83.mp3",
+   "d": 11.93,
+   "v": "0B,46C,60B,109A,117E,131A,143B,169C,183B,190C,218B,232F,246G,253B,323G,330B,337C,351F,393B,421F,428B,456A,465B,473A,481B,530C,537E,544F,551A,559B,579C,593A,605C,623B,637C,665F,679G,686B,707C,728B,742G,749B,763D,782C,787B,805C,826B,840F,847D,861B,868C,875B,889F,903B,910C,917D,931C,938B,952C,959B,987C,1022B,1043F,1050B,1057F,1071A,1079C,1099B,1134A,1148B,1153H,1171A,1188X"
+  },
+  "Special skills for the acoustic: strumming with dynamics, soft in a verse and strong in a chorus, the capo to match a singer's key, and percussive chucks and palm muting.": {
+   "f": "a08db74e2e63.mp3",
+   "d": 9.9,
+   "v": "0B,29F,50B,71E,78F,92B,162C,176B,190C,211B,225D,235C,239A,247B,256F,263B,277C,284B,291C,305A,313C,320B,355F,362B,376C,383G,397B,453E,474B,481C,495E,523F,530C,537B,551C,579B,586D,600C,607A,615F,628B,642A,650C,657B,699C,713B,762C,776A,792C,806B,827A,837B,847D,854B,875C,882A,890D,911C,919A,927B,951C,965B,986X"
+  },
+  "The classical guitar has nylon strings. It's warm and soft, ideal for fingerstyle melodies, ghazals and classical pieces.": {
+   "f": "29e7771c3a90.mp3",
+   "d": 7.85,
+   "v": "0X,4B,11C,29E,34F,59B,73C,87D,106C,111B,129C,157D,164A,172B,236C,272B,294F,308E,322A,331C,345B,359E,373G,380B,401C,408B,443E,450F,457G,464B,513D,527E,534A,544C,552B,587A,595D,623B,630E,637F,644B,658C,686B,693F,707A,715B,746C,753B,781X"
+  },
+  "Nylon is gentle on your fingertips, but the neck is wider and flatter, so stretches are a little bigger and barre chords take more strength.": {
+   "f": "0d2a836e5ba5.mp3",
+   "d": 8.23,
+   "v": "0X,2C,9D,22B,29D,50C,57B,64A,75B,82C,102B,109F,116C,123F,144G,151B,172C,186B,214C,228A,239C,254B,261C,282B,310A,323F,329C,335B,342C,377G,391B,398A,406B,418C,432B,439C,453B,467C,474B,516C,523B,537E,544C,551B,558F,572A,580C,623A,631E,654F,689B,703C,724B,731A,739E,754B,803G,817X"
+  },
+  "Classical players usually rest the guitar on the left leg with a footstool, and pluck with the fingertips and a little nail: free strokes, where the finger passes over the next string, and rest strokes, where it comes to rest on the next string for a fuller melody note.": {
+   "f": "e7007f87deb0.mp3",
+   "d": 14.12,
+   "v": "0C,17F,31B,38A,46C,68B,75C,82B,131A,139C,145B,178D,213E,220A,228C,249G,256B,270C,277F,298B,305G,319F,361B,375C,403A,411D,425F,460B,530C,537B,565F,572H,579C,593B,600C,607E,621C,655G,668B,710C,717F,731B,745F,759B,794C,801A,809C,829B,850C,857B,871C,892B,920C,927B,934C,962A,970C,977B,1005C,1012B,1019F,1026B,1047C,1075F,1089C,1117A,1126B,1146F,1153C,1167B,1174E,1188A,1197C,1217B,1266G,1273E,1287A,1295F,1306E,1311H,1318C,1339B,1360C,1381B,1409X"
+  },
+  "The electric guitar makes its sound through pickups and an amplifier. The same notes can sound clean and glassy, or thick and distorted, depending on the amp and the effects.": {
+   "f": "b9e33954fb48.mp3",
+   "d": 10.37,
+   "v": "0X,2B,22C,29B,36C,64B,71C,85D,99C,106A,114C,120B,153C,160E,174F,181B,195A,203C,217A,225C,240A,252B,260C,274B,281A,289C,296E,302A,317B,322G,333E,347B,354C,368B,375C,396B,431C,445A,453C,471B,520C,527B,534A,542B,579C,614A,622B,656F,670B,705C,726B,768E,775B,782C,796B,810C,824B,831A,839C,857B,871C,878D,885A,893B,907C,914E,921A,931C,950B,971G,985C,999B,1034X"
+  },
+  "The strings are thinner and lower, so they're easy to press and to bend. But an electric also shows every unwanted noise, so muting is half the technique: the picking-hand palm rests lightly on strings you aren't playing.": {
+   "f": "1b11fb313401.mp3",
+   "d": 12.63,
+   "v": "0X,5B,58C,65B,86C,107B,128C,142F,149C,163B,184C,191B,247A,261B,268C,275B,296C,303B,310A,318C,360A,369C,385A,397B,417C,438B,459E,480F,494B,508C,515B,529C,536B,557C,571G,578B,592D,602C,606A,618F,632B,667H,681C,688B,709C,723B,730C,737B,793D,814H,821G,828B,842C,856B,905C,926B,933A,948B,963C,991A,999D,1021C,1029A,1039B,1044C,1048B,1069F,1083B,1111C,1118A,1126B,1163F,1184D,1194C,1198A,1206C,1237B,1258X"
+  },
+  "Electric players love power chords: just two or three notes, the root and the fifth. They sound strong with distortion, where full chords can get muddy.": {
+   "f": "0de210885f5a.mp3",
+   "d": 8.34,
+   "v": "0X,1B,6A,14C,21B,35C,42A,50H,59C,66B,73C,87B,94H,101C,108A,116C,136E,143F,150E,171F,185B,234F,255D,262B,290C,304B,325C,332F,346B,388G,402C,416B,423G,444C,472B,500C,514E,521B,535D,556F,563B,605E,612F,619B,640F,661C,675G,689F,731B,759C,780B,787A,797B,831X"
+  },
+  "Tell the app which guitar you play, in Tools, then Settings, then My guitar. It plays recorded samples of that guitar, so every example sounds like your instrument.": {
+   "f": "c34617a79161.mp3",
+   "d": 9.83,
+   "v": "0B,5C,17A,25B,42C,49A,58F,79A,87B,104C,125B,132A,140H,157C,164B,185E,213F,234B,248C,269B,283C,290B,297C,304B,332C,353A,362C,366B,391C,405E,412D,426C,433B,440C,461A,473B,481A,489C,507B,514F,535E,556B,591C,598A,606F,625B,632G,639B,646C,653B,667C,688D,702C,709B,730C,737F,744C,758G,765B,772C,779B,793C,807A,819B,839C,846E,853A,861B,872C,879F,907B,942A,950B,977X"
+  },
+  "The app also gives you a track of extra lessons for your guitar: rest strokes and tremolo for classical, capo tricks and percussive strumming for acoustic, and muting, bends and tone for electric. And these videos show your kind of guitar too.": {
+   "f": "f1bbdaa52947.mp3",
+   "d": 14.42,
+   "v": "0X,2B,14C,21A,33B,38E,43F,57B,92F,120B,155G,162C,176B,190C,218B,253G,260B,267F,274B,295C,309E,316D,330C,337B,344C,358B,365F,372C,386B,421C,428B,470C,477A,485C,490H,494C,501B,508G,515C,522D,532C,536A,544B,554E,575C,596D,610C,617A,625F,638B,659C,673B,694A,702C,732B,760D,770C,774A,782B,794G,801C,808A,816C,840B,861C,868B,882C,910B,938C,952B,959A,967C,1003B,1010C,1024B,1031C,1052B,1066G,1073E,1087C,1101B,1115C,1136B,1150C,1192B,1255F,1276B,1283C,1297F,1311C,1332B,1360C,1381D,1388B,1395C,1416B,1423F,1430B,1437X"
+  },
+  "Whichever guitar you have, it's the right one to start on. Next, we'll look at strings, setup and how to look after your instrument.": {
+   "f": "f951cd27ce84.mp3",
+   "d": 7.36,
+   "v": "0X,2B,28C,35G,42B,63C,77H,91B,105C,126B,133G,140B,175F,182D,189C,196B,203F,210B,266E,280F,294B,301A,313C,349B,356C,369B,397F,404B,411F,432B,453C,460B,516E,523B,530C,572B,586C,621G,628B,649F,656B,691A,699B,728X"
+  }
+ }
+}

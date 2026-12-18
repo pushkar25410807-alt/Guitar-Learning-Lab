@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Real melodies jump between strings. In this lesson you'll keep alternate picking going while you move across strings, smoothly and without missing a beat.": {
+   "f": "11edacdee361.mp3",
+   "d": 9.88,
+   "v": "0X,1B,8F,14B,21F,28A,38C,44F,49B,105D,112A,120B,141F,148B,190C,197B,239X,278B,319H,326C,333B,340C,347B,368F,375B,396A,404E,419F,454C,461A,469B,499E,520F,527B,548C,569F,576E,583F,597A,606F,616G,623E,644B,721X,748B,765A,773F,785E,791H,805C,812B,826X,841B,847F,860B,867C,874A,895B,916C,923A,931B,984X"
+  },
+  "Start with two open strings, G and B. Play down on the G, up on the B, and repeat. Your hand moves a tiny bit toward the floor as it crosses.": {
+   "f": "daca6759ec4e.mp3",
+   "d": 9.77,
+   "v": "0X,1B,11D,25F,81E,88A,104B,140C,161B,217A,225B,277A,289H,298C,305B,312C,333A,341D,349A,358F,362B,434A,442E,452A,459B,465A,471B,518X,530B,551A,559B,606X,650E,666C,701A,710F,722B,743E,764B,778A,786B,795F,823E,830F,837B,844G,851E,872B,879C,886B,893A,901E,923B,937F,972X"
+  },
+  "Then reverse it: down on the B, up on the G. This is called outside and inside picking, and both need practice.": {
+   "f": "0b87ce7f36c2.mp3",
+   "d": 8.06,
+   "v": "0X,1B,33G,40F,54B,96X,118B,125C,131E,138A,144D,150A,156C,162A,168B,212D,219A,227E,243A,251B,316X,359B,388E,416H,423C,430E,437G,444B,458D,479C,507B,542F,549C,556B,563A,571C,585B,648C,655A,663E,682F,689G,703B,724A,736B,741F,801X"
+  },
+  "Now walk across all six strings, two notes on each: down up on the low E, down up on A, and so on, up to the high E and back.": {
+   "f": "db7682e02de8.mp3",
+   "d": 8.68,
+   "v": "0C,20E,27F,34E,41F,48E,69B,83E,97B,212F,229C,236E,243B,257E,264A,272B,318X,358B,365C,372A,378D,384A,390D,400A,408B,415G,421B,428E,442B,504E,515A,522C,529A,536E,549A,557C,580B,622E,629F,636E,657A,672B,693C,700A,708F,732D,760C,767B,809A,817C,842B,863X"
+  },
+  "Keep your eyes off the picking hand if you can. Let the anchor and your sense of touch find the strings.": {
+   "f": "d921f1727826.mp3",
+   "d": 6.76,
+   "v": "0B,27E,41D,69C,76B,90F,104B,111A,119B,142C,177B,198G,205F,212C,275X,316B,323C,329B,343C,357E,385G,392B,406X,418B,424F,450B,464C,478B,485C,492F,534B,563G,567E,574B,623C,651B,672X"
+  },
+  "Here's a short melody that crosses between the second and first strings. Alternate picking all the way.": {
+   "f": "21c0f397372d.mp3",
+   "d": 6.23,
+   "v": "0B,24F,59E,66A,83C,88F,93A,101B,143E,164B,192A,202B,220A,228B,246C,253B,281C,302B,309E,323F,337B,400X,439B,444F,470A,478F,484B,490A,498F,504B,523E,544F,551H,558C,572F,586C,600B,621X"
+  },
+  "If a string crossing trips you up, loop just those two notes, slowly, until it's smooth. Then put it back into the line.": {
+   "f": "febfc788ed66.mp3",
+   "d": 7.59,
+   "v": "0B,6G,12C,19B,54E,82B,117C,124F,152D,159A,176B,213F,225B,246C,253B,267E,274F,316C,323E,330B,365E,386F,393B,435F,469B,490A,501F,512A,528G,540B,547X,589B,606F,627A,635C,651B,700H,707D,726C,731B,756X"
+  },
+  "Next: strumming, with the pendulum motion that keeps your rhythm rock steady.": {
+   "f": "276771084eb4.mp3",
+   "d": 4.86,
+   "v": "0X,1B,8C,28B,84D,91A,99B,125X,150B,154F,158B,165A,173C,187E,191F,210B,217A,234E,239F,244B,297C,301B,336C,343E,357F,364B,385A,397E,420C,427B,441C,448G,455B,483X"
+  }
+ }
+}

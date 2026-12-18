@@ -1,0 +1,60 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Songs repeat a lot: verses, choruses, endings. Instead of writing everything out again, the score uses road signs that tell you where to jump. In this lesson, watch the blue cursor: it follows the road map exactly as you should.": {
+   "f": "3a44f9fab029.mp3",
+   "d": 15.79,
+   "v": "0B,14E,21F,35B,49A,57B,89A,99E,105B,132X,159B,164F,175B,182F,224B,239E,261F,303B,332C,337B,455C,462B,469G,476B,483C,490B,504C,525G,532B,553C,567B,588C,630B,668E,696B,703F,717B,745E,766B,794D,801C,808B,843E,864F,892C,899B,941D,948A,965B,973X,1017B,1055H,1062C,1069B,1083C,1104B,1111X,1125B,1129F,1133C,1140B,1161A,1177F,1212C,1219B,1233E,1240B,1301G,1315E,1329F,1343B,1350C,1357E,1378B,1396A,1399C,1407A,1415C,1433B,1447C,1461B,1496C,1503B,1517F,1559B,1573X"
+  },
+  "A thick and thin bar line with two dots is a repeat sign. When you reach the end repeat, go back to the start repeat, and play that section again. If there's no start repeat, go back to the very beginning. Follow the cursor.": {
+   "f": "feb56d9f29ca.mp3",
+   "d": 14.49,
+   "v": "0B,7G,21B,84A,92D,119H,126D,133E,140F,189B,196E,210A,222B,272A,280B,319D,333E,340B,396F,431B,473C,494B,508A,516B,567X,581B,587E,592A,600C,612F,647B,661D,671C,675A,684B,692A,700B,742X,765B,769A,777H,788C,795B,809D,816G,823B,837C,844B,865A,873C,911B,925X,937B,1000C,1007E,1014F,1021B,1028D,1049B,1063A,1071B,1112X,1136B,1142E,1147A,1155C,1175B,1203G,1217C,1224B,1231A,1239B,1266C,1273B,1301X,1332B,1337G,1342E,1356F,1363G,1370F,1426B,1447X"
+  },
+  "Here, only the middle bars repeat. The first bar is played once, then bars two and three twice.": {
+   "f": "34ce8d7f194c.mp3",
+   "d": 6.44,
+   "v": "0X,1B,25C,53F,60B,88A,97B,103E,109A,117D,149B,156E,163A,171B,214X,246B,251G,262F,276A,284D,311B,318A,326H,345C,352B,359F,373D,380C,387B,408X,431B,445A,453E,476F,483A,491F,535C,549B,584F,598C,605B,640X"
+  },
+  "First and second endings, also called volta brackets, change the last bar of a repeat. Play through the first ending and repeat. The second time, skip the first ending and jump to the second.": {
+   "f": "63b79cb00f89.mp3",
+   "d": 12.86,
+   "v": "0X,2B,8F,27G,34B,62C,69B,83A,91C,102B,151X,165B,170E,174F,181B,195E,223C,237G,244E,251F,258B,265A,278B,327C,356B,370C,377B,398C,405H,412C,426B,433A,441E,480C,487G,494E,508A,516B,601H,605C,612B,619F,647B,654G,668F,689B,696C,710B,731C,759B,766A,774B,828X,868B,918D,946B,953A,965B,973X,989B,996C,1017B,1031G,1045F,1066B,1073C,1087B,1129X,1142B,1174E,1181A,1189F,1220B,1234C,1241B,1255A,1263B,1284X"
+  },
+  "Songs use this all the time: a verse repeats, with a turnaround the first time and a strong ending the second time.": {
+   "f": "b2ae841bee02.mp3",
+   "d": 7.98,
+   "v": "0B,14E,21F,63B,98E,105F,124E,129C,147E,154C,161B,189X,225B,232G,245F,266B,287A,295B,351X,378B,389C,424E,438C,445E,452A,460B,467G,480F,499E,504C,529B,536A,548B,592E,620C,648B,739D,760E,767B,795X"
+  },
+  "D.C. stands for Da Capo, from the head: go back to the very beginning. D.C. al Fine means go back to the start, and stop at the word Fine, which means the end.": {
+   "f": "91958b6ac51c.mp3",
+   "d": 11.16,
+   "v": "0B,69A,77C,97B,104G,111B,118D,132C,139D,153C,160A,168E,185F,192G,199B,206A,214B,218C,243B,264C,295E,300A,308C,328B,356G,363C,370B,377A,385B,417C,424B,445X,482B,502F,558X,594C,607E,614G,635D,642E,649B,663A,671B,694E,708A,716C,729F,757B,764A,772D,800B,814X,837B,852E,859A,867F,880B,887C,894F,915B,922G,936D,950C,957B,999F,1013A,1021B,1063C,1091B,1112X"
+  },
+  "D.S. stands for Dal Segno, from the sign. The segno looks like a slanted S with dots. D.S. al Coda means: jump back to the sign, play until To Coda, then jump to the coda symbol, a circle with a cross, which is the ending.": {
+   "f": "d5fb77ba83ed.mp3",
+   "d": 16.09,
+   "v": "0B,21C,35G,42B,56A,67C,87B,94G,101B,108C,122E,136B,150C,157B,164C,171E,178F,185G,192B,199A,207B,229D,243E,250B,292X,304B,310C,315B,322C,336B,343C,350F,357A,365F,370B,388H,395B,423H,430B,437F,451C,477E,482F,500G,507B,521E,528A,544B,567X,609B,638C,652B,687X,719B,725C,730E,765B,779A,789C,795B,843X,861B,871E,878A,889C,903E,907F,933B,947D,961E,968B,989A,997H,1011C,1018B,1032F,1060B,1074E,1095F,1123B,1189E,1196A,1204F,1224B,1231E,1252B,1287A,1298E,1304F,1316B,1323X,1342B,1350F,1406B,1413C,1420E,1455B,1483X,1497B,1502F,1507B,1528A,1536B,1551C,1558B,1607X"
+  },
+  "Before you play, trace the road map with your eyes, or a finger: start, sign, to coda, coda. It takes ten seconds, and saves you from getting lost.": {
+   "f": "5e8d414926b9.mp3",
+   "d": 10.11,
+   "v": "0X,1B,7G,19E,26F,33A,41H,56C,63B,126C,133E,147B,161A,171C,175A,183F,198C,205E,219B,226D,247B,254C,261B,282X,294B,300E,313G,334B,341C,362B,376X,403B,419D,429C,433A,444B,477D,484E,491B,519F,568A,576F,627B,634X,674B,691C,705B,719C,747B,817X,829B,858C,865B,872G,879F,900B,907A,915C,936B,950A,958E,974B,1009X"
+  },
+  "Boxed letters, called rehearsal marks, label sections so the band can say: from letter B. And a thick bar with a number means rest for that many bars.": {
+   "f": "1f54312f9044.mp3",
+   "d": 9.83,
+   "v": "0X,1B,8E,14C,21B,28H,42C,49F,77B,84E,112C,119F,147B,161F,168A,180D,190C,197B,225C,252B,260C,267A,278B,298C,305F,340B,375A,383C,401E,406F,438B,452C,466B,480X,508B,518A,526H,532B,545A,553B,600X,639B,681A,689D,713E,720F,741B,762A,770F,779A,788B,825C,832B,846G,853F,860B,881A,892C,896B,907A,915D,940C,947B,978X"
+  },
+  "Your turn to read the road map. Pause and work out the order of the bars, then watch the cursor to check.": {
+   "f": "78c819677890.mp3",
+   "d": 6.53,
+   "v": "0F,14C,39E,46F,70B,98C,105E,126B,140A,148C,156A,171B,208A,216E,234F,248B,262C,269F,290C,304A,312B,328E,370B,377A,385D,425C,430B,448X,476B,495F,509B,530F,565B,572C,579F,593B,607C,628B,649X"
+  },
+  "Road signs keep scores short and clear. Read the map first, and you'll never get lost in a song.": {
+   "f": "ad02a2cf4015.mp3",
+   "d": 6.44,
+   "v": "0X,1B,6E,18B,46D,60B,116E,144B,172E,179B,186C,207B,270X,308B,312F,316B,338A,344C,352A,367G,381E,388F,409B,423X,446B,451F,469A,477C,487G,494C,508A,524E,536B,571C,578B,592E,634B,641X"
+  }
+ }
+}

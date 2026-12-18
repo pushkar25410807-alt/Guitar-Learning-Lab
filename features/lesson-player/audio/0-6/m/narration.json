@@ -1,0 +1,50 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Music has a lot of words, and nobody remembers them all at once. This short lesson shows you where to find any term, table or chord shape the moment you need it.": {
+   "f": "32c38189fe37.mp3",
+   "d": 10.33,
+   "v": "0X,1B,28C,49B,56C,63A,71E,76B,87G,94F,136B,157X,183B,192C,206A,214F,224B,252A,260C,268A,276B,304A,312E,325F,353E,374B,402X,453B,484E,491A,499H,514C,521B,563E,570F,605B,626G,640C,647B,724A,739B,752X,768B,773C,784A,792E,812F,819E,868B,896C,903B,931A,941E,945F,949A,957F,966B,1029X"
+  },
+  "At the end of the guide there's a glossary: every technical word in this course, explained in plain language. If a lesson uses a word you don't know, look it up there.": {
+   "f": "867c1685d01a.mp3",
+   "d": 10.37,
+   "v": "0B,6C,11B,60D,91C,99B,151E,172B,186E,193B,256G,269B,283C,297B,311E,325F,381B,395E,430B,451X,472B,487A,495H,512C,519B,554A,562H,580C,587B,594H,608B,615F,636B,664X,704B,711G,717B,724A,732C,738B,757F,785B,806E,813F,862E,883C,897E,904F,925X,944B,950F,955B,969D,983B,997C,1018B,1032X"
+  },
+  "Here are a few you'll meet very soon.": {
+   "f": "9e9f5810b488.mp3",
+   "d": 2.86,
+   "v": "0B,20C,27B,34D,41B,48G,69F,104B,123E,130F,136A,146B,187G,191C,205B,219F,282X"
+  },
+  "You can also search the whole guide. The search box at the top of the contents finds any word, in any chapter.": {
+   "f": "9fa7f572d0ca.mp3",
+   "d": 7.23,
+   "v": "0B,9F,23C,30E,44B,51C,58G,72F,100A,111C,117E,150D,175C,182B,241C,248F,276B,283A,291D,308C,315B,350D,357A,365F,376G,383C,390D,400C,404A,412B,419C,446B,460C,474G,495C,502B,544F,586B,600X,618B,662C,669A,677F,700B,721X"
+  },
+  "The reference chapter collects the tables you'll come back to again and again: the notes on every string, the keys and their chords, intervals, scale formulas, and how Western note names line up with sargam.": {
+   "f": "5de78a8ec13c.mp3",
+   "d": 13.21,
+   "v": "0X,1B,7C,12B,19C,26G,33B,68C,75F,110B,117C,124H,131C,138B,166C,180A,188E,202F,223D,237C,244A,256C,265F,296E,304C,335B,349C,377B,448C,461E,468B,482E,489F,496B,503C,517G,524B,559C,566B,594X,618B,694C,701E,743B,771X,799B,827G,834E,841F,862B,869X,891B,897C,917B,924F,931G,945E,952A,959F,965A,973E,979F,999B,1034C,1055E,1062F,1076B,1097C,1118E,1125B,1132C,1153B,1174H,1188D,1195B,1202C,1209D,1216F,1265C,1272D,1286C,1293A,1309B,1317X"
+  },
+  "For example, the twelve notes, which repeat every twelve frets: C, C sharp, D, D sharp, E, F, F sharp, G, G sharp, A, A sharp, B, and back to C.": {
+   "f": "f0032b366479.mp3",
+   "d": 10.88,
+   "v": "0X,1B,31C,38A,46E,61F,75B,82F,89E,96F,103G,110C,117E,124A,131B,157X,174B,193A,201B,222C,236G,243B,257F,285G,299C,306A,317B,340X,379B,454D,461A,479B,546D,556C,560A,579B,595X,609B,634C,655B,669C,683G,690B,704D,711A,727B,809D,819C,823A,838B,848X,872B,877C,881B,888C,895B,909D,919C,923A,935B,942A,949B,998A,1006C,1022B,1085X"
+  },
+  "And the cheat sheets put the essentials on one page: the notes on the neck, the keys at a glance, and the open chord shapes. You can print the page, or save it as a PDF from your phone's share menu.": {
+   "f": "4592a6c0fec3.mp3",
+   "d": 12.93,
+   "v": "0X,1B,7A,13B,76A,84F,99B,134C,148B,155E,162F,169G,176E,183A,195E,205A,215C,243B,295X,308B,314C,327E,334B,355D,362A,370B,376C,402B,423X,446B,499C,506G,513B,576X,596B,624E,631A,641F,656E,691B,719C,726A,743B,764X,806B,811F,829A,841B,857A,865C,889B,924X,953B,959F,965B,979C,986B,993G,1000B,1007C,1028B,1035A,1043B,1092C,1099G,1113B,1120A,1128C,1135E,1148G,1155E,1169F,1190B,1211C,1232A,1243C,1249F,1283B,1290X"
+  },
+  "Many players keep the cheat sheet open beside them while they practise. There's no shame in looking things up. That's how everyone learns.": {
+   "f": "cdae126b39d1.mp3",
+   "d": 8.26,
+   "v": "0B,4A,7C,13B,18A,26H,40C,47B,103C,110B,166E,187A,196F,213A,223B,241D,248B,269A,283F,289D,295B,309A,323B,442C,449E,456F,463B,484C,498B,505A,514B,523A,531B,598D,605A,624B,632X,664B,683E,704F,711C,725G,732F,753A,769F,806B,820X"
+  },
+  "That's everything for Level zero. You know how the app works, your guitar is in tune, and you're sitting well. In Level one, we start reading music and playing your first notes and chords. See you there!": {
+   "f": "1a9da7a4c665.mp3",
+   "d": 12.69,
+   "v": "0C,7B,20C,34G,41B,76G,83B,97A,105B,144E,165F,172B,179X,211B,221C,228E,235F,242C,256E,263B,277C,291F,326B,354X,369B,374E,385C,392B,399D,427E,441B,490F,518B,532C,539B,553F,560B,609F,616C,623H,637B,693H,707G,714E,721A,729E,751A,766B,774X,786B,807D,821C,828B,835F,842B,877F,884B,898A,907B,915X,932B,936A,944C,962B,969E,990G,1004F,1025B,1032C,1046B,1074E,1102B,1144X,1174B,1204F,1225B,1232C,1253B,1267X"
+  }
+ }
+}

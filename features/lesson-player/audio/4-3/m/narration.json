@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The major scale is the backbone of Western music, and of most film songs too. In sargam, it's Sa Re Ga Ma Pa Dha Ni Sa, Bilawal thaat. Listen to G major.": {
+   "f": "6c72f18d370b.mp3",
+   "d": 11.93,
+   "v": "0B,7A,16C,22B,49C,70B,77E,91F,98B,112A,120C,136B,155E,161F,168B,175G,182F,196B,231F,245B,308C,322G,329A,337E,344F,350B,364G,371B,378E,385F,399B,413E,420F,476A,482B,490X,526B,540F,561E,582F,589A,603B,611X,633B,664D,678B,685D,705C,713A,721D,729A,737D,756C,761B,779C,793B,835F,842D,849H,856B,875A,883C,898B,905E,919F,926E,940D,968C,975B,1068F,1089B,1124A,1133C,1140B,1167E,1181B,1188X"
+  },
+  "Every major scale follows the same pattern of steps: whole, whole, half, whole, whole, whole, half. A whole step is two frets, a half step is one.": {
+   "f": "24d98f4ea7be.mp3",
+   "d": 10.05,
+   "v": "0B,6G,19B,26A,35C,42B,69C,83B,90E,97G,111D,118A,126F,146B,167C,174B,181A,189C,201B,229A,237C,248A,263B,280X,306B,313E,327F,355E,383F,411D,431C,439G,446F,586D,606C,614G,628C,635X,656B,683C,690E,710F,724A,732C,737B,741A,749B,757F,792G,806C,813B,869C,876D,890C,896G,903B,924A,932B,946A,954E,978A,990B,1001X"
+  },
+  "See it on one string: start on any note, and follow the pattern. Here's C major along the fifth string.": {
+   "f": "b8d79ea90656.mp3",
+   "d": 6.53,
+   "v": "0B,24F,38A,49E,59A,67B,125X,145B,159D,180E,187A,195B,208C,222E,229B,276G,290E,311F,318A,326C,338B,345C,380X,418B,470A,482C,489B,495F,509E,523A,531E,538F,551G,565B,614C,642B,649X"
+  },
+  "Playing along one string is great for understanding, but for playing, we use positions. Here's G major in second position, two octaves, starting on the sixth string, third fret, with the second finger.": {
+   "f": "0f32c18769b9.mp3",
+   "d": 13.42,
+   "v": "0B,7C,14B,21E,49F,70B,133F,154C,168B,175G,182B,231C,245B,322G,329A,337H,356C,363B,422F,436A,449B,485C,506B,527X,574B,639A,648C,656B,663F,677B,733A,743B,806X,824B,830F,850E,857B,892A,900B,917X,931B,939A,947D,958C,963G,970B,977C,984D,991A,999B,1116F,1144B,1151G,1165B,1193X,1218B,1223F,1234B,1276G,1297C,1325B,1339X"
+  },
+  "And back down. Use alternate picking, and keep the fingers close to the strings.": {
+   "f": "b5a8e0938b51.mp3",
+   "d": 5.01,
+   "v": "0X,3B,7A,15C,29B,50C,64E,71F,78A,86B,95X,124B,129F,140B,147F,182A,188C,194A,202C,251B,314G,328B,363E,384F,391B,447C,475B,496X"
+  },
+  "Each note of the scale has a number, called a degree: one is the root, home. Three and five, with one, make the major chord. Seven wants to rise to eight, and four wants to fall to three. These pulls are what make melodies feel the way they do.": {
+   "f": "32eb460912ee.mp3",
+   "d": 15.15,
+   "v": "0X,1B,26C,33E,40B,54G,61B,75C,96B,103E,110C,124B,138C,145D,152A,165B,192F,212B,296C,318B,324C,330A,338B,359C,366F,394B,401A,410E,431F,459B,518G,532C,546B,553C,560G,574F,595E,609C,623B,637C,644B,665A,676C,683B,690F,697E,732B,802C,809G,816B,823A,831E,837C,843B,850E,864B,871D,885B,906C,927B,955X,978B,992G,1006E,1027F,1034B,1055G,1069E,1076B,1125C,1153X,1194B,1211A,1219E,1247F,1275B,1282E,1289F,1303A,1317C,1322B,1333A,1341C,1347F,1359B,1387G,1394B,1401F,1408G,1415C,1422F,1429C,1443B,1450C,1457B,1471F,1492A,1508X"
+  },
+  "Practise the scale with the metronome, first in quarter notes, then eighths. Say the degree numbers, or the sargam, as you play. In the app's scale practice, you can see every note light up.": {
+   "f": "fb15a0169f0e.mp3",
+   "d": 11.84,
+   "v": "0C,8B,43C,50B,57C,78B,85E,92F,120A,130B,153C,160E,174F,181A,196B,201G,213F,227B,248E,269B,276C,297E,304B,339X,355B,366C,394B,436X,468B,477C,491B,540C,547E,554A,564E,579F,593B,615E,620B,634F,655C,662D,676C,683A,703C,715F,729A,737H,752C,773B,787X,823B,851C,858A,875B,903E,910A,923B,987X,1000B,1007F,1020B,1062C,1069G,1083B,1090C,1097E,1104A,1112H,1130B,1137D,1147C,1151A,1171B,1179X"
+  },
+  "The major scale is your musical home base. Everything else is measured from it.": {
+   "f": "d2195d8b826d.mp3",
+   "d": 5.18,
+   "v": "0X,1B,9A,17C,24B,52C,80B,87E,94F,108X,126B,134F,155A,165F,176B,183E,197F,204E,225F,232A,242C,262B,320C,327G,334B,355C,376H,383B,425A,437C,447F,461B,468G,475B,482A,490C,495B,513X"
+  }
+ }
+}

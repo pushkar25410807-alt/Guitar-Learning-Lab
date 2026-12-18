@@ -1,0 +1,70 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Now let's connect the staff to the guitar. In this lesson you'll learn eight notes on the top three strings, and play your first little tunes from notation.": {
+   "f": "5276a514aa6b.mp3",
+   "d": 9.77,
+   "v": "0B,5C,16E,23A,33B,67C,74B,109A,117C,130E,137G,144A,152F,165B,193C,207D,228H,235B,242X,288B,322H,329C,336B,378X,398B,403F,429B,450C,457B,471C,478E,485B,513E,520A,528B,537D,547C,551A,565B,614C,621B,684C,691A,699H,714C,728E,742G,756F,770B,791G,798B,812F,854B,861G,868B,875A,887C,894F,901C,922B,950A,971X"
+  },
+  "We'll stay in first position: your first finger plays fret one, second finger fret two, and third finger fret three. Fret number equals finger number. Easy.": {
+   "f": "c878f8ca1b3e.mp3",
+   "d": 10.15,
+   "v": "0X,1B,5F,16B,30C,37B,65E,72F,79A,87B,158C,178B,182F,193G,207F,221B,228G,235B,249A,257H,273C,280B,287G,301B,308C,315F,329E,343A,375B,386C,393B,442G,456B,470F,519B,540C,547F,589G,603B,617G,631B,701X,733B,759C,766A,774F,791B,798F,833B,840G,854B,875C,882D,889A,899C,912G,919B,926X,954B,1012X"
+  },
+  "Start with the thinnest string, string one. Played open, it's E, the top space of the staff.": {
+   "f": "01b875a25bfb.mp3",
+   "d": 5.8,
+   "v": "0X,1B,9D,28E,33F,51B,58G,65B,121C,128B,177E,205A,216B,224X,261B,266H,271C,278E,299A,308F,342B,377C,405B,436D,450B,478C,485B,492F,499G,506B,520A,528D,547C,555G,576X"
+  },
+  "First fret, first finger, is F, the top line. Third fret, third finger, is G, just above the staff.": {
+   "f": "65da67a7a436.mp3",
+   "d": 7.1,
+   "v": "0X,1G,8F,28B,49A,60G,70E,77F,91G,98B,167C,188G,202B,223D,233C,237A,245E,276B,304X,343F,370B,377G,384B,391C,398B,412F,433B,440G,454B,482C,496B,559X,575B,587F,601A,609E,620F,634B,648A,656C,672E,679G,700B,707X"
+  },
+  "Play them going up and down: E, F, G, F, E. Keep your fingers close to the strings.": {
+   "f": "79d0e5949f56.mp3",
+   "d": 5.89,
+   "v": "0B,5H,10C,17B,24A,32E,56C,63D,70A,83B,95C,116E,123F,130A,137B,145X,168B,197C,218G,225A,233B,274C,288G,302B,393A,408C,413E,425G,432B,446C,460E,488F,495B,544C,565B,586X"
+  },
+  "String two, open, is B, the middle line. First fret is C, in the third space. Third fret is D, the fourth line.": {
+   "f": "d8e8b3e0979a.mp3",
+   "d": 7.77,
+   "v": "0B,29F,78E,92A,102F,122B,143A,151B,194A,202C,208E,214F,221H,228D,242C,249B,293A,301E,313F,320B,327G,334B,341F,355B,425F,460B,481C,495B,523X,559B,565F,578B,585G,599C,606B,627C,669B,690G,697E,718G,725H,732D,746B,774X"
+  },
+  "Notice C is on the first fret with the first finger, and D on the third fret with the third finger. Use the right finger every time. It makes everything easier later.": {
+   "f": "63e34834d371.mp3",
+   "d": 11.01,
+   "v": "0X,1B,6C,10E,17B,59C,94B,108E,115A,124B,131G,138F,145E,152F,159B,173G,180B,187F,222G,236F,257B,264G,271B,285E,299B,327X,341B,402E,409A,419B,426F,461G,475B,503F,566B,573G,587C,615B,629X,669F,689B,703C,710B,717C,731B,738G,752F,773E,780C,794G,801B,815E,836C,843B,871X,901B,910A,918C,924B,936C,957G,964B,985C,1020B,1041A,1051C,1064D,1092B,1099X"
+  },
+  "String three, open, is G, on the second line, the line the treble clef curls around. Second fret, second finger, is A, in the second space.": {
+   "f": "04caa9f33db8.mp3",
+   "d": 10.24,
+   "v": "0B,78E,85A,95F,104B,213E,217A,225B,243C,250B,271A,281D,294B,350H,357D,371E,378B,413A,425B,431H,451C,458G,465F,486E,493F,507B,514E,521B,528C,542E,549A,557B,574X,622B,632C,639B,667G,681B,736C,743B,764G,771B,778F,806B,843C,871B,930F,958B,979C,986B,1021X"
+  },
+  "So now you have eight notes, from G up to G: G, A, B, C, D, E, F, G. That's a full octave. Listen.": {
+   "f": "945ed5581640.mp3",
+   "d": 7.53,
+   "v": "0B,7E,14C,28E,35F,49C,56G,70C,77B,98E,105A,117B,154A,162B,194A,203B,208C,220B,234C,248B,269X,283B,316C,330A,338B,388A,397B,404C,411B,460C,481B,488C,509B,566G,580E,608F,636G,650B,657X,692B,718E,725A,734B,749X"
+  },
+  "Let's play a few short tunes. Read the notes, say their names, then play along with me.": {
+   "f": "5b09b74a5b98.mp3",
+   "d": 5.5,
+   "v": "0B,5C,9B,16A,24H,40C,47B,54G,61F,75B,89E,110B,131F,166B,180X,211B,238C,245E,252B,294C,308B,322C,357B,364A,375B,391X,410B,417C,423A,431H,446C,453B,460F,467A,475E,498F,505B,512A,520C,533B,547X"
+  },
+  "Here's another one that uses the G string.": {
+   "f": "d7947c0a4488.mp3",
+   "d": 3.16,
+   "v": "0B,23C,30B,46A,48D,55A,62E,74F,88D,95A,106B,131C,139A,147F,177B,212C,219B,310X"
+  },
+  "A few tips. Keep your fingers hovering just above the strings when they're not pressing. Press right behind the fret. And let open notes ring for their full value.": {
+   "f": "926081518730.mp3",
+   "d": 10.5,
+   "v": "0B,5G,17B,24F,31B,52A,68B,88X,112B,122A,130F,143G,164B,192E,206F,213G,220B,255F,262B,269A,277E,290G,304B,339C,367B,381X,403B,423C,437D,444A,463B,470C,477B,556C,563F,591E,605B,626E,647B,668G,682B,689C,696B,717X,749B,753C,757H,771B,778E,792A,800F,812C,833E,840B,847F,875B,882C,889B,910G,917F,924B,945G,959E,973A,985C,1001E,1005F,1038B,1045X"
+  },
+  "Brilliant. Next we'll go down to the bass strings, and learn to read notes below the staff with ledger lines.": {
+   "f": "fd9cb2f4a39b.mp3",
+   "d": 6.68,
+   "v": "0B,54X,78B,85C,98B,119F,140E,154B,161C,182E,189B,203A,211C,229B,292X,322B,330A,343F,384B,405C,412E,426B,461E,468F,475G,482B,489A,497D,513C,520G,527B,553G,559F,573B,587C,594H,608D,615E,622B,664X"
+  }
+ }
+}

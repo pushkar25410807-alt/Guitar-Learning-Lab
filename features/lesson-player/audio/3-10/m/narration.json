@@ -1,0 +1,55 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "On the guitar, most notes can be played in several places. The E at the top of the treble staff can be the open first string, the second string at the fifth fret, or the third string at the ninth fret. Same note, same sound, different place. Reading in every position means you can read the staff anywhere on the neck.": {
+   "f": "280939d28d2b.mp3",
+   "d": 19.71,
+   "v": "0B,7A,14F,28D,62C,70A,84E,93F,107C,114E,121B,142A,149B,156A,162H,175C,182B,217C,224G,231E,238A,246H,257C,264B,271F,313X,326B,337X,355B,408D,415A,423F,434B,462A,473B,484A,492D,504C,510G,524B,585E,599A,609F,632G,639F,660B,730X,746B,764C,771B,834A,845B,851G,864B,871A,894B,900C,905B,926X,955B,973F,1008B,1043C,1064B,1071A,1081D,1088B,1102G,1123B,1130C,1137B,1158X,1202B,1212C,1247E,1254B,1282X,1294B,1306C,1313B,1348C,1355E,1369F,1376B,1411G,1417B,1424A,1432H,1445C,1452B,1487X,1524B,1529F,1534B,1576C,1597G,1604B,1611C,1625B,1689A,1697B,1720F,1769B,1797A,1805D,1821C,1829A,1837C,1850B,1864F,1878C,1892E,1906A,1914B,1921C,1941B,1969X"
+  },
+  "A position is named after the fret where your first finger sits. In fifth position, finger one covers fret five, finger two fret six, three fret seven, and four fret eight. Your hand stays still, and you reach about four frets on every string.": {
+   "f": "d9da00e41404.mp3",
+   "d": 15.72,
+   "v": "0B,5C,9F,16B,37F,51B,72C,93B,107D,121B,142G,156B,177F,191B,205F,219G,233E,240F,247B,261G,268B,303C,310B,345X,388B,403G,410B,417G,424A,432B,515G,522B,528E,542F,556E,563C,591F,598B,612G,619B,626A,637G,650D,664C,678G,692B,706X,720B,744F,779G,786B,814C,828B,856X,872B,901G,908B,943C,950G,957B,985X,998B,1009G,1023E,1044G,1051B,1065C,1086B,1114X,1156B,1163E,1170C,1198B,1212C,1226B,1240F,1282B,1317F,1343B,1357A,1365C,1379A,1392G,1404E,1425G,1432B,1460E,1467A,1475B,1480C,1485B,1492G,1499B,1569X"
+  },
+  "Here's a simple melody in first position, near the nut, using open strings. Read the staff, and check the TAB below.": {
+   "f": "c0e90821ab75.mp3",
+   "d": 8.28,
+   "v": "0B,28C,35B,49A,57E,70A,81C,86E,90A,98B,133G,140F,154B,189C,196B,231C,251B,268F,282C,296D,303B,349F,369B,376E,397A,406F,424B,452C,459B,501X,535B,540F,544B,551A,562B,576A,584D,601C,609G,630X,643B,669C,676B,725C,732A,740B,756A,771C,776E,808F,822X"
+  },
+  "The same melody in fifth position. The notes on the staff are identical, but the TAB changes: no open strings, and a warmer sound.": {
+   "f": "1e07bd6371f5.mp3",
+   "d": 9.66,
+   "v": "0X,1B,5C,9B,23C,30B,37A,53C,58H,62A,70B,108G,122B,129A,137B,185A,197B,206X,246B,256C,263E,270A,278B,296E,303A,311B,324A,332C,352G,366D,373B,380D,387B,422F,464B,485X,500B,506C,519B,547C,554A,562B,595C,602B,609F,658X,684B,690C,695E,702F,716E,723A,733F,756B,826X,844B,851C,858F,879E,886A,895C,902B,915C,929E,936A,944B,964X"
+  },
+  "And in seventh position, higher up the neck. Again, the same written notes.": {
+   "f": "8b2617c7bafb.mp3",
+   "d": 4.97,
+   "v": "0X,1B,38C,45B,52A,60B,94C,101B,142C,162B,169F,176B,183C,190B,204C,232B,253X,289B,294C,340B,368C,382B,424C,438E,445F,452A,459B,491X"
+  },
+  "To read in a position, learn its map: which notes fall under your fingers on each string. Here's the C major scale in fifth position, across all six strings. Watch the staff and the TAB together.": {
+   "f": "7a5069254c74.mp3",
+   "d": 12.91,
+   "v": "0B,5C,17B,52A,63B,130A,138F,153B,174A,187C,196A,211B,238X,251B,256F,275C,282E,289B,310G,317E,338B,366F,380G,387B,422E,429B,478C,499B,506X,544B,616A,625C,636B,664C,685E,692B,713G,734A,742B,769F,804C,811A,826E,856B,863E,877F,891B,947C,968B,989X,1024B,1031F,1052B,1066A,1074D,1090C,1098G,1105B,1119X,1139B,1190C,1197A,1205B,1238C,1259G,1266C,1273B,1287X"
+  },
+  "Notice the pattern: on each string, finger one plays fret five. The scale climbs across the strings without moving the hand.": {
+   "f": "2c5345cea1b2.mp3",
+   "d": 8.47,
+   "v": "0X,1B,7C,12E,19B,54A,62C,77B,84C,105B,119X,148B,152E,156A,164B,211C,218B,246X,258B,263G,267B,274E,288F,302E,309A,319H,329C,336B,350G,364B,378G,392D,413B,427G,441X,458B,465C,481B,486C,491B,498C,519B,526E,533C,540D,559C,564B,582E,603F,617B,652C,659B,694X,706B,720E,727F,748A,759B,778C,813A,821B,843X"
+  },
+  "How do you choose? Pick the position where most of the piece fits under your hand, with the fewest shifts. High melodies suit fifth position or above. Pieces with open bass notes suit first position. Your teacher, or the fingering in the score, often tells you with a Roman numeral.": {
+   "f": "b30bf6eb28e1.mp3",
+   "d": 17.3,
+   "v": "0B,5C,10E,17B,31F,87X,104B,119A,127B,181F,188B,195A,207E,212F,223B,237A,245B,279G,286B,328E,335B,342C,370A,378B,395X,421B,425F,436B,443G,450F,471B,506G,513B,541X,577B,582D,594B,601A,610C,615F,620A,628B,647F,675B,682G,696B,703A,711B,760C,774E,795A,803D,828B,835G,849B,856X,891B,931F,938E,959A,967F,979A,987C,1002B,1023C,1037E,1044B,1079F,1086B,1093G,1107F,1121A,1129B,1175A,1183B,1201C,1231B,1237F,1243B,1285C,1299B,1313X,1334B,1339F,1350B,1357G,1371E,1392B,1434E,1476B,1490X,1504B,1508E,1519G,1526F,1533B,1540E,1561F,1610B,1617C,1624E,1638F,1645A,1653F,1659B,1685A,1694E,1714B,1728X"
+  },
+  "Now read this new melody in fifth position, with TAB hidden. Use the map: finger one on fret five. Read it first, then listen and check.": {
+   "f": "f9ebf8b9dbf6.mp3",
+   "d": 9.88,
+   "v": "0B,4C,15E,29F,36B,71F,92A,100C,105F,110A,118B,146G,160B,167A,175B,215C,250F,264B,299C,306A,314B,364C,385B,392X,428B,433F,459B,466A,479C,488A,508B,516X,534B,540G,545E,566F,580E,587A,595E,606A,615G,627B,641G,655D,676B,690G,697B,704X,731B,737F,763G,777E,791F,805B,826X,843B,850C,857B,899A,907C,929B,943C,957B,985X"
+  },
+  "When you can read in several positions, the whole neck becomes your page.": {
+   "f": "3d8cdb216ff9.mp3",
+   "d": 4.65,
+   "v": "0B,4F,15C,43F,57B,106C,113G,120E,134C,141B,176C,197B,241C,248E,269F,276C,304B,332E,353A,363F,384A,392C,412B,461X"
+  }
+ }
+}

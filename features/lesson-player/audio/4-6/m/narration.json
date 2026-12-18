@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Playing a scale straight up and down is just the start. Sequences, called alankars or paltas in Indian music, play the scale in patterns. They train your fingers, your ear and your memory all at once.": {
+   "f": "eed9a00c0c51.mp3",
+   "d": 13.42,
+   "v": "0B,5H,10C,17B,38C,59B,66E,73F,80B,115A,127B,139C,160E,167A,175B,202C,209B,237A,245D,262C,266B,292X,337B,341G,352F,373B,442F,462C,476A,485C,492B,498D,533B,540E,554A,562E,577F,598B,619C,633B,675F,689B,724C,747B,753H,758B,779C,800B,807E,814B,828A,836C,853B,860G,867B,919A,940B,968C,975B,982C,989E,1003G,1017B,1024F,1066X,1093B,1100F,1106B,1141C,1148B,1155C,1183E,1190A,1199C,1207A,1216B,1256E,1262A,1270F,1277B,1291E,1298C,1312B,1340X"
+  },
+  "The first pattern goes up in groups of three: one two three, two three four, three four five. In sargam: Sa Re Ga, Re Ga Ma, Ga Ma Pa.": {
+   "f": "fb1ac51fc666.mp3",
+   "d": 9.47,
+   "v": "0B,10G,17F,31A,39C,59G,66C,73E,87F,94B,101A,109B,121F,156B,170G,177B,254F,260B,267F,309B,349F,373B,394G,408E,429B,464G,478E,492G,506D,520B,527C,534G,548X,590B,602F,630D,650C,658A,672B,681X,703B,720F,727B,741E,769B,790F,797D,817C,825A,838F,853A,862D,878C,886A,888D,896A,904C,930E,937B,944X"
+  },
+  "Then groups of four: Sa Re Ga Ma, Re Ga Ma Pa, Ga Ma Pa Dha. This one fits neatly into sixteenth notes.": {
+   "f": "ada5cfc48cea.mp3",
+   "d": 7.53,
+   "v": "0X,1B,18F,46B,67G,88E,123C,148B,160E,167B,181E,202F,209A,222H,247B,273E,287F,296A,299D,307A,315E,338F,345A,353E,369F,377A,379D,387A,394D,411C,415B,434C,448E,455B,527F,534B,548G,562B,625C,639B,695C,702E,709A,717B,749X"
+  },
+  "Thirds skip a note: Sa Ga, Re Ma, Ga Pa, Ma Dha. It sounds instantly more musical, and you'll hear it in countless melodies.": {
+   "f": "00e83abdc769.mp3",
+   "d": 8.62,
+   "v": "0X,2F,29B,43C,64A,73B,79C,92F,99A,107B,129X,153B,163E,205F,212B,219F,233B,240A,251E,259B,280D,290C,294A,302E,332A,345E,350B,376C,397E,404B,471C,478F,485B,520C,534B,548A,556E,570A,580F,592B,599E,613F,627B,634X,656B,660F,678B,699F,706B,734C,762E,769B,790A,793C,801A,809B,857X"
+  },
+  "Play each pattern up the scale and back down. Sing it in sargam as you play, with the tanpura drone. Start slow, and raise the tempo only when it's even.": {
+   "f": "fd1443606330.mp3",
+   "d": 10.24,
+   "v": "0B,5H,9C,16B,37C,58G,65C,86B,107C,128B,135F,156C,163A,171C,186B,207C,228E,256C,289B,323F,365C,372D,386C,393A,401F,421A,429H,446C,460B,474X,491B,496F,500B,514C,535A,543F,564B,585E,606F,627B,683D,690A,702B,723E,744F,765X,789B,811C,818B,839C,846B,853C,867A,875E,895F,902E,909F,916B,937F,944B,972C,993B,1021X"
+  },
+  "A few minutes of alankars every day builds clean, confident fingers and a strong ear.": {
+   "f": "262d32ce5e55.mp3",
+   "d": 5.76,
+   "v": "0B,6G,18F,25A,33B,65G,72H,86B,93D,126C,131B,149G,156B,170C,184B,191A,199F,213B,248H,255C,269B,315D,327C,332A,340F,360B,374G,381B,430X,461B,487E,508F,515B,571X"
+  }
+ }
+}

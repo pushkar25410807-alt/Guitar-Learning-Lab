@@ -1,6 +1,6 @@
 /* Lesson 2-cl: classical rest stroke, free stroke and posture. */
 import { tips } from "../lib.mjs";
-export default { title:"Classical: rest stroke, free stroke and posture", minutes:6, inst:"classical",
+export default { title:"Classical: rest stroke, free stroke and posture", minutes:6, inst:"classical", avatar:"off",   // posture lesson: the simple teacher shows the classical position
  scenes:[
   { label:"Welcome", shot:"wide", chord:null, steps:[
     { say:"On the classical guitar, the right hand plays with the fingers, and two strokes do almost all the work: the free stroke and the rest stroke. Let's learn both, and make sure the posture supports them.", do:async a=>{ await a.posture("classical",1600); await a.sleep(5000); for(const s of [5,3,2,1,2,3]){ a.pluck(s,0.5); await a.sleep(320); } } } ]},

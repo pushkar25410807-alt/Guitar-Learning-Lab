@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "On the classical guitar, the right hand plays with the fingers, and two strokes do almost all the work: the free stroke and the rest stroke. Let's learn both, and make sure the posture supports them.": {
+   "f": "209ea5cbd044.mp3",
+   "d": 11.05,
+   "v": "0X,4B,13A,21D,40B,47F,68B,82C,103D,124B,138G,145C,152B,159C,180A,188C,207B,214F,242B,298C,326B,375C,389B,417F,438B,452E,466F,480B,494F,508C,515B,529G,536X,550B,558G,572B,614C,621B,628C,656B,663F,670C,677B,712C,719B,747C,789B,810C,831A,839C,852B,887C,915B,936E,950F,957B,964A,972D,983F,1011B,1025A,1033E,1054F,1068B,1075C,1082A,1091B,1099X"
+  },
+  "In a free stroke, called tirando, the finger plucks the string and moves into the air above the next string, without touching it. It's light and lets everything ring, perfect for arpeggios and chords.": {
+   "f": "999708a6a7a0.mp3",
+   "d": 11.29,
+   "v": "0X,5B,14C,21G,35B,70C,77B,84F,119A,130B,137C,151A,153C,161A,168B,183C,204B,253A,261D,279C,286B,328C,335B,426C,461A,469B,476G,483B,490C,504B,532C,539B,560F,567B,574C,581E,588F,595B,602D,616B,665C,693B,735H,742B,756C,791B,812C,819G,826B,875C,882B,903C,910A,918C,944B,951C,958B,972G,979D,986A,994C,1032B,1053F,1095B,1123X"
+  },
+  "In a rest stroke, apoyando, the finger plucks through the string and comes to rest on the next string down. It's fuller and louder, and it's how classical players make a melody sing out.": {
+   "f": "56441d7f6e9e.mp3",
+   "d": 10.18,
+   "v": "0X,1B,8C,22A,30C,42B,70C,77B,84C,98A,106E,118B,125C,167B,202C,209A,217D,238C,243B,310C,352A,361F,374A,382C,396B,424A,432C,448B,504C,525E,532C,539B,553C,574B,604A,612E,620F,627H,634C,641B,662C,669E,676F,683B,690C,697B,704C,732B,746C,760A,779B,799C,813A,821H,837C,844B,872C,879B,893C,914B,949C,977B,1012X"
+  },
+  "Alternate i and m for melodies: index, middle, index, middle. Never pluck twice in a row with the same finger.": {
+   "f": "1c42a1cad0ff.mp3",
+   "d": 6.81,
+   "v": "0X,1B,19C,33B,54D,75B,89C,110A,120B,132A,140C,145B,233C,254B,282E,296A,304B,329C,343B,357A,365B,370E,389C,438A,446D,463B,477E,491B,519C,533G,540C,547B,554F,568B,603C,610B,624G,631C,666B,673X"
+  },
+  "Both strokes need the hand to hang freely: forearm on the edge of the guitar, wrist gently arched, fingers moving from the big knuckles. The guitar should sit steady on four points without any help from the hands.": {
+   "f": "54100ed5a022.mp3",
+   "d": 12.07,
+   "v": "0B,5C,9B,30C,44B,79A,87C,116B,130C,165G,179B,221C,235B,249G,256E,270B,277D,287C,291A,299E,306B,326C,340B,354C,361B,382C,396D,406C,410A,424F,436C,443B,474C,481B,509D,523C,530B,558C,572G,586B,642G,649B,663G,670F,677B,698C,705B,719E,747F,754B,768C,803B,831C,845D,859B,922C,936D,946C,950G,964E,971A,979E,1003B,1031F,1038B,1045C,1052B,1059C,1073B,1087E,1101A,1114G,1121C,1183B,1204X"
+  },
+  "Next, we'll practise both strokes in detail in the classical track.": {
+   "f": "cc441b1b08fb.mp3",
+   "d": 3.86,
+   "v": "0X,2B,8C,20B,48F,55A,68B,96A,104C,117B,215C,236F,243B,271D,290C,295B,334C,355B,362G,376X"
+  }
+ }
+}

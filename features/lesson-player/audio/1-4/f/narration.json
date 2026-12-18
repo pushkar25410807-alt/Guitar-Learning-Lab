@@ -1,0 +1,60 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The bass strings give the guitar its depth. In this lesson you'll learn the notes on strings four, five and six, and how to read notes that sit below the staff, on short extra lines called ledger lines.": {
+   "f": "1d0035470be2.mp3",
+   "d": 11.63,
+   "v": "0X,5B,11C,16B,23C,30B,44C,58B,121C,142D,156C,163A,172B,191C,198A,214B,297H,304C,311B,325F,344E,349C,374B,381C,395B,409E,416A,424B,432C,446B,467A,475E,489F,503G,517H,524C,531G,538B,559C,573B,594C,641E,646F,664A,673B,693C,700B,707C,714B,756C,763B,784C,791B,826D,840C,847G,868C,875E,889C,896B,917E,924B,931C,952B,966C,987D,994C,1001B,1015F,1043A,1051H,1067C,1074B,1088C,1095H,1102D,1116B,1158X"
+  },
+  "When a note is too low for the staff, we add little ledger lines below it, as if the staff were extending downward. The note just below the bottom line is D, in the space under the staff.": {
+   "f": "30ec033638d1.mp3",
+   "d": 10.94,
+   "v": "0X,1B,5F,9B,16C,37B,65C,107B,114G,121F,128B,149C,163E,170G,184F,191B,205C,212A,221C,228B,235C,242F,252E,256H,270C,277B,291C,298H,312B,326A,334C,365F,372C,379B,393C,421B,435G,442B,470C,477E,484G,498B,533C,540B,568C,582E,589A,597F,604B,631C,645B,673C,694B,722C,729B,736A,747B,773A,784B,803A,811H,824C,831B,873C,908B,971C,978B,999F,1006C,1020B,1048C,1062E,1069G,1090X"
+  },
+  "One ledger line below the staff is C. Below that, B, then A on the second ledger line. Keep going down the alphabet: each line or space is one more step lower.": {
+   "f": "8f2c26f8c1ed.mp3",
+   "d": 9.71,
+   "v": "0X,1B,6F,11C,18A,28C,40B,54H,61D,75B,82A,90C,97H,104C,118B,146C,153G,167B,223C,237B,258C,265B,279C,293B,300A,308B,321A,329C,370E,377A,385B,409C,416B,430H,444C,451B,472H,479D,493B,514C,528B,549A,557C,575B,596C,610A,618B,629C,636E,643G,650A,658C,672B,693X,706B,723F,744B,807C,814B,849F,856B,863A,877E,887B,908A,916C,937F,944C,958B,965X"
+  },
+  "String four, open, is D, the space just below the staff. Second fret, second finger, is E on the bottom line. Third fret, third finger, is F in the first space.": {
+   "f": "e957591c069a.mp3",
+   "d": 9.83,
+   "v": "0B,34G,48E,55A,64C,75A,83F,98C,119B,189C,196B,231A,239C,259B,294D,308C,315G,329C,350B,371A,379B,388F,395G,409C,416A,427B,462G,469B,483C,497B,560D,567A,569C,577A,588B,605A,614H,621B,648A,658C,677B,698C,705B,712G,726C,733B,754C,768B,775G,782B,789C,803B,831C,852G,859B,873G,887B,936C,943B,978X"
+  },
+  "String five, open, is A, on the second ledger line below. Second fret is B, just below the first ledger line. Third fret is C, on the first ledger line.": {
+   "f": "cda2adbeacb9.mp3",
+   "d": 9.83,
+   "v": "0B,35G,49H,56C,63B,70G,77C,91A,99F,115B,143C,157B,171E,185A,193B,209A,217B,229C,250B,292A,300C,342F,349B,356C,370B,419G,433B,468C,496B,552G,566C,580B,587C,601B,622C,629H,650B,671C,692B,706C,713B,727G,734B,748C,762B,818E,825F,832A,843B,849G,861F,868B,889C,910B,931H,938D,945B,980X"
+  },
+  "And the thick low E string. Open, it's E, three ledger lines below the staff. First fret is F, and third fret is G.": {
+   "f": "26bac3ef684c.mp3",
+   "d": 7.38,
+   "v": "0X,3B,34C,41A,49H,65C,79B,135C,142B,163C,170A,178C,193A,201F,213C,227B,304C,318B,332C,339B,388C,395B,423D,433C,437G,451B,458C,479G,493C,500B,514G,521B,549C,570G,584C,605B,619C,626B,640G,647B,675A,683B,734X"
+  },
+  "Here's a shortcut: you don't need to count ledger lines every time. Remember that open low E has three ledger lines, open A has two, and C sits on one. Read the others as steps from those landmarks.": {
+   "f": "7219cfcd8ae5.mp3",
+   "d": 12.33,
+   "v": "0B,16C,23B,51E,65C,93B,107G,114B,128C,135B,163A,171C,191A,199H,215C,222B,229C,236B,285C,299G,306B,313C,334H,341C,348A,356B,366C,394F,408C,443B,457A,465C,478A,495C,520B,555C,569B,611H,618C,625B,639C,646H,660C,667B,710C,715A,723F,737E,741C,760B,774C,795B,802F,809C,823B,865C,872A,884B,895E,902A,911F,919E,926C,933B,947C,975F,989B,1017E,1024B,1031C,1045B,1052C,1066B,1080C,1087B,1108G,1115B,1129C,1136B,1150C,1171A,1184D,1194B,1229X"
+  },
+  "Now you know every natural note in first position, from low E to high G. Two whole octaves and a bit. Listen to all of them, bottom to top.": {
+   "f": "349442bb1760.mp3",
+   "d": 8.6,
+   "v": "0X,2B,6C,24E,31C,59F,66C,80G,87B,94C,108B,122E,129F,136B,171G,185C,199B,262G,269A,277B,289C,296B,338C,345D,364C,369B,422C,436B,443C,457F,464E,485F,492D,499A,507B,533G,540B,554C,575B,582C,589B,617C,638B,694E,701F,715B,722G,729B,736C,743A,753E,762B,804E,825A,848B,856X"
+  },
+  "And a little bass line to read. Take it slowly.": {
+   "f": "1abb62489205.mp3",
+   "d": 3.03,
+   "v": "0X,1B,8C,14B,21G,28F,42A,50C,70E,75F,86E,93H,100C,107B,114C,128F,135B,184C,198B,240C,247B,254C,268B,289X"
+  },
+  "Let's read that bass line note by note: where each low note sits below the staff, and where it's played. Then slowly, and at tempo.": {
+   "f": "9a139b048676.mp3",
+   "d": 7.57,
+   "v": "0B,7C,13B,55A,63C,86B,100C,107B,121C,142B,149A,157E,164B,171C,192F,199B,213C,227F,241B,283C,325B,388C,395B,416C,430E,437G,451B,458F,472C,479B,500A,514B,518C,522B,550C,578B,592C,606B,620E,634B,662C,683B,690C,711A,720C,738B,752X"
+  },
+  "Great. You can now read every natural note in first position. Next, chords!": {
+   "f": "d5d7b6ddcc6f.mp3",
+   "d": 4.78,
+   "v": "0X,2H,17C,24B,52C,94E,101F,108B,115C,129D,136G,143B,157D,164B,185E,192C,206B,234G,248C,255B,262A,270C,283B,304C,318B,332C,353B,367C,381B,395E,423F,444B,472X"
+  }
+ }
+}

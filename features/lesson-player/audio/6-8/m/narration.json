@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Writing music down is the best way to really understand notation. The notation builder lets you enter notes, rhythms and chords, then hear them played back.": {
+   "f": "ea5bcd9bd461.mp3",
+   "d": 10.45,
+   "v": "0B,7C,14B,49F,56B,84C,98E,105C,119B,153A,161C,185B,199F,206C,213F,248B,255F,262B,276D,290B,311A,319C,358A,366B,372C,384B,433X,478B,486C,493E,500B,507C,521B,542A,550E,564F,578B,592A,600C,606F,631E,636C,654B,661C,682E,689A,705B,727X,745B,771A,785B,803C,810E,845B,887X,901B,937F,951A,959H,975C,982A,990C,1021B,1042X"
+  },
+  "Choose a duration first, like a quarter or a half note, then tap the staff where the note goes. The app snaps it to the right line or space. Add sharps and flats with the accidental buttons.": {
+   "f": "3edb4eeb1f6b.mp3",
+   "d": 12.8,
+   "v": "0F,20B,34F,55B,62C,69B,111E,125F,139B,153X,166B,173A,179F,197E,225F,239B,246E,260B,267D,281C,288G,302B,316A,324B,339C,371B,392C,413B,434A,442D,465C,479F,486B,507C,514E,521A,529E,554F,589B,596X,635B,649C,656A,672B,687C,694A,702B,725F,746C,753B,767D,774B,781H,795D,802E,809B,816C,823E,837B,865C,872B,907X,949B,954C,966B,987E,1001A,1021B,1047G,1054A,1062C,1069B,1104X,1119B,1146C,1153F,1174B,1181C,1195F,1202A,1210F,1227G,1234B,1276X"
+  },
+  "Listen back after every bar or two. Your ear will tell you if something's wrong.": {
+   "f": "eb9976029ab5.mp3",
+   "d": 4.89,
+   "v": "0B,25A,33C,65E,72F,93B,121A,129E,166F,215X,246B,252F,258B,293F,307B,314E,335F,370G,377B,391E,398A,406B,437E,472B,486X"
+  },
+  "You can add chord symbols above the staff, making a lead sheet: melody plus chords. That's how most songs are written for bands. Add lyrics underneath to remember the words.": {
+   "f": "a925ed2b6c89.mp3",
+   "d": 11.14,
+   "v": "0X,1B,5F,23C,37B,44E,79B,107A,118E,125F,138A,146E,160G,167B,181A,189D,209C,217G,231X,255B,262C,268B,317G,331B,366X,386B,394A,401C,408F,415B,429A,437D,457B,464E,499B,534C,569G,576B,583C,590E,597A,607E,612F,638E,645F,666B,680F,694B,715G,722A,730C,781B,795X,834B,840C,845A,853F,881B,902C,916B,965F,993A,1003C,1011A,1025B,1039C,1046F,1081B,1109X"
+  },
+  "When you can write music, you can keep every idea you ever have.": {
+   "f": "33b1d9a402d6.mp3",
+   "d": 4.16,
+   "v": "0B,4F,15B,50D,57B,64A,77B,124X,151B,158F,171B,227G,234B,241E,255B,290F,325C,339G,346D,353C,381E,388G,409X"
+  }
+ }
+}

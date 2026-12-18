@@ -1,0 +1,55 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Alternate picking means strictly alternating down strokes and up strokes: down, up, down, up. It's how guitarists play fast, even lines with a steady rhythm. Listen.": {
+   "f": "e0343e6efa16.mp3",
+   "d": 11.8,
+   "v": "0E,14C,28A,34C,40A,46C,57B,92A,100B,175E,189B,196C,217B,231C,252E,259C,266B,273E,301B,329C,336D,343A,354B,359E,398C,405B,419C,440X,452B,460C,474E,481F,495A,506D,515C,519A,538B,559C,571E,585F,599A,607D,618C,623A,643B,649C,681B,694E,715C,750E,757B,771A,779H,796C,803B,810G,824D,838B,866X,885B,913H,927D,934E,941B,962F,983B,1025F,1039B,1053A,1061B,1077X,1117B,1144C,1151A,1160B,1177X"
+  },
+  "The down stroke moves toward the floor, and the up stroke comes back toward the ceiling. In notation, down is a square bracket shape, and up is a V.": {
+   "f": "43b5b0c5dcbe.mp3",
+   "d": 9.81,
+   "v": "0X,1B,9C,30E,37C,44B,58E,86C,93A,106F,159A,169B,174G,186A,194E,202F,223B,276D,283A,294B,301E,321B,328E,350A,352B,359A,366C,382E,386F,433B,503X,548B,556C,563E,570C,591B,640X,656B,661C,673E,680A,688B,704C,711B,725F,732C,739B,746A,759B,765F,784B,805C,812A,827B,835X,858B,863C,868D,875A,883B,923G,937B,979X"
+  },
+  "Start on one open string, the G string. Four down strokes per beat would be too fast, so begin with eighth notes: down on the beat, up on the and.": {
+   "f": "2f11e5cddfe5.mp3",
+   "d": 9.94,
+   "v": "0B,8D,22C,29G,36E,43A,54E,64A,72B,79E,85A,93F,113B,141C,148B,169F,183B,246C,284B,307G,314E,327B,334C,362B,369E,390C,397A,405F,415A,423B,435F,456A,464B,473F,508G,522D,536B,593A,601B,639F,646B,653A,661C,672B,686G,693C,707E,714A,730B,753X,784B,791C,798E,805A,812D,819A,826B,833A,840B,901A,909F,928B,949C,963A,971B,991X"
+  },
+  "Make the up strokes just as loud and clear as the down strokes. Most beginners play the ups too quietly.": {
+   "f": "5b2ab33ab190.mp3",
+   "d": 7.08,
+   "v": "0B,5C,10B,31D,38A,49B,57E,85B,113F,120B,141H,155C,169E,183F,204B,260X,282B,303C,324E,331A,340B,348E,383C,390B,411X,440B,447A,454E,460F,466A,474B,553H,558C,565B,579C,586A,597F,634B,641F,648E,655B,662A,670B,705X"
+  },
+  "Use the metronome. Start slow enough that every note is even, maybe sixty beats a minute, eighth notes. When it's perfectly steady, raise the tempo by four.": {
+   "f": "4e3f4e365884.mp3",
+   "d": 10.62,
+   "v": "0B,6F,32B,39A,48C,56B,70C,77E,91F,98A,107B,115X,146B,156D,166C,170A,182B,198E,212F,233C,240D,250C,254G,261B,268C,289G,296B,303C,317E,324F,345B,401X,413B,420A,426C,432A,438B,496A,504B,542A,553B,601C,608B,629C,636E,650A,666B,689X,727B,748A,756E,773F,787B,829C,836B,902C,909B,944C,958A,966E,976A,984C,1002B,1009G,1023H,1058X"
+  },
+  "The motion comes from the wrist, a little like turning a door handle back and forth. Keep it small.": {
+   "f": "54fc0b36fcb7.mp3",
+   "d": 5.95,
+   "v": "0X,1B,9A,18E,26B,47C,75A,86B,91G,96B,103A,111B,171X,196B,216G,223F,230A,238C,247B,254C,275B,303E,317B,324C,345B,352E,359A,367C,386B,400A,408G,420E,427F,448G,462X,496B,500A,508F,519B,540A,550E,557F,585B,592X"
+  },
+  "Here's a first exercise on the top string: open, first fret, third fret, first fret, with alternate picking. Down, up, down, up.": {
+   "f": "8929430c6288.mp3",
+   "d": 9.15,
+   "v": "0B,28G,42F,56B,63C,70B,105F,112C,126B,133E,140A,148B,157D,167C,171A,184B,247X,265B,270F,275A,283F,318G,325F,346B,353G,367B,395G,409F,430B,437G,451B,479C,486B,493E,500F,507B,521G,528B,556X,568B,582F,610B,624A,632C,640B,689X,732B,738C,751E,758F,772B,779D,789C,793A,812B,823C,844E,851F,858A,866D,876C,880A,904B,913X"
+  },
+  "Then the same on the second string: open, one, three, one. Keep the pick going down, up, without breaking the pattern.": {
+   "f": "c31f64539d06.mp3",
+   "d": 7.66,
+   "v": "0B,39C,53B,60A,70D,75A,83B,105C,133B,161C,168B,196X,218B,223E,227F,276E,290C,304B,346F,360E,374A,384B,396X,436B,462A,470C,485B,506F,513E,520B,541C,555E,562A,572C,576D,587A,607B,638C,645A,665B,697A,705C,720B,734C,755B,762X"
+  },
+  "Three common problems. Uneven volume: practise accents on up strokes for a while. Tension: if your forearm tightens, slow down and shake it out. And speeding up too soon: speed comes from accuracy, not effort.": {
+   "f": "025db50c2ece.mp3",
+   "d": 14.21,
+   "v": "0X,1B,25D,39C,46A,53B,59A,67E,76A,84F,100A,113B,130X,161B,209G,223E,230F,237B,251A,264B,292A,300B,339C,353B,388A,394B,400A,409B,414F,439B,453G,460E,481F,488C,495B,502E,509F,523B,530X,563B,570C,576B,625X,645B,656G,663E,670G,691E,698B,705D,712A,720B,726C,745B,801E,815B,822C,843E,850A,858B,906C,920B,997A,1005B,1028C,1047E,1052F,1133B,1147X,1159B,1164A,1172B,1199E,1220F,1227A,1238B,1244G,1250B,1257A,1267C,1272E,1305B,1347C,1354E,1361C,1382G,1389F,1403B,1417X"
+  },
+  "Excellent. Next we'll cross from string to string while keeping the down up pattern going.": {
+   "f": "c31aefd237c8.mp3",
+   "d": 5.31,
+   "v": "0B,28A,36F,50B,64X,77B,84C,97B,118F,132E,160B,181A,190B,215C,222B,271C,278B,313X,327B,353A,361B,387C,401E,408A,416C,427A,435C,450B,464C,471E,499B,527X"
+  }
+ }
+}

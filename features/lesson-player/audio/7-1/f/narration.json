@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Music is written in different forms for different jobs. A full score shows every instrument. A part shows just one. A lead sheet has the melody and chords. A chord chart has only chords, and TAB shows strings and frets. In this lesson you'll see each kind, and read a small band score that plays.": {
+   "f": "a5a4dd0e6712.mp3",
+   "d": 16.9,
+   "v": "0X,2B,22F,29B,57F,64B,85C,99B,120G,127B,141G,148B,155A,163B,171A,179B,201G,208B,236D,243B,271C,306G,320B,341E,362F,376B,383C,397B,404C,418G,425B,467A,475C,484B,508A,513D,533C,538B,556C,563B,598A,608F,619D,633B,647C,661E,668C,675A,685B,722C,743B,757C,778B,806E,841B,869C,890E,918C,925A,935B,942C,948D,955B,983C,997B,1011F,1046B,1102C,1109A,1119B,1150C,1157B,1213C,1227G,1234B,1241C,1248A,1259G,1276C,1297B,1346C,1353F,1374C,1381E,1388B,1423A,1431D,1451B,1465C,1486A,1494B,1526A,1532F,1538A,1546C,1579B,1586E,1607F,1614B,1621A,1629C,1657B,1685X"
+  },
+  "Here's a lead sheet: the melody with chord symbols above. A singer reads the melody, a guitarist reads the chords. This tune is Ode to Joy, a public-domain melody.": {
+   "f": "e8fe1a3d625c.mp3",
+   "d": 10.2,
+   "v": "0B,15C,22B,29C,36A,45B,118C,139B,160F,167B,174E,202B,237A,250B,270A,278D,296B,303G,317C,338E,345C,359B,373C,394A,402F,406B,438C,459B,480C,494B,508D,536B,550F,571B,606E,634B,641F,648B,669C,697B,753C,767B,781C,795B,837E,844B,865C,872A,880D,890C,894A,902C,917B,938C,980B,987C,1001B,1015X"
+  },
+  "And here's the bass part on its own. A part has only one instrument, so it's easy to read, but you can't see what the others are doing.": {
+   "f": "a9c60187d704.mp3",
+   "d": 7.68,
+   "v": "0X,5C,12B,39C,46B,53A,61C,80B,94A,102D,123C,129B,161C,182B,203C,231B,238A,246D,263B,270C,291B,298C,305B,326F,340C,347B,389A,397C,402B,421C,428B,484C,498F,505B,533C,547B,575D,594C,599B,638F,645A,653B,669E,676B,711C,725B,732C,739B,760X"
+  },
+  "A full score stacks every part, one above the other, aligned so that the same beat is in the same place. All the staves played together are called a system. Instruments are listed from high to low: melody instruments on top, then guitars and keys, then bass, and the drums at the bottom.": {
+   "f": "01a5e97c8f0a.mp3",
+   "d": 16.21,
+   "v": "0X,1B,6C,11G,18E,32F,39B,46E,67F,74B,95C,102B,116C,130B,137A,145D,158C,164A,183F,198B,205A,215B,223G,230B,237C,251B,258C,265B,286C,300D,307A,315B,347C,354B,361C,368B,403A,411B,432C,446B,488C,495B,502A,510C,534B,562C,596E,609F,623B,644C,651B,707C,726E,731F,749B,826C,840B,854C,875B,889F,910A,918C,929B,936C,950B,978G,985A,993D,1016C,1022B,1047C,1075B,1082F,1089B,1096C,1117B,1131C,1145B,1187A,1195C,1205B,1212E,1219F,1226E,1247A,1263G,1270B,1304C,1318D,1337C,1342B,1395A,1403C,1420A,1428C,1441B,1476C,1483B,1518D,1525A,1537B,1544C,1551B,1558A,1566E,1572F,1577A,1587B,1594C,1601A,1610B,1618X"
+  },
+  "Read down a vertical line, and you see what everyone plays at that moment. Here's the voice line on its own, with the cursor.": {
+   "f": "f0147a2eba14.mp3",
+   "d": 7.17,
+   "v": "0X,2B,35C,49E,56C,63G,70B,77C,84E,112F,119H,133B,147C,168B,210A,222F,226B,230C,251G,258B,265F,272E,279A,287C,304B,325A,333C,344A,362C,367B,406C,427B,455C,462B,483G,497E,504B,525C,532H,539C,553D,560B,581C,595B,609A,617F,633A,641C,666B,680C,687B,708X"
+  },
+  "Now the whole band together. Follow the melody, and listen to how the bass and drums fit under it.": {
+   "f": "542bd77a0efd.mp3",
+   "d": 5.65,
+   "v": "0X,2B,8C,20E,27A,36C,41E,59F,66A,80C,97B,104C,132B,146A,155C,177G,191E,198C,205B,219A,227C,232B,271C,292G,299B,327C,348E,355B,362A,370C,386B,442D,449A,459B,488C,495E,502C,509B,523C,530B,558X"
+  },
+  "In a score, bar numbers at the start of each system and rehearsal letters help everyone find their place. When the conductor or band leader says, from bar five, every player finds bar five on their own staff, at the same moment.": {
+   "f": "390b17e8415a.mp3",
+   "d": 13.31,
+   "v": "0X,1B,7C,19B,26E,47F,74B,80F,86D,100C,107A,115B,136C,150B,171C,178D,185B,262C,290B,304C,332B,346E,353A,361C,366B,398E,412A,420C,440G,447B,461F,468B,475G,489B,503A,509C,515A,523C,543B,571C,599B,620F,627B,655D,669B,683C,690B,711A,719C,743B,785C,806B,827A,836E,862G,876A,885C,892B,912C,919A,927C,949G,956A,964C,995G,1009B,1023A,1031D,1050H,1057G,1071A,1081C,1089B,1096F,1103C,1124E,1131C,1138B,1166C,1180B,1187G,1201B,1220A,1232B,1249C,1256B,1263C,1284B,1326X"
+  },
+  "Once you can read a score, you understand the whole song, not just your part.": {
+   "f": "3c64c57d14ee.mp3",
+   "d": 4.14,
+   "v": "0X,3F,10B,51A,59B,97C,104E,118F,132C,153B,181C,202B,209C,223H,237B,251E,258D,272C,286D,293A,304B,311C,317B,331C,338A,346D,366C,371B,403X"
+  }
+ }
+}

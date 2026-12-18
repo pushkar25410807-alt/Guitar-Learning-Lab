@@ -1,0 +1,95 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Note shapes give you whole, half, quarter and eighth lengths. But music needs other lengths too: one and a half beats, three beats, a note that crosses the bar line, or a note held longer than counted. Dots, ties and holds do that. We'll see each one on the staff, and hear it.": {
+   "f": "5c3cd1198590.mp3",
+   "d": 14.78,
+   "v": "0C,20B,41C,48B,90D,111E,125F,132D,152C,160G,167B,181F,209B,216C,230B,258C,265B,293C,321B,405C,412A,420C,455B,469C,490B,497F,518B,532C,539D,560H,567G,574B,623A,631B,665C,693B,707C,714D,733C,738B,763A,771D,810C,817B,824C,831E,852C,873B,880E,901F,922E,929B,957C,985E,992C,1006B,1020C,1056B,1062E,1068A,1083B,1093D,1118C,1125B,1149C,1156E,1170B,1219C,1226B,1247C,1268B,1317F,1338D,1345A,1354B,1369C,1390G,1404C,1418B,1432C,1439E,1446C,1453B,1474X"
+  },
+  "A dot after a note adds half of its value. A half note is two beats, so a dotted half is three. It fills a whole bar of three-four.": {
+   "f": "c4cd5812f662.mp3",
+   "d": 7.98,
+   "v": "0B,4C,15B,22E,29B,36C,50G,57B,64C,92B,99C,120B,134D,155H,162G,169B,176C,183B,190A,201B,241C,269D,297B,304C,318B,367A,375B,429F,443B,464D,492H,499G,506B,562C,590B,632C,639E,660F,667A,675D,706B,713G,720B,748G,755E,762F,790X"
+  },
+  "A dotted quarter is one and a half beats. It's nearly always followed by an eighth note to complete the second beat. Count: one, two and. The eighth falls on the and.": {
+   "f": "697bd945c752.mp3",
+   "d": 9.43,
+   "v": "0X,1B,10C,24F,66C,80B,87C,94B,101F,115B,136D,157H,164G,171B,213C,234B,283E,290F,304B,318A,326D,337H,344B,351A,359C,373B,380C,394B,422C,443B,471A,479B,525C,532B,546A,554B,582C,631E,638F,666D,680B,687C,701B,708F,715C,743B,750C,764A,776B,788C,802B,816G,830B,865E,872A,882B,895C,923B,937X"
+  },
+  "A dotted eighth is three quarters of a beat, followed by a sixteenth. It makes a bouncy, skipping rhythm: one, a, two, a.": {
+   "f": "f72f2408f8ab.mp3",
+   "d": 7.17,
+   "v": "0B,12D,26F,33B,40C,54B,110F,131B,159A,167B,200G,214E,221A,227B,233A,241C,263B,277C,291B,333G,340C,382A,390C,397B,411C,432E,439B,481A,489B,511F,518C,532A,540B,551C,565F,586D,600C,621B,635C,656B,663F,670C,691B,712X"
+  },
+  "Two dots add a half, and then a quarter. A double-dotted half note is three and a half beats. You'll see these rarely, mostly in classical music.": {
+   "f": "37047511fd3b.mp3",
+   "d": 8.53,
+   "v": "0B,4C,15B,22D,36C,43G,50B,57C,71B,78D,113H,120G,127C,155E,190B,197C,211B,225C,239B,246C,260B,267A,275E,286A,296B,316G,323D,337H,344B,351C,365B,400F,421C,428B,435C,456D,470C,477G,484B,540C,568F,582B,624F,638B,645C,652B,680A,690C,697B,732C,760B,788A,796B,819C,833B,847X"
+  },
+  "A tie is a curved line joining two notes of the same pitch. Play only the first note, and hold it for both values added together. Here, a half note tied to a quarter lasts three beats.": {
+   "f": "bc155430a2d6.mp3",
+   "d": 11.24,
+   "v": "0B,12D,38C,43B,61A,69C,87B,108H,122C,129B,157E,164B,213C,227B,248G,255B,276C,283B,290A,298C,317B,345C,359A,371C,388B,402C,409B,444G,458C,472B,486C,535E,556F,563B,570C,577G,584A,592C,603B,617A,625C,638B,666C,673B,708C,722B,729C,743B,750C,778B,799C,813B,820A,832E,861B,868C,882B,903D,917B,924F,973B,980C,1008A,1016B,1059A,1067B,1083A,1099B,1121X"
+  },
+  "Ties are the only way to hold a note across a bar line, because a bar can't hold more beats than the time signature allows. Listen to the note that carries over.": {
+   "f": "dab63bd1e893.mp3",
+   "d": 9.75,
+   "v": "0X,2B,8C,28B,49C,56B,70C,84B,105F,119B,133C,140E,161F,168B,175C,189B,210D,231B,238A,246D,271H,285D,292B,320C,327A,337C,361B,368A,376E,386A,394D,423B,430F,465G,474A,477E,485A,493B,537C,551D,576C,583B,635F,649C,684E,698F,717E,722C,760B,765C,776B,818C,839B,846A,855B,867A,875C,901B,922C,929B,936F,950B,971X"
+  },
+  "Ties also show syncopation clearly. A note that starts on the and of two, tied over beat three, is easier to read than one long note in the middle of the bar.": {
+   "f": "13fe7c30a999.mp3",
+   "d": 9.77,
+   "v": "0X,4B,11C,24B,52E,59F,66B,80C,87B,101C,108B,129C,136A,144C,156B,198C,205B,219C,226B,247C,268B,282C,303B,352D,366B,380D,387A,397C,414B,442C,470B,498D,512B,519C,526B,533G,540A,548B,563A,573B,617C,645B,694C,701F,722B,771F,785C,799D,813C,841B,890E,897F,904G,911B,918A,926D,961B,968X"
+  },
+  "A tie and a slur look alike, but they mean different things. A tie joins notes of the same pitch: play once, hold. A slur joins different pitches: play them smoothly connected, and on guitar, often with hammer-ons and pull-offs.": {
+   "f": "5cc48e1158d1.mp3",
+   "d": 13.35,
+   "v": "0X,1B,8D,43B,57C,64B,85C,134H,141D,148C,155B,169A,177C,187B,194A,202B,230G,244B,265C,272B,307C,335B,342C,349B,356C,377B,405E,412B,433C,447B,468C,475B,496C,503B,510A,518C,539B,553A,562C,586B,593F,600D,614C,621B,628D,642H,670B,677C,719B,733C,754B,768E,775B,810G,817A,825C,846B,860C,867B,881C,888A,896C,919B,954C,968B,1003C,1017B,1045C,1066E,1073C,1094B,1101D,1136E,1157G,1164F,1178B,1185C,1206A,1215E,1225D,1232A,1240B,1255A,1263F,1278C,1292H,1306G,1313B,1334X"
+  },
+  "So, quick check: same note, it's a tie. Different notes, it's a slur.": {
+   "f": "e81f2b30a88d.mp3",
+   "d": 4.07,
+   "v": "0X,1B,14C,21F,49B,70C,84B,105C,112B,119C,140B,168C,175D,196H,210B,224C,245B,252G,266C,287B,329C,336B,399X"
+  },
+  "The fermata, a curve with a dot, means hold this note longer than its value, as long as feels right, and then continue. Here, the last note of each phrase is held.": {
+   "f": "41d91dcb65ed.mp3",
+   "d": 9.64,
+   "v": "0X,5C,18G,25E,32A,42D,47B,65C,72B,79C,86A,94C,121B,128G,135F,149B,170E,177C,184B,233E,254F,261B,289C,331B,359C,366B,380A,391B,397C,403B,424C,438B,445E,452F,459B,473A,481B,514C,521B,542C,591B,619C,654B,675C,709B,730C,744B,772A,780B,796C,817B,824A,832B,862G,869C,883B,911C,925E,932F,946B,960X"
+  },
+  "Many songs start before beat one, with a short first bar called a pickup or anacrusis. This one starts on beat four. Count one, two, three silently, then play.": {
+   "f": "49e390cbe823.mp3",
+   "d": 9.73,
+   "v": "0X,2C,16B,44F,65B,72C,79D,93B,107G,114F,121A,129B,151F,165D,179B,221E,228F,235B,249C,256B,263A,271D,289C,296B,317C,324A,332C,346A,354C,367A,377B,382E,401C,422B,443C,450B,492C,527B,562D,576B,583D,603C,611G,618B,660G,674E,681F,695B,702C,737E,744F,758C,765B,772C,793B,849A,857C,862B,908C,915A,923C,960B,967X"
+  },
+  "When a part rests for several bars, it uses a multi-bar rest: a thick bar with the number of bars above. Count every bar, one, two, three, four, so you come in at the right moment.": {
+   "f": "ec13bdbf7b5e.mp3",
+   "d": 10.2,
+   "v": "0X,3B,9C,14A,22D,42C,49B,56C,70B,105C,112G,119B,126A,140B,147D,160B,230C,251B,272A,280D,296C,304A,312C,328B,349C,391B,405A,417D,448H,455F,462B,469C,483A,491F,506A,519B,527D,541B,548C,555A,564B,583G,604C,618B,625C,653B,660C,681G,688B,716D,723H,730E,734F,744B,814G,828F,842B,863C,870B,877C,898A,906B,931G,938C,952B,966C,973B,1015X"
+  },
+  "A triplet fits three notes into the space of two. Three triplet eighths fill one beat, marked with a three. Count: one trip-let, two trip-let.": {
+   "f": "be99b77e516b.mp3",
+   "d": 8.11,
+   "v": "0C,13B,20A,28C,39B,46G,60C,67F,95B,102C,116B,158A,166C,178B,199C,220B,227F,234B,241C,255B,297A,305C,315B,322C,336B,371E,378F,392D,399A,409B,439A,454D,464A,471F,523B,551C,572A,580C,600E,607B,621F,635B,663A,671C,697B,746A,754C,777B,805X"
+  },
+  "Compare straight eighths with triplets. Two notes per beat, then three per beat.": {
+   "f": "74bb626a2efb.mp3",
+   "d": 4.57,
+   "v": "0X,6B,10C,14B,21C,49B,70C,77B,84C,98B,112F,133B,154A,162F,172C,179B,242C,263B,270A,278C,300B,335C,349B,370A,378C,389A,397B,450X"
+  },
+  "Now read these. Find the dots and ties before you count.": {
+   "f": "901f9273aa42.mp3",
+   "d": 3.58,
+   "v": "0X,3B,8C,26E,33F,40B,110G,124H,131B,145C,159B,166E,173F,187B,208C,229B,257G,271E,278B,285C,313E,320B,348X"
+  },
+  "And this one mixes a pickup, a dotted rhythm and a triplet.": {
+   "f": "433bc5e0a56d.mp3",
+   "d": 3.67,
+   "v": "0X,4B,35H,42C,63B,98A,106C,146A,154C,180B,222F,236B,243C,250A,258B,302A,310H,325C,332B,360X"
+  },
+  "Dots and ties are just addition. Add the values, count carefully, and every long note will land in the right place.": {
+   "f": "94b567584925.mp3",
+   "d": 6.78,
+   "v": "0X,6B,12E,18A,31B,51D,79C,93B,100C,107B,121C,128B,149C,163B,191A,202C,236B,241C,253B,260G,267B,281C,288B,309A,317C,332B,346C,374G,388B,409C,444G,451B,458C,472E,479C,507B,521F,528H,549C,563B,591G,598D,612B,633C,640B,675X"
+  }
+ }
+}

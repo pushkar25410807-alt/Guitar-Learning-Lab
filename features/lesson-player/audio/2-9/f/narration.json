@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Two players can play the same notes and sound completely different. The difference is tone and dynamics: where you pick, how you pick, and how loudly. These are your musical colours.": {
+   "f": "e06b27f58413.mp3",
+   "d": 10.47,
+   "v": "0B,11C,60B,74A,82H,90C,97B,139A,147C,167B,216C,223B,251A,259B,313C,320G,334B,341C,348B,362C,390B,404C,411G,425C,432B,460C,488F,495C,544B,551C,565A,573C,584B,605F,626B,633F,640A,648C,707A,715C,740B,747C,782E,789B,796C,810E,817C,831B,852C,873B,901E,908F,915C,929F,936A,944B,966F,980D,1001H,1008C,1022B,1043X"
+  },
+  "Pick near the bridge, and the sound is bright and thin. Pick over the end of the fretboard, and it's warm and round. Listen to the same note in both places.": {
+   "f": "ec73535a44a6.mp3",
+   "d": 8.62,
+   "v": "0A,5C,10A,15B,46A,61B,68C,74B,95C,109B,130C,144E,151B,165A,173D,188B,202C,230B,244C,265B,279C,286A,294C,330B,351C,358B,365C,379B,386G,400C,407A,425B,440C,468B,475A,483E,514A,523B,533A,544C,553B,560E,567F,574B,588C,616B,686C,728B,749A,757C,763B,768C,775B,782C,810B,859X"
+  },
+  "Use the bright sound to cut through, and the warm sound for soft, gentle passages.": {
+   "f": "16a95e453e78.mp3",
+   "d": 4.76,
+   "v": "0X,2B,32A,46B,50C,54B,68G,82C,89E,96B,103C,124A,137B,154C,161B,175C,203B,210F,224E,231F,238A,247B,259C,273E,280B,287G,294B,315E,329G,336B,357C,378A,386C,400B,435C,442B,470X"
+  },
+  "Dynamics means how loud or soft you play. In music it's written with Italian letters: p for piano, soft; f for forte, loud; and mf, medium loud.": {
+   "f": "a118c892b9f3.mp3",
+   "d": 9.54,
+   "v": "0X,5C,33A,41C,47B,88C,102E,109B,116C,137E,144B,186G,193B,207C,235B,249C,270B,291C,312B,354F,361A,374F,391B,405C,433B,440C,468B,505A,513B,530G,537A,545B,560C,567E,574C,588B,609E,623G,630B,651C,665G,693B,700F,707C,728B,735C,756E,770B,777C,791B,798C,833G,847B,889A,897B,902C,920E,934B,948X"
+  },
+  "Here's a strum going from soft to loud. Notice the strum doesn't get faster, it just gets fuller and stronger. That's called a crescendo.": {
+   "f": "049c1fc74343.mp3",
+   "d": 8.09,
+   "v": "0X,1B,61D,68A,76C,100B,121A,129B,147E,154G,161B,175C,203E,217F,224B,238C,280B,336A,344B,349C,360B,374C,388A,397G,411A,424B,442C,449B,484C,505B,512A,527H,535C,570B,584D,598C,626B,633C,654B,668C,675F,710B,717C,724B,745C,759B,766C,787B,801X"
+  },
+  "Playing soft is harder than playing loud. Practise keeping a steady rhythm at a whisper.": {
+   "f": "183da83fc408.mp3",
+   "d": 5.23,
+   "v": "0B,12C,19B,47E,54F,61G,68B,96D,115E,120F,138B,145A,153C,177B,184C,212E,226B,240C,254A,274B,325A,333B,374C,381B,402F,409B,430A,438F,465B,479A,491B,515X"
+  },
+  "In a song, play the verse softer and the chorus louder. It makes the chorus lift, and the whole song comes alive. A singer will love you for it.": {
+   "f": "68f398d23d2a.mp3",
+   "d": 8.36,
+   "v": "0X,5B,41E,62A,70C,97A,105C,129B,143E,150F,157G,164B,171C,185B,206E,234B,248C,269B,276C,290B,297C,318B,325A,333C,349B,370E,398F,405B,426A,434C,441B,447G,454C,475B,482E,503F,510B,531E,545C,566A,575B,581C,594B,601A,609C,613B,617C,624B,631G,645C,681B,701C,729F,743A,751D,759A,770B,780G,794E,801B,829X"
+  },
+  "Next, the lessons for your own guitar, and a couple of fretting-hand exercises to finish the level.": {
+   "f": "0a4e2186425c.mp3",
+   "d": 5.78,
+   "v": "0X,1B,7C,19B,54C,75B,103A,111B,118C,132E,139B,146C,160B,181C,202E,223C,251B,265D,275C,279A,287F,306G,327B,348C,376B,383C,404B,432C,446B,481G,488C,502B,523C,530H,537C,544G,551E,558F,565B,572X"
+  }
+ }
+}

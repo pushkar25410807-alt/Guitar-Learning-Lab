@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A mode only shows its true colour against a fixed root. That's exactly how Indian music works: everything is heard against the tanpura's Sa. So let's listen to the modes over a drone.": {
+   "f": "8efb10649761.mp3",
+   "d": 11.35,
+   "v": "0X,1B,8A,19C,29B,36C,57B,92C,106B,162D,183H,190C,197A,205C,235B,249G,270C,277F,305B,333C,382B,389C,396B,445C,459A,467B,509C,530B,551F,565B,600C,635G,642B,719C,740B,761C,775A,783E,797B,832E,853C,895B,909C,923B,993A,1005C,1016B,1023F,1030B,1044C,1051G,1058F,1072B,1093C,1100B,1128X"
+  },
+  "Here the drone is A, the open fifth string, with E above it. Every note of the scale is heard in relation to that A.": {
+   "f": "9cedff4080ae.mp3",
+   "d": 6.93,
+   "v": "0X,1B,16C,23B,51C,58E,65C,79B,86C,107B,142C,163B,184G,191C,198G,205B,254F,261B,296A,304E,324G,331C,338B,352C,373B,387C,401G,408B,415C,450B,464C,485B,492H,499C,506B,534C,541B,555F,576A,584C,590B,624A,632C,649B,656C,663B,684X"
+  },
+  "Dorian over A: minor, but with a bright, hopeful sixth. Listen for that raised sixth near the top.": {
+   "f": "2505d7d54967.mp3",
+   "d": 5.97,
+   "v": "0X,1B,6E,18B,39C,53B,60G,67E,74C,95B,109G,116A,127C,134B,141C,148A,156E,165F,179B,186A,203B,244A,257G,264B,292C,306B,320C,355B,390G,397A,405C,417B,431A,440C,447B,481C,488B,544E,572A,585B,593X"
+  },
+  "Mixolydian: major, with a relaxed flat seventh. It sounds like folk music and rock.": {
+   "f": "3667d5d29774.mp3",
+   "d": 5.25,
+   "v": "0B,6C,12B,26C,33G,40B,89C,96B,117C,124F,138B,145C,152F,159H,173B,201G,215B,243D,250G,257B,285C,306B,334C,341E,348C,355H,362C,369B,376G,390C,397B,432C,467E,495B,516X"
+  },
+  "Lydian: the raised fourth floats and shimmers. Film composers love it for magical scenes.": {
+   "f": "9006891057e7.mp3",
+   "d": 5.38,
+   "v": "0X,1B,34C,41B,48C,62F,69C,76B,97A,108B,128A,141B,147C,152B,194C,201A,209C,223B,237C,265B,271G,276B,283A,291B,306A,314C,329B,350F,371D,378A,385C,391A,399F,416A,425C,436B,464G,478B,534X"
+  },
+  "Phrygian: the flat second right above the root sounds dark and dramatic, like Bhairavi or flamenco.": {
+   "f": "da4b52536b82.mp3",
+   "d": 6.31,
+   "v": "0X,1B,6G,18D,25C,32B,81G,95D,102B,123C,130B,144F,158A,166D,172B,178C,185A,193C,206B,220F,227B,262C,269E,276B,290D,304C,311B,354A,356C,362A,368B,382C,396B,410C,431B,445A,453D,461C,465A,473C,479B,484A,492C,498G,504B,532E,539F,546G,560B,567A,575C,617B,624X"
+  },
+  "In the app, turn on the tanpura and set Sa to your root. Play a mode slowly, and hold on the characteristic note, like the sixth in Dorian or the fourth in Lydian. Notice how it feels against the drone.": {
+   "f": "795bfc16aa97.mp3",
+   "d": 11.82,
+   "v": "0X,1B,29C,36A,54B,62C,83D,90A,98B,103C,115E,122A,130E,152C,180B,222D,229B,250F,271G,278B,306C,320A,330H,348B,362A,371C,375B,407H,414C,421B,449C,463E,484F,498B,505E,512A,514B,520A,525C,543E,548F,573B,594C,622B,643C,650B,657C,664B,699C,706B,741C,755E,769B,776C,790E,804F,811A,819B,824G,842E,849F,856B,905C,919B,926C,954B,961C,982B,1010C,1024E,1038B,1045G,1052B,1073C,1108B,1136C,1143B,1178X"
+  },
+  "Hearing modes over a drone trains the ear like nothing else. Enjoy the colours.": {
+   "f": "fde051e34624.mp3",
+   "d": 4.95,
+   "v": "0X,1B,40A,48C,53B,78C,85G,92B,120C,127B,183A,191B,221C,228H,242B,263A,271B,284C,298E,319B,340C,382B,396E,403B,424D,443C,448B,487X"
+  }
+ }
+}

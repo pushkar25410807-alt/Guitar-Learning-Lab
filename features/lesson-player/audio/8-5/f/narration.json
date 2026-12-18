@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Ear training works best like exercise: a little, regularly. Ten minutes, four days a week, for twelve weeks, will transform how you hear music. Here's a plan.": {
+   "f": "40858804f662.mp3",
+   "d": 9.41,
+   "v": "0B,61F,75C,82B,89A,97C,114B,121H,135C,156B,191E,198B,205C,212B,226C,261B,282E,289F,296A,305B,312F,333B,340C,347B,368C,375B,382C,403A,417C,424B,444A,452E,463F,470C,491B,505F,519B,540G,547B,561F,582G,589B,596F,624B,645C,652B,659A,667F,685A,693C,707E,714B,777C,791B,805C,826B,868A,876C,929B,936X"
+  },
+  "Weeks one to three: intervals, starting with the octave, fifth and major third. Weeks four to six: major versus minor chords, and sargam singing with the tanpura. Weeks seven to nine: chord progressions, the one, four, five and six. Weeks ten to twelve: melodic dictation and transcribing short songs.": {
+   "f": "6ad4be488961.mp3",
+   "d": 16.83,
+   "v": "0X,1B,31D,38B,163C,170B,198A,206B,219E,226B,261C,275B,282C,289G,303B,310C,331B,366C,380B,408C,415A,425B,453A,463B,502C,516B,537C,544B,572G,579C,593B,614A,622C,627B,639E,660F,667B,709C,730A,738B,773F,780B,794C,808E,815A,823E,844C,858B,865C,879B,893F,900B,914G,921C,928G,935B,956C,977B,984F,1012A,1025C,1043B,1092F,1099D,1106C,1113G,1127F,1148G,1162A,1170C,1175B,1180G,1187B,1208C,1222B,1243C,1264A,1272B,1301C,1322B,1329C,1336B,1343F,1350C,1371H,1378G,1385B,1406C,1413D,1420C,1434B,1441C,1448B,1462C,1469B,1490C,1511B,1525C,1532B,1539C,1560A,1568B,1602E,1609F,1616B,1637E,1658B,1679X"
+  },
+  "A session: two minutes of singing sargam with the drone, five minutes of the week's drill, and three minutes of working out a tune by ear. Track your scores to see progress.": {
+   "f": "83d098dd24d4.mp3",
+   "d": 9.56,
+   "v": "0X,1B,21C,35B,56A,64B,82A,90B,117G,124B,173C,201A,209F,215B,249C,263B,291G,305C,312B,340C,347B,368G,375B,382F,389B,417E,431B,438E,452F,459C,473B,501A,509C,524B,538G,545F,552B,573C,580F,587A,595B,634A,642D,655B,690C,704B,711C,725A,746B,797E,818F,832B,867A,884B,890C,895B,916C,930B,951X"
+  },
+  "Twelve weeks from now, you'll hear music in a completely new way.": {
+   "f": "21705e983ea9.mp3",
+   "d": 3.73,
+   "v": "0X,2B,9F,16E,30G,37F,44B,65G,72A,80C,105E,119B,126C,133E,140B,154C,161B,231A,239B,291F,324E,329C,347B,354G,361B,368X"
+  }
+ }
+}

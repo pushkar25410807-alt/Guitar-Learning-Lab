@@ -1,0 +1,70 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "There are three main kinds of guitar: acoustic, classical and electric. They're all tuned and played the same way, so everything in this course works on each one. What changes is the feel under your fingers, the sound, and a few techniques that suit each guitar best.": {
+   "f": "4e5f611794d7.mp3",
+   "d": 16.98,
+   "v": "0B,6C,11B,18D,25B,60A,68C,75B,89D,108C,113B,145D,180H,187B,194X,220B,226F,253B,288X,300B,317C,324B,331F,366B,380A,392B,396A,404B,466C,479B,484F,488E,502F,516B,544F,558B,579A,587H,601C,608B,636C,643B,650A,660F,670C,684B,730E,737F,744C,751G,758B,779F,800B,821E,849B,863F,884B,898E,905A,913B,937F,951E,958A,966B,976X,1024B,1028C,1032A,1043B,1050C,1057B,1064F,1092B,1127G,1134C,1141G,1148B,1162E,1169F,1176D,1183B,1197C,1211E,1218G,1239B,1288X,1313B,1333C,1347E,1354F,1368B,1421G,1435F,1442C,1456B,1470A,1478C,1490B,1532F,1560B,1616D,1626C,1630A,1639C,1666B,1694X"
+  },
+  "The acoustic guitar has steel strings. It's bright and loud, made for strumming and for accompanying a singer. Most unplugged Bollywood playing is on this guitar.": {
+   "f": "80f0d62d425c.mp3",
+   "d": 10.45,
+   "v": "0X,1B,12F,40B,54A,62F,71B,78D,109C,117B,162F,176B,267X,279B,295A,309B,329C,350H,357C,378E,392B,406X,423B,430A,436C,443B,457G,464C,471B,492D,499A,507B,542X,556B,571G,578F,585D,599C,606A,614B,639C,653B,709X,740B,747A,754E,759F,764B,771D,785C,792A,800F,821A,823B,830A,837E,855B,869F,883A,891H,901C,915B,950E,957A,965B,992D,1027B,1041X"
+  },
+  "Steel strings need more pressure. Sore fingertips in the first two or three weeks are completely normal. Play ten or fifteen minutes a few times a day, rather than one long session, until little calluses form.": {
+   "f": "599db50df464.mp3",
+   "d": 13.21,
+   "v": "0X,1B,22F,29E,36F,43B,113A,121E,136A,148B,153C,158F,179B,193X,231B,242E,263G,270B,354G,368F,424B,452F,459B,501C,508B,521A,530B,571C,585E,592F,602E,606H,627X,669B,674H,678C,685B,692C,727B,734G,748B,755G,762B,776A,784B,813G,827F,834C,855B,876C,904B,959D,973B,1001F,1008E,1015A,1031E,1049B,1063C,1070B,1112X,1136B,1142F,1169A,1177F,1197E,1202C,1220H,1227C,1234F,1262G,1276E,1297A,1311B,1319X"
+  },
+  "Special skills for the acoustic: strumming with dynamics, soft in a verse and strong in a chorus, the capo to match a singer's key, and percussive chucks and palm muting.": {
+   "f": "5f47fa41fbea.mp3",
+   "d": 11.39,
+   "v": "0B,5A,10C,22B,36E,43F,92B,99G,106F,113B,127F,155B,197X,231B,250D,257A,265B,279F,286C,307B,314C,328A,336C,343B,370X,387B,399E,413G,427B,434C,448G,455F,483B,497C,511B,518E,546F,553B,560A,568C,575E,610G,617B,645C,673B,679C,692D,699A,707F,721B,735A,745C,756B,798C,812B,868X,891B,900A,911B,916C,934F,948G,955B,969D,976B,1011X,1023B,1032A,1040D,1060C,1068A,1084F,1094B,1136X"
+  },
+  "The classical guitar has nylon strings. It's warm and soft, ideal for fingerstyle melodies, ghazals and classical pieces.": {
+   "f": "2d6e8700c040.mp3",
+   "d": 8.79,
+   "v": "0B,6C,11B,18C,25B,39E,53C,88D,107C,112B,130C,137D,151B,158E,165F,172A,180B,248X,289B,306F,320E,341A,355B,379E,400B,449C,456B,491E,498F,505G,512F,519G,526B,554A,562D,574E,581F,590A,592C,598A,604F,610A,616B,679D,710B,717E,724F,738B,745C,752B,773C,780B,787F,801A,809B,825F,867B,874X"
+  },
+  "Nylon is gentle on your fingertips, but the neck is wider and flatter, so stretches are a little bigger and barre chords take more strength.": {
+   "f": "da1d9ab09a4e.mp3",
+   "d": 9.34,
+   "v": "0B,4C,8D,22E,36F,43A,62B,91C,98B,105E,119F,126E,133F,161G,168B,210A,220B,288C,309B,344F,358E,365F,390E,397C,421G,428H,435C,449B,456F,463B,477X,505B,512E,519F,526B,547F,589B,596X,612B,640F,647A,655C,698B,712A,720D,739C,746E,774B,802X,814B,821C,834B,841A,849E,862B,911G,925B,932X"
+  },
+  "Classical players usually rest the guitar on the left leg with a footstool, and pluck with the fingertips and a little nail: free strokes, where the finger passes over the next string, and rest strokes, where it comes to rest on the next string for a fuller melody note.": {
+   "f": "83572abd15f3.mp3",
+   "d": 16.09,
+   "v": "0B,12C,19B,26E,40A,48H,64B,85F,127B,134F,141C,155B,183D,217C,225A,233B,238C,242A,250C,257G,264H,278C,285F,313B,320G,334F,383B,411X,423B,427A,435D,456B,470F,491G,505B,582C,589B,603G,610E,617C,638B,645E,659F,666B,673X,719B,724G,728F,735B,756E,791C,798B,819X,844B,862G,876B,890C,897A,905C,924B,952E,959G,966F,973B,1029C,1036B,1064X,1086B,1108C,1115B,1136E,1171C,1178B,1233E,1265A,1273F,1294B,1301C,1315B,1322E,1336F,1343A,1351B,1358C,1372B,1407C,1414B,1442X,1457B,1463E,1476G,1490F,1511A,1520C,1527F,1533B,1575A,1583B,1603X"
+  },
+  "The electric guitar makes its sound through pickups and an amplifier. The same notes can sound clean and glassy, or thick and distorted, depending on the amp and the effects.": {
+   "f": "baf60a30adb6.mp3",
+   "d": 11.82,
+   "v": "0B,15H,29B,71E,99D,106A,115C,121B,162C,176E,183A,191F,214A,224B,235E,256A,268B,285X,306B,323C,337A,345F,360G,374D,381E,395B,416X,466B,470C,474B,488C,495B,502C,516E,530B,586C,593E,600A,607B,675H,696C,703B,775E,787G,794B,801C,808B,822C,836B,871E,885F,913B,934C,954B,958A,966C,980B,994C,1001D,1008A,1016B,1029C,1043E,1050A,1069B,1082C,1096B,1110G,1124C,1138B,1180X"
+  },
+  "The strings are thinner and lower, so they're easy to press and to bend. But an electric also shows every unwanted noise, so muting is half the technique: the picking-hand palm rests lightly on strings you aren't playing.": {
+   "f": "92cdb462e25f.mp3",
+   "d": 14.1,
+   "v": "0B,53F,60B,88C,102B,123A,133E,152B,173X,198B,204C,209B,216C,223E,237B,265C,279A,291B,295C,306B,334X,346B,361A,369C,406B,427X,473B,485A,493C,499H,511B,525E,553F,567B,574C,581A,589B,606E,613F,634B,648G,655B,669D,683C,697F,732B,739C,746E,760B,802C,822B,832F,839A,848B,898D,912C,919G,926B,940C,982A,997B,1005X,1017B,1043A,1050F,1058B,1072C,1100B,1107A,1115D,1140C,1148A,1160B,1168A,1176C,1189B,1210H,1217C,1224A,1232B,1249E,1256A,1264B,1306F,1327D,1337C,1341A,1349H,1365C,1379B,1407X"
+  },
+  "Electric players love power chords: just two or three notes, the root and the fifth. They sound strong with distortion, where full chords can get muddy.": {
+   "f": "ed613755bd5d.mp3",
+   "d": 9.88,
+   "v": "0B,6H,12C,19B,40A,48H,60C,74B,102A,112E,120G,127A,135C,156E,163B,170E,198B,268F,303G,310B,331C,352F,359B,403C,417F,436E,441C,473B,480G,494B,508G,529B,536X,574B,603C,610E,617A,627B,642E,663F,684G,691B,719E,740B,782C,796F,810B,817G,831F,845E,880B,936A,947B,952C,970B,984X"
+  },
+  "Tell the app which guitar you play, in Tools, then Settings, then My guitar. It plays recorded samples of that guitar, so every example sounds like your instrument.": {
+   "f": "34c79c5b6b55.mp3",
+   "d": 10.94,
+   "v": "0B,5E,16F,23B,37C,44A,65B,95C,123F,130A,138H,155C,162B,183F,232B,253X,281B,318C,325G,332B,374X,401B,421A,429E,434B,459E,473F,480D,494E,501B,508X,547B,551A,559H,568C,582B,603E,631B,666C,673A,681E,693F,707B,714G,721B,728A,736F,742B,748C,762D,772C,776A,792B,829E,836F,843C,850B,857G,864B,871C,878B,892C,906A,918B,937C,951E,958C,972B,979H,986C,993F,1021B,1056A,1064B,1089X"
+  },
+  "The app also gives you a track of extra lessons for your guitar: rest strokes and tremolo for classical, capo tricks and percussive strumming for acoustic, and muting, bends and tone for electric. And these videos show your kind of guitar too.": {
+   "f": "68e291c8c3a4.mp3",
+   "d": 16.06,
+   "v": "0X,1B,14C,21A,40E,55B,69C,76B,90G,97F,118B,139C,146B,160G,167C,181B,195E,209H,216C,223B,258G,265B,279F,286B,300D,342B,349X,362B,404C,411B,439E,460C,467B,502C,509A,517C,521E,532F,539G,553B,567C,574B,588E,602F,616C,648D,658C,662A,670F,685B,706C,713B,741X,759B,777C,798B,819G,826B,840D,847A,855B,872G,879B,886C,893F,928B,1000F,1021C,1035B,1063X,1080B,1087C,1093B,1156E,1177F,1205G,1212B,1226H,1233C,1240B,1261C,1268B,1289X,1330B,1370G,1377B,1398F,1419B,1433E,1447F,1454C,1461E,1468D,1489F,1503B,1517E,1538B,1545F,1601X"
+  },
+  "Whichever guitar you have, it's the right one to start on. Next, we'll look at strings, setup and how to look after your instrument.": {
+   "f": "6ef84766a885.mp3",
+   "d": 8.43,
+   "v": "0B,5F,10B,24C,31G,38B,59E,87F,115B,136G,150X,169B,192C,199B,227F,241B,262A,270D,291B,298E,305F,319A,336B,344X,381B,389A,396C,406B,441X,455B,459F,491B,589C,596G,603E,610A,626C,676B,683C,697A,706C,726E,733B,754F,768B,803A,811B,837X"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Film songs use some progressions again and again. Learn these patterns, and you'll be able to play along with a huge number of songs, and work out new ones by ear.": {
+   "f": "6ee4794d5a74.mp3",
+   "d": 9.45,
+   "v": "0B,6G,11B,18E,32F,39B,46E,53F,74B,109C,116A,126F,139B,195C,230B,244C,314B,335C,349B,370A,378C,388B,444C,458F,465A,473B,483C,490B,525C,532B,539C,560E,581B,651A,659E,673B,687E,715B,729C,762E,767F,785C,799A,807B,835F,849D,856B,863A,871C,885B,920C,934B,941X"
+  },
+  "The minor ballad: A minor, G, F, G. It's moody and romantic, and countless film ballads are built on it or something close.": {
+   "f": "ba2ac91584b2.mp3",
+   "d": 7.68,
+   "v": "0X,4B,12A,20E,26B,38A,54C,60D,65H,72B,93X,107B,112C,116A,127B,142C,156B,198C,212A,220B,276C,297B,318C,332A,340C,345B,350A,361C,383B,390C,397B,411C,439A,447C,468A,476B,510E,517F,524A,533C,546E,553B,567C,581B,595A,603B,608E,613C,627E,655B,669A,677B,709G,716C,730B,765X"
+  },
+  "Its cousin: A minor, F, C, G. It sounds hopeful within the sadness.": {
+   "f": "bbd2609a303e.mp3",
+   "d": 4.18,
+   "v": "0B,17D,42C,49B,73A,87B,101C,136G,143B,206C,220B,234G,241C,248E,255B,262C,276A,284F,313B,348C,355A,363C,381B,409X"
+  },
+  "For happy songs: G, E minor, C, D, sometimes called the fifties progression. And G, D, E minor, C for anthems.": {
+   "f": "e47c2dfca65e.mp3",
+   "d": 7.17,
+   "v": "0X,2B,9C,22A,30B,56E,63F,91B,119C,126B,161A,171C,176B,223C,244B,258A,266B,271C,282B,296F,317B,373A,387C,405B,419C,433B,440C,489B,545A,556B,571A,581C,587B,592C,606B,627G,634E,641C,648A,656B,671C,678A,692B,712X"
+  },
+  "Devotional and folk songs often stay on one chord and use just the four and five: G, C, G, D, G. With a dadra or keherwa strum, it sounds instantly familiar.": {
+   "f": "2f0e42d80bb4.mp3",
+   "d": 10.6,
+   "v": "0X,5B,10C,15G,22C,29B,50E,57H,64C,78B,85C,92B,113E,120F,134B,148F,155G,162B,190C,204A,212F,220B,227E,255B,276C,297B,339G,353E,374C,381G,395A,404C,408B,412C,419B,433C,454B,510C,524B,566C,594B,636C,650A,662B,695A,703D,708B,727D,741E,748A,756C,773B,780C,801G,808D,822B,843C,850A,858B,896C,903E,910C,917B,931C,952B,994G,1001B,1036C,1050B,1057X"
+  },
+  "Now listen to your favourite songs. You'll start hearing these progressions everywhere.": {
+   "f": "2d4b2a9e53a4.mp3",
+   "d": 4.76,
+   "v": "0X,1B,5C,23E,30B,93G,107B,121G,128B,156E,170F,191B,205C,226F,240B,254D,261B,275F,296B,324A,332F,349B,398C,412G,419B,433F,440C,468X"
+  }
+ }
+}

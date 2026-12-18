@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Knowing where every note is on the neck is like knowing the streets of your city. You stop getting lost, and you can go anywhere. The good news: you only need a few simple rules.": {
+   "f": "ccddcd93fa67.mp3",
+   "d": 10.11,
+   "v": "0X,2C,16H,23B,37F,44C,79G,86B,93C,114B,142D,149A,157B,162C,188B,216C,223B,237F,244C,258B,328G,335B,398C,426B,447C,461A,469C,479B,493E,521B,535C,549B,577C,605F,612C,626B,640F,647C,668B,675C,696B,710F,724A,736B,786F,807C,821B,870G,884B,912A,920F,944G,951F,986B,1007X"
+  },
+  "There are twelve notes: A, A sharp, B, C, C sharp, D, D sharp, E, F, F sharp, G, G sharp, and back to A. Each fret moves one note up. Remember: no sharp between B and C, or between E and F.": {
+   "f": "3e34fb169667.mp3",
+   "d": 11.97,
+   "v": "0X,3B,9C,14A,22F,28B,41E,48F,55G,62C,76B,124C,128B,135C,142B,156D,170C,177A,185B,216C,230B,265D,272A,280B,347D,354A,362B,394C,408B,422C,436B,450D,457A,465B,544E,551D,562A,564B,572A,580E,598C,633A,654B,685G,692B,699C,720B,741F,748C,769B,776C,790A,812C,828A,840F,854E,858C,877B,884C,912B,926D,933A,941B,967A,975B,1051F,1058A,1069B,1089C,1110B,1131C,1173G,1187B,1194X"
+  },
+  "Learn the sixth string first, because so many chords and scales are built from it. Open is E. Fret three is G, five is A, seven is B, eight is C, ten is D, and twelve is E again.": {
+   "f": "a724d8fd5bb1.mp3",
+   "d": 10.86,
+   "v": "0X,2B,8C,20A,29B,47C,54B,103G,110B,180C,194B,201E,229B,257C,278F,285B,292C,306B,327G,334D,341A,349C,354B,373C,415B,422C,429B,436C,450B,499C,513B,527G,541B,583A,591B,630G,644H,651C,658A,666B,683C,704B,725C,732B,753A,761B,787C,801B,864C,885B,941C,955B,969F,976E,983F,990G,997C,1004B,1032C,1074B,1081X"
+  },
+  "The fifth string works the same way, starting from A: fret two is B, three is C, five is D, seven is E, eight is F, ten is G, twelve is A.": {
+   "f": "8a1ecf8a6302.mp3",
+   "d": 8.45,
+   "v": "0X,5B,26C,33B,75F,89B,124C,131B,138F,145C,152B,208G,215B,222A,231C,242B,263C,284B,291G,298B,305F,333B,389C,403B,438G,452H,459C,466G,473B,529C,557B,599C,613B,641C,655A,663G,667B,671C,706B,727C,734B,762F,783G,790B,804C,825B,839X"
+  },
+  "Octave shapes let you find any note on the other strings. From a note on the sixth string, go two strings up and two frets higher: same note, one octave up.": {
+   "f": "eaee81524c1f.mp3",
+   "d": 8.87,
+   "v": "0B,4E,8C,15B,50C,57B,78H,85B,106G,120C,127B,134C,141B,148C,169B,176D,186C,190A,198B,214H,221B,242C,256B,291C,327B,332A,340C,362B,369D,379C,383A,391B,414C,421B,470C,484B,561E,568A,585B,618G,632B,639C,646B,653D,667B,674C,688B,695C,709B,730C,765B,786F,800C,807E,821B,842G,849D,856A,875B,883X"
+  },
+  "From the fifth string, it's the same: two strings up, two frets higher. From the fourth or third string, because of the B string's tuning, it's two strings up and three frets higher.": {
+   "f": "ee43d0857c0b.mp3",
+   "d": 9.62,
+   "v": "0X,2B,7G,12B,26G,33B,40C,47B,82C,96B,138C,159B,166A,189B,253C,260A,272B,304G,311B,332D,353C,367B,374C,395A,415B,434G,448E,455F,469B,476F,490B,525C,539B,546A,554C,563D,584B,593A,595B,601A,606B,648C,662B,697C,704B,746C,760F,767B,809D,816A,824C,845B,880G,887B,908D,922C,950B,957X"
+  },
+  "At the twelfth fret, everything repeats, an octave higher. The dot markers at frets three, five, seven, nine and twelve are your landmarks. Use them.": {
+   "f": "0781ebcc0b34.mp3",
+   "d": 8.43,
+   "v": "0X,3B,9C,14B,35C,42H,49B,63G,70C,77B,84C,105G,112B,140A,146C,152A,158B,194C,208D,215A,223B,244G,251D,272B,279C,293A,303C,330B,344D,354C,358A,377D,384B,418G,432B,481G,495H,502C,509B,530C,579B,614F,628C,635H,649G,656B,663F,684B,705C,719D,733B,813C,820A,832B,840X"
+  },
+  "Five minutes a day with the note finder, and within a month the neck will feel like home.": {
+   "f": "f4686fc79638.mp3",
+   "d": 4.84,
+   "v": "0X,1B,6G,18A,26B,49C,56B,70C,91A,99F,117E,122C,140B,147G,161C,168B,182C,196B,203C,224F,238B,245C,259A,274D,286B,314C,333E,338F,363G,377B,391E,398H,405C,447B,475X"
+  }
+ }
+}

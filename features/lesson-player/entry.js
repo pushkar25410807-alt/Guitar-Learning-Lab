@@ -1,7 +1,7 @@
 /* Lesson videos (prototype) — the only piece loaded with the app. It adds a "Watch the lesson" card to lessons that
    have a video script and a switch in Settings. The 3D player itself (player.mjs + three.js, ~0.7 MB) loads only when
    a video is opened. Nothing else in the app depends on this feature.
-   Trial: lessons whose script says  avatar:"v2"  (currently 1-5) use the rigged teacher in avatar2/ (~0.9 MB, v2c, loaded
+   3D teachers (male or female, chosen in Settings): lessons whose script says  avatar:"v2"  (currently 1-5) use avatar2/ (~0.8 MB, loaded
    only when that video opens; the standard teacher is used if it can't load). Remove the flag to go back. */
 (function(){
 "use strict";
@@ -12,6 +12,16 @@ const CAT=window.LP_CATALOG||{}; const HAS=Object.keys(CAT);   // lessons with a
 const on=()=>S.get("lessonVideos", true);
 const vid='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10l5-3v10l-5-3z"/></svg>';
 let player=null;
+/* the learner's teacher: male (bm_george voice) or female (bf_alice voice); remembered per user */
+const TKEY=()=>"lessonTeacher-"+(window.USER_ID||"u1");
+const teacher=()=>S.get(TKEY(), "m")==="f"? "f" : "m";
+/* phone voice when a line has no recording: a voice of the same gender as the teacher, British or Indian English first */
+const MALE=/(daniel|arthur|oliver|rishi|aaron|fred|alex|tom|james|george|male|guy|ravi|prabhat|rocko|reed|eddy|grandpa)/i,
+      FEMALE=/(serena|kate|stephanie|martha|veena|isha|samantha|karen|moira|tessa|fiona|victoria|female|susan|zira|heera|neerja|flo|sandy|shelley|grandma)/i;
+function teacherVoice(g){ try{ const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang)); const want=g==="f"? FEMALE : MALE, avoid=g==="f"? MALE : FEMALE;
+  const rank=v=>(want.test(v.name)?4:avoid.test(v.name)?-4:0)+(/en[-_]GB/i.test(v.lang)?2:/en[-_]IN/i.test(v.lang)?1.5:0)+(v.localService?0.5:0);
+  const best=vs.slice().sort((a,b)=>rank(b)-rank(a))[0]; if(best && rank(best)>0) return best;
+  return typeof pickVoice==="function"? pickVoice() : null; }catch(e){ return null; } }
 /* chord check for the "Your turn" pauses: which pitch classes ring after a strum (same idea as the lesson check) */
 function onChord(pcs, cb){ return Mic.listen(e=>{ if(e.type!=="onset") return; setTimeout(()=>{ const an=Mic.an; if(!an) return; const N=an.frequencyBinCount, d=new Float32Array(N); an.getFloatFrequencyData(d); const sr=ctx().sampleRate, ch=new Array(12).fill(0);
   for(let i=2;i<N;i++){ const f=i*sr/an.fftSize; if(f<75||f>1600) continue; const db=d[i]; if(db<-75) continue; if(!(d[i]>=d[i-1]&&d[i]>=d[i+1])) continue; const m=Math.round(69+12*Math.log2(f/440)); ch[((m%12)+12)%12]+=Math.pow(10,db/20); }
@@ -21,10 +31,10 @@ async function openVideo(id, force){
   if(player) return; try{ ctx(); }catch(e){}
   try{
     const mod=await import(new URL(BASE+"player.mjs", location.href).href);
-    const host={ hasAudio:x=>!!(CAT[x]&&CAT[x].a), audioOf:x=>(CAT[x]&&CAT[x].au)||x, kind:()=>{ if(force) return force; const t=window.Guitar&&Guitar.id; return t==='bass5'?'bass5':t==='bass4'?'bass4':t==='classical'?'classical':t==='twelve'?'twelve':/electric|hollow/.test(t||'')?'electric':'acoustic'; },
+    const host={ hasAudio:x=>!!(CAT[x]&&CAT[x].a), audioOf:x=>(CAT[x]&&CAT[x].au)||x, voices:x=>(CAT[x]&&CAT[x].g)||"", kind:()=>{ if(force) return force; const t=window.Guitar&&Guitar.id; return t==='bass5'?'bass5':t==='bass4'?'bass4':t==='classical'?'classical':t==='twelve'?'twelve':/electric|hollow/.test(t||'')?'electric':'acoustic'; },
       midi:(n)=>{ const m=/^([A-G])([#b♯♭]?)(-?\d)$/.exec(n); if(!m) return 60; return 12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(/[#♯]/.test(m[2])?1:/[b♭]/.test(m[2])?-1:0); },
       pickup:(p)=>{ try{ if(p===null){ if(host._pp){ Guitar.set({pickpos:host._pp}); host._pp=null; } return; } if(!host._pp) host._pp=Guitar.pickpos; Guitar.set({pickpos:p}); }catch(e){} },
-      rig:(name)=>{ try{ if(!name){ Rig.temp(null); return; } if(Array.isArray(name)){ Rig.temp(name); return; } const pr=Rig.PRESETS[name]; if(pr) Rig.temp(pr.items); }catch(e){} }, art:(id,o)=>{ try{ return Guitar.art(id,o||{w:70,h:180}); }catch(e){ return ''; } }, icon:(n,s,w)=>icon(n,s,w), play:(m,t,d)=>play(m,t,d), ctx:()=>ctx(), micStart:()=>Mic.start(), micStop:()=>{ try{ Mic.stop(); }catch(e){} }, onChord:onChord, voice:()=>{ try{ return typeof pickVoice==="function"? pickVoice() : null; }catch(e){ return null; } },
+      rig:(name)=>{ try{ if(!name){ Rig.temp(null); return; } if(Array.isArray(name)){ Rig.temp(name); return; } const pr=Rig.PRESETS[name]; if(pr) Rig.temp(pr.items); }catch(e){} }, art:(id,o)=>{ try{ return Guitar.art(id,o||{w:70,h:180}); }catch(e){ return ''; } }, icon:(n,s,w)=>icon(n,s,w), play:(m,t,d)=>play(m,t,d), ctx:()=>ctx(), micStart:()=>Mic.start(), micStop:()=>{ try{ Mic.stop(); }catch(e){} }, onChord:onChord, voice:(g)=>teacherVoice(g), teacher:()=>teacher(), roomOn:()=>S.get("lessonRoom", true),
       endCard:(el,Sx)=>{ el.innerHTML=""; el.append(h("div",{class:"lp-end"}, btn("Practise the change",{pri:true, icon:"loop", on:()=>{ player&&player.close(); player=null; go("technique","chordchange"); }}), btn("Try the check",{icon:"check", on:()=>{ player&&player.close(); player=null; go("lesson",id); }}))); } };
     player=await mod.open(id, host);
     const ob=new MutationObserver(()=>{ if(!document.querySelector(".lp-root")){ player=null; ob.disconnect(); } }); ob.observe(document.body,{childList:true});
@@ -60,5 +70,13 @@ const gs=App.screens.guide; if(gs){ const gsh=gs.show; gs.show=function(){ const
 const st=App.screens.settings, sb=st.build;
 st.build=function(b,p,el){ sb.call(this,b,p,el);
   const sw=h("input",{type:"checkbox", class:"sw", "aria-label":"Lesson videos"}); sw.checked=on(); sw.onchange=()=>S.set("lessonVideos", sw.checked);
-  b.appendChild(card(h2row("Lesson videos","preview"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:`Show “Watch the lesson” on lessons that have an animated teacher video (${HAS.length} so far), and video links in the guide chapters.`}), sw))); };
+  b.appendChild(card(h2row("Lesson videos","preview"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:`Show “Watch the lesson” on lessons that have an animated teacher video (${HAS.length} so far), and video links in the guide chapters.`}), sw)));
+  /* teacher choice, with a small picture of each */
+  const pick=(g)=>{ S.set(TKEY(), g); row.querySelectorAll(".lp-tch").forEach(x=>{ const on=x.dataset.g===g; x.classList.toggle("on",on); x.setAttribute("aria-pressed",String(on)); }); };
+  const opt=(g,name,line)=>h("button",{type:"button", class:"lp-tch"+(teacher()===g?" on":""), "data-g":g, "aria-pressed":String(teacher()===g), onclick:()=>pick(g)},
+    h("img",{src:BASE+"avatar2/preview_"+g+".webp", alt:"", width:"84", height:"104", loading:"lazy"}), h("b",{text:name}), h("span",{class:"tiny muted", text:line}));
+  const row=h("div",{class:"lp-tchs"}, opt("m","Male","British voice"), opt("f","Female","British voice"));
+  b.appendChild(card(h2row("Lesson teacher"), h("p",{class:"p", text:"Who teaches in the lesson videos: the 3D teacher (where a lesson has one) and the voice."}), row));
+  const rsw=h("input",{type:"checkbox", class:"sw", "aria-label":"Studio room background"}); rsw.checked=S.get("lessonRoom", true); rsw.onchange=()=>S.set("lessonRoom", rsw.checked);
+  b.appendChild(card(h2row("Studio room"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:"Show the studio room behind the teacher. Turn off for a plain background."}), rsw))); };
 })();

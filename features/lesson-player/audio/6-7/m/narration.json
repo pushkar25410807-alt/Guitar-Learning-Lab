@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "You're not limited to the songs in the app. You can import a photo or a PDF of sheet music, and practise it with all the same tools: playback, loops, tempo control and the five stages.": {
+   "f": "26d92103d735.mp3",
+   "d": 12.61,
+   "v": "0B,5F,10D,24B,38A,46F,53B,108E,115F,136B,164C,178A,200B,208X,251B,281A,291E,308B,315G,329E,336F,378E,399C,406A,414B,453C,460G,481B,502A,520B,540C,547B,603A,614B,654F,675B,682E,710B,724C,731B,738F,808B,835A,843H,850C,856A,864C,889B,910X,924B,929F,941A,955B,977X,994B,999C,1010A,1019E,1035F,1056B,1063E,1084F,1098B,1130G,1144D,1158B,1165G,1172B,1193C,1200B,1207F,1235B,1256X"
+  },
+  "For the best result, photograph the page flat, in good light, straight on, without shadows. One line or one page at a time works best. Clearly printed music is read far more reliably than handwriting.": {
+   "f": "91a5544eacc2.mp3",
+   "d": 13.89,
+   "v": "0X,1B,12A,20C,32B,67E,74F,81B,88G,102X,118B,123G,128E,135F,149B,163C,170G,177B,184A,192C,206B,234G,241H,248C,255A,268B,279X,298B,305F,333B,340H,347D,354B,408C,415B,422E,443A,459B,490C,497E,504B,518C,532F,553A,561B,581X,625B,630F,635E,642A,654H,658D,669E,676B,683E,704F,718B,725A,733C,756B,777F,784B,791C,812B,819A,831F,846B,853A,861C,888B,950F,966B,987A,1001B,1063A,1072B,1145G,1159D,1169C,1173A,1181E,1204B,1211G,1225C,1232B,1274X,1286B,1291C,1316B,1337C,1344B,1386X"
+  },
+  "After importing, always listen back while following the page. If a note sounds wrong, tap it and fix it. Check the key signature and the time signature first; they affect everything else.": {
+   "f": "0fa492f43ac3.mp3",
+   "d": 12.46,
+   "v": "0C,7E,35A,45E,66B,108E,122F,136B,178A,186C,217F,224E,231G,252E,266F,273B,287A,295C,313B,355X,396B,408F,415C,422E,429A,437B,462C,469E,476A,484B,496E,524C,538B,559D,565A,573B,623G,637B,738C,745B,794F,808B,843E,850G,857B,880A,888B,896D,924B,931A,940B,972F,986G,1000F,1028B,1049X,1079B,1087C,1094G,1115B,1122C,1143F,1150G,1157B,1185C,1192E,1213B,1241X"
+  },
+  "Now any music you find can become a practice piece.": {
+   "f": "9b468dccfb98.mp3",
+   "d": 3.67,
+   "v": "0X,1B,6C,25E,32F,46B,60F,81B,95F,116G,123D,137E,144B,172X,201B,205A,213E,236A,244C,252A,266B,298A,306B,362X"
+  }
+ }
+}

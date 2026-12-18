@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A key is a family of notes and chords that belong together, with one note as home. The circle of fifths is the map of all twelve keys. Once you understand it, transposing, finding chords and reading key signatures all become easy.": {
+   "f": "856102079479.mp3",
+   "d": 13.74,
+   "v": "0X,1B,56C,63G,70C,84A,92B,112G,119C,133B,168E,196B,217C,224B,238D,245B,266C,280B,301F,308B,322F,336C,364B,392C,406B,434C,469B,497C,504F,525C,532G,546C,553B,560G,581B,602C,623A,631C,647G,654E,661F,675B,689F,696C,703H,710B,773C,792E,797F,815C,822F,843B,871C,885B,892C,899B,920C,941B,948A,956C,968B,1003G,1024B,1052F,1087B,1101C,1115F,1122B,1185C,1206B,1262A,1280C,1296A,1303B,1372X"
+  },
+  "Start at C at the top: no sharps or flats. Move clockwise, up a fifth each time: G has one sharp, D two, A three, E four. Each step adds one sharp.": {
+   "f": "78109c7c3559.mp3",
+   "d": 9.13,
+   "v": "0B,17D,24B,73E,94C,101B,108C,129B,150D,157B,185F,199G,206B,213C,220B,255C,283B,290C,297B,304D,325C,332B,339F,346C,353B,367C,381B,437C,458B,479C,486B,514C,528B,535F,542B,570D,577A,585B,619C,633F,640B,703G,717E,724B,785C,792A,800C,814B,835F,842E,849B,863E,870F,877D,884A,901B,910X"
+  },
+  "Go anticlockwise from C, down a fifth each time: F has one flat, B flat two, E flat three. Each step adds one flat. At the bottom, the sharp and flat sides meet.": {
+   "f": "e8d1f4bab9a3.mp3",
+   "d": 9.9,
+   "v": "0X,1C,13B,20H,27C,34B,41E,76B,97G,104F,111B,146C,160E,167C,174B,195A,203B,227C,241H,248C,255A,263B,273C,308B,329F,343B,357G,364C,371A,379B,401G,408B,415C,422B,436C,450B,457F,464B,485G,492C,499A,511B,606C,627B,648F,662A,670G,685C,692B,720C,755B,762A,770E,781F,788B,795E,802F,816B,844D,851A,868B,881G,888B,916E,923F,930B,986X"
+  },
+  "Inside the circle are the relative minors. Each major key shares its notes with a minor key three frets lower: C with A minor, G with E minor, D with B minor.": {
+   "f": "ffb98bfbcc15.mp3",
+   "d": 9.9,
+   "v": "0X,1B,26C,40A,54B,72C,79F,100B,107D,121B,128A,136C,149B,177G,184A,195B,246C,276B,302A,310C,316B,336C,357B,378C,392B,420C,434B,441F,469A,479C,483B,487C,494A,502B,562G,569B,597C,611F,618C,625B,632C,660B,688F,695B,703A,705D,712A,718B,732C,746B,781F,788B,823A,831D,837B,850C,864B,906A,914B,934A,945B,959C,973B,987X"
+  },
+  "Keys next to each other on the circle share six of their seven notes, so they sound closely related. That's why the chords on either side of a key, its fourth and fifth, appear so often in songs. In C major, they're F and G.": {
+   "f": "c2bb4cb3a510.mp3",
+   "d": 13.29,
+   "v": "0B,35C,49F,70B,98E,112D,119A,127B,188C,202B,216C,223B,230A,238C,255B,269C,276G,283C,311B,353C,360B,388C,395E,409C,437B,465F,472C,493B,500C,514B,535C,563B,577C,591B,598F,612B,626E,647B,661E,675C,696B,724C,738B,759C,801B,815A,828B,865G,872C,879B,886G,893B,900C,914A,922B,940C,947B,961C,968F,975E,996G,1003B,1038E,1066B,1080C,1101B,1157A,1165C,1173B,1187C,1194A,1202C,1254G,1261C,1282B,1324X"
+  },
+  "Keep the circle handy. You'll come back to it again and again.": {
+   "f": "0e75ee3cd179.mp3",
+   "d": 3.65,
+   "v": "0X,4B,18A,31B,86C,100E,107B,142F,163D,177C,184A,195C,202B,209F,230B,244C,279B,293C,342B,356X"
+  }
+ }
+}

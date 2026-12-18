@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "With G, C, D, E minor and A minor, you can play thousands of songs. The secret to fluent changes is a simple game: one-minute changes.": {
+   "f": "0b558c3929ad.mp3",
+   "d": 9.81,
+   "v": "0B,6G,18F,60B,74C,81B,102C,137B,173A,186C,193B,234A,244D,251E,257C,278B,327A,335H,345C,352B,373C,387E,401B,429G,436B,450E,485B,499X,547B,587C,594B,608G,622F,636B,657C,664B,727C,734B,755A,767H,773C,800B,807A,819B,827X,850B,856F,861D,868A,881B,916C,923B,930F,972B,979X"
+  },
+  "Here's G: second finger on the sixth string, third fret; first finger on the fifth string, second fret; third finger on the first string, third fret.": {
+   "f": "684d77a6e3f8.mp3",
+   "d": 9.66,
+   "v": "0B,15E,29B,57C,64B,85X,106B,113C,120B,155F,176E,183A,191B,256C,263B,284F,319B,326G,340B,383G,401B,406F,424B,431G,438B,445F,459B,466D,473A,481F,487B,506G,513B,534C,541B,583C,590B,604A,612G,625B,653X,689F,710B,717G,724B,731F,745E,759A,769G,789E,796F,810B,831C,838B,866F,901B,908G,922B,929C,936B,964X"
+  },
+  "C: third finger on the fifth string, third fret; second finger on the fourth string, second fret; first finger on the second string, first fret. Don't strum the sixth string.": {
+   "f": "5127582ba4fe.mp3",
+   "d": 10.75,
+   "v": "0B,35F,56B,63G,70B,84E,98D,105A,113F,122B,199F,227B,234G,248B,276X,308B,345G,352B,359F,373B,380D,387A,396B,402G,415E,429G,436B,457C,464B,509C,516B,544G,551B,558C,565B,579X,607B,611G,615E,622F,636G,643B,650F,671D,678A,686B,704C,711B,753C,760B,781G,795F,816B,823G,830B,865X,908B,914E,920F,927B,955D,962A,971B,996C,1003B,1073X"
+  },
+  "And D: first finger on the third string, second fret; third finger on the second string, third fret; second finger on the first string, second fret. Strum from the fourth string.": {
+   "f": "c36e0e736342.mp3",
+   "d": 11.46,
+   "v": "0B,10C,24B,66E,77F,84B,91G,98B,105F,119B,126D,133A,141F,181B,251C,258B,279G,293B,356F,383B,390G,397F,418D,425A,433B,451C,458B,500C,507B,546F,564B,571G,585B,653C,660B,681G,688B,695E,709F,716D,723A,731B,737G,749E,756F,777B,875G,889B,896C,903B,924X,961B,990D,997A,1014G,1020B,1026A,1036B,1041G,1059E,1080B,1143X"
+  },
+  "Choose two chords, like G and C. Set a timer for one minute, and change back and forth as many times as you can, strumming once each time. Count the changes, and write the number down.": {
+   "f": "52d015cb32f6.mp3",
+   "d": 12.57,
+   "v": "0B,5F,52E,87B,108A,116C,134B,288C,295B,302D,316C,323A,331B,336G,347F,361B,375A,383B,415X,441B,468C,475B,489A,497C,516B,530A,538G,555E,576G,583C,590B,597A,605B,620C,648B,655A,666B,682F,696C,731A,744B,762X,774B,788E,802A,810B,824F,838B,894D,913C,918B,977A,985C,995A,1003C,1016B,1030C,1037F,1079B,1086X,1108B,1132C,1139B,1160C,1167E,1174A,1182F,1186B,1190C,1225E,1246B,1253X"
+  },
+  "Look for anchor fingers and shared shapes. From G to C, the fingers move in the same direction, like a block. From C to A minor, two fingers don't move at all.": {
+   "f": "47d80d4d9980.mp3",
+   "d": 10.69,
+   "v": "0B,3A,6F,13B,19G,26A,34C,56B,70G,84B,133C,147B,161C,175B,210C,217B,224A,235B,256X,269B,280X,293B,303A,312B,340C,354B,427C,433G,440B,475A,486F,502B,537C,544B,558D,572B,586C,593B,607C,628B,650A,657C,662B,667A,675E,711C,718B,732X,744B,776A,784B,806F,834A,846C,853B,860C,881B,898F,924G,931B,973E,980F,987A,995F,1010A,1018E,1056B,1063X"
+  },
+  "Do this every day with a different pair. In a week or two, your scores will double. When you reach thirty changes a minute, the pair is ready for songs.": {
+   "f": "5d149adfbc15.mp3",
+   "d": 9.24,
+   "v": "0X,1B,8F,14B,35C,49G,56B,70C,91B,98F,119B,133G,147B,154A,162C,197B,211X,248B,255C,261F,275B,282E,303F,345B,366F,386E,421F,442B,449D,459C,463A,475B,538F,564B,585F,599B,627C,634B,676A,686B,736C,744A,752C,765B,772C,786E,793B,835G,842C,849B,863D,877C,898B,919X"
+  },
+  "Now open one-minute changes in the app, and set your first score.": {
+   "f": "ada9a819f001.mp3",
+   "d": 4.42,
+   "v": "0X,1B,8C,15E,29F,36E,43F,92E,99A,113B,148C,155B,162F,190B,218C,232A,253B,261X,288B,311C,318B,325C,332E,339G,353F,401E,409H,430B,437X"
+  }
+ }
+}

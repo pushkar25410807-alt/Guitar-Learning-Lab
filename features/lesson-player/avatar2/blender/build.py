@@ -264,6 +264,18 @@ def lower_tint(o, zc, hexc, upper=None):
                     cm = nt.nodes.new("ShaderNodeMix"); cm.data_type = 'RGBA'; cm.blend_type = 'MULTIPLY'; cm.inputs[0].default_value = 1
                     ci = [i for i in cm.inputs if i.type == 'RGBA']; co = [x for x in cm.outputs if x.type == 'RGBA']
                     ci[0].default_value = (*lin(upper), 1)
+                    ST = AS.get("stripes")
+                    if ST:
+                        sz = nt.nodes.new("ShaderNodeAttribute"); sz.attribute_name = "restz"
+                        dv = nt.nodes.new("ShaderNodeMath"); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = ST.get("period", 0.024); nt.links.new(sz.outputs["Fac"], dv.inputs[0])
+                        fr = nt.nodes.new("ShaderNodeMath"); fr.operation = 'FRACT'; nt.links.new(dv.outputs[0], fr.inputs[0])
+                        lt2 = nt.nodes.new("ShaderNodeMath"); lt2.operation = 'LESS_THAN'; lt2.inputs[1].default_value = ST.get("duty", 0.45); nt.links.new(fr.outputs[0], lt2.inputs[0])
+                        top_ = nt.nodes.new("ShaderNodeMath"); top_.operation = 'GREATER_THAN'; top_.inputs[1].default_value = ST.get("ztop", 0.79) * H; nt.links.new(sz.outputs["Fac"], top_.inputs[0])
+                        mxs = nt.nodes.new("ShaderNodeMath"); mxs.operation = 'MAXIMUM'; nt.links.new(lt2.outputs[0], mxs.inputs[0]); nt.links.new(top_.outputs[0], mxs.inputs[1])
+                        sm = nt.nodes.new("ShaderNodeMix"); sm.data_type = 'RGBA'
+                        smi = [i for i in sm.inputs if i.type == 'RGBA']; smo = [x for x in sm.outputs if x.type == 'RGBA']
+                        smi[0].default_value = (*lin(ST["b"]), 1); smi[1].default_value = (*lin(ST["a"]), 1); nt.links.new(mxs.outputs[0], sm.inputs[0])
+                        nt.links.new(smo[0], ci[0])
                     cv = nt.nodes.new("ShaderNodeCombineColor"); nt.links.new(mr.outputs[0], cv.inputs[0]); nt.links.new(mr.outputs[0], cv.inputs[1]); nt.links.new(mr.outputs[0], cv.inputs[2])
                     nt.links.new(cv.outputs[0], ci[1]); upsrc = co[0]
                 nt.links.new(upsrc, si[0]); nt.links.new(src if hexc == "keep" else outs[0], si[1]); nt.links.new(lt.outputs[0], sw.inputs[0])
@@ -328,6 +340,35 @@ if asset_objs.get("Teeth"):
     setmat(asset_objs["Teeth"], mat("teethw", tw))
 for kind in ("Hair", "Eyebrows"):
     if AS.get(kind.lower() + "tint") and asset_objs.get(kind): tint_material(asset_objs[kind], AS[kind.lower() + "tint"])
+HO = AS.get("hairombre")
+if HO and asset_objs.get("Hair"):
+    ho = asset_objs["Hair"]
+    zs = np.zeros(len(ho.data.vertices) * 3); ho.data.vertices.foreach_get("co", zs); zz = zs.reshape(-1, 3)[:, 2]
+    a = ho.data.attributes.new("restz", 'FLOAT', 'POINT'); a.data.foreach_set("value", zz.tolist())
+    for m in ho.data.materials:
+        if not m or not m.use_nodes: continue
+        nt = m.node_tree
+        for n in [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED']:
+            if not n.inputs["Base Color"].links: continue
+            src = n.inputs["Base Color"].links[0].from_socket
+            if HO.get("lmax"):   # dark source texture: use its brightness only as strand detail around the new colour
+                bw_ = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(src, bw_.inputs[0])
+                mrl = nt.nodes.new("ShaderNodeMapRange"); mrl.inputs[1].default_value = 0; mrl.inputs[2].default_value = HO["lmax"]; mrl.inputs[3].default_value = 0.55; mrl.inputs[4].default_value = 1.15
+                nt.links.new(bw_.outputs[0], mrl.inputs[0]); hs = nt.nodes.new("ShaderNodeCombineColor")
+                for k_ in range(3): nt.links.new(mrl.outputs[0], hs.inputs[k_])
+            else:
+                hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.0; hs.inputs["Value"].default_value = HO.get("lift", 2.2)
+                nt.links.new(src, hs.inputs["Color"])
+            at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "restz"
+            mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs[1].default_value = HO["z0"] * H; mr.inputs[2].default_value = HO["z1"] * H
+            mr.interpolation_type = 'SMOOTHSTEP'; nt.links.new(at.outputs["Fac"], mr.inputs[0])
+            ramp = nt.nodes.new("ShaderNodeMix"); ramp.data_type = 'RGBA'
+            ri = [i for i in ramp.inputs if i.type == 'RGBA']; ro = [x for x in ramp.outputs if x.type == 'RGBA']
+            ri[0].default_value = (*lin(HO["bottom"]), 1); ri[1].default_value = (*lin(HO["top"]), 1); nt.links.new(mr.outputs[0], ramp.inputs[0])
+            mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1
+            mi = [i for i in mx.inputs if i.type == 'RGBA']; mo = [x for x in mx.outputs if x.type == 'RGBA']
+            nt.links.new(hs.outputs["Color"], mi[0]); nt.links.new(ro[0], mi[1]); nt.links.new(mo[0], n.inputs["Base Color"])
+    print("hair ombre set z", round(float(zz.min()),3), round(float(zz.max()),3), "H", round(float(H),3))
 def suitm(nt):
     b = nt.nodes["Principled BSDF"]
     pa = nt.nodes.new("ShaderNodeAttribute"); pa.attribute_name = "pants"
@@ -640,20 +681,63 @@ if cfg.get("chain"):
     nz = cfg["chain"] * H
     ring = [i for i in bodyidx if abs(P[i, 2] - nz) < 0.012]
     pts = []
-    for ang in np.linspace(-math.pi * 0.95, math.pi * 0.95, 40):
+    CD, CO = cfg.get("chaindrop", 0.035), cfg.get("chainoff", 0.004)
+    for ang in np.linspace(-math.pi * 0.95, math.pi * 0.95, 48):
         dx, dy = math.sin(ang), -math.cos(ang)
-        best = max(ring, key=lambda i: (P[i, 0] * dx + (P[i, 1] - yc) * dy) - 3 * abs(P[i, 0] * dy - (P[i, 1] - yc) * dx))
-        r = (P[best, 0]**2 + (P[best, 1] - yc)**2) ** .5 + 0.004
-        drop = 0.035 * max(0, math.cos(ang)) ** 2
-        pts.append(Vector((dx * r, yc + dy * r, nz - drop)))
+        drop = CD * max(0, math.cos(ang)) ** 2
+        zr = nz - drop
+        ring_ = [i for i in bodyidx if abs(P[i, 2] - zr) < 0.01] if CD > 0.04 else ring
+        best = max(ring_, key=lambda i: (P[i, 0] * dx + (P[i, 1] - yc) * dy) - 3 * abs(P[i, 0] * dy - (P[i, 1] - yc) * dx))
+        r = (P[best, 0]**2 + (P[best, 1] - yc)**2) ** .5 + (CO if CD > 0.04 else 0.004) * (1 if math.cos(ang) > 0 else 0.6)
+        pts.append(Vector((dx * r, yc + dy * r, zr)))
+    CHAIN_FRONT = pts[len(pts) // 2]
     curve_obj("chain", pts, 0.0011, gm)
+import bmesh
+if cfg.get("chain") and cfg.get("pendant"):
+    gmp = plainmat("pendantm", cfg.get("pendantc", "d8b25a"), 0.25, 1.0)
+    nz = cfg["chain"] * H
+    me = bpy.data.meshes.new("pendant"); bm = bmesh.new()
+    pts2 = [(0.0, -0.011)] + [(0.0075 * math.cos(t), 0.002 + 0.006 * math.sin(t)) for t in np.linspace(-0.25, math.pi + 0.25, 14)]
+    vs = [bm.verts.new((a, 0, b)) for a, b in pts2]; f = bm.faces.new(vs)
+    ex = bmesh.ops.extrude_face_region(bm, geom=[f])
+    for e in ex["geom"]:
+        if isinstance(e, bmesh.types.BMVert): e.co.y += 0.0015
+    bm.to_mesh(me); bm.free()
+    pd = bpy.data.objects.new("pendant", me); bpy.context.collection.objects.link(pd); pd.data.materials.append(gmp)
+    pd.location = (CHAIN_FRONT.x, CHAIN_FRONT.y - 0.001, CHAIN_FRONT.z - 0.011)
+    bv = pd.modifiers.new("bv", 'BEVEL'); bv.width = 0.0006; bv.segments = 2
+    pass
+if cfg.get("earrings"):
+    ER = cfg["earrings"]; gme = plainmat("earm", ER.get("color", "d8b25a"), 0.25, 1.0)
+    _em = [i for i, m in enumerate(h.data.materials) if m and "ears" in m.name.lower()]
+    _ev = np.array(sorted({v for pl in h.data.polygons if pl.material_index in _em for v in pl.vertices}))
+    for sgn in (-1, 1):
+        sv = _ev[(P[_ev, 0] * sgn) > 0.03]
+        lobe = P[sv[np.argmin(P[sv, 2])]]
+        if ER.get("drop"):
+            L_ = ER["drop"]; top_ = Vector((lobe[0] + sgn * 0.0015, lobe[1] - 0.001, lobe[2] + 0.002))
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.0005, depth=L_, location=top_ - Vector((0, 0, L_ / 2)))
+            o0 = bpy.context.active_object; o0.data.materials.append(gme)
+            mw0 = o0.matrix_world.copy(); o0.parent = rig; o0.parent_type = 'BONE'; o0.parent_bone = "head"; o0.matrix_world = mw0
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=ER.get("r", 0.003), location=top_ - Vector((0, 0, L_ + ER.get("r", 0.003) * 0.8)))
+            bpy.context.active_object.scale = (0.75, 0.75, 1.5)
+        elif ER.get("stud"):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=ER.get("r", 0.0025), location=(lobe[0] + sgn * 0.002, lobe[1], lobe[2] + 0.004))
+        else:
+            r_ = ER.get("r", 0.007)
+            bpy.ops.mesh.primitive_torus_add(major_radius=r_, minor_radius=ER.get("t", 0.0009), location=(lobe[0] + sgn * 0.0015, lobe[1] - 0.001, lobe[2] + 0.003 - r_))
+            bpy.context.active_object.rotation_euler = (0, math.pi / 2, 0)
+        o = bpy.context.active_object; o.name = "earring"; o.data.materials.append(gme)
+        for p_ in o.data.polygons: p_.use_smooth = True
+        mw_ = o.matrix_world.copy(); o.parent = rig; o.parent_type = 'BONE'; o.parent_bone = "head"; o.matrix_world = mw_
 if cfg.get("wristband"):
-    bm_ = plainmat("band", "2d2621", 0.6)
+    bm_ = plainmat("band", cfg.get("bandc", "2d2621"), cfg.get("bandr", 0.6), cfg.get("bandm", 0.0))
     for side in cfg["wristband"]:
         pb = rig.pose.bones[f"lowerarm02.{side}"]; tail = rig.matrix_world @ pb.tail; hd = rig.matrix_world @ pb.head
         ax_ = (tail - hd).normalized()
         for k in range(3):
-            bpy.ops.mesh.primitive_torus_add(major_radius=0.031, minor_radius=0.0022, location=tail - ax_ * (0.012 + k * 0.006))
+            if k >= cfg.get("bandn", 3): break
+            bpy.ops.mesh.primitive_torus_add(major_radius=cfg.get("bandR", 0.031), minor_radius=cfg.get("bandt", 0.0022), location=tail - ax_ * (0.012 + k * 0.006))
             tor = bpy.context.active_object; tor.rotation_euler = ax_.to_track_quat('Z', 'Y').to_euler(); tor.data.materials.append(bm_)
             for p in tor.data.polygons: p.use_smooth = True
 
@@ -691,6 +775,86 @@ if cfg.get("teeth"):
     tmat = mat("teeth_w", tm_)
     for t_ in tth: setmat(t_, tmat)
 
+# --- goatee (short chin beard + optional moustache), its own hair-like material
+GO = cfg.get("goatee")
+if GO:
+    li = h.vertex_groups["lips"].index
+    lids = [v.index for v in h.data.vertices if any(g.group == li for g in v.groups)]
+    _lm = [i for i, m in enumerate(h.data.materials) if m and "lips" in m.name.lower()]
+    _lv = sorted({v for pl in h.data.polygons if pl.material_index in _lm for v in pl.vertices}) if _lm else lids
+    LP = P[_lv]; mtop = LP[:, 2].max(); mbot = LP[:, 2].min(); mw = np.abs(LP[:, 0]).max(); mfront = LP[:, 1].min()
+    lset = set(_lv); _cz = P[_lv[int(np.argmax(np.abs(LP[:, 0])))], 2]
+    mbot = _cz - GO.get("lipdrop", 0.011); mtop = _cz + GO.get("liprise", 0.009); print("goatee corner z", round(float(_cz), 3))
+    def gkeep(p):
+        x, y, z = p; ax = abs(x)
+        if y > mfront + GO.get("depth", 0.06): return False
+        dz = mbot - z
+        if GO.get("dz0", -0.004) < dz < GO.get("drop", 0.05):
+            wz = GO.get("w", 0.022) * (1 - GO.get("taper", 0.35) * (dz / GO.get("drop", 0.05)) ** 2)
+            return ax < wz
+        if GO.get("mous", True) and ax <= mw * 1.02 and mtop - 0.0005 < z < mtop + GO.get("mh", 0.011) - 0.004 * (ax / mw) ** 2: return True
+        if GO.get("mous", True) and mw * 0.85 < ax < mw * 0.85 + 0.008 and mbot - 0.006 < z < mtop + 0.006: return True
+        return False
+    go = h.copy(); go.data = h.data.copy(); bpy.context.collection.objects.link(go)
+    if GO.get("style") in ("beard", "stubble", "circle"):
+        _ear = [i for i in bodyidx if 0.915 * H < P[i, 2] < 0.95 * H and P[i, 0] > 0]
+        _ep = P[max(_ear, key=lambda i: P[i, 0])]; earx, eary, earz = _ep[0] - 0.012, _ep[1], _ep[2]
+        cz = _cz; st = GO["style"]
+        def _bounds(ax):
+            t = min(1.0, ax / earx)
+            up = cz + GO.get("cheek", 0.022) + t * t * (earz - 0.005 - cz - GO.get("cheek", 0.022))   # cheek line rising to the sideburn
+            lo = cz - GO.get("neck", 0.075) + t * 0.03                                                  # under the jaw
+            return up, lo
+        def bkeep(p):
+            x, y, z = p; ax = abs(x)
+            if ax > earx or y > eary - 0.004: return False
+            _zc = cz - (GO.get("lipb", 0.012) - GO.get("lipt", 0.008)) / 2; _hh = (GO.get("lipb", 0.012) + GO.get("lipt", 0.008)) / 2
+            if (ax / (mw * GO.get("lipw", 1.0))) ** 2 + ((z - _zc) / _hh) ** 2 < 1: return False   # the lips stay clear
+            up, lo = _bounds(ax)
+            if st == "circle":
+                if ax > mw * 1.25: return False
+                return lo + 0.025 < z < cz + 0.017
+            return lo < z < up
+        def bsoft(p):
+            x, y, z = p; ax = abs(x); up, lo = _bounds(ax)
+            if st == "circle": up, lo = cz + 0.017, lo + 0.025
+            e = min((up - z) / 0.008, (z - lo) / GO.get("fade", 0.014), (earx - ax) / 0.008, (eary - 0.004 - y) / 0.01)
+            if st == "circle": e = min(e, (mw * 1.25 - ax) / 0.006)
+            return max(0.0, min(1.0, e))
+        gkeep, gsoft_ = bkeep, bsoft
+    else:
+        gsoft_ = None
+    ids = [i for i in bodyidx if gkeep(P[i])]
+    def gsoft(p):   # 1 inside, fading to 0 at the edges, so the beard blends into the skin
+        x, y, z = p; ax = abs(x); dz = mbot - z; dr = GO.get("drop", 0.05)
+        if dz > GO.get("dz0", 0.0) - 0.001:
+            wz = GO.get("w", 0.022) * (1 - GO.get("taper", 0.35) * (dz / dr) ** 2)
+            return max(0.0, min(1.0, (wz - ax) / 0.007, (dr - dz) / 0.010, (dz - GO.get("dz0", 0.0) + 0.001) / 0.004))
+        return max(0.0, min(1.0, (mtop + GO.get("mh", 0.011) - z) / 0.003, (mw * 1.02 - ax) / 0.004))
+    _ga = go.data.attributes.new("gsoft", 'FLOAT', 'POINT'); _gv = [0.0] * len(go.data.vertices)
+    for i in ids: _gv[i] = (gsoft_ or gsoft)(P[i])
+    _ga.data.foreach_set("value", _gv)
+    kg = go.vertex_groups.new(name="keep"); kg.add(ids, 1.0, 'REPLACE')
+    for m in [m for m in go.modifiers if m.type == 'MASK']: go.modifiers.remove(m)
+    mk = go.modifiers.new("keep", 'MASK'); mk.vertex_group = "keep"; mk.invert_vertex_group = False; go.modifiers.move(len(go.modifiers) - 1, 1)
+    print("goatee verts", len(ids))
+    dpg = go.modifiers.new("disp", 'DISPLACE'); dpg.strength = GO.get("vol", 0.004); dpg.mid_level = 0
+    sog = go.modifiers.new("sol", 'SOLIDIFY'); sog.thickness = 0.002; sog.offset = -1
+    for p in go.data.polygons: p.use_smooth = True
+    def gm_(nt):
+        b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*lin(GO.get("color", "3a332e")), 1); b.inputs["Roughness"].default_value = 0.7
+        nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 900; nz.inputs["Detail"].default_value = 6
+        bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.6
+        nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+        # stubble: fine noise breaks up the coverage so skin shows through a little
+        nz2 = nt.nodes.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 1400; nz2.inputs["Detail"].default_value = 2
+        mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs[1].default_value = 0.42; mr.inputs[2].default_value = 0.58; mr.inputs[3].default_value = GO.get("amin", 0.35); mr.inputs[4].default_value = 1.0
+        nt.links.new(nz2.outputs["Fac"], mr.inputs[0])
+        ga = nt.nodes.new("ShaderNodeAttribute"); ga.attribute_name = "gsoft"
+        ml = nt.nodes.new("ShaderNodeMath"); ml.operation = 'MULTIPLY'; nt.links.new(mr.outputs[0], ml.inputs[0]); nt.links.new(ga.outputs["Fac"], ml.inputs[1])
+        mx2 = nt.nodes.new("ShaderNodeMath"); mx2.operation = 'MULTIPLY'; mx2.inputs[1].default_value = GO.get("dens", 0.9); nt.links.new(ml.outputs[0], mx2.inputs[0])
+        nt.links.new(mx2.outputs[0], b.inputs["Alpha"])
+    setmat(go, mat("goatee", gm_))
 # --- moustache (shell over the upper lip, with bars down past the mouth corners)
 MU = cfg.get("moustache")
 if MU:
@@ -782,5 +946,6 @@ if cfg.get("dbg"):
 if cfg.get("export"):
     exec(open("/tmp/av/export.py").read()); sys.exit(0)
 if cfg.get("blend"): bpy.ops.wm.save_as_mainfile(filepath=cfg["blend"])
+if cfg.get("room"): exec(open("/tmp/av/room.py").read())
 sc.render.filepath = cfg["out"]
 t = time.time(); bpy.ops.render.render(write_still=True); print("RENDER", round(time.time() - t, 1), cfg["out"])

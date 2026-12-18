@@ -1,0 +1,50 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "An electric guitar is really half an instrument. The other half is the amplifier. In this lesson: what gain does, why muting matters so much, and the power chord, the electric guitar's favourite shape.": {
+   "f": "475dac6f1c66.mp3",
+   "d": 11.69,
+   "v": "0B,16C,86D,105C,110B,128F,142B,170D,191H,198G,205C,212B,240A,248C,255B,269C,283A,294B,308C,315E,322B,329D,349C,357G,364B,371A,379B,389C,403A,411C,423G,437H,444C,451B,458C,465B,479C,493B,514C,528B,542C,556B,601F,605C,633B,654C,675B,682F,696C,703B,738C,752A,759B,809A,821D,826B,852C,866A,874C,891E,898F,905E,933B,968A,976C,1007B,1028D,1060C,1067B,1091G,1098E,1112B,1126C,1140A,1156B,1164X"
+  },
+  "Gain is how hard the amp is pushed. Low gain is clean: every note clear and glassy.": {
+   "f": "300da4213704.mp3",
+   "d": 5.23,
+   "v": "0X,6C,24B,52C,59E,66H,73D,83C,87A,95B,113C,120A,128B,142A,150F,176B,197C,218B,225A,230C,235A,242C,265B,328C,356G,363B,377C,398B,433C,454B,517X"
+  },
+  "Turn the gain up, and the sound starts to break up into a warm crunch. Further still, and it becomes thick, sustained distortion.": {
+   "f": "43411b30b729.mp3",
+   "d": 7.38,
+   "v": "0B,6C,19A,27C,50B,57C,71A,79C,94B,122C,129E,136B,143A,151C,157D,170B,184A,192C,224A,232B,239F,259E,266F,280E,294A,302C,307D,332C,339B,360C,388B,402C,416B,444C,458H,479C,500B,507C,528A,537B,559C,580B,622C,629B,678E,685F,692B,734X"
+  },
+  "With gain, every unwanted string rings and hums. So electric players mute constantly: the side of the picking palm lightly rests on strings below the one you're playing, and fretting fingers touch the strings above.": {
+   "f": "cc6a80282d77.mp3",
+   "d": 12.74,
+   "v": "0X,1B,10A,18C,46B,53C,74G,88B,95D,116C,123F,137B,207F,214B,249C,256D,270C,277A,294B,310C,324B,352C,359F,366C,380B,408A,416C,437B,444C,451B,486D,500C,507A,515B,532C,553B,574C,595B,623H,630B,637C,644B,651A,659C,672B,693A,701D,717C,725A,733B,776A,784C,794B,808C,815A,823B,882C,896B,903F,910C,931A,939C,981B,1002C,1044G,1051B,1086G,1093B,1135D,1149B,1219A,1227B,1250G,1264B,1271X"
+  },
+  "Listen to a riff without muting, then with muting. The second one is tight and clean.": {
+   "f": "2ed4dfc532d3.mp3",
+   "d": 5.1,
+   "v": "0X,2B,19F,54C,61F,75C,82G,96F,103B,110C,117A,125B,155C,162B,169A,177C,202F,209B,244C,251B,279C,300B,321C,328B,342F,356B,426C,447G,454C,468B,503X"
+  },
+  "A power chord is just two notes: the root and the fifth, often with the root doubled on top. First finger on the sixth string, third fret. Third finger on the fifth string, fifth fret. That's G five.": {
+   "f": "e8a5e4ff75fb.mp3",
+   "d": 11.16,
+   "v": "0C,6A,11C,29E,36F,57B,127C,148B,190F,204B,218C,246G,260C,267B,274G,281B,288E,309G,316B,323F,344B,351F,358B,389C,393A,404B,415E,422F,429B,436E,457C,464B,478C,506B,520C,527B,548F,569D,576A,584B,608C,615B,636C,657B,685C,699B,706G,720C,727B,748C,762B,776C,783B,790G,797B,811E,825D,832A,840F,847B,881C,895B,916G,923C,930B,951G,958B,965C,972B,1000C,1007B,1049G,1063H,1077C,1091B,1112X"
+  },
+  "Add your little finger on the fourth string, fifth fret, for a fuller sound. Strum only those three strings.": {
+   "f": "f72a90a46d80.mp3",
+   "d": 6.04,
+   "v": "0X,3B,8C,19F,33B,61G,75B,89C,103F,110A,118B,126G,140E,161B,175C,189B,203G,217B,224G,231B,238G,245B,252C,259A,270G,277E,284A,292F,311C,318B,332C,346E,353B,374C,395B,409D,419C,423A,431B,436C,447B,468A,476C,485B,548C,555B,597X"
+  },
+  "The shape moves anywhere. Slide it to the fifth fret for A five, and the seventh fret for B five. Power chords sound strong with distortion, where full chords get muddy.": {
+   "f": "0d329af289df.mp3",
+   "d": 9.64,
+   "v": "0X,4B,48C,62B,83C,90B,104F,111C,125A,140C,153B,174F,181C,188B,237C,244B,258G,265C,272A,282G,289E,296G,317B,324C,338B,345G,352C,359B,387C,401B,422G,429B,436A,444F,453A,461B,483G,497H,511C,525B,539C,567A,575C,589E,596C,603F,631B,652C,659E,666C,673B,687D,701C,708F,715B,757E,764F,771B,792F,813C,820G,841F,883B,890C,911B,918A,926B,933C,939B,960X"
+  },
+  "Gain, muting and power chords: that's the foundation of rock guitar. More in the electric track.": {
+   "f": "da096b603317.mp3",
+   "d": 5.76,
+   "v": "0X,4B,8C,26B,89A,97C,115E,122F,157B,185C,192B,220C,227E,234B,241C,255B,276C,290G,297A,306B,311D,315B,343D,371C,406A,419E,437B,472A,480C,487B,528C,549B,570X"
+  }
+ }
+}

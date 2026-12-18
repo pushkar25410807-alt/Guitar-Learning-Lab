@@ -1,0 +1,40 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Your fretting fingers need to work independently, stretch comfortably and move around the neck smoothly. A few minutes a day of these exercises makes every chord and melody easier.": {
+   "f": "f7b77e6b0d98.mp3",
+   "d": 10.41,
+   "v": "0C,7E,14G,35B,63G,70B,119F,147B,182A,190C,206B,227C,248B,262C,269B,290C,297B,311D,321C,325A,333B,342A,350C,420B,427G,434E,441F,448C,455A,463B,469C,489B,510A,518B,543C,550B,571C,592B,606C,613G,627B,634A,642B,669C,683B,690A,698B,721C,728B,756G,763C,770B,805C,826B,840C,854G,861B,868E,889F,903B,910C,945H,952B,1015C,1022B,1036X"
+  },
+  "Place your hand so each finger covers one fret: first finger on fret five, second on six, third on seven, little finger on eight. Play them in order on each string: one, two, three, four.": {
+   "f": "afd372b7caad.mp3",
+   "d": 10.54,
+   "v": "0X,1B,8C,14B,21F,35C,70B,77C,84B,140C,161B,189F,196B,210G,217B,224C,231B,245C,259A,276B,285C,299B,313F,334D,344C,348G,362B,369A,379G,389H,396C,410B,431A,439B,456C,463A,471B,483C,497B,504G,511B,518C,532B,546A,554B,566C,580G,587B,608F,629G,643B,650E,664D,678C,692B,720C,734A,746C,765B,793E,807F,835D,842B,884C,891B,912F,933B,1003G,1017B,1024H,1045B,1052X"
+  },
+  "Keep each finger down until it's needed again, and keep the others hovering close to the strings. Small movements are fast movements.": {
+   "f": "d16c48df5e11.mp3",
+   "d": 7.55,
+   "v": "0X,4B,15A,23B,56G,63B,84C,105E,112C,161B,203C,259B,308A,316C,330B,337D,347C,351G,365B,372C,400B,456C,477B,491C,519B,540A,548E,555F,562A,572C,577B,588C,602B,616E,630G,637A,645D,666B,680A,689C,693B,697G,704A,712C,727B,748X"
+  },
+  "The spider exercise mixes the order: one, three, two, four. It forces each finger to think for itself. Slowly, and listen for even notes.": {
+   "f": "de3539f07110.mp3",
+   "d": 8.58,
+   "v": "0X,4B,15A,23D,36B,43C,64B,99C,106B,127C,134B,162A,170B,181E,202B,230F,237D,244A,253B,284C,298B,305G,326E,333F,347A,358C,375B,389G,403B,438C,452B,487C,508B,522A,530G,538E,545B,559G,566C,580H,587G,601C,629B,650H,657B,692C,699B,734C,748G,755B,776G,783C,811B,853X"
+  },
+  "For stretches, start high on the neck where the frets are close, and work down. Fingers one to four on frets seven to ten, then six to nine, then five to eight. Stop if anything hurts.": {
+   "f": "fa035f4595a4.mp3",
+   "d": 10.35,
+   "v": "0X,2B,20C,34B,97D,125B,139A,149C,174B,181F,188B,202G,216C,223B,237H,258C,265B,286F,314B,328C,342E,356B,370C,398B,405G,412B,447F,461B,482G,496E,510D,517C,524G,538C,545A,557B,574C,581G,588B,595C,651B,665C,679B,686C,700B,721C,735B,756C,777G,791H,798B,826C,833B,861C,868B,896E,903A,911C,919B,933C,940B,961C,968B,1031X"
+  },
+  "Shifting means moving the whole hand to a new position. Play frets one to four on the B string, then slide the whole hand up so the first finger lands on fret five, and play five to eight. The thumb travels with the hand.": {
+   "f": "8bba41fd10f1.mp3",
+   "d": 12.8,
+   "v": "0B,12C,19B,40C,75B,96A,107B,118C,125E,146F,153C,172E,177F,202B,223A,231B,289C,303A,313C,332B,346G,353B,360C,367B,381F,388B,409G,423F,430E,451B,458A,466B,497C,511B,525C,532A,540C,565B,579E,586B,593A,601C,615E,636F,643C,664B,671C,678B,734C,748B,755A,763B,783C,825B,832F,846G,860C,867A,877G,888H,902C,909B,930C,937A,945C,965B,972G,986H,993C,1000B,1021C,1035B,1063C,1091B,1133A,1141F,1148B,1162C,1169G,1176B,1197F,1204C,1260B,1274X"
+  },
+  "Five minutes of this every day will transform your playing within weeks.": {
+   "f": "7d99a3c8d11d.mp3",
+   "d": 4.14,
+   "v": "0X,1B,7G,13H,20C,27B,34G,41B,55C,62B,76C,83B,104C,118G,132B,139C,160B,181F,195B,209C,223B,230A,238E,251F,258A,266C,274A,282C,307B,321F,328B,342F,363B,405X"
+  }
+ }
+}

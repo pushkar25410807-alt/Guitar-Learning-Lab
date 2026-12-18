@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Note names and tab are great training wheels. But to really read, you need to let them go. The app can fade them out gradually, so you rely more and more on the staff itself.": {
+   "f": "fd288cfcacbd.mp3",
+   "d": 9.9,
+   "v": "0X,2B,8C,20B,27C,55B,76C,83B,90C,111A,126B,130A,138B,189C,196B,217F,224B,238F,252B,266C,280A,292C,305F,326B,354G,361B,396C,417B,438C,445B,473C,494B,501F,508B,515C,543B,557C,578B,599G,613B,634C,648E,655B,676C,683B,697C,711B,739C,746F,774D,788B,795A,807E,827B,834A,843E,860D,867A,875B,900C,914G,921B,942C,949E,963G,984X"
+  },
+  "Here's the same line without names. Read it by landmarks: the top line is F, the space above is G, the bottom line is E. Everything else is one step up or down from a landmark.": {
+   "f": "66271168b10b.mp3",
+   "d": 10.88,
+   "v": "0B,14C,28B,56C,63B,70C,77D,91B,112F,119B,126C,133A,141C,172B,179A,190B,204C,225B,232F,239B,253C,260A,268C,284B,291C,319A,327D,340B,382D,392C,396A,404H,425C,446B,460C,474G,488B,509C,516B,537A,547B,554G,561B,568A,576B,616A,624E,636A,646B,661C,668D,682B,689C,696B,752C,794G,801B,822C,836B,871F,885B,906C,913A,926B,930A,938E,954B,961C,975E,989C,996G,1003A,1011C,1037B,1044A,1052D,1062B,1083X"
+  },
+  "Good readers don't read note by note. They see the shape: up a step, repeated note, down a skip. Your fingers learn the same shapes. Look for patterns, and read a little ahead of where you're playing.": {
+   "f": "be0e17e07399.mp3",
+   "d": 10.45,
+   "v": "0X,1B,8F,14B,21A,29B,67C,74B,81F,88B,102C,123A,132B,154C,175B,196C,210B,217C,224B,273C,280B,287A,299B,313A,321C,330B,351C,358A,366F,379A,387B,413A,421C,451B,465E,472A,480B,520A,536C,551F,579G,586B,600C,614B,621H,628C,642B,663C,684B,698C,712B,740C,754F,775G,782A,790C,806B,848C,862F,869B,897E,911C,925B,939G,946F,953C,960B,967C,974A,982H,998C,1019B,1040X"
+  },
+  "Every time you read without help, the skill grows. Soon the names won't be needed at all.": {
+   "f": "66bc129f1d73.mp3",
+   "d": 4.95,
+   "v": "0X,6C,13G,27B,34D,53E,58F,76B,90F,97A,105C,146A,164B,228C,235B,242F,268E,273C,291B,305C,312B,326C,347B,375C,382A,390B,442E,470F,477B,484X"
+  }
+ }
+}

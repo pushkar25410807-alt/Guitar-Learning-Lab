@@ -1,0 +1,70 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The time signature is the pair of numbers after the clef. The top number tells you how many beats are in a bar. The bottom number tells you which note gets one beat: four means a quarter note, eight means an eighth note. Let's hear the common ones, and then the unusual ones.": {
+   "f": "34d59c0f0750.mp3",
+   "d": 14.85,
+   "v": "0X,4B,16D,30C,37B,58C,79B,93C,107B,128A,136C,167B,174G,181C,195A,204B,222C,229G,236B,250A,258C,291G,305C,333B,347D,357C,361A,373B,379A,387B,394C,415B,436C,450E,457A,466C,472B,477A,485B,518E,525B,539A,547D,582C,596B,603C,624B,631A,646B,676A,684B,696C,717B,745F,752B,773C,808B,829F,836B,843A,851B,882C,889B,903G,910F,924A,932B,956F,977B,991C,1033B,1054A,1062B,1088C,1109B,1116A,1128B,1135C,1155B,1176C,1197B,1204C,1218B,1232C,1246B,1253D,1267C,1274A,1282B,1291F,1298D,1305C,1312B,1326C,1354B,1375C,1382B,1410F,1424A,1432E,1446C,1460B,1481X"
+  },
+  "Four-four, also called common time, has four quarter-note beats. Most pop and film songs use it. Feel the strong first beat.": {
+   "f": "c8c5c5f490c2.mp3",
+   "d": 7.57,
+   "v": "0X,1B,5G,9F,23G,37E,44B,51E,58F,72B,79C,86F,114B,121D,135C,142A,150C,156B,161C,182B,217A,225F,268E,275C,299A,308B,346C,367B,381C,388B,395A,403D,416C,422A,435B,467A,475B,491F,512B,568C,589G,603B,638D,659C,673B,680C,694A,702B,751X"
+  },
+  "Three-four has three beats per bar: the waltz feel. ONE two three, ONE two three.": {
+   "f": "9e79a2cee018.mp3",
+   "d": 4.84,
+   "v": "0X,2B,27G,34E,41F,48B,97A,105B,148A,156D,193B,207F,214E,228F,242B,249C,263E,277C,291F,305B,319C,333B,375F,389C,396B,445C,452B,473X"
+  },
+  "Two-four has two beats per bar: a march, or a quick folk tune.": {
+   "f": "f8c5419318d3.mp3",
+   "d": 3.78,
+   "v": "0X,4B,28G,35E,42B,84A,92B,115A,123C,131A,139D,185C,199A,208D,227B,241F,248C,255B,269C,276B,283G,297B,367X"
+  },
+  "And two-two, also called cut time and sometimes written as a C with a line through it, counts the half note as the beat. It looks busy, but feels like two big beats.": {
+   "f": "5aef732924aa.mp3",
+   "d": 10.13,
+   "v": "0X,4B,10C,15B,22C,36B,43C,57B,64F,78E,85F,99B,106C,113E,134F,141D,162B,169C,190E,197C,204B,211A,219C,236B,250A,258B,263C,274B,281F,302B,323C,344B,386F,400B,407C,414D,428B,442F,470C,477B,491C,498A,506C,531E,538B,545A,556D,579H,586G,593C,607B,663C,684B,698C,726B,740F,761B,782C,789B,810A,829B,837G,851B,872H,879C,886B,921A,929C,945B,973A,989B,1011X"
+  },
+  "In compound time, each beat divides into three, not two. Six-eight has six eighth notes per bar, grouped in two groups of three. So it has two beats, each a dotted quarter. Count one two three, four five six, with the stress on one and four.": {
+   "f": "62a05996cd25.mp3",
+   "d": 13.87,
+   "v": "0X,1B,11D,25C,32A,41C,52E,59B,66C,87B,101C,122B,171G,178C,185B,241E,248B,262E,276A,286B,293C,307B,335C,342B,377C,384B,398C,405B,447C,454B,468C,475B,482A,493B,499C,511B,525A,531C,537A,545D,568C,576A,584B,636C,650F,671B,713E,720B,748C,769B,776E,783B,790C,797B,825A,833B,887F,901B,922F,950B,957C,985B,992C,1006B,1013C,1034E,1041F,1055B,1132G,1146B,1160G,1167C,1181B,1202C,1216F,1237B,1258C,1272B,1286E,1293F,1314B,1335G,1349E,1363F,1384X"
+  },
+  "Six-eight is the lilt of many lullabies, folk songs and dadra-style film songs. Here's a dotted-quarter and eighth pattern that's very typical.": {
+   "f": "a7c683c2a4a7.mp3",
+   "d": 8.77,
+   "v": "0X,1B,15C,22B,36C,43B,50C,64B,85A,97C,102E,106B,120C,127G,134C,155B,176D,190C,197A,207B,211C,215B,243C,250B,257C,264B,285E,313B,348D,355B,376D,390B,404C,418B,432G,446B,453A,464B,474E,502B,516C,544B,579C,586B,635G,642E,649B,656C,698B,712A,727B,753C,760B,774A,782C,794B,808C,822B,836E,857F,864B,871X"
+  },
+  "Nine-eight has three of those beats, and twelve-eight has four. Twelve-eight is the slow blues and many ballads: four beats, each with a triplet feel.": {
+   "f": "2133df90e679.mp3",
+   "d": 7.89,
+   "v": "0X,1B,7D,20B,27C,41B,48C,62B,118A,126B,139A,151B,157C,176B,183F,190H,204C,211B,218C,239B,253G,260E,267F,281B,295C,302A,316B,323H,329C,336E,343G,350C,357B,420C,427A,440B,446C,458B,479C,486A,494C,499B,503A,511C,524E,531H,538B,559C,580G,594B,601A,609B,664F,685B,692C,699B,706A,714B,736G,750B,764E,771F,778B,785X"
+  },
+  "Odd time signatures combine groups of two and three. Five-four is often felt as three plus two. Listen for the uneven, rolling feel.": {
+   "f": "3188605d8da1.mp3",
+   "d": 8.38,
+   "v": "0B,4E,8B,22C,36B,57A,65B,119A,127D,138C,145B,201C,215F,229B,285C,292B,306G,320C,334B,341G,355E,369B,390E,404G,411B,425G,432C,439E,446B,495A,503D,520B,534C,555B,562F,569B,576C,597B,639G,646B,660A,668D,683C,687B,706G,713C,727B,734A,742H,748C,754B,761F,768C,775B,782G,796B,810E,817F,831X"
+  },
+  "Seven-eight is often two plus two plus three: a quick, dancing feel heard in Balkan music and some Indian rhythms like rupak, which has seven beats.": {
+   "f": "d232ef5f441e.mp3",
+   "d": 9.19,
+   "v": "0B,12C,40B,54C,61B,75D,82H,89G,96B,110C,124A,132D,151B,165C,179B,186A,201B,267C,300E,305F,323C,337B,358C,372B,393G,400B,414H,421C,435B,442C,449B,456A,464E,479F,500B,528C,570B,640A,648B,660C,667A,676B,686H,693C,700B,714F,721A,729D,745C,749B,768C,782F,789B,831C,845B,852A,860B,878A,894B,914X"
+  },
+  "Your turn to read. Look at the time signature first, and decide how you'll count. Then count the bar in your head before the counts appear.": {
+   "f": "527257a7f24a.mp3",
+   "d": 7.59,
+   "v": "0X,1C,8E,15C,40E,47F,71B,106C,127B,141C,155A,163B,167C,185B,248G,262B,290C,304B,360C,374E,381F,395C,423E,430B,444C,472B,493A,501C,520A,526C,532A,540D,563B,570F,580E,584H,591C,605B,612A,620B,630G,644B,651A,659C,682B,703A,711B,735C,749B,756X"
+  },
+  "And this one in six-eight. Remember: two groups of three.": {
+   "f": "1fe37836c800.mp3",
+   "d": 3.56,
+   "v": "0X,6B,12C,17B,24C,31B,45F,52C,66B,94C,108B,122C,129B,164F,178A,187C,195A,204C,214A,224B,228C,239B,302C,309B,344X"
+  },
+  "Every time signature has its own feel. Count it, then feel it, and soon you won't need to count.": {
+   "f": "02453d24c966.mp3",
+   "d": 5.42,
+   "v": "0B,5C,9G,16B,30D,44B,51A,59B,112C,133B,182G,196B,210E,224C,246A,254C,270B,305C,319G,333B,347H,354C,382B,410F,438B,473A,481C,499E,506A,513B,535X"
+  }
+ }
+}

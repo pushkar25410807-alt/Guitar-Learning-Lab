@@ -1,17 +1,20 @@
-/* Teacher avatar, trial version 2: a rigged 3D teacher (made in Blender from CC0 MakeHuman parts) that replaces the
-   simple teacher for lessons flagged with  avatar:"v2"  in their script. It reads the same hand data the player already
-   computes (fingertip targets, strum position) and poses a real skeleton from it.
+/* 3D teachers (male and female, made in Blender from CC0 MakeHuman parts) that replace the simple teacher for lessons
+   flagged with  avatar:"v2"  in their script. They read the same hand data the player already computes (fingertip
+   targets, strum position) and pose a real skeleton from it, lip-sync to the recorded narration (mouth shapes made
+   with Rhubarb Lip Sync), blink, look at the camera or the fretting hand, and breathe.
    Self-contained: delete this folder (or the flag) and the player draws the original teacher as before.
    If anything here fails, attach() throws and the player keeps the original teacher. */
 import { GLTFLoader, MeshoptDecoder } from "./gltf.js";
 
 export async function attach(ctx){
   const { THREE, scene, T, G, SH, LH, RH, limbs, fx, STR_Z, BOARD_Z, MK } = ctx;
+  const TEACH = ctx.teacher==="f"? "f" : "m";
+  const getCam = ctx.getCam || (()=>null);
   const V=(x,y,z)=>new THREE.Vector3(x,y,z), Q=()=>new THREE.Quaternion();
   const base=new URL("./", import.meta.url);
   const [gltf, info]=await Promise.all([
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL("teacher.glb", base).href),
-    fetch(new URL("teacher.json", base)).then(r=>{ if(!r.ok) throw new Error("teacher.json"); return r.json(); }) ]);
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL(`teacher_${TEACH}.glb`, base).href),
+    fetch(new URL(`teacher_${TEACH}.json`, base)).then(r=>{ if(!r.ok) throw new Error("teacher json"); return r.json(); }) ]);
   const AV=gltf.scene; AV.position.y=-info.feet_y;
   const B={}; const meshes=[];
   AV.traverse(o=>{ if(o.isBone) B[o.name.replace(/[.\s]/g,"")]=o; if(o.isMesh){ o.frustumCulled=false; meshes.push(o); [].concat(o.material).forEach(m=>{ if(m.map) m.map.anisotropy=4; }); } });
@@ -21,6 +24,7 @@ export async function attach(ctx){
       const soft=mat.clone(); soft.transparent=true; soft.alphaTest=0.03; soft.depthWrite=false;
       const m2=new THREE.SkinnedMesh(m.geometry, soft); m2.position.copy(m.position); m2.quaternion.copy(m.quaternion); m2.scale.copy(m.scale);
       m.parent.add(m2); m2.bind(m.skeleton, m.bindMatrix); m2.frustumCulled=false; m2.renderOrder=2; }
+    else if(/jacket/i.test(nm)){ mat.side=THREE.DoubleSide; }        // the inside of the jacket / shrug shows through its openings
     else if(/eyebrow|eyelash|print/i.test(nm)){ mat.transparent=true; mat.alphaTest=0.03; mat.depthWrite=false; m.renderOrder=2;
       if(/print/i.test(nm)){ mat.polygonOffset=true; mat.polygonOffsetFactor=-2; mat.polygonOffsetUnits=-2; } } }
   const need=["upperarm01L","lowerarm01L","lowerarm02L","wristL","upperarm01R","lowerarm01R","lowerarm02R","wristR","upperleg01L","upperleg01R","lowerleg01L","lowerleg01R","head"];
@@ -36,10 +40,14 @@ export async function attach(ctx){
   /* ---------- the guitar sits where it sat in the Blender pose ---------- */
   const gu=V(...info.guitar.u), gv=V(...info.guitar.v), gw=V(...info.guitar.w);
   const G0={ p:V(...info.guitar.origin).add(V(0,-info.feet_y,0)), q:new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(gu,gv,gw)) };
-  G.position.copy(G0.p); G.quaternion.copy(G0.q); G.updateMatrixWorld(true);
+  G.position.copy(G0.p); G.quaternion.copy(G0.q);
+  /* the app's guitar body is larger than the one the pose was made with: lift it off the right thigh and away from the
+     chest a little so nothing passes through it (measured: no thigh, jacket or tee vertices inside the body) */
+  const FIT={ m:{g:[0,0.065,0.05], thigh:18}, f:{g:[0,0.065,0.05], thigh:18} }[TEACH];
+  G.position.add(V(...FIT.g).applyQuaternion(G.quaternion)); G.updateMatrixWorld(true);
 
   /* a stool under the teacher, and the floor at his feet (the floor is already at y=0) */
-  const stoolM=new THREE.MeshStandardMaterial({color:0x5b6578, roughness:0.7});
+  const stoolM=new THREE.MeshStandardMaterial({color:0xa9794c, roughness:0.55}), stoolD=new THREE.MeshStandardMaterial({color:0x7a5434, roughness:0.6});
   AV.updateMatrixWorld(true);
   const W=(b)=>b.getWorldPosition(V(0,0,0)), WQ=(b)=>b.getWorldQuaternion(Q());
 
@@ -59,11 +67,19 @@ export async function attach(ctx){
   function seat(){ for(const s of ["L","R"]){ const ul=B["upperleg01"+s], ll=B["lowerleg01"+s];
       rotWorld(ul, X, -info.seat.thigh*Math.PI/180); rotWorld(ll, X, info.seat.knee*Math.PI/180); rotWorld(ul, Y, (s==="L"?1:-1)*8*info.seat.spread*Math.PI/180); } }
   seat(); AV.updateMatrixWorld(true);
+  /* right thigh a little lower, shin kept upright, so the guitar rests on top of it */
+  rotWorld(B.upperleg01R, X, FIT.thigh*Math.PI/180); rotWorld(B.lowerleg01R, X, -FIT.thigh*Math.PI/180); AV.updateMatrixWorld(true);
   const legSnap={}; ["upperleg01L","upperleg01R","lowerleg01L","lowerleg01R"].forEach(n=>legSnap[n]=B[n].quaternion.clone());
-  { const hip=W(B.upperleg01R), knee=W(B.lowerleg01R); const seatY=Math.min(hip.y,knee.y)-0.075;
-    const top=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.04,32), stoolM); top.position.set(0, seatY-0.02, hip.z-0.03);
-    const post=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,Math.max(0.05,seatY-0.04),12), stoolM); post.position.set(0,(seatY-0.04)/2, hip.z-0.03);
-    scene.add(top, post); var stoolParts=[top,post]; }
+  /* a wooden stool: round seat, three splayed legs and a foot ring */
+  { const hip=W(B.upperleg01R), knee=W(B.lowerleg01R); const seatY=Math.min(hip.y,knee.y)-0.075, cz=hip.z-0.03;
+    const top=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.18,0.04,40), stoolM); top.position.set(0, seatY-0.02, cz);
+    var stoolParts=[top];
+    for(let i=0;i<3;i++){ const a=i*2*Math.PI/3+Math.PI/2, rT=0.12, rB=0.2, yT=seatY-0.04;
+      const p0=V(Math.cos(a)*rT, yT, cz+Math.sin(a)*rT), p1=V(Math.cos(a)*rB, 0, cz+Math.sin(a)*rB); const L=p0.distanceTo(p1);
+      const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.013,L,10), stoolD); leg.position.copy(p0).lerp(p1,0.5); leg.quaternion.setFromUnitVectors(V(0,1,0), p0.clone().sub(p1).normalize()); stoolParts.push(leg); }
+    const ringY=seatY*0.38, ringR=0.12+(0.2-0.12)*(1-ringY/(seatY-0.04));
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(ringR,0.008,8,40), stoolD); ring.rotation.x=Math.PI/2; ring.position.set(0, ringY, cz); stoolParts.push(ring);
+    scene.add(...stoolParts); }
 
   /* hinge axis of each elbow at rest: the forearm folds toward the front */
   const upDir=s=>W(B["lowerarm01"+s]).sub(W(B["upperarm01"+s])).normalize();
@@ -128,7 +144,7 @@ export async function attach(ctx){
      as real hands do, so neighbouring fingers on the same fret do not merge. Tips stay inside their marker rings. */
   const SPREAD={ fan:0.003, arch:0.022, drop:0 };
   /* ---------- morph targets (wrist correctives) ---------- */
-  const morph=[]; meshes.forEach(m=>{ const d=m.morphTargetDictionary; if(d && ("wristfix_L" in d)) morph.push(m); });
+  const morph=[]; meshes.forEach(m=>{ if(m.morphTargetDictionary && m.morphTargetInfluences) morph.push(m); });
   function setMorph(name, v){ morph.forEach(m=>{ const i=m.morphTargetDictionary[name]; if(i!=null) m.morphTargetInfluences[i]=v; }); }
 
   /* ---------- telling the fingers apart: coloured fingertip caps and numbered markers in the same colours ---------- */
@@ -162,7 +178,10 @@ export async function attach(ctx){
   /* ---------- per frame ---------- */
   const gl=(x,y,z)=>G.localToWorld(V(x,y,z)), gd=(x,y,z)=>V(x,y,z).applyQuaternion(G.getWorldQuaternion(Q())).normalize();
   const jaw=B.jaw||null, jawRest=jaw? jaw.quaternion.clone() : null; const head=B.head, headRest=head.quaternion.clone();
-  const OFF={ L:{dx:0.03, y:-0.12, z:BOARD_Z+0.005, fw:0.6}, R:{x:-0.11, dy:0.07, z:0.09, px:-0.105, sy:1.0, by:-0.004, pz:0.004} };
+  const OFF={ L:{dx:0.03, y:-0.12, z:BOARD_Z+0.005, fw:0.6}, R:{x:-0.11, dy:0.07, z:0.09, px:-0.105, sy:1.0, by:-0.004, pz:0.004, poleZ:0.25} };
+  /* per-teacher fit (measured: fingertips land inside their rings, the pick crosses all six strings) */
+  const TUNE={ m:{ L:{fw:0.4} }, f:{ L:{fw:0.35, dx:0.015}, S:{arch:0.008} } }[TEACH];
+  Object.assign(OFF.L, TUNE.L||{}); Object.assign(OFF.R, TUNE.R||{}); Object.assign(SPREAD, TUNE.S||{});
   /* smoothing state */
   const fw=[0,0,0,0];                        // 0 = resting finger, 1 = reaching its target
   const qPrev={};                            // last finger/arm rotations, for easing between frames
@@ -171,8 +190,51 @@ export async function attach(ctx){
   function snapFinger(s,k){ return [1,2,3].map(j=>B[`finger${k}-${j}${s}`].quaternion.clone()); }
   function setFinger(s,k,qs){ [1,2,3].forEach((j,i)=>B[`finger${k}-${j}${s}`].quaternion.copy(qs[i])); B[`finger${k}-1${s}`].updateMatrixWorld(true); }
   function pickPos(){ const a=W(B["finger1-3R"]||B["finger1-2R"]), b=W(B["finger2-2R"]); return a.lerp(b,0.5); }
+  /* ---------- face: lip sync from the recorded mouth shapes, blinks, gaze, breathing ---------- */
+  /* Rhubarb shapes -> jaw opening (radians) and lip morphs. A closed (m b p), B teeth (most consonants), C open (eh),
+     D wide open (ah), E rounded (oh), F pucker (oo w), G f/v, H l, X rest. */
+  const VIS={ A:{jaw:0.0, vis_compression:0.7}, B:{jaw:0.05, vis_puller:0.15}, C:{jaw:0.12, vis_puller:0.25, vis_retraction:0.2},
+    D:{jaw:0.2, vis_retraction:0.1}, E:{jaw:0.11, vis_pursing:0.55}, F:{jaw:0.04, vis_pursing:0.85, vis_protusion:0.45},
+    G:{jaw:0.03, vis_eversion:0.0, vis_compression:0.35}, H:{jaw:0.13}, X:{jaw:0.0} };
+  const UNITS=["vis_pursing","vis_protusion","vis_compression","vis_puller","vis_retraction","vis_eversion"];
+  const mouthW=Object.fromEntries(UNITS.map(u=>[u,0])); let jawW=0;
+  let cues=null, cueT0=0, cueNow=null, cueI=0;
+  function speak(v, t0, now){ cues=null; if(!v){ return; } cues=v.split(",").map(x=>({t:parseInt(x,10)/100, s:x.replace(/^[0-9]+/,"")})); cueT0=t0; cueNow=now; cueI=0; }
+  function hush(){ cues=null; }
+  const eyeL=B["eyeL"], eyeR=B["eyeR"], eyeRest={L:eyeL&&eyeL.quaternion.clone(), R:eyeR&&eyeR.quaternion.clone()};
+  const spine=[B.spine03, B.spine05].filter(Boolean), spineRest=spine.map(b=>b.quaternion.clone());
+  let blinkAt=1.5, blinkPh=-1, gazeYaw=0, gazePitch=0;
+  function face(t, dt, level, talking){
+    /* mouth: current shape from the cue list while a recorded line plays, else a gentle level-driven fallback */
+    let want={jaw:0};
+    if(cues && cueNow){ const el=cueNow()-cueT0;
+      if(el>=0){ while(cueI+1<cues.length && cues[cueI+1].t<=el) cueI++; want=VIS[cues[cueI].s]||VIS.X; if(el>cues[cues.length-1].t+0.4) cues=null; } }
+    else if(talking){ want={jaw:Math.min(1,level)*0.16, vis_puller:0.1}; }
+    const k=1-Math.exp(-dt/0.045);
+    jawW+=((want.jaw||0)-jawW)*k; UNITS.forEach(u=>{ mouthW[u]+=((want[u]||0)-mouthW[u])*k; setMorph(u, mouthW[u]); });
+    if(jaw){ jaw.quaternion.copy(jawRest); if(jawW>0.002) rotWorld(jaw, V(1,0,0), jawW); }
+    /* blinks every 2.5-5.5 s (sometimes a double blink); 0.16 s each */
+    if(blinkPh<0 && t>blinkAt && !(window.__lpAvDebug&&window.__lpAvDebug.freeze)){ blinkPh=0; }
+    let bw=0; if(blinkPh>=0){ blinkPh+=dt/0.16; bw=Math.sin(Math.min(1,blinkPh)*Math.PI); if(blinkPh>=1){ blinkPh=-1; blinkAt=t+(Math.random()<0.15? 0.25 : 2.5+Math.random()*3); } }
+    setMorph("blink_L", bw); setMorph("blink_R", bw);
+    /* gaze: at the fretting hand while fingers are placed, else at the camera */
+    /* while talking the teacher looks at the learner (the camera); between lines, a glance at the fretting hand */
+    const cam=getCam(); const fretting=MK.some(m=>m.visible) && !talking;
+    const tgt= fretting? G.localToWorld(V(LH.palmX,0,STR_Z)) : (cam? cam.position.clone() : W(head).add(V(0,0,2)));
+    const hp=W(head), d=tgt.clone().sub(hp); const yaw=Math.atan2(d.x, d.z), pitch=Math.atan2(d.y, Math.hypot(d.x,d.z));
+    const kg=1-Math.exp(-dt/0.35); gazeYaw+=(Math.max(-0.5,Math.min(0.5,yaw))-gazeYaw)*kg; gazePitch+=(Math.max(-0.6,Math.min(0.25,pitch))-gazePitch)*kg;
+    head.quaternion.copy(headRest);
+    rotWorld(head, V(0,1,0), gazeYaw*0.5+Math.sin(t*0.6)*0.03); rotWorld(head, V(1,0,0), -gazePitch*0.6+Math.sin(t*0.9)*0.015+(talking?Math.sin(t*3.1)*0.012:0)+0.03);
+    [[eyeL,"L"],[eyeR,"R"]].forEach(([e,sd])=>{ if(!e) return; e.quaternion.copy(eyeRest[sd]); e.updateMatrixWorld(true);
+      const ax=V(0,1,0), p=W(e), cur=ax.clone().applyQuaternion(WQ(e)).normalize(), wantD=tgt.clone().sub(p).normalize();
+      /* eyes turn at most ~12 degrees (more and the lids, which do not follow, would make them look closed) */
+      const ang=cur.angleTo(wantD), lim=0.2; const q=Q().setFromUnitVectors(cur, wantD);
+      if(ang>lim) q.slerp(Q(), 1-lim/ang); setWorldQuat(e, q.multiply(WQ(e))); });
+  }
+  function breathe(t){ spine.forEach((b,i)=>{ b.quaternion.copy(spineRest[i]); rotWorld(b, V(1,0,0), Math.sin(t*1.6)*0.006*(i?0.6:1)); }); }
   function update(t, dt, level, talking){
-    dt=Math.min(Math.max(dt||0.016,0.001),0.1); G.updateMatrixWorld(true);
+    if(window.__lpAvDebug && window.__lpAvDebug.freeze) t=window.__lpAvDebug.freeze;      // tests: hold every idle motion still
+    dt=Math.min(Math.max(dt||0.016,0.001),0.1); breathe(t); AV.updateMatrixWorld(true); G.updateMatrixWorld(true);
     /* fretting hand: wrist under the neck, eased to its new place when the hand moves along the neck */
     const px=LH.palmX; const wlT=gl(px+OFF.L.dx, OFF.L.y+SPREAD.drop, OFF.L.z+SPREAD.arch); wlS=wlS? wlS.lerp(wlT, ease(0.11,dt)) : wlT.clone();
     const bendL=solveArm("L", wlS, gl(px+0.1,-0.45,-0.25).add(V(0,-0.2,-0.1)), gd(0,1,OFF.L.fw), gd(1,0,0));
@@ -189,21 +251,19 @@ export async function attach(ctx){
     const fdirR=gd(0.15+RH.rot*0.06, -1, -0.25);
     let bendR=0;
     for(let pass=0; pass<2; pass++){ const wr=gl(OFF.R.x, RH.y*OFF.R.sy+OFF.R.by+OFF.R.dy, OFF.R.z).add(pickOff);
-      bendR=solveArm("R", wr, gl(-0.38,0.9,0.25), fdirR, gd(1,0,0));
+      bendR=solveArm("R", wr, gl(-0.38,0.9,OFF.R.poleZ), fdirR, gd(1,0,0));
       resetFinger("R",2); curlFinger("R",2,[45,70,45]); [3,4,5].forEach(k=>{ resetFinger("R",k); curlFinger("R",k,[30,45,30]); }); resetFinger("R",1); curlFinger("R",1,[5,25,15]);
       const err=pickT.clone().sub(pickPos()); pickOff.add(err.multiplyScalar(pass===0?0.9:0.5)); if(pickOff.length()>0.12) pickOff.setLength(0.12); }
     { const a=W(B["finger1-3R"]||B["finger1-2R"]), b=W(B["finger2-2R"]); pickM.position.copy(a).lerp(b,0.5); pickM.quaternion.setFromUnitVectors(V(0,1,0), a.clone().sub(b).normalize()); }
     setMorph("wristfix_L", Math.min(1, bendL/38)); setMorph("wristfix_R", Math.min(1, bendR/22));
     /* finger colours on the markers */
     MK.forEach((m,i)=>{ m.material.color.setHex(FCOL[i]); m.material.opacity=0.95; });
-    /* head and jaw */
-    head.quaternion.copy(headRest); rotWorld(head, V(0,1,0), Math.sin(t*0.6)*0.05); rotWorld(head, V(1,0,0), Math.sin(t*0.9)*0.025+(talking?Math.sin(t*3.1)*0.015:0)+0.06);
-    if(jaw){ jaw.quaternion.copy(jawRest); const open=talking? Math.min(1,level)*0.22 : 0; if(open>0) rotWorld(jaw, V(1,0,0), open); }
+    face(t, dt, level, talking);
     if(window.__lpAvDebug){ const D=window.__lpAvDebug; (D.log=D.log||[]).push({t, pick:G.worldToLocal(pickPos()).toArray(), want:G.worldToLocal(pickT.clone()).toArray(), rhy:RH.y,
       tips:FN.map(k=>G.worldToLocal(tipOf("L",k)).toArray()), tgt:LH.tip.map(v=>v.toArray()), vis:MK.map(m=>m.visible), wr:W(B.wristL).toArray(), q:FN.map(k=>B[`finger${k}-1L`].quaternion.toArray())}); if(D.log.length>4000) D.log.shift(); }
   }
   function dispose(){ scene.remove(fill, fill.target); tags.forEach((sp,i)=>{ MK[i].remove(sp); sp.material.map.dispose(); sp.material.dispose(); }); scene.remove(AV); stoolParts.forEach(o=>scene.remove(o)); scene.remove(pickM); hidden.forEach(o=>o.visible=true); SH.wide.t=oldSH.wide; SH.face.t=oldSH.face; SH.fret.o.copy(oldSH.fretO); SH.read.o.copy(oldSH.readO);
     AV.traverse(o=>{ if(o.isMesh){ o.geometry.dispose(); [].concat(o.material).forEach(m=>{ if(m.map) m.map.dispose(); m.dispose(); }); } }); }
-  if(window.__lpAvDebug) window.__lpAvDebug.api={ SPREAD, OFF, B, W, tipOf, palmFrame, LH, G, MK, meshes };      // test hook (only when a test sets it)
-  return { update, dispose, bones:B };
+  if(window.__lpAvDebug) window.__lpAvDebug.api={ SPREAD, OFF, B, W, tipOf, palmFrame, LH, G, MK, meshes, mouthW, get jawW(){ return jawW; }, get gaze(){ return [gazeYaw, gazePitch]; }, get blink(){ return blinkPh; } };      // test hook (only when a test sets it)
+  return { update, dispose, speak, hush, bones:B };
 }

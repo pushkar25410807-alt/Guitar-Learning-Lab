@@ -1,0 +1,105 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Imagine a song where every F is sharp. Writing a sharp in front of every single F would clutter the page. So musicians write the sharp once, at the start of every line, right after the clef. That's a key signature. In this lesson we'll read lots of them, and play melodies in each key, so you see exactly how they work.": {
+   "f": "a8de2da4f33f.mp3",
+   "d": 17.69,
+   "v": "0X,1B,6C,24B,66E,94F,101C,129G,136B,150C,157B,164G,171C,178B,199D,209C,213A,237C,261F,268C,275B,324D,331A,340F,359G,373B,387C,408G,415B,436E,457C,478G,492B,499A,507D,521C,525B,544A,552C,567B,602C,616B,630F,644B,686C,700B,756D,763A,780F,787D,794C,801B,808C,815B,843D,850B,871C,878G,885B,906C,913B,934A,944C,951B,958C,965E,972B,986C,1021G,1042C,1063B,1070C,1084B,1140C,1147B,1175C,1189B,1196C,1230B,1238C,1252B,1266H,1273C,1280B,1308F,1315B,1322F,1336B,1343F,1357E,1364F,1371B,1378C,1385B,1392C,1399A,1409C,1421A,1434B,1439C,1443B,1450C,1464B,1506C,1534B,1541C,1576B,1625C,1632B,1646C,1653B,1681C,1695E,1702B,1709C,1716B,1723F,1730B,1765X"
+  },
+  "Here are two ways to write the same scale. On the left, without a key signature, the F needs its own sharp sign.": {
+   "f": "9b21bf818f01.mp3",
+   "d": 6.74,
+   "v": "0X,2B,19D,33B,54F,75C,82B,89F,103E,110H,124B,159C,166B,180C,201B,208E,215C,236A,247D,257C,262A,270B,276F,289C,303A,311F,325B,339A,347B,389C,410B,424C,445A,453B,467C,488B,551C,558B,586E,593F,600A,611B,625H,639C,646B,667X"
+  },
+  "Now with the key signature. The sharp sits on the top line, which is F. There's no sign on the note itself, but it's still F sharp. It sounds exactly the same.": {
+   "f": "6329554cc6fd.mp3",
+   "d": 9.45,
+   "v": "0X,1B,8C,26E,31F,56B,98C,126B,140C,154B,161C,182B,210D,217A,231B,258E,265A,273B,280D,289C,293A,301F,320B,383C,404G,425C,439B,467C,488B,502A,510C,515B,520C,527A,535B,541C,560B,581G,595C,609H,616G,623B,651G,658B,679A,687C,705B,719D,729C,733A,758C,770B,791G,798C,805E,812B,840C,847B,896C,917B,924A,932B,940X"
+  },
+  "And the rule covers every octave. The sharp is written on the top-line F, but the F in the bottom space is sharp too. Listen to both F sharps in this little phrase.": {
+   "f": "ced5dbd57899.mp3",
+   "d": 9.79,
+   "v": "0X,1B,20A,28E,38F,45C,66G,73B,94C,108G,115B,129A,137B,171G,185C,199B,227D,234A,242C,255B,269F,276B,290C,297D,304A,312B,317D,330C,336A,351H,356D,367B,374C,395G,402C,411A,417C,423A,431B,447C,468G,482C,496A,506B,535A,543C,559B,573C,580B,601E,608F,615A,624B,631C,652B,673C,701B,743A,751C,767B,781C,802G,809B,823D,830A,838B,857C,871B,906G,920B,927C,941B,976X"
+  },
+  "Sharps always appear in the same order: F, C, G, D, A, E, B. A handy sentence: Father Charles Goes Down And Ends Battle. One sharp is G major. Two sharps, F and C, is D major.": {
+   "f": "9ef8a72c7405.mp3",
+   "d": 11.78,
+   "v": "0X,1B,19D,26C,33B,47E,54F,68B,82A,97F,114B,149C,156B,170F,184B,191C,205B,234C,240G,247B,289C,296B,331C,345B,401C,429B,457C,464B,506C,513G,527D,534A,542C,548B,568C,575E,589B,624C,638E,645C,687B,697A,700B,708A,716B,730E,744C,765F,779B,800D,807A,815B,830A,838B,861A,869C,875B,894C,908B,915C,929B,936C,957B,971D,981C,985A,1000B,1010C,1024B,1052C,1080B,1115A,1124C,1131B,1152C,1166B,1173X"
+  },
+  "Three sharps, F, C and G, is A major. Listen to the G sharp near the top, leading up to A.": {
+   "f": "eefbb6464fc4.mp3",
+   "d": 5.74,
+   "v": "0X,2B,38D,48C,52A,70B,80C,94B,136C,150B,199C,206A,214C,221B,241C,255B,262C,290B,360C,367B,381D,388A,396B,433D,443C,447A,455F,473B,494D,501A,509F,533C,547B,568X"
+  },
+  "Four sharps is E major, and so on up to seven sharps for C sharp major, which you'll rarely meet on guitar.": {
+   "f": "d698bde1ae36.mp3",
+   "d": 7.0,
+   "v": "0X,2B,8G,14E,21F,28B,42D,49A,61B,70C,77B,105A,113C,119B,146C,195B,202C,216F,223D,237C,244A,252B,282C,289G,296B,324D,331A,347B,410D,417A,432B,438C,443B,464C,478B,485C,492A,502B,515F,543A,551B,556C,560B,581A,589B,599E,613F,620B,641C,655E,662D,676B,690X"
+  },
+  "Flats come in the reverse order: B, E, A, D, G, C, F. Battle Ends And Down Goes Charles' Father. One flat, B flat, is F major.": {
+   "f": "d57009dadc38.mp3",
+   "d": 7.94,
+   "v": "0X,1B,5G,16D,30B,37C,51A,59B,74F,88G,95C,109B,116E,123F,130B,137C,151B,209C,223B,258C,272B,300C,307G,314A,327B,333G,339F,353C,381B,402C,416E,423C,444B,472C,479E,486B,493A,501E,522B,529C,536B,543C,571F,585B,599G,606B,613C,620B,627A,635B,651G,665C,672B,686C,700B,707C,721G,728A,736C,746B,767C,781B,788X"
+  },
+  "Two flats, B and E, is B flat major.": {
+   "f": "a1fc1568a80a.mp3",
+   "d": 2.84,
+   "v": "0X,4B,9C,27G,41D,48B,62A,70B,89C,96B,145A,153B,172G,186D,193A,212C,221B,270X"
+  },
+  "Three flats, B, E and A, is E flat major. Notice each flat sits on the line or space of the note it flattens.": {
+   "f": "58fa194837c4.mp3",
+   "d": 7.27,
+   "v": "0X,2B,33G,40B,47D,54B,68A,76B,146C,167B,216G,230D,237B,244A,254C,261B,282C,296B,303C,331B,345C,352B,408A,420B,425D,430B,472D,479A,488F,500E,506H,513C,520E,548B,569C,576B,590G,597B,604C,618B,639A,648G,658E,665B,721X"
+  },
+  "Two quick tricks name any key. For sharps: take the last sharp, and go up a half step. Last sharp C sharp: the key is D. Last sharp G sharp: the key is A.": {
+   "f": "cfe17458cc97.mp3",
+   "d": 9.34,
+   "v": "0X,1B,13F,41B,62C,69B,83C,90B,97A,105B,176F,187B,194D,204C,208A,223B,235C,249A,257C,278E,285B,313D,320A,328F,338C,345E,359H,366A,377B,383D,396H,403B,424C,431B,452C,473B,480C,494B,508A,514D,520A,525B,572E,579C,593B,600C,635B,677C,698B,712C,726B,747D,761B,810E,817D,831B,894C,908B,929X"
+  },
+  "For flats: the second-to-last flat is the key. B flat, E flat, A flat: the second-last is E flat, so it's E flat major. One flat on its own is F major. And no sharps or flats at all means C major.": {
+   "f": "0e6394e12bbc.mp3",
+   "d": 12.78,
+   "v": "0X,2B,13G,27D,34B,83A,91B,113C,120H,127C,134B,148A,158B,163C,189B,252C,266A,276B,297G,311B,318C,325B,353G,367C,374B,381C,395G,409D,423B,472A,480B,505D,519B,575G,582D,589B,659G,673B,680C,687B,701C,708B,729C,736B,743C,764F,778B,785A,794G,804D,811C,825B,846C,874B,888C,902G,909C,923B,944C,951B,958C,1021B,1035E,1049B,1070E,1077F,1084G,1098D,1105B,1126F,1154A,1164B,1215A,1223C,1231B,1252C,1266B,1273X"
+  },
+  "Try these. Pause after each one and name the key before I do. First: two sharps.": {
+   "f": "65c54b302c63.mp3",
+   "d": 5.08,
+   "v": "0X,5B,24A,32B,60A,68E,83F,97B,104C,118B,125C,132B,167F,174C,209B,265G,279E,286B,293C,300B,307C,328B,335C,342B,356G,370B,419C,433B,447D,457C,461A,481B,502X"
+  },
+  "Next: two flats.": {
+   "f": "a82cefe10a73.mp3",
+   "d": 1.58,
+   "v": "0X,1B,7C,26B,47C,61B,68G,82D,89C,96B,117E,131B,145X"
+  },
+  "And four sharps.": {
+   "f": "ca66134d30f2.mp3",
+   "d": 1.56,
+   "v": "0X,1C,22A,38B,50F,57B,78D,92B,141X"
+  },
+  "Every key signature is shared by a major key and its relative minor, three half steps lower. One sharp is G major or E minor. To tell which, look at the last note, and the chords. This melody in one sharp ends on E, and sounds sad: it's E minor.": {
+   "f": "5f04496bdacc.mp3",
+   "d": 14.89,
+   "v": "0C,7G,14F,21B,63A,71B,97E,104C,111B,132C,139B,146A,154C,166B,173C,194B,285C,292B,320G,327A,336B,346C,367B,402D,423H,430B,444C,451B,472C,486H,493C,535F,549B,570D,577A,585C,599B,634A,643C,650B,677E,712B,733A,744C,748B,759C,766B,780C,787B,815C,829H,836F,843C,850B,871C,885A,893C,915A,925B,938C,952B,987E,1022F,1029B,1043C,1078B,1106C,1120B,1155F,1169B,1190D,1197A,1205C,1237B,1244E,1251F,1258C,1265B,1293C,1307B,1321C,1328E,1335B,1356C,1363B,1433A,1445B,1458C,1479B,1486X"
+  },
+  "Sometimes a melody leaves the key for a moment. A natural sign cancels the key signature, but only until the bar line. In this example, the second F has a natural, so it's F, not F sharp. In the next bar, F is sharp again.": {
+   "f": "2ad6f133cf05.mp3",
+   "d": 14.14,
+   "v": "0X,1B,17A,25B,33C,47B,61C,96B,138G,145B,187G,201B,208A,217C,223B,256C,284B,291C,312B,375A,383C,409B,416E,423F,437A,445B,482A,490C,505B,519C,526B,557C,571B,627A,633C,639A,647D,675H,682D,689H,696C,703B,724C,745B,808C,815A,823F,838A,848B,868C,875B,889C,910G,931B,938C,959A,967F,1002B,1009C,1016H,1023B,1044C,1058G,1072C,1086B,1093C,1107G,1114B,1128D,1138C,1142A,1169C,1193B,1221C,1235B,1242A,1250D,1275C,1282B,1289C,1303G,1317C,1324B,1352A,1360C,1404B,1411X"
+  },
+  "Before you play any piece, look at the key signature and say the sharps or flats out loud. Then play. Here's a melody in D major. Remember: every F and every C is sharp.": {
+   "f": "bdb62841bea9.mp3",
+   "d": 10.15,
+   "v": "0X,6B,12C,17G,24E,31B,38C,66B,80A,88B,124C,152B,159C,187B,229C,243B,264C,271B,306D,316C,320A,334B,343C,350H,357G,371B,399C,406A,414C,447E,454B,468C,482A,494C,511A,519C,547B,575C,582B,596A,605C,609B,669A,677C,687B,708C,715B,722C,750F,764A,772C,780A,789B,793C,804B,818C,825G,832B,846C,860G,874B,881C,895G,902B,937C,944B,965D,975C,979A,1003B,1011X"
+  },
+  "And one in F major, where every B is B flat.": {
+   "f": "6b75c8e4c86b.mp3",
+   "d": 3.41,
+   "v": "0X,1B,18F,39D,53C,88G,95A,103C,112B,147F,161C,189G,196A,204B,240A,248B,268G,282C,296B,331X"
+  },
+  "Key signatures save a lot of ink, and once you know them, a lot of thinking too. Always check the key signature first.": {
+   "f": "f4ecea7cb04f.mp3",
+   "d": 6.87,
+   "v": "0X,2B,33C,54B,96C,103G,110C,117H,124B,138G,145C,152B,159C,201F,215B,243C,264B,271C,278A,289C,296B,302A,310B,328G,335B,384C,405B,412F,419A,428C,449E,477F,484B,512C,519B,547G,554B,610C,617G,631B,680X"
+  }
+ }
+}

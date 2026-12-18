@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "In rehearsal, the leader says: let's take it from letter B, bar four. Everyone must find the spot and start together, instantly. It's a key professional skill, and you can practise it.": {
+   "f": "01c58d34a935.mp3",
+   "d": 11.65,
+   "v": "0B,61F,75B,89G,96B,131C,152B,166X,195B,223C,237B,251G,258B,265A,281C,288F,294A,302B,331A,343E,369G,390E,418B,462C,466G,473F,494E,501A,517C,523B,528G,549C,556B,577A,585E,600A,616B,636D,646C,650A,661B,668C,687E,692F,710B,717X,730B,756C,763H,784C,791B,805X,844B,889A,904B,910G,923C,930B,937A,945E,952F,959B,987F,1008B,1015X,1034B,1041F,1061B,1075A,1086B,1093C,1099B,1113C,1120B,1162X"
+  },
+  "Rehearsal marks are the boxed letters A, B, C in the score, usually at the start of each section. Bar numbers often appear at the start of each line. Count bars from the letter or the number to find your place quickly.": {
+   "f": "106dbdfe429a.mp3",
+   "d": 14.29,
+   "v": "0X,1B,7C,34B,41F,48A,59D,71C,78B,99C,106B,113A,121E,143C,157H,171C,178B,234C,254B,276A,284B,348C,369B,383E,432C,462B,468F,501B,515C,522B,536A,544D,557B,571G,578B,613C,620B,634C,655B,662X,712D,733C,740E,747A,758F,763B,781E,795G,802C,809A,817B,840F,847B,854C,861B,882D,896B,910G,917B,931F,952D,966C,973B,1033C,1051A,1059D,1091C,1096B,1114A,1122B,1132A,1140C,1147B,1181X,1207B,1230C,1237E,1244A,1252F,1259B,1266C,1280G,1294C,1301B,1308C,1315A,1323H,1342C,1349B,1384H,1405C,1419B,1426X"
+  },
+  "Here's a short part with three sections, A, B and C. The leader calls: from letter B. Find the box with B, look at its first note and chord, Em, and get ready. Then come in after the count.": {
+   "f": "ec85156e2318.mp3",
+   "d": 12.52,
+   "v": "0B,31F,45E,52A,60D,80C,88G,95F,123B,151C,158F,200B,230C,235A,243B,376C,380B,394C,408E,450B,490A,498H,503C,507B,514A,522B,562X,592B,597G,601C,608B,622A,630E,649F,677A,685B,746F,771B,785G,792F,813C,827E,834F,841B,862E,897B,904C,939A,965C,1007B,1014C,1021B,1049X,1087B,1109D,1123C,1130A,1138B,1145C,1151D,1165F,1184E,1189C,1214E,1228B,1249X"
+  },
+  "And now, from letter C. Eyes to the C box, first chord D, count, and in.": {
+   "f": "35ac50d01570.mp3",
+   "d": 5.35,
+   "v": "0C,34E,48G,55B,62A,76C,80G,84C,91B,140X,175B,180C,184B,191C,198F,226B,247A,255E,279B,316G,323F,337B,344E,372B,414A,428B,434C,447E,454B,468C,496B,531X"
+  },
+  "Starting in the middle is hard because there's no run-up. Before the count-in, look at the first chord, put your fingers on it, and hear the tempo in your head. Then come in confidently on one.": {
+   "f": "d62b8412edd6.mp3",
+   "d": 12.22,
+   "v": "0B,13D,27C,34G,41B,69A,77B,85E,92F,99B,113D,146E,151F,169B,225C,239E,246F,260B,267D,274C,281D,288A,308B,359G,366F,380A,388C,408E,415F,429C,450B,478X,494B,499C,503B,510A,520B,525G,536F,557E,599B,627X,640B,660G,681B,709E,723A,731B,742G,749B,756X,780B,832C,846A,855E,868F,882B,889C,896E,903B,910C,924B,952X,993B,999C,1005B,1019C,1026D,1040C,1047A,1055C,1060B,1064C,1071D,1092C,1099G,1106B,1155E,1169A,1181E,1198A,1208B,1219X"
+  },
+  "Fast, confident starts make you a musician every band wants.": {
+   "f": "8f0985727d2b.mp3",
+   "d": 4.25,
+   "v": "0X,1B,6G,11D,30C,35B,53D,67C,74A,82F,99B,113A,121E,137A,152B,167A,177C,182F,208A,216F,228B,277X,297B,304G,311B,318A,326C,347E,352F,377E,398B,419X"
+  }
+ }
+}

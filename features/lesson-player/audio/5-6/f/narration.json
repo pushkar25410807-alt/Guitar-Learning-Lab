@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Big open chords sound full, but small three-note triads on the top strings sound light and clear. They're perfect for a second guitar, for funk, and for adding sparkle to a song. Here's C major three ways.": {
+   "f": "c5315a26afdc.mp3",
+   "d": 12.42,
+   "v": "0X,4B,8C,12B,19C,33B,40F,82B,110C,117E,124B,138G,145F,159A,177B,201A,209F,222B,250C,271B,299C,306B,313C,320B,341A,349B,353D,365C,371A,383B,391C,405B,440C,447E,461B,489C,503B,538C,552B,559C,580A,592C,606A,614C,638B,666G,673B,694C,708B,729C,750D,764H,771G,778C,785G,799D,806B,845G,852C,866B,894A,902E,916F,958B,979E,1007C,1014B,1021C,1042B,1105A,1115C,1120B,1180F,1187C,1201B,1236X"
+  },
+  "A triad has three notes, so there are three ways to stack them. Root position has the root at the bottom: C, E, G. First inversion puts the third at the bottom: E, G, C. Second inversion puts the fifth at the bottom: G, C, E.": {
+   "f": "7eca9874ae93.mp3",
+   "d": 13.38,
+   "v": "0X,1B,7C,13B,20C,34B,41C,48B,97C,111B,139C,146B,153D,172C,177B,202F,209C,223B,265C,272B,286C,293A,301B,310C,345F,352B,359A,367B,410C,431B,452F,466B,473C,487A,501B,513C,520A,528B,536C,550B,620C,627B,662C,669B,690G,697B,725A,733F,747B,782C,789B,796C,803A,810C,817A,823B,831A,839B,844C,862B,940C,947B,961C,975B,996A,1004B,1040G,1047B,1075A,1083F,1097B,1132C,1139A,1147C,1155A,1157B,1163A,1168E,1181A,1192B,1199C,1205A,1218B,1236C,1271B,1334X"
+  },
+  "On strings three, two and one, the three shapes climb the neck. Second inversion near the fifth fret, root position near the eighth, and first inversion around the twelfth.": {
+   "f": "408aafe65740.mp3",
+   "d": 9.73,
+   "v": "0B,7F,13B,48F,76B,97C,116E,121F,153D,160B,230C,237B,251D,270C,275B,293C,314B,342C,363B,384A,392B,423A,433B,462C,490B,525G,532B,546G,553B,560C,567B,581F,588B,602A,610B,652C,673B,694C,708B,715A,728G,735C,770G,784C,798B,819A,828B,857C,871A,879C,883E,887A,895B,913F,927C,934E,941F,969X"
+  },
+  "Lower the third by one fret in each shape, and they become minor. Here's C minor.": {
+   "f": "e76ed12a8896.mp3",
+   "d": 4.95,
+   "v": "0X,2B,11C,18F,32B,74A,82C,96B,103F,117B,124G,138B,201C,208B,215A,223C,245B,252A,265C,284A,302B,321C,342B,349C,363B,433A,444H,448C,452B,459C,480B,487X"
+  },
+  "In a song, choose the inversion that's closest to where your hand already is. G to C, for example, can move by just one or two frets. That's smooth voice leading.": {
+   "f": "55c7ad115e48.mp3",
+   "d": 9.79,
+   "v": "0X,3B,10C,24B,38E,66B,129G,136B,164C,178B,206C,213B,234F,260E,265C,283E,290F,297C,318B,325E,339B,374C,388B,409C,447B,513G,520B,541C,548A,556F,571B,585C,606B,613A,621C,637B,651C,658B,672F,679C,686A,694E,708B,736G,743B,750C,757A,769B,781C,816B,851C,865B,879A,887E,906B,948C,955B,976X"
+  },
+  "Triads are small, but they unlock the whole neck. Use them everywhere.": {
+   "f": "de1f9c5a466a.mp3",
+   "d": 4.1,
+   "v": "0X,4B,16D,30B,51C,65B,79A,87E,92F,104A,117B,127C,141B,148F,176B,183C,190E,211F,218C,246B,260C,274F,309B,316C,344G,351B,358F,372C,393B,400X"
+  }
+ }
+}

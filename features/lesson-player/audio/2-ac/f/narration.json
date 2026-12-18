@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "On an acoustic guitar, you are the whole band. Two tools make your accompaniment sound professional: dynamics, so the song rises and falls, and the capo, so you can play in any key.": {
+   "f": "56fb3ce1f2b3.mp3",
+   "d": 10.6,
+   "v": "0X,5B,10E,15C,29B,71C,78B,92C,106E,113D,127B,134F,148C,155B,162E,183A,192C,236B,243C,277B,295F,337B,344C,351F,372A,380C,398A,411B,417C,444B,458C,465E,472A,484B,489G,500C,507B,521C,528E,542C,570B,577C,605A,613C,625B,653C,660B,688E,709A,717B,778G,792E,799F,820B,827C,834B,841D,855C,862A,870C,886B,907C,914B,928F,942C,970B,984C,991B,998A,1006B,1053X"
+  },
+  "In a verse, play lightly: fewer strokes, maybe just down strokes on the beat, brushing the top strings. Listen.": {
+   "f": "69ddd6f88f6f.mp3",
+   "d": 6.25,
+   "v": "0X,1B,14G,21D,35B,42A,50H,59C,66B,80D,94B,101C,108B,129C,136G,143F,157C,164B,178C,192B,206C,220B,248D,255B,269C,276E,283A,291B,307C,321B,335E,343A,345B,351A,356B,377A,387D,408C,414B,439D,449C,453A,467B,486C,493B,521C,549B,584C,612B,619X"
+  },
+  "In the chorus, open up: full strums, all six strings, with accents. The song suddenly sounds bigger.": {
+   "f": "6fe5534037f1.mp3",
+   "d": 6.27,
+   "v": "0X,1B,7C,19E,40B,75C,89B,103D,113C,117A,132C,143G,150F,164B,192E,199A,210B,223E,244B,251C,265B,279C,293B,321C,342B,370C,391B,412C,433B,461E,489B,496C,510B,538C,552E,559C,566B,580C,615B,622X"
+  },
+  "A useful trick is to build: start a song softly and add a little more each time it comes round. The audience feels it, even if they don't know why.": {
+   "f": "692651888eec.mp3",
+   "d": 8.58,
+   "v": "0X,3B,42F,56B,70C,77B,105A,113C,131E,145F,159C,173B,187C,194B,222E,243B,271G,278B,299C,306A,314C,339E,344F,362A,371E,380B,422D,443B,450C,478A,487B,506C,513E,520C,527B,541C,555A,567B,580E,594B,643E,650F,657B,664C,671B,704G,711C,725B,732G,739B,753C,795F,809D,823B,851X"
+  },
+  "A capo clamps all six strings at one fret, like a new nut. Your familiar open chord shapes now sound higher. With a capo on the second fret, a G shape sounds as an A.": {
+   "f": "8db7a5100ec2.mp3",
+   "d": 10.65,
+   "v": "0X,1B,7D,20C,26A,34F,47C,75A,83B,97E,104F,118B,132C,139B,153C,167B,188C,195F,209B,223G,237C,244B,314C,321D,328B,356C,375E,380F,398G,405F,412B,426G,433B,454C,461A,469F,528B,535C,542B,556G,563C,577E,584B,598C,612E,619B,626D,647B,654C,668B,675C,703B,724D,738C,745A,753F,767E,774H,781B,809C,816B,837G,844B,851C,858B,865C,879B,928C,935B,963C,970E,977A,985B,992C,1005B,1019C,1040B,1061X"
+  },
+  "When a singer says a song is too low, move the capo up. Too high? Move it down, or play different shapes. You'll learn to work out the exact fret in the transposing lesson.": {
+   "f": "bc7373f09061.mp3",
+   "d": 9.6,
+   "v": "0X,1B,6F,11B,60C,67B,74C,81B,95E,109C,123B,130C,179F,186A,195B,214D,228C,235A,249B,256H,263D,270A,287B,307C,321F,328D,347C,352B,370C,384B,398G,405C,412B,426C,440E,447A,455E,464A,472C,486B,514G,521B,542C,549B,556A,567B,581C,607E,612F,623E,630H,637C,651F,676E,683C,707B,742C,749B,770G,777B,784C,791B,840C,847B,854A,862C,871B,878F,885B,892C,920B,927C,948B,955X"
+  },
+  "Place the capo just behind the fret, straight across, and as lightly as possible. Then quickly retune, because a capo often pulls strings slightly sharp.": {
+   "f": "d971274342d8.mp3",
+   "d": 8.92,
+   "v": "0X,5B,12C,19B,40D,54C,61A,69C,88B,102C,109B,123C,144B,165G,179C,193B,214C,228B,235C,242D,270H,277B,298C,305B,312C,319B,333D,340B,368C,375A,383D,396H,403B,410A,420B,443C,490E,495F,513B,534F,541B,590A,598B,625D,639C,646A,654F,674E,688G,695B,702A,710E,725F,739B,746C,760B,802C,809B,844D,854C,858A,881B,889X"
+  },
+  "Dynamics and the capo are the two things that make a simple acoustic part sound like a record. Enjoy them.": {
+   "f": "12e9f330fc5b.mp3",
+   "d": 6.61,
+   "v": "0X,5B,11C,17B,24C,38A,46C,55B,69C,76B,83D,97C,104A,112F,147B,189C,196B,231A,239B,279A,287C,306B,348C,355A,363D,379C,383B,416C,423B,437H,444C,465G,472B,479F,521B,535C,569B,602E,609B,630C,637A,647B,655X"
+  }
+ }
+}

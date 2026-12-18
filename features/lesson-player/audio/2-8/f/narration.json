@@ -1,0 +1,40 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Travis picking, named after the country guitarist Merle Travis, uses the thumb as a steady drummer, alternating between two bass strings, while the fingers add notes in between. It sounds like two guitarists at once.": {
+   "f": "4aa7587b0191.mp3",
+   "d": 13.29,
+   "v": "0X,3B,13C,27B,34A,42C,74B,88C,109B,116C,130E,137B,151C,158D,172B,214D,240C,245B,263A,276E,285B,313C,320G,327C,334B,348C,376B,446D,456C,460A,468C,485B,541D,555C,562A,570B,588C,595E,609F,616B,623C,651B,665A,673B,728A,736C,754B,817C,831F,838C,845B,859G,873B,887C,901B,908C,915A,923C,931B,938C,952B,980C,987B,1001F,1015B,1100G,1114C,1121E,1128B,1135H,1142B,1191C,1219E,1226B,1240G,1254B,1268F,1282E,1289C,1303B,1324X"
+  },
+  "First, the thumb alone. On C, it alternates between the fifth string and the fourth string, on every beat: five, four, five, four. Keep it steady as a clock.": {
+   "f": "b6ae44c56d57.mp3",
+   "d": 9.22,
+   "v": "0X,1B,6G,11C,32B,67E,74A,83C,117B,138C,159B,173E,180C,187B,229E,243F,257C,278B,369C,383B,418G,432B,460C,474B,481E,502C,516G,523B,530A,538B,576G,590H,597C,604B,611G,625F,646G,660D,667A,675C,682B,689G,710E,717F,731A,740C,753B,774A,782B,813C,820B,841C,848B,855C,883H,890B,904G,911B,918X"
+  },
+  "This thumb pattern must become automatic. Practise it for a minute or two on its own, until you can do it without thinking.": {
+   "f": "08a6f4bcee42.mp3",
+   "d": 7.02,
+   "v": "0X,2B,37D,44A,53C,66B,80C,94A,104B,113A,121C,147A,155F,161E,174B,188A,195C,201A,207B,222C,236B,250C,264A,276C,293B,328C,335G,349E,356A,367B,373C,379F,398E,403C,421F,428H,435C,442B,456C,470B,477C,519B,526C,533B,589C,596B,603F,610B,617C,624A,636G,647C,675B,696X"
+  },
+  "Now add the fingers, in between the thumb notes, on the ands. Middle finger on the first string after beat one, index on the second string after beat two.": {
+   "f": "6aa98285b980.mp3",
+   "d": 9.05,
+   "v": "0X,2C,23E,30C,51B,65G,79C,114B,135A,144B,198A,206C,226B,247E,254F,261A,270B,279C,321B,335C,363B,398G,412B,426E,440F,447A,455B,466G,480C,494B,508C,543B,550C,557A,565B,588F,602D,616B,630C,644B,665C,686B,700F,707A,716B,766C,780B,787C,808B,815C,822A,830B,865C,879B,900X"
+  },
+  "Go slowly. The thumb never changes; the fingers just fill the gaps.": {
+   "f": "f625dda2dd1a.mp3",
+   "d": 4.25,
+   "v": "0X,5C,27B,62F,69B,125D,132A,138C,144A,152C,165B,179C,186B,207C,214B,305C,312B,340A,348C,376A,395B,417X"
+  },
+  "On G, the thumb alternates between the sixth and fourth strings. On A minor, fifth and fourth. Listen to C, A minor, G and back to C.": {
+   "f": "d45f5416f27f.mp3",
+   "d": 8.43,
+   "v": "0B,6F,19B,33C,40B,68A,76D,90C,97A,106E,117F,124B,131C,152B,166A,174B,229C,236B,264G,271E,285B,299C,313B,348C,369D,383C,390A,403C,408B,419C,433G,447C,454H,461G,468B,489G,503E,510F,524G,538C,559B,622C,629B,657C,664A,678H,685C,705B,740C,747A,755C,766B,808C,815B,836X"
+  },
+  "Take your time with this one. It can take a few weeks, and it's worth every minute.": {
+   "f": "55c3f09e8056.mp3",
+   "d": 4.67,
+   "v": "0X,4B,10C,27E,31F,50D,71C,78B,85F,92B,127E,141A,149B,156C,191B,205C,226B,240G,247B,261F,268B,303C,324B,338F,352C,359B,373C,394G,401B,408A,416C,431B,459X"
+  }
+ }
+}

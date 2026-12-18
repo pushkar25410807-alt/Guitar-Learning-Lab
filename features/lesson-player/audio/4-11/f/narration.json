@@ -1,0 +1,50 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "So many beloved film songs are built on ragas. Knowing a few raga scales on the guitar helps you find melodies by ear, and improvise in the right mood. Listen to Yaman.": {
+   "f": "9b1fcb6628cb.mp3",
+   "d": 10.69,
+   "v": "0X,1B,13C,27A,35B,49C,70G,77B,105A,116B,125E,132F,146B,188D,202C,209B,216D,230C,251E,258D,272B,286C,314B,321C,356G,377B,384F,391G,398D,440B,447C,468H,482B,489A,497B,518C,532D,553C,567B,595G,602C,609B,616C,637B,665A,673C,687B,715C,743B,764A,777B,781G,792C,799B,834G,848C,855B,911C,932B,974C,981B,1009C,1023A,1032C,1038B,1064X"
+  },
+  "A thaat is a parent scale of seven notes. A raga is much more: a set of notes, plus rules for how to move, which notes to stress, and its own mood and time of day. On the guitar, we start with the notes.": {
+   "f": "ad89fb352f89.mp3",
+   "d": 11.95,
+   "v": "0X,1B,13D,32C,37B,62A,70C,95B,116C,130B,137F,144B,151G,158B,172C,179G,186C,214A,226B,242C,277G,284D,317C,322B,340A,348B,368A,377F,390B,397C,432B,439C,446B,453G,460C,481B,495A,508H,514D,520F,562B,576C,583E,597B,639G,653B,674C,688B,737C,744B,765C,779B,793C,821B,863C,877B,905C,926B,940C,968B,975E,982F,989A,1001B,1018C,1032D,1053H,1060F,1067B,1095H,1102A,1112F,1118B,1131C,1152B,1159A,1170B,1189X"
+  },
+  "Yaman uses tivra Ma, a raised fourth. It's romantic and evening-like, and it's the Lydian mode.": {
+   "f": "2d7dbd9289fe.mp3",
+   "d": 6.23,
+   "v": "0X,2B,18A,27D,36B,106G,120E,127A,138D,146C,150A,161C,180G,187C,194B,229G,236E,250F,264G,278C,299B,334C,341A,350B,419G,426B,433C,482B,531C,566B,580C,587B,594F,601B,615X"
+  },
+  "Bhupali has only five notes: Sa Re Ga Pa Dha. It's the major pentatonic, peaceful and devotional.": {
+   "f": "ba7b2a12d3ca.mp3",
+   "d": 6.63,
+   "v": "0X,7B,16A,31B,84C,91B,112G,126A,135C,142G,156C,170B,212D,226F,233C,240D,250C,254A,262D,285C,290B,308C,322E,329C,336B,343C,364B,399A,407C,414B,428A,436C,459B,473D,494C,508A,516B,538F,552E,559H,573C,580B,594G,601C,608B,629C,636E,643F,650B,657X"
+  },
+  "Bhairavi uses all four komal notes: Re, Ga, Dha and Ni flat. It's tender and full of longing.": {
+   "f": "b82f6a282e5e.mp3",
+   "d": 6.4,
+   "v": "0X,7B,13C,18B,25A,33C,41G,48B,104E,111F,125G,139B,146C,174A,185E,195F,202B,209C,216B,299D,318C,323B,341D,362C,369B,397G,411D,425B,446C,467B,495C,509A,517B,523C,536B,550G,557F,571B,578G,585F,599C,613B,634X"
+  },
+  "Kafi, with komal Ga and Ni, has a folk and Holi feel. It's the Dorian mode.": {
+   "f": "d29893346963.mp3",
+   "d": 5.16,
+   "v": "0X,4D,23H,30G,44B,51A,59B,68C,89B,96A,107D,150C,157B,185C,199B,227C,234B,255C,276F,283B,304G,318B,332E,346C,367B,409E,423B,451A,461C,474B,481F,488B,509X"
+  },
+  "And Bhairav, with komal Re and komal Dha, is a dawn raga, serious and majestic.": {
+   "f": "2c1113a5cdc2.mp3",
+   "d": 5.63,
+   "v": "0X,5B,9C,13A,21D,39B,46F,53C,67G,74B,81C,109A,120B,137F,144B,158C,179B,186A,196B,224C,245B,252C,266B,301E,308F,322B,329A,337D,350C,371E,378D,385B,420F,434B,462C,469A,477B,499C,506B,527C,541B,555X"
+  },
+  "When you hear a song, find its Sa first, then try which raga scale fits. In the app's raga studio you can play each raga with the tanpura, with its typical phrases, its pakad.": {
+   "f": "8e775829693b.mp3",
+   "d": 11.16,
+   "v": "0X,1B,44F,51B,72E,100G,114B,128C,135B,170G,184C,198B,229C,247B,261C,268B,275F,282B,289F,299E,303H,310D,352B,359C,380B,394G,408C,415A,427B,451C,472B,514C,535F,549A,557E,563C,569D,594C,601B,625C,646B,674A,682C,694B,701A,709B,745D,752E,773F,787B,801C,815E,822A,830E,849C,863B,870C,877A,895B,900C,905B,919C,933B,961G,968B,975C,982B,996C,1003B,1038A,1046D,1062C,1090B,1111X"
+  },
+  "Ragas are a lifetime's journey. Even a little knowledge brings film songs to life on the guitar.": {
+   "f": "95d4e1654ae0.mp3",
+   "d": 5.97,
+   "v": "0X,1B,9D,23B,51C,58F,65C,72A,83C,90B,110C,124B,159C,173B,201C,215B,246C,267B,281G,288E,295C,302D,309C,323B,330A,338B,393A,404B,419F,440B,447C,461B,468A,476C,483B,497E,504A,512B,533C,554E,561D,582B,589X"
+  }
+ }
+}

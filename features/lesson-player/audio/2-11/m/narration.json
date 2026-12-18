@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Three picking skills for more advanced lines: string skipping, jumping over a string; economy picking, using one stroke to cross strings; and sweeps, gliding through several strings in one motion.": {
+   "f": "2c35ff3e0863.mp3",
+   "d": 13.14,
+   "v": "0X,2B,20A,28B,81C,88E,95F,116B,123A,131E,150B,164G,171E,178C,185B,199H,206D,220C,227B,262X,298B,340C,361A,369C,377B,405X,418B,425E,432A,440E,460F,467E,481B,509C,516B,544X,582C,589D,599C,603A,610B,617A,624B,630A,636C,652B,728F,749A,757B,765E,786F,807B,821D,828B,956F,963B,970A,984B,1006X,1029B,1035H,1040C,1047B,1082E,1089F,1096B,1110C,1124G,1131E,1138F,1145B,1173C,1194B,1222A,1230E,1242A,1257E,1263F,1269B,1283C,1304B,1311X"
+  },
+  "Octaves are a great skipping exercise: a note on the sixth string, then the same note two strings higher, on the fourth string. The picking hand jumps over the string in between, and the fretting finger mutes it.": {
+   "f": "973cb64f4423.mp3",
+   "d": 13.14,
+   "v": "0B,6F,40B,47E,54F,61B,82C,89B,117A,125B,135C,156B,170C,177B,191D,198C,205B,233X,265B,272C,285E,299B,306E,320A,328B,392C,399B,427X,448B,455C,461B,482C,496B,503C,517E,524A,532F,569B,611D,632E,646F,653B,660X,681B,689A,699G,720E,741B,769C,776B,804X,843B,851A,859C,867B,888C,930G,937B,951E,958A,966B,973E,980F,994B,1050A,1059B,1070F,1084B,1160G,1174C,1181B,1209G,1216B,1244A,1257F,1266B,1308X"
+  },
+  "Economy picking: when you cross to the next string in the same direction the pick is already moving, just keep going. Down on the G, and continue the same down stroke onto the B. It saves motion and sounds smooth.": {
+   "f": "9ab66ba09364.mp3",
+   "d": 14.57,
+   "v": "0C,7D,17C,21A,28B,35A,42B,49A,55C,66B,147F,159E,180F,201B,208C,222B,264C,271B,320C,327B,334C,355B,421C,425A,433C,443B,471E,485B,506A,516F,525G,532B,560X,582B,592E,599F,606B,634E,655F,662E,669B,697X,740B,745C,757E,764A,772D,780A,788F,816B,918F,939B,960C,967B,981C,1002E,1009C,1016B,1023E,1072B,1086A,1094B,1145X,1183B,1212C,1219B,1226G,1233B,1240A,1251E,1258F,1264B,1306X,1321B,1335G,1349C,1356E,1363C,1377B,1391A,1400F,1420A,1430G,1447B,1454X"
+  },
+  "A sweep is economy picking stretched across several strings: one smooth down stroke through three strings, then one up stroke back. The fretting hand plays one note per string and lifts each finger as the next note sounds, so they don't ring together.": {
+   "f": "8dc8f212e6c5.mp3",
+   "d": 15.4,
+   "v": "0B,4F,22B,29A,37B,64D,85C,92A,96B,104A,112B,170C,177B,191E,219B,233C,240G,254F,268B,324X,363B,396A,405F,420B,427C,448E,455A,464B,478E,499C,506B,520A,530B,581C,602B,616X,649B,672F,679C,686D,693A,704B,714E,728A,736C,768B,789X,834B,839G,850B,871C,906B,913A,921H,937C,944B,958F,972C,986E,993A,1001C,1024B,1052C,1059B,1087X,1102B,1109H,1122C,1129B,1185G,1199F,1220B,1227C,1241B,1255C,1276B,1290C,1297E,1304B,1332C,1346E,1353A,1365B,1379X,1408B,1439E,1453F,1467B,1488C,1509B,1537X"
+  },
+  "Start with three-string sweeps, very slowly. Every note must be separate, like a melody, not a strummed chord.": {
+   "f": "0f953ab9ce1c.mp3",
+   "d": 7.15,
+   "v": "0X,1B,11D,21C,25A,33F,63B,126F,133B,140A,154B,194C,201B,229E,250F,257B,285X,323B,328C,332G,339B,353C,360E,367A,391C,395A,403B,433A,441F,462B,504A,515C,521F,527B,576C,583E,590B,625D,632A,640B,648E,683B,711X"
+  },
+  "These take time, so keep them slow and clean. Speed will follow.": {
+   "f": "a88bdb64061e.mp3",
+   "d": 4.5,
+   "v": "0X,1B,23C,37B,51D,72C,79B,86A,97B,122C,129B,164A,172B,185E,206F,220B,234H,255C,262B,297X,326B,332A,340B,369F,383G,404D,411E,432F,439B,446X"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "With G, C, D, E minor and A minor, you can play thousands of songs. The secret to fluent changes is a simple game: one-minute changes.": {
+   "f": "31c7ca1c263e.mp3",
+   "d": 8.92,
+   "v": "0X,3B,15A,27B,36C,43B,71C,92B,148A,159D,163B,167C,188B,209A,219D,224C,229B,236C,243B,257F,271A,279C,294B,315C,329E,343B,350C,357B,385E,420B,434C,470B,497F,518B,532G,546F,553C,567B,581C,588B,644C,651B,686H,693C,714B,721A,729B,739C,746F,767B,774A,788B,807A,816B,824C,831B,852C,859B,887X"
+  },
+  "Here's G: second finger on the sixth string, third fret; first finger on the fifth string, second fret; third finger on the first string, third fret.": {
+   "f": "c4008168516b.mp3",
+   "d": 8.49,
+   "v": "0X,1B,20C,27B,90C,97B,118G,125B,139E,160A,168B,188C,195B,258C,265B,279G,293C,300B,321C,328A,336F,356C,363B,391E,398F,405E,412A,421B,462C,476B,504A,512B,532G,539B,546C,553B,567C,588B,602C,609B,623G,630B,644E,658F,665A,674B,692C,706B,769C,783B,790G,804B,811C,818B,846X"
+  },
+  "C: third finger on the fifth string, third fret; second finger on the fourth string, second fret; first finger on the second string, first fret. Don't strum the sixth string.": {
+   "f": "57f293e2a5e6.mp3",
+   "d": 9.69,
+   "v": "0X,1B,44C,51B,65G,72B,86E,100F,107A,115F,121B,126C,133B,161C,168B,196C,203B,217G,224B,231C,238B,259C,280B,294A,302B,340E,354D,361A,367B,373A,381F,403B,466A,474B,490G,504C,511B,532G,546C,560B,588E,602D,609A,617B,634A,642B,668C,682B,703G,710B,738G,745B,752C,759B,773C,801B,808C,822B,843D,853C,857A,866B,888C,895B,916C,937B,965X"
+  },
+  "And D: first finger on the third string, second fret; third finger on the second string, third fret; second finger on the first string, second fret. Strum from the fourth string.": {
+   "f": "89ed24319da1.mp3",
+   "d": 9.98,
+   "v": "0X,5B,54G,61C,75B,82A,90C,95B,106E,120F,127A,135B,140C,145B,159C,166B,187C,201B,229A,237B,253G,260B,267C,274B,295C,309B,323C,330B,344G,351E,372D,379A,387B,408A,416B,445C,459B,480C,487B,501G,508B,515C,522B,536C,557B,571A,579B,617E,624F,631D,638A,646B,652G,658B,665C,679B,707C,714B,742A,750B,770G,777B,784C,791B,805C,833B,847D,861C,868A,880G,885B,903G,917B,952C,966B,994X"
+  },
+  "Choose two chords, like G and C. Set a timer for one minute, and change back and forth as many times as you can, strumming once each time. Count the changes, and write the number down.": {
+   "f": "83d248aef47c.mp3",
+   "d": 10.99,
+   "v": "0B,32C,46F,88B,102H,109B,144C,179B,221C,249B,277D,298C,312G,319E,326F,333B,340A,350C,359B,366C,387B,401C,408B,422A,430C,443A,457B,467G,481E,488F,502B,509C,516B,523C,537B,544C,565H,572B,579A,587B,610A,618C,651B,679D,689C,693A,701B,716F,723B,772C,793B,800A,808B,821C,842B,849C,870A,879C,888B,902C,909B,958C,972A,980D,988B,1023A,1032B,1046C,1067E,1081C,1088B,1095X"
+  },
+  "Look for anchor fingers and shared shapes. From G to C, the fingers move in the same direction, like a block. From C to A minor, two fingers don't move at all.": {
+   "f": "4a9aee09eefe.mp3",
+   "d": 9.51,
+   "v": "0F,17B,24G,31E,45B,59C,80G,94B,101C,122B,129C,143B,164C,178B,199C,206B,241C,255A,267F,283B,339C,353B,423C,437B,444G,451B,479C,486B,500C,507B,514A,522C,528B,554H,575B,582A,590E,624B,638C,666G,673F,687B,708F,736A,746C,753B,760C,774B,788C,795B,802G,816B,858C,865B,879C,886B,893G,900F,910E,914H,942B,949X"
+  },
+  "Do this every day with a different pair. In a week or two, your scores will double. When you reach thirty changes a minute, the pair is ready for songs.": {
+   "f": "aaac367a308d.mp3",
+   "d": 8.19,
+   "v": "0X,5B,15G,22B,43C,57G,64B,71C,92B,99F,106B,134G,141B,148A,156C,192B,199C,213B,241F,248B,255E,276B,283C,304B,339E,360F,374B,381F,388B,409A,417E,434C,455A,466B,477F,491G,498B,533C,540B,568C,575B,610C,631B,652A,660C,688B,737G,744B,758E,793B,814X"
+  },
+  "Now open one-minute changes in the app, and set your first score.": {
+   "f": "b8e3bd5f40e9.mp3",
+   "d": 4.03,
+   "v": "0X,3C,23E,30A,38C,49A,57F,94B,101A,109C,123B,137C,144B,165C,172B,207C,221A,231C,259B,273C,287B,308G,315C,329B,364H,392X"
+  }
+ }
+}

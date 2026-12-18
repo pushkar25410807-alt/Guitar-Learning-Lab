@@ -1,0 +1,50 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Three techniques turn plain strumming into a groove: accents, palm muting and the chuck. Listen to the same chords, first plain, then with all three.": {
+   "f": "7a74ea475602.mp3",
+   "d": 9.6,
+   "v": "0X,1B,28C,63B,105A,113H,126C,133B,161D,171C,175A,183B,201F,257A,267G,280X,316B,322C,327F,362B,383X,399B,405D,418C,424A,439B,464C,485B,513D,527B,548X,593B,647G,661C,668E,710B,738X,750B,755G,759F,773A,781H,797C,811B,859F,873B,880E,887F,901B,957X"
+  },
+  "An accent is a stroke played a little louder than the others. Accenting beats two and four, the backbeat, makes strumming feel like it's moving forward.": {
+   "f": "d7afc6e08485.mp3",
+   "d": 9.43,
+   "v": "0B,6A,12C,26B,61C,75B,103E,131C,138A,146H,166C,173B,194G,201F,216A,222C,230A,238F,262B,283D,290B,332X,379B,431A,439B,464F,506G,520E,548B,577A,584C,600B,607A,615B,653X,682B,688C,694B,722D,729A,737B,750G,764B,778E,785F,792A,800C,814B,828F,849A,857B,882G,889E,903F,924B,938X"
+  },
+  "Keep the other strokes light. The contrast is what makes the accent stand out.": {
+   "f": "cf3acbd90496.mp3",
+   "d": 4.95,
+   "v": "0B,36E,43F,50B,57C,64B,71E,99C,106B,113A,121D,127E,139B,160X,191B,196E,214C,228B,235E,249F,263B,295F,316A,327C,334B,362C,376B,411A,419C,461A,479G,490X"
+  },
+  "Palm muting: rest the edge of your picking hand very lightly on the strings, right where they meet the bridge. The notes become short and thumpy. Listen.": {
+   "f": "850149410acb.mp3",
+   "d": 9.43,
+   "v": "0X,1B,5D,17C,23A,37F,51B,86X,106B,115C,122B,150C,164B,178C,185A,193B,222C,264G,278C,285B,299H,306D,313A,321B,343D,350A,358B,392C,399B,441X,456B,464C,471B,478F,492C,499B,513A,523B,546A,561B,568C,575B,610X,643B,650C,663B,677A,685B,692E,712A,720B,739E,760B,802E,809A,817B,851X,882B,906C,934B,941X"
+  },
+  "Too far from the bridge and the notes disappear; too close and they ring normally. Find the sweet spot. Palm-muted eighth notes on the low strings are the heartbeat of rock and pop rhythm.": {
+   "f": "b6a31fdceedc.mp3",
+   "d": 12.12,
+   "v": "0F,21G,28D,42C,49G,56A,64B,72A,89B,95C,101B,164C,171E,178B,220A,228B,252C,273B,297F,320E,348F,362B,376X,391B,408C,415F,422B,464C,471H,478C,492B,499X,535B,541D,554B,617A,625E,637B,700A,708D,720C,725A,735F,761B,768C,775B,782G,796C,810E,817B,845E,852A,860B,870A,878E,884F,890A,898B,991D,1005C,1012A,1020B,1047C,1054G,1068E,1089C,1110B,1117C,1124A,1132D,1143A,1151B,1187A,1202B,1210X"
+  },
+  "The chuck is a percussive click, like a snare drum. As you strum down, let the palm of your hand land on the strings to stop them instantly. You hear a crisp chk.": {
+   "f": "0349aa836ce8.mp3",
+   "d": 10.84,
+   "v": "0X,1B,6C,11B,25D,32B,60A,68C,98B,119F,140C,154B,168X,192B,196C,200B,235C,249B,256C,263B,284D,294C,298A,315B,323X,362C,369B,396E,410A,418B,425C,438E,445F,466B,495F,501B,508A,516D,530C,537A,545F,551C,557E,564C,599H,606C,627B,634E,648A,656B,723A,731E,737F,749B,756A,764B,806H,827C,848B,890F,897B,911F,918E,925C,932B,960A,973B,1010C,1017B,1031C,1059B,1080X"
+  },
+  "Put the chuck on beats two and four, and it sounds like a drummer is playing with you: down, up, chuck, up, down, up, chuck, up.": {
+   "f": "a18feb445d47.mp3",
+   "d": 8.36,
+   "v": "0X,1B,36F,57A,65B,85F,127G,141E,176B,234C,241E,248F,255B,262F,283B,297D,304A,312E,321B,328A,336H,348C,362B,376F,383B,390F,418B,425X,465B,470C,481E,495F,516A,524D,533C,537A,553B,585D,592C,599B,606A,614D,625A,636B,664C,677E,684F,698A,706D,714C,718A,732B,760D,774B,781A,789D,798C,802A,824B,832X"
+  },
+  "Here are E minor, A and D with the chuck on two and four. Keep the pendulum going, and let the chuck land in time.": {
+   "f": "50257586d1c5.mp3",
+   "d": 7.57,
+   "v": "0X,1B,25F,32B,39D,46E,53B,67A,79E,86B,144C,165B,200F,221B,242D,249E,277A,285F,326G,340E,354H,383B,422A,424B,432A,439C,462B,476A,484E,501F,508E,515B,543X,563B,569H,581C,595B,630A,646H,653C,666B,694D,722C,729B,750X"
+  },
+  "Brilliant. Next, the two great rhythms of Indian popular music: Keherwa and Dadra.": {
+   "f": "e0468f5ba0d8.mp3",
+   "d": 6.31,
+   "v": "0B,57X,73B,79C,92B,127X,141B,146C,151F,165E,172H,186C,200B,207F,214C,221B,235A,246F,258G,272B,307A,315D,324A,332B,356A,365B,454C,461B,468F,489G,496E,524B,552E,566F,573B,594D,608C,615E,622B,629X"
+  }
+ }
+}

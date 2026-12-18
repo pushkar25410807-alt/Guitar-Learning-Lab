@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "You're not limited to the songs in the app. You can import a photo or a PDF of sheet music, and practise it with all the same tools: playback, loops, tempo control and the five stages.": {
+   "f": "379808d99548.mp3",
+   "d": 11.31,
+   "v": "0X,1F,14D,28B,35A,43B,111E,132B,167C,181A,196B,208C,236B,243C,264B,271A,279E,295B,330E,358F,365E,379B,386A,394B,441C,455G,462C,469B,525C,539B,553C,560A,568C,585B,620F,627B,641E,648F,662B,676C,690B,704E,725F,746B,760C,774A,786C,810B,824C,838B,845G,852B,894C,915A,923F,959B,973C,980H,994C,1008B,1015G,1029H,1036C,1043B,1064C,1078B,1127X"
+  },
+  "For the best result, photograph the page flat, in good light, straight on, without shadows. One line or one page at a time works best. Clearly printed music is read far more reliably than handwriting.": {
+   "f": "49aad1bb7015.mp3",
+   "d": 12.01,
+   "v": "0X,2B,20C,41B,62E,76B,118C,146G,153A,161C,180B,208G,215C,222B,250A,258B,282C,296B,345E,373C,380F,387B,394C,401E,408B,429A,437B,444C,457B,478C,504E,509F,527C,541D,555B,576E,590A,604F,610B,615A,623C,639B,667C,674D,695C,702B,716F,723C,730B,751C,765B,793C,814A,822C,839B,853A,861B,948F,962B,969C,976B,983G,997E,1011A,1021E,1035G,1042B,1049C,1070B,1112C,1133B,1154C,1161B,1196X"
+  },
+  "After importing, always listen back while following the page. If a note sounds wrong, tap it and fix it. Check the key signature and the time signature first; they affect everything else.": {
+   "f": "64f0bc5c547b.mp3",
+   "d": 11.01,
+   "v": "0B,4C,15E,29B,36A,44E,57F,64B,71C,85B,92E,113F,127B,169A,177C,194B,201F,208E,222G,229E,236B,264A,272C,289B,331C,365B,380C,401B,429C,436E,443F,457E,485B,492E,506A,514B,553G,567C,574B,588C,595B,616C,637B,658C,665B,679C,707B,756C,777B,791D,805C,812B,868G,882B,945C,959G,973C,980B,987C,1008G,1015B,1029C,1057E,1064F,1099X"
+  },
+  "Now any music you find can become a practice piece.": {
+   "f": "899fce411f5f.mp3",
+   "d": 3.31,
+   "v": "0X,2B,8C,21E,28H,42C,49B,84C,91B,105G,126E,133B,154C,203A,224B,232A,240B,260A,268B,321X"
+  }
+ }
+}

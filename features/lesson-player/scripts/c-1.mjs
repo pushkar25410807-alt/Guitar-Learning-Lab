@@ -1,6 +1,6 @@
 /* Lesson c-1: classical posture. */
 import { tips } from "../lib.mjs";
-export default { title:"Classical posture: support, footstool and hands", minutes:7, inst:"classical",
+export default { title:"Classical posture: support, footstool and hands", minutes:7, inst:"classical", avatar:"off",   // posture lesson: the simple teacher shows the classical position and footstool
  scenes:[
   { label:"Welcome", shot:"wide", chord:null, steps:[
     { say:"Classical guitarists sit in a special way that has been refined over centuries. It looks formal, but it's designed for one thing: to free both hands. Let's set it up step by step.", do:async a=>{ await a.sleep(6500); await a.strum(6,1); } } ]},

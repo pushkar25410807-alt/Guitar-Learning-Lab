@@ -1,0 +1,75 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Ornaments are small decorations on a note: trills, mordents, turns and grace notes. They're written as small symbols, to keep the page clean, and you play them as quick groups of notes. For each one, we'll see the symbol, then the notes it stands for, and hear it.": {
+   "f": "410fe6c592ca.mp3",
+   "d": 15.96,
+   "v": "0X,4E,6A,13B,20A,27B,50C,57B,71A,80E,86B,99C,106F,127B,176A,184C,197E,204A,212B,252F,302A,324E,335B,467C,474B,488C,502E,509A,517B,548X,563B,580X,592B,597C,602F,616B,623C,644B,665A,673E,678F,689G,703C,710A,721E,727F,740B,754X,771B,803A,811C,827B,848H,869C,876B,925C,932F,939A,947H,961C,968B,982A,990C,996B,1015F,1050B,1064C,1085E,1092A,1100B,1132X,1166B,1173E,1179B,1207F,1214D,1221A,1229B,1234F,1238E,1245B,1301A,1313E,1318F,1330B,1337X,1364B,1370C,1397E,1404F,1425B,1432A,1440C,1468B,1475G,1482E,1503H,1510C,1531B,1559F,1566B,1594X"
+  },
+  "A trill, marked t r, is a rapid alternation between the written note and the note above it in the key. On guitar, trills are played with hammer-ons and pull-offs.": {
+   "f": "c51c6edb1f4e.mp3",
+   "d": 10.6,
+   "v": "0B,7F,63A,77D,84C,91B,133D,147C,154A,173B,219C,226B,240A,248B,264E,278F,285C,313B,334A,342B,396C,424A,432B,451X,471B,479A,487B,493C,513B,530A,532B,538A,543F,561G,568B,596C,603B,652X,698B,704F,709B,730E,744F,751D,765B,801F,836B,843A,851H,865C,872B,879F,886G,902B,910A,918E,936C,950B,964C,971A,979F,999A,1007E,1020G,1034B,1055X"
+  },
+  "Here's the trill on the guitar: hammer on and pull off between the two frets, as fast and evenly as you can.": {
+   "f": "0223982b523c.mp3",
+   "d": 7.15,
+   "v": "0B,39C,46F,74E,81F,95A,104B,122E,136F,143D,164B,171X,201B,208E,214A,223E,253C,267B,289A,297E,311F,318E,339G,346B,381F,409G,416B,423C,430A,442B,489C,496B,510G,524D,538B,552C,573B,608A,618B,641F,655C,711X"
+  },
+  "A mordent, a short squiggle, is one quick flick: the note, the note above, and back. With a line through it, it goes to the note below instead.": {
+   "f": "a582a1421ddc.mp3",
+   "d": 9.26,
+   "v": "0B,4A,15E,29F,99B,120F,127E,148F,162B,183F,197B,225F,232B,246G,253H,260C,267A,275B,308C,323B,331C,345F,352A,359B,383X,395B,399C,431A,439D,459E,466F,473G,487C,501A,509C,535B,556X,592B,597F,602B,609H,623D,630C,637B,651F,679B,700X,724B,728E,753F,781B,788C,795E,802A,823C,827E,838F,852B,873C,887B,922X"
+  },
+  "A turn, the sideways S, wraps around the note: the note above, the note, the note below, and the note again.": {
+   "f": "d8bc63b9b0a4.mp3",
+   "d": 7.06,
+   "v": "0X,1B,12E,47C,61B,82D,89C,96B,103F,110B,131C,145G,152B,197C,204B,218E,225B,232C,239A,247B,254C,272E,277F,302X,321B,350C,357E,364B,371A,379D,401C,409G,423B,430C,458F,465B,486X,500B,507C,521E,528B,535A,545B,550G,555E,569F,590B,606A,614B,621C,634B,655C,697B,704X"
+  },
+  "A grace note is a small note before the main note. With a slash through its stem, called an acciaccatura, it's crushed in as fast as possible, right on the beat. On guitar, it's usually a quick hammer-on or slide.": {
+   "f": "927e333ec904.mp3",
+   "d": 14.08,
+   "v": "0B,13A,21C,28B,42C,56E,63B,119A,127E,146C,153E,160B,174A,186B,190G,201F,215A,223C,232B,239C,260F,267A,275B,296X,319B,330X,344B,374H,381C,395B,409F,437B,465C,479A,497B,517E,530F,551B,593F,635B,642C,656B,663C,685B,720D,727B,755C,783B,790G,804D,818B,832A,840D,857B,871A,882B,908X,921B,930D,944B,951E,965A,967B,975A,982B,1031X,1068B,1073E,1078C,1085B,1099E,1113F,1134B,1148X,1165B,1179F,1207B,1249E,1270A,1278E,1300C,1314E,1335B,1356H,1363D,1377B,1405X"
+  },
+  "Without the slash, it's an appoggiatura: it leans, taking about half the main note's value. Listen to the difference: the lean is slower and more expressive.": {
+   "f": "a6e80ecb6b68.mp3",
+   "d": 10.22,
+   "v": "0B,4F,8B,15C,22A,37B,140A,148D,156C,160A,168B,181C,195B,237X,263B,271H,285C,299B,361C,372B,386A,394C,407E,414D,428C,435G,449B,456A,466C,475B,482C,496E,503B,517A,525C,538E,545F,573B,580X,621B,643F,671B,692G,706B,776C,781B,851E,865F,872E,879B,893C,914A,922E,936C,943B,950A,958C,975B,996G,1003B,1017X"
+  },
+  "High notes need many ledger lines, which are hard to read. The sign 8 v a, with a dashed line, means: play everything under the line an octave higher than written. These notes look like they're in the staff, but they sound an octave up.": {
+   "f": "949698ba33e0.mp3",
+   "d": 14.89,
+   "v": "0A,3D,17C,38E,45B,59A,67B,75A,95B,109F,137B,144A,153D,165B,200X,222B,239C,246E,267F,288B,337X,383B,405D,412E,419B,426C,447B,461G,468B,475C,503B,524X,538B,545F,551B,558C,579B,600H,607D,621B,649A,659B,738H,742C,756B,763C,770G,777B,805C,819B,840G,847H,854D,868B,889C,896E,910F,935E,942C,980B,1110C,1117E,1124B,1145A,1147F,1155A,1162H,1178C,1192B,1213F,1220B,1262C,1276E,1283G,1297B,1304X,1330B,1334C,1338B,1345C,1352B,1366C,1373E,1380B,1394C,1408E,1415F,1443G,1450D,1457A,1478B,1486X"
+  },
+  "Here's what that saves you from writing: the same notes with ledger lines. Much harder to read!": {
+   "f": "9abf595f31ee.mp3",
+   "d": 5.87,
+   "v": "0X,1B,37F,44A,52C,70B,84C,98B,105G,112F,126G,133B,140A,151B,158D,164B,206X,233B,256C,263B,270C,291E,298B,305F,326G,333H,347B,368C,375H,382D,389E,396B,431X,455B,462A,468C,474B,486D,505E,510F,535B,584X"
+  },
+  "8 v b, below the notes, means an octave lower. And the word loco means: back to normal.": {
+   "f": "04a9f607416e.mp3",
+   "d": 6.49,
+   "v": "0X,1B,5C,9B,44A,53B,83A,95B,108E,122F,129B,143C,150E,157B,209A,215B,252E,259F,287G,301E,322F,329C,336B,350X,384B,401F,422E,471F,478A,489C,494B,557C,564B,585C,599E,606F,613A,622B,645X"
+  },
+  "A few more marks you'll meet. A comma above the staff is a breath mark: a tiny break. Two slanted lines, a caesura, is a full stop before continuing. A wavy line before a chord means arpeggiate it, rolling it from the bottom up.": {
+   "f": "32f1d99003e7.mp3",
+   "d": 15.36,
+   "v": "0B,7G,21B,28A,36E,49A,65D,73C,80F,108A,118B,148X,181B,187D,201C,207A,216E,228A,239B,246G,253B,281C,295G,309B,330A,346B,351C,355G,369A,379D,393B,414X,439B,452D,466C,473B,487A,501B,508C,529B,536G,543X,574F,595B,609C,623B,637H,651D,665C,672B,742F,777B,828G,849E,856F,870B,877D,887C,891A,918B,924G,930E,937B,979F,1000B,1028X,1068E,1075F,1089C,1096G,1103B,1110H,1117D,1138B,1145A,1153B,1160G,1173E,1222A,1240B,1272D,1279A,1287B,1327C,1334B,1377A,1385E,1394F,1408B,1436G,1443A,1450B,1457A,1463E,1480B,1487A,1496D,1504A,1523B,1533X"
+  },
+  "Here's a rolled chord: notice how each note sounds just after the last.": {
+   "f": "1b37f8b06bdd.mp3",
+   "d": 4.67,
+   "v": "0B,31E,59F,73E,115B,129X,160B,164C,168E,175B,203E,217F,224B,252C,259E,266B,287C,301E,308F,322B,343F,350A,358D,368C,372G,379F,400B,407H,414D,428C,435B,463X"
+  },
+  "Now read a short melody with ornaments. Spot each one, then listen to how it's played.": {
+   "f": "cf984c3d5f96.mp3",
+   "d": 5.63,
+   "v": "0X,1B,7C,20E,27F,41B,76E,90C,97A,105C,110F,115A,123B,137F,151B,158C,165E,179B,186A,194B,230X,261B,265A,273E,289B,331F,345E,352C,366B,373X,390B,449C,470E,477F,484B,491A,499H,516C,530B,558X"
+  },
+  "Ornaments are the sparkle on a melody. Learn the symbols, and play them lightly.": {
+   "f": "632c631b6823.mp3",
+   "d": 5.03,
+   "v": "0B,5E,17C,24A,32B,54D,68B,82A,90D,108E,129F,136E,150C,157A,168C,174B,215X,247B,259C,280B,308A,320E,328F,342B,356X,377B,381A,389C,411B,425A,437H,444D,451C,458B,500X"
+  }
+ }
+}

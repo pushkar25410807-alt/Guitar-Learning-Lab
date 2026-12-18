@@ -1,0 +1,70 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Where a note sits on the staff tells you which note to play. Its shape tells you how long to hold it. In this lesson you'll learn the four basic note values, the rests, and how to count them out loud.": {
+   "f": "d55251170c3f.mp3",
+   "d": 10.97,
+   "v": "0X,1B,18C,39B,67C,74A,84B,91E,97A,106B,144G,151C,172E,179B,221C,235B,249A,257C,283B,297C,318B,353C,360A,369B,374C,390E,394F,413C,427E,434A,442C,456B,463E,470D,484H,505C,512B,533C,567B,577C,591B,605C,619B,640C,647E,654B,668C,689G,710E,717A,725C,741B,769C,783A,795B,862G,869C,883B,918C,953B,960A,968C,986E,993F,1000B,1007C,1028B,1042C,1063E,1070F,1077B,1091X"
+  },
+  "Everything starts with the beat: the steady pulse you tap your foot to. Listen to the click, and count with me: one, two, three, four.": {
+   "f": "01580c706322.mp3",
+   "d": 7.1,
+   "v": "0B,6C,12G,19B,61D,82F,96B,103A,111B,121C,135B,198A,206D,218E,225B,253C,267A,279B,294G,308D,315F,322B,336C,343B,350F,357B,364C,385B,441C,483A,491C,512A,521B,539A,547C,557B,564C,571F,585C,592B,599C,620B,655G,669B,676H,704X"
+  },
+  "Most music groups beats in fours. Each group of four is a bar, also called a measure. The time signature at the start, four over four, tells you: four beats in each bar, and each beat is a quarter note.": {
+   "f": "dbda786fc767.mp3",
+   "d": 11.73,
+   "v": "0B,10C,17B,59C,66B,94A,102B,145G,159E,173F,201C,208A,216B,277G,291E,305B,326A,334D,353C,361A,382B,405C,412F,445E,450C,468B,482C,496B,510C,538B,552C,573B,629F,643B,678D,699B,706G,713E,727B,734C,741G,748B,755G,769E,776F,783B,790C,811E,818B,846C,853B,867G,874F,881A,889B,953A,961D,984C,991B,1033A,1041B,1085E,1106B,1120C,1148B,1169X"
+  },
+  "The quarter note is a filled-in note head with a stem. It lasts one beat. Here's the open G string, four quarter notes per bar.": {
+   "f": "ffd72c044c0a.mp3",
+   "d": 7.64,
+   "v": "0X,4B,11E,31B,45C,66B,129C,164B,171C,190E,195F,213B,241C,255A,263B,272C,293B,300F,314C,321A,329B,350F,364B,371A,379B,416C,437B,458C,465B,493C,500A,508F,523B,579C,586B,600G,614B,621E,649F,656C,677B,691A,697C,703A,711E,751B,758X"
+  },
+  "A half note is an open note head with a stem. It lasts two beats. Count: one, two, three, four.": {
+   "f": "32fbc1de597a.mp3",
+   "d": 5.76,
+   "v": "0X,2B,8D,26C,34G,41C,55B,97C,104B,111F,125C,146B,153C,172E,177F,195B,223C,237B,265D,275C,279A,287B,320A,328B,380C,394B,401C,422E,429A,439F,450B,478C,485B,520G,534B,541H,569X"
+  },
+  "A whole note is an open note head with no stem. It lasts the whole bar: four beats.": {
+   "f": "408471e69d9e.mp3",
+   "d": 5.33,
+   "v": "0B,6D,26E,33F,40B,47C,54B,89C,110A,125B,129C,154B,161C,182F,196B,203C,217B,245C,266A,277C,303B,324C,331F,359B,366E,380F,387A,395D,419C,427G,448F,455A,463B,526X"
+  },
+  "An eighth note has a flag on its stem, and lasts half a beat. Two eighth notes fit in one beat. We count them by adding and: one and, two and, three and, four and.": {
+   "f": "a934a2c521b4.mp3",
+   "d": 9.26,
+   "v": "0X,3B,20C,27B,48C,62B,69C,83B,90G,104C,146B,167C,181A,191C,197B,209D,223B,244D,258H,265G,272F,279B,314C,348B,364C,378B,399C,413B,469F,476B,483A,491B,524C,531A,550C,576E,583B,590A,598C,610A,631B,638C,672B,686F,700C,728A,742B,750C,757B,764C,792F,806B,827C,841G,862E,876B,883C,904B,918X"
+  },
+  "Say it out loud while you play: one and two and three and four and. The numbers fall on the beat, and the ands fall exactly halfway between.": {
+   "f": "6e528b135dde.mp3",
+   "d": 8.04,
+   "v": "0B,11C,25B,39C,46B,67C,74E,81B,95F,102B,109A,117C,140B,154F,161C,175B,203F,210B,259G,273E,287B,294C,301B,315C,343B,350C,378B,392C,399D,406A,415B,434G,441F,448E,462A,470B,478A,485B,527C,541B,555C,590B,604C,611H,625C,632B,688D,702H,709G,716F,723B,730A,742B,759F,766B,801X"
+  },
+  "Silence is part of music too. A rest tells you to be quiet for a certain length. There's a rest for each note value: a whole rest hangs below a line, a half rest sits on top of a line, and a quarter rest looks like a little squiggle.": {
+   "f": "fc6411f1ea99.mp3",
+   "d": 13.59,
+   "v": "0B,15A,23C,30B,64A,72D,90B,104G,111B,139C,146B,195C,216B,223C,230G,237C,251B,265C,279F,286B,300A,308B,316E,344B,372G,379E,386B,400C,414B,421C,442B,463G,470C,498B,505C,519B,526C,533F,540C,547B,568G,575B,617C,631A,642B,651A,659C,664B,696C,724E,752F,759A,767C,774B,795C,816B,830C,849E,854F,865E,872H,879C,893B,900C,914D,942H,949G,956B,963C,970B,998C,1005B,1033C,1047A,1058B,1063G,1068C,1082D,1089H,1096C,1124B,1138E,1159B,1166C,1180F,1187C,1201B,1208F,1229B,1243H,1250B,1313F,1320E,1341F,1348B,1355X"
+  },
+  "Rests still get counted. Here: play, rest, play, rest, then a half note, then a half rest. Keep counting through the silences.": {
+   "f": "80ebecf33c90.mp3",
+   "d": 7.19,
+   "v": "0X,1B,4X,6A,11C,22B,50C,71A,79C,95E,102B,109C,123B,137C,158B,179A,187C,205B,212F,226C,233B,240A,248H,264C,271B,278F,292C,299B,327C,334E,355B,362C,383B,397C,404D,425H,432G,439B,446C,460B,481C,502B,523A,531C,558B,593C,614B,635H,642B,712X"
+  },
+  "Now a mix. Read the rhythm, count out loud, and listen.": {
+   "f": "2ce39f9db03b.mp3",
+   "d": 3.31,
+   "v": "0X,4B,9C,27H,34C,62B,83F,97B,118G,125B,146A,154C,179B,186C,200B,207H,221C,235E,242B,291C,319X"
+  },
+  "Clapping rhythms is a brilliant way to practise without the guitar. Clap the notes, and say the beats.": {
+   "f": "76785565e00f.mp3",
+   "d": 5.91,
+   "v": "0X,4D,13C,17A,25B,66C,73B,108A,116B,166F,173C,180B,194A,208B,250F,257B,264C,271E,278B,306C,320E,341A,355C,366A,376C,397A,412B,418C,444B,465C,486B,493C,507B,514A,522B,547A,563B,586X"
+  },
+  "Steady counting is the secret skill behind every good musician. Next, we'll play our first notes on the top three strings.": {
+   "f": "eab60a04e7d1.mp3",
+   "d": 7.3,
+   "v": "0B,30C,51E,58B,65C,93B,135F,156B,191E,198A,206H,217C,231B,238C,266G,273B,280F,294B,329C,336B,350C,364B,371C,399B,406F,413C,434B,448F,455A,463H,479C,493E,500G,514C,528B,535C,549B,570D,577A,585B,591D,604C,610A,624B,676C,683B,725X"
+  }
+ }
+}

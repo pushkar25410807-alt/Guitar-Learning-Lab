@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Good arrangers move between chords with the smallest possible movement in each voice. That's voice leading. And they swap chords for related ones to add colour. That's substitution.": {
+   "f": "16ea95276c4d.mp3",
+   "d": 11.61,
+   "v": "0B,6F,25B,32C,39B,81A,93F,111A,120B,133F,140B,147C,154E,189B,210F,224B,252A,260E,274H,281B,288A,296E,316B,323A,331E,338F,345A,356F,370A,378F,382B,445A,453E,472B,566G,580E,587B,629A,637B,668X,700B,714C,721B,735F,742A,750E,783B,804G,811E,818B,825H,839E,847F,874D,881C,888B,895A,903B,907C,932B,939C,960E,967H,974C,981G,988B,995X,1034B,1065A,1073F,1121B,1135A,1148B,1159X"
+  },
+  "Look at C to A minor. Two fingers stay exactly where they are. Only one finger moves. The notes C and E are shared, so the change sounds smooth and connected.": {
+   "f": "9e4dc54d63e3.mp3",
+   "d": 10.39,
+   "v": "0F,21B,56F,77A,89D,96E,103B,158F,180G,194B,236C,257B,271C,278B,306F,313C,327B,334C,341B,348D,373C,380B,413E,420F,427A,435B,442F,456A,464G,475B,497A,502F,510A,519B,551X,584B,593C,600E,607B,663C,670B,726C,747B,775X,788B,795E,802F,809B,823C,830B,865C,872E,879A,887B,903A,913F,938B,952C,959B,980C,994B,1036X"
+  },
+  "A bass line that steps down, C, B, A, G, links chords beautifully. That's why C, G over B, A minor, G sounds so natural.": {
+   "f": "4a8ac7583b85.mp3",
+   "d": 8.9,
+   "v": "0B,3A,5C,24B,38H,45D,52C,59B,73G,80B,94A,104B,115C,129E,143C,157B,178A,186B,227C,234B,311E,346B,353A,361F,388B,395G,402C,409H,416C,423B,430X,446B,477C,484B,497F,511E,518B,581E,588G,595A,603B,644E,651F,658A,670C,676B,689C,703B,710X,731B,768C,775E,782A,790B,803E,810F,817C,838B,852E,880B,887X"
+  },
+  "Chords that share notes can stand in for each other. A minor shares two notes with C, so it can replace C. E minor can replace G. Listen to a plain progression, then with substitutes.": {
+   "f": "d40ff90f18a6.mp3",
+   "d": 12.63,
+   "v": "0E,28F,56B,77C,84B,91C,105E,112B,119F,147B,154A,162C,174B,209G,216B,244D,251G,258B,279X,323B,331A,341C,346B,350A,358C,365B,393F,428C,435E,442B,449F,470B,526X,548B,557F,564C,585B,592A,600H,616C,623B,686X,729B,743A,754C,759B,763F,777C,798B,805A,813H,827C,834B,932C,946F,974A,982H,1000C,1007B,1049C,1056B,1098C,1121B,1135F,1163B,1177C,1184F,1233B,1261X"
+  },
+  "You can also add a seventh before a chord to lead into it. A7 leads into D minor. E7 leads into A minor. These are called secondary dominants.": {
+   "f": "6b9431ee4250.mp3",
+   "d": 10.15,
+   "v": "0B,6F,19C,26E,40B,47E,61F,68C,82B,89G,96B,110C,117G,124B,138G,145X,158B,167G,174E,223B,279F,307B,371C,375B,396C,403G,410B,466C,473B,508A,519D,530B,558X,592B,626C,633G,640B,689F,717A,730D,736C,741B,769X,805B,831C,838F,859B,908F,922B,943E,957A,965C,983B,1011X"
+  },
+  "Small movements, big effect. That's the art of voice leading.": {
+   "f": "90da0d636839.mp3",
+   "d": 4.03,
+   "v": "0B,13A,22E,30F,37A,49F,64A,75B,107X,122B,129C,136B,150G,164C,171A,182B,202X,230B,235C,240G,247B,268D,275B,296A,304E,322B,364C,371B,399X"
+  }
+ }
+}

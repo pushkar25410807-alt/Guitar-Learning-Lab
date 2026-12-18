@@ -1,0 +1,50 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "An electric guitar is really half an instrument. The other half is the amplifier. In this lesson: what gain does, why muting matters so much, and the power chord, the electric guitar's favourite shape.": {
+   "f": "728faca50dcd.mp3",
+   "d": 13.61,
+   "v": "0X,1B,7C,20H,27C,34B,76C,90D,104E,111B,139F,153B,160F,167B,181E,202G,216B,251A,259B,337F,344C,351E,379B,428C,463G,477D,484E,498B,519X,560B,597H,604C,611B,653X,679B,683A,691C,722B,736E,757F,778B,792X,805B,810E,815B,864A,872C,883G,890B,911E,918F,925A,936D,941B,974X,994B,1007A,1015C,1031E,1087B,1115X,1129B,1140F,1147H,1154B,1189F,1196B,1203E,1238F,1252G,1273C,1280G,1294B,1322C,1329A,1344B,1357X"
+  },
+  "Gain is how hard the amp is pushed. Low gain is clean: every note clear and glassy.": {
+   "f": "9fc20ab22a9b.mp3",
+   "d": 5.99,
+   "v": "0C,21B,49C,63E,70D,84C,91A,100B,125C,132A,140B,154A,162E,183F,197B,218X,253B,257E,268C,296B,338H,352C,359B,408C,415G,422B,436C,443E,450A,473B,492C,506B,513C,527H,548C,555B,569C,583B,597X"
+  },
+  "Turn the gain up, and the sound starts to break up into a warm crunch. Further still, and it becomes thick, sustained distortion.": {
+   "f": "2b522e9022c1.mp3",
+   "d": 8.47,
+   "v": "0F,23E,29C,54B,61C,68D,75A,91B,99X,121B,152C,159E,166A,174B,182A,190D,202C,208G,215B,229A,242B,248C,253D,263C,267A,275B,289F,303E,310F,324E,338A,346B,367D,374A,384B,409X,450B,454F,479B,493F,521E,528F,542B,579A,591E,611A,620B,646C,653A,666B,693C,700B,721C,728B,784E,798B,819A,837B,845X"
+  },
+  "With gain, every unwanted string rings and hums. So electric players mute constantly: the side of the picking palm lightly rests on strings below the one you're playing, and fretting fingers touch the strings above.": {
+   "f": "a55e40a17b33.mp3",
+   "d": 14.1,
+   "v": "0B,13C,41B,75C,88G,95B,109D,123C,130F,165B,263C,270D,284C,291A,312B,326X,342B,375E,389F,396H,403C,410B,431A,439H,454C,461B,489A,500F,512B,519D,540C,547B,568H,582C,596B,603X,644C,651B,664D,671C,678F,692B,699A,707C,719B,740A,748E,782A,797B,822A,830C,837A,844B,874C,881B,895E,902F,909B,993F,1000G,1007F,1042A,1050H,1068C,1075B,1138C,1145G,1159B,1166C,1173B,1194G,1208B,1259F,1277B,1347A,1355D,1379B,1386G,1400B,1407X"
+  },
+  "Listen to a riff without muting, then with muting. The second one is tight and clean.": {
+   "f": "ac8a42954a1b.mp3",
+   "d": 5.61,
+   "v": "0X,1B,26F,47E,54F,61B,82G,96F,110B,117C,124A,145F,159B,194X,212B,217C,222F,243G,250A,258B,307X,343B,361C,368B,382A,390E,394A,402B,412A,421B,426H,445C,452B,473C,487B,557X"
+  },
+  "A power chord is just two notes: the root and the fifth, often with the root doubled on top. First finger on the sixth string, third fret. Third finger on the fifth string, fifth fret. That's G five.": {
+   "f": "f795ab61d16a.mp3",
+   "d": 12.71,
+   "v": "0B,5A,9C,28E,63F,91B,98C,105A,113F,134E,139C,164B,192X,216B,220C,231F,245B,280G,294B,308G,315B,329X,349B,355E,361G,368F,396B,403C,410F,424A,436B,441E,445A,453E,463B,470E,484C,491D,505C,512A,530B,538X,574B,580E,585F,599B,606G,613B,620F,634E,641D,648A,656C,660B,748F,783B,790G,804B,832X,864B,868F,886B,893G,900F,921D,928A,936B,948G,955B,1004C,1032G,1046B,1053G,1081B,1088C,1095B,1116X,1147B,1198G,1212D,1240C,1247G,1261B,1268X"
+  },
+  "Add your little finger on the fourth string, fifth fret, for a fuller sound. Strum only those three strings.": {
+   "f": "a783e359d953.mp3",
+   "d": 6.83,
+   "v": "0B,4C,15B,22C,29E,43B,50E,57F,64G,78F,99B,106D,113A,121B,128G,141E,155B,183C,190B,230G,249B,256G,270B,298X,323B,336G,350F,357H,364C,371B,385C,406E,413B,434X,470B,492D,499A,507B,513E,525F,532B,560F,574B,637C,658B,679X"
+  },
+  "The shape moves anywhere. Slide it to the fifth fret for A five, and the seventh fret for B five. Power chords sound strong with distortion, where full chords get muddy.": {
+   "f": "38efedda69d6.mp3",
+   "d": 11.2,
+   "v": "0X,1B,23C,30A,53F,67B,81C,95B,109F,116C,123B,144X,171B,187H,194D,201B,215F,243G,257B,278A,293B,301A,312G,321E,335G,349D,363B,377G,391X,416B,451C,458G,465B,486G,493B,521F,535A,543B,564G,578E,585C,592B,599C,606G,620B,627X,673B,677C,688E,723B,758C,765E,772A,780B,791E,819C,826F,833B,875E,889F,924B,931C,951F,958C,964G,985E,992F,1020E,1027B,1069A,1079F,1084B,1116X"
+  },
+  "Gain, muting and power chords: that's the foundation of rock guitar. More in the electric track.": {
+   "f": "a23691bd75d3.mp3",
+   "d": 6.49,
+   "v": "0C,19B,47A,58F,65B,100A,108C,126E,168B,210X,226B,256G,270C,284B,291C,305B,326C,340G,354E,368B,389E,410F,417D,431H,438B,445X,471B,479A,486E,506B,541C,548H,555B,576C,583B,604C,625B,646X"
+  }
+ }
+}

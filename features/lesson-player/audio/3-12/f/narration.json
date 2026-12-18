@@ -1,0 +1,65 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The notes and rhythm tell you what to play. Tempo, dynamics and articulation tell you how to play it: how fast, how loud, and how each note is shaped. These marks turn correct notes into music. Let's see them on the staff and hear what they do.": {
+   "f": "b7bd81445f5c.mp3",
+   "d": 14.02,
+   "v": "0X,3B,8C,27A,35B,60A,68B,93C,112E,117F,142B,149C,156A,164C,185B,233C,245A,253F,272E,277C,316A,324C,331B,351C,358F,365B,393C,407B,435C,477E,484B,491A,506B,510C,514B,542C,549A,557C,570E,577G,598D,612B,633C,647E,654H,661C,675E,689C,724B,766C,780B,822C,829B,857C,885B,913C,920D,934C,941B,955C,976E,997B,1025C,1039B,1102C,1116B,1130C,1151B,1158C,1165B,1195A,1197B,1205A,1213D,1220A,1229B,1263H,1270G,1277B,1312F,1326A,1334B,1357C,1378B,1385F,1392B,1399X"
+  },
+  "Tempo is written above the first bar, as a word or a metronome mark, like quarter note equals sixty. Here's the same melody at three tempos. Adagio, slow and calm.": {
+   "f": "3fc9c57ed580.mp3",
+   "d": 10.37,
+   "v": "0B,5C,17A,25E,37H,44C,51F,65B,93A,104B,110G,116B,137C,151B,158A,166D,180C,186A,197C,205B,212E,219A,230F,238B,259E,280C,287A,295C,300F,318C,332B,339A,356D,369C,376H,390B,397A,405E,427B,441C,455B,476F,504B,525C,532B,574C,595B,609C,623B,651C,686B,756C,770A,778C,797B,818C,846B,853C,874F,881B,902C,909B,937C,951F,958A,968B,974D,1007C,1015A,1024B,1032X"
+  },
+  "Moderato, a moderate walking pace.": {
+   "f": "d7805fad89cd.mp3",
+   "d": 2.54,
+   "v": "0X,1B,6A,16B,30A,38D,45B,65C,72B,79F,86C,107A,115B,126A,134B,141A,148E,158B,179A,187C,209B,244X"
+  },
+  "And allegro, fast and lively. Other words you'll see: andante, a walking pace; presto, very fast; ritardando, gradually slowing; and a tempo, back to the original speed.": {
+   "f": "6aa741067624.mp3",
+   "d": 10.47,
+   "v": "0X,6B,18C,60B,67G,88A,101B,112C,133D,147C,154B,161G,168C,175B,189C,196B,210A,218C,230F,237C,244F,265B,325C,330B,337C,351E,358C,372B,379C,386B,393E,400F,414B,435A,443C,458B,472A,486B,523G,537C,544B,558G,572D,586B,607C,621A,633B,646C,653D,667B,674C,688B,695C,702B,709C,737B,779C,800B,807C,828B,835C,849A,857F,872A,880C,894A,902B,938F,945B,966C,973F,980B,987A,995B,1041X"
+  },
+  "Dynamics are the volume marks, written below the staff in bold italic letters. P means piano, soft. F means forte, loud. M for mezzo means moderately. So from softest to loudest: pianissimo, piano, mezzo piano, mezzo forte, forte, fortissimo.": {
+   "f": "70ec07fdef9b.mp3",
+   "d": 15.57,
+   "v": "0X,1C,28A,36B,53C,60B,67A,75E,88F,95B,109A,124D,135C,142B,163F,170B,191A,201B,212C,219B,247C,254E,261G,275B,282A,290E,303F,310B,331C,352B,359H,373C,380B,422C,436B,443A,451B,470A,478B,493A,501C,538B,559E,580B,587C,615G,622B,650A,658E,668B,675C,696B,710C,724E,731F,738B,745C,794B,801C,829B,836C,843B,885A,893D,899B,919C,933B,947C,954B,975C,989F,996A,1004B,1034C,1048B,1055C,1076D,1083E,1090B,1134A,1142B,1177C,1191A,1211C,1261B,1275A,1291C,1331B,1345C,1352B,1366G,1380E,1387F,1394C,1415B,1422G,1436F,1443B,1450C,1464B,1471G,1485F,1492B,1520C,1541B,1555X"
+  },
+  "Listen to a phrase played softly, then loudly.": {
+   "f": "1e14d7dee3db.mp3",
+   "d": 2.94,
+   "v": "0X,2B,32F,60G,74C,88B,95A,103C,119B,154G,168C,175B,203C,238E,245B,252C,266B,287X"
+  },
+  "Hairpins show gradual changes. An opening hairpin is a crescendo: get louder. A closing hairpin is a diminuendo: get softer. Sometimes the words cresc. or dim. are written instead. Listen to this phrase grow, then fade.": {
+   "f": "b74e7b9a2a7c.mp3",
+   "d": 13.46,
+   "v": "0A,4C,13A,21B,65C,72F,79B,93C,100F,114B,135C,142B,191C,247A,260B,272C,293A,301B,369C,376B,390C,411B,425D,432C,439B,446C,460B,467C,495H,509C,516B,537C,558A,566B,579C,593B,614A,622B,640C,654B,661C,668B,724G,731B,738C,745B,766D,773A,781B,786D,798B,819E,826F,833E,840B,854C,875B,910E,917F,924B,938C,952F,959A,967E,980F,994B,1008C,1022B,1036A,1044C,1055B,1083C,1097B,1174G,1188B,1230C,1244F,1258B,1265C,1286G,1300C,1307B,1342X"
+  },
+  "Articulation marks shape each note. A dot above or below the note is staccato: short and detached. On guitar, release the finger, or touch the string, just after you play.": {
+   "f": "994ef3530fda.mp3",
+   "d": 10.5,
+   "v": "0B,4D,8B,43C,50B,78A,88D,100B,128C,135A,144B,175C,196B,217C,238B,252E,266F,280B,287A,296B,311G,318B,325A,339B,348C,355B,369C,390B,432D,453B,467C,481B,509E,516F,523B,558C,593B,621C,642B,656E,663C,698D,719B,726F,733B,789C,810B,817E,831A,839D,853C,857B,904C,911B,960C,974G,981B,995A,1003C,1032B,1046X"
+  },
+  "Compare that with legato, smooth and connected, often shown with a slur over the notes.": {
+   "f": "10c7d01d61f0.mp3",
+   "d": 5.25,
+   "v": "0X,5F,15A,23C,56F,66E,70H,84C,91D,112C,119B,126C,140B,210C,231A,239B,244C,256B,270C,291E,305G,312F,326B,340C,361F,368B,403D,424B,431C,438G,445B,459C,480B,487A,497B,519X"
+  },
+  "An accent, the sideways V, means play that note stronger. A tenuto line means hold it for its full value, with a slight lean. And the marcato, an upside-down V, is a strong, sharp accent.": {
+   "f": "31360bc25ed1.mp3",
+   "d": 11.5,
+   "v": "0B,6C,26B,40C,47B,82C,89F,110B,152A,160B,176A,184C,202B,216A,224C,243B,271D,292C,313B,320C,348B,355C,369B,390E,404F,411C,425H,432B,474E,488F,495B,516G,523B,537A,545E,561F,568B,582C,589B,603A,614F,632B,639F,653B,723C,765B,772A,780D,814B,828C,835F,849B,856D,863A,873B,906C,913E,920C,927G,934B,997E,1032B,1053D,1060A,1068C,1097B,1111C,1125B,1146X"
+  },
+  "Real music combines all of these. Read this phrase: it starts softly and smoothly, grows, has two short accented notes, and ends with a held note. Take a moment to read every mark before it plays.": {
+   "f": "2062afb29904.mp3",
+   "d": 11.95,
+   "v": "0X,2F,16B,30A,38B,56C,63A,72B,80A,88H,97C,104B,125E,132F,139B,146G,153B,195C,216B,223F,230B,272G,279B,286C,300B,356D,366C,370A,383B,413G,420B,434C,448B,525C,532B,539F,546B,553C,567B,574C,595B,616E,623B,630C,651B,672A,680C,700B,728C,784F,798B,805C,826B,840C,861B,882C,896B,910C,924B,938A,948C,953B,964F,992B,1006C,1034G,1041B,1048A,1059D,1071B,1078A,1090B,1097G,1104E,1111B,1118A,1126C,1154B,1189X"
+  },
+  "The marks are the composer's voice on the page. Follow them, and your playing comes alive.": {
+   "f": "e28753df2365.mp3",
+   "d": 5.21,
+   "v": "0X,5B,10C,14A,23D,46B,60C,67B,88A,96C,116B,137A,145E,163B,177E,184A,186C,193A,199C,216B,251C,265B,279G,293H,300C,307B,321C,335A,343F,363A,371C,395B,409C,430A,440B,446C,459D,466A,474C,494B,501G,508B,515X"
+  }
+ }
+}

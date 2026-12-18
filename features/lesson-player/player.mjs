@@ -264,21 +264,31 @@ export async function open(lessonId, host){
     read:{t:()=>G.localToWorld(V(Math.min(fx(BASS?2.2:1.8), LH.palmX+0.02),0,STR_Z)).add(V(0,0.07,0)), o:V(-0.05,0.2,BASS?0.36:0.4), lbl:"", follow:true},
     head:{t:()=>G.localToWorld(V(NUT+0.1,0,0)), o:V(-0.02,0.14,0.42), lbl:"Headstock"}, neck:{t:()=>G.localToWorld(V(fx(6),0,STR_Z)), o:V(-0.02,0.2,0.62), lbl:"The neck"}, body:{t:()=>G.localToWorld(V(-0.17,0,0)), o:V(0.04,0.18,0.62), lbl:"The body"} };
   let camFrom=null, camTo=null, camT=1, camDur=1100; const camPos=V(0.05,1.24,2.3), camLook=V(0.04,1.12,0.05);
+  const CLOSE=new Set(["fret","pick","read","head","neck","body"]);    // close-ups: the room behind is softly blurred
   let curShot="wide"; function shot(name, ms=1100){ curShot=name; const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
   const cam2=new THREE.PerspectiveCamera(38, 1.2, 0.02, 20);
 
   /* trial: lessons flagged avatar:"v2" use the rigged teacher in avatar2/ (falls back to this one if it can't load) */
-  if(S.avatar==="v2"){ try{ AVT=await (await import("./avatar2/avatar2.mjs")).attach({THREE, scene, T, G, SH, LH, RH, limbs, fx, STR_Z, BOARD_Z, MK}); }catch(e){ console.warn("avatar v2 unavailable, using the standard teacher", e); AVT=null; } }
+  const TG=(host.teacher&&host.teacher())==="f"? "f" : "m";      // the learner's teacher choice: male or female (voice and 3D teacher)
+  /* every lesson video uses the 3D teacher, except scripts that say  avatar:"off"  (posture lessons that need the standing/
+     classical positions the simple teacher can show). Set AVATAR_ALL to false to go back to the old per-lesson flag. */
+  const AVATAR_ALL=true;
+  if(AVATAR_ALL? S.avatar!=="off" : S.avatar==="v2"){ try{ AVT=await (await import("./avatar2/avatar2.mjs")).attach({THREE, scene, T, G, SH, LH, RH, limbs, fx, STR_Z, BOARD_Z, MK, teacher:TG, getCam:()=>cam}); }catch(e){ console.warn("avatar v2 unavailable, using the standard teacher", e); AVT=null; } }
+  /* the studio room behind the teacher (room/); the plain background stays if it can't load */
+  let ROOM=null; if(host.roomOn? host.roomOn() : true){ try{ ROOM=await (await import("./room/room.mjs")).attach({THREE, scene, floor}); }catch(e){ console.warn("room unavailable, plain background", e); ROOM=null; } }
 
   /* ---------- narration: recorded audio first, phone voice as fallback ---------- */
   let NARR=null, vbusy=null, speaking=false, level=0, analyser=null;
-  let BANK=null; try{ if(host.hasAudio("_notes")){ const r=await fetch(new URL("audio/_notes/narration.json", import.meta.url)); if(r.ok) BANK=await r.json(); } }catch(e){}
-  const AUD=S.audio||host.audioOf(lessonId); if(host.hasAudio(lessonId)) try{ const r=await fetch(new URL("audio/"+AUD+"/narration.json", import.meta.url)); if(r.ok) NARR=await r.json(); }catch(e){}
+  /* recordings in the chosen teacher's voice (audio/<lesson>/m or /f); older single-voice recordings are a fallback */
+  async function manifest(dir){ const has=host.voices? host.voices(dir) : TG; for(const d of (has.includes(TG)? [dir+"/"+TG, dir] : [dir])){ try{ const r=await fetch(new URL("audio/"+d+"/narration.json", import.meta.url)); if(r.ok){ const j=await r.json(); j.dir=d; return j; } }catch(e){} } return null; }
+  let BANK=null; if(host.hasAudio("_notes")) BANK=await manifest("_notes");
+  const AUD=S.audio||host.audioOf(lessonId); if(host.hasAudio(lessonId)) NARR=await manifest(AUD);
   const bufs={};
-  function getBuf(text){ let e=NARR&&NARR.lines[text], dir=AUD; if(!e && BANK && BANK.lines[text]){ e=BANK.lines[text]; dir="_notes"; } if(!e) return null; if(!bufs[text]) bufs[text]=fetch(new URL("audio/"+dir+"/"+e.f, import.meta.url)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>host.ctx().decodeAudioData(b,ok,no))).catch(()=>null); return bufs[text]; }
+  function entry(text){ return (NARR&&NARR.lines[text]&&{e:NARR.lines[text], dir:NARR.dir}) || (BANK&&BANK.lines[text]&&{e:BANK.lines[text], dir:BANK.dir}) || null; }
+  function getBuf(text){ const x=entry(text); if(!x) return null; if(!bufs[text]) bufs[text]=fetch(new URL("audio/"+x.dir+"/"+x.e.f, import.meta.url)).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>host.ctx().decodeAudioData(b,ok,no))).catch(()=>null); return bufs[text]; }
   function prefetch(i){ const sc=S.scenes[i]; if(!sc) return; sc.steps.forEach(st=>{ if(st.say) getBuf(st.say); }); }
   let curSrc=null, voiceQ=Promise.resolve();
-  function stopVoice(){ voiceQ=Promise.resolve(); subT.forEach(clearTimeout); subT=[]; try{ curSrc&&curSrc.stop(); }catch(e){} curSrc=null; try{ if(speechSynthesis.speaking) speechSynthesis.cancel(); }catch(e){} speaking=false; }
+  function stopVoice(){ voiceQ=Promise.resolve(); subT.forEach(clearTimeout); subT=[]; try{ curSrc&&curSrc.stop(); }catch(e){} curSrc=null; try{ if(speechSynthesis.speaking) speechSynthesis.cancel(); }catch(e){} speaking=false; if(AVT&&AVT.hush) AVT.hush(); }
   /* subtitles one sentence at a time, timed by length */
   let subT=[]; function subtitles(text, secs){ subT.forEach(clearTimeout); subT=[]; const parts=text.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g)||[text]; const total=text.length; let acc=0;
     parts.forEach(pt=>{ const at=acc/total*secs*1000; subT.push(setTimeout(()=>{ sub.textContent=pt.trim(); }, at)); acc+=pt.length; }); }
@@ -286,13 +296,14 @@ export async function open(lessonId, host){
   function say(text, my){ const p=voiceQ.then(async()=>{ if(my!==gen) return; const D=window.__lpDebug; if(D){ D.n++; D.max=Math.max(D.max,D.n); } try{ await sayNow(text, my); } finally { if(D) D.n--; } }); voiceQ=p.catch(()=>{}); return p; }
   async function sayNow(text, my){ sub.textContent=""; const p=getBuf(text);
     if(p){ const buf=await p; if(my!==gen) return; if(buf){ const c=host.ctx(); const src=c.createBufferSource(); src.buffer=buf; const g=c.createGain(); g.gain.value=1.15; if(!analyser){ analyser=c.createAnalyser(); analyser.fftSize=512; analyser.connect(c.destination); } src.connect(g); g.connect(analyser); curSrc=src; speaking=true; subtitles(text, buf.duration);
-        return new Promise(res=>{ src.onended=()=>{ if(curSrc===src){ curSrc=null; speaking=false; } res(); }; src.start(); }); } }
+        return new Promise(res=>{ src.onended=()=>{ if(curSrc===src){ curSrc=null; speaking=false; } if(AVT&&AVT.hush) AVT.hush(); res(); }; const t0=c.currentTime+0.02; src.start(t0);
+          if(AVT&&AVT.speak){ const x=entry(text); AVT.speak(x&&x.e.v, t0, ()=>c.currentTime); } }); } }
     subtitles(text, text.split(/\s+/).length*0.4); return speak(text, my); }
   /* phone voice: primed from the Play tap, a short gap after any cancel, default-voice retry, and a clear notice if it stays silent */
   let voiceOK=null, triedDefault=false;
   function speak(text, my){ if(!("speechSynthesis" in window)){ notice(); return sleep(text.split(/\s+/).length*380); }
     return new Promise(res=>{ let started=false, done=false; const fin=()=>{ if(done) return; done=true; speaking=false; res(); };
-      const go=(useDefault)=>{ const u=new SpeechSynthesisUtterance(text); if(!useDefault){ try{ const v=host.voice(); if(v){ u.voice=v; u.lang=v.lang; } }catch(e){} } u.rate=0.98;
+      const go=(useDefault)=>{ const u=new SpeechSynthesisUtterance(text); if(!useDefault){ try{ const v=host.voice(TG); if(v){ u.voice=v; u.lang=v.lang; } }catch(e){} } u.rate=0.98;
         u.onstart=()=>{ started=true; voiceOK=true; if(my===gen) speaking=true; }; u.onend=fin; u.onerror=fin; speechSynthesis.speak(u);
         setTimeout(()=>{ if(started||done||my!==gen) return; if(!useDefault && !triedDefault){ triedDefault=true; try{ speechSynthesis.cancel(); }catch(e){} setTimeout(()=>go(true),150); } else { voiceOK=false; notice(); } }, 1600); };
       go(triedDefault && voiceOK===null);
@@ -327,6 +338,7 @@ export async function open(lessonId, host){
     if(camT<1){ camT=Math.min(1,camT+dt*1000/camDur); const e=ease(camT); camPos.copy(camFrom.p).lerp(camTo.p,e); camLook.copy(camFrom.l).lerp(camTo.l,e); }
     else if(SH[curShot] && SH[curShot].follow){ const tg=SH[curShot].t(); camLook.lerp(tg, Math.min(1,dt*3)); camPos.lerp(tg.clone().add(SH[curShot].o), Math.min(1,dt*3)); }
     cam.position.copy(camPos); cam.lookAt(camLook);
+    if(window.__lpCamOverride){ const o=window.__lpCamOverride; cam.position.set(...o.p); cam.lookAt(...o.l); }      // test hook only
     if(analyser && curSrc){ analyser.getByteTimeDomainData(lvl); let m=0; for(let i=0;i<lvl.length;i+=4) m=Math.max(m,Math.abs(lvl[i]-128)); level+= (m/60-level)*0.5; } else level*=0.8;
     head.rotation.y=Math.sin(t*0.6)*0.05; head.rotation.x=Math.sin(t*0.9)*0.025+(speaking?Math.sin(t*3.1)*0.015:0); torso.scale.x=1+Math.sin(t*1.4)*0.006;
     mouth.scale.y= curSrc? 0.18+Math.min(1,level)*1.1 : speaking? 0.25+Math.abs(Math.sin(t*11)*Math.sin(t*4.3))*0.9 : 0.18;
@@ -335,9 +347,12 @@ export async function open(lessonId, host){
     { const ks=Object.keys(A.held).map(Number); const want= ks.length? ks.reduce((acc,i)=>acc+LH.tip[i].x-(1.5-i)*0.019+0.004,0)/ks.length : LH.palmX; LH.palmX+=(want-LH.palmX)*Math.min(1,dt*6); }
     for(let i=0;i<4;i++){ if(!A.held[i] && !(A.moving&&A.moving[i])) LH.tip[i].lerp(restTip(i), Math.min(1,dt*6)); }
     poseLeft(); poseRight(t); if(AVT) AVT.update(t, dt, level, !!curSrc||speaking);
-    const SZ=R.getSize(new THREE.Vector2()); R.setScissorTest(false); R.setViewport(0,0,SZ.x,SZ.y); R.render(scene,cam);
+    const SZ=R.getSize(new THREE.Vector2()); R.setScissorTest(false); R.setViewport(0,0,SZ.x,SZ.y);
+    if(ROOM){ ROOM.draw(R, cam, CLOSE.has(curShot), dt, [0,0,SZ.x,SZ.y]); R.autoClear=false; R.clearDepth(); R.render(scene,cam); R.autoClear=true; } else R.render(scene,cam);
     if(A.pip){ const pw=Math.round(SZ.x*0.42), ph=Math.round(pw*0.8), x=SZ.x-pw-10, y=SZ.y-ph-10; const tg=SH.pick.t(); cam2.position.copy(tg).add(V(0.06,0.16,0.44)); cam2.lookAt(tg); cam2.aspect=pw/ph; cam2.updateProjectionMatrix();
-      R.setScissorTest(true); R.setScissor(x,y,pw,ph); R.setViewport(x,y,pw,ph); R.render(scene,cam2); R.setScissorTest(false); const pe=$(".lp-pip"); pe.style.width=pw+"px"; pe.style.height=ph+"px"; }
+      R.setScissorTest(true); R.setScissor(x,y,pw,ph); R.setViewport(x,y,pw,ph);
+      if(ROOM){ ROOM.draw(R, cam2, true, 0, [x,y,pw,ph], true); R.autoClear=false; R.clearDepth(); R.render(scene,cam2); R.autoClear=true; } else R.render(scene,cam2);
+      R.setScissorTest(false); const pe=$(".lp-pip"); pe.style.width=pw+"px"; pe.style.height=ph+"px"; }
     raf=requestAnimationFrame(frame); }
   raf=requestAnimationFrame(frame);
 
@@ -360,7 +375,7 @@ export async function open(lessonId, host){
   $(".lp-prev").onclick=()=>{ host.ctx(); prime(); run(Math.max(0,cur-1)); }; $(".lp-next").onclick=()=>{ host.ctx(); prime(); run(Math.min(S.scenes.length-1,cur+1)); };
   $(".lp-rate").onclick=e=>{ A.speed= A.speed===1? 0.75 : A.speed===0.75? 1.25 : 1; e.currentTarget.textContent=A.speed+"×"; };
   $(".lp-cc").onclick=e=>{ e.currentTarget.classList.toggle("on"); sub.classList.toggle("off"); };
-  function close(){ alive=false; gen++; reset(); if(AVT){ try{ AVT.dispose(); }catch(e){} AVT=null; } cancelAnimationFrame(raf); removeEventListener("resize",resize); ro.disconnect(); R.dispose(); root.remove(); document.body.classList.remove("lp-open"); }
+  function close(){ alive=false; gen++; reset(); if(AVT){ try{ AVT.dispose(); }catch(e){} AVT=null; } if(ROOM){ try{ ROOM.dispose(); }catch(e){} ROOM=null; } cancelAnimationFrame(raf); removeEventListener("resize",resize); ro.disconnect(); R.dispose(); root.remove(); document.body.classList.remove("lp-open"); }
   $(".lp-x").onclick=close; root.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
   shot("wide",1); setChord([],1); prefetch(0);
   sub.textContent= NARR? "Press play to start." : "Press play to start. Turn your sound on (and the silent switch off for the voice).";

@@ -1,0 +1,55 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Good strumming isn't about speed. It's about a steady, relaxed motion that never stops: the pendulum. Once you have it, any strumming pattern becomes easy.": {
+   "f": "560fb2ea64c4.mp3",
+   "d": 10.2,
+   "v": "0B,6F,12B,40D,47A,55B,107A,115C,128B,149A,157B,255A,263C,275E,282B,345F,352B,359H,373C,380B,394A,414E,424F,459B,487G,494B,508A,516D,524C,528A,543B,583C,591A,599C,617F,631E,645A,654B,665X,696B,709F,730C,744E,751G,758B,779X,801B,834D,844C,848A,854B,860A,868C,886G,893B,900A,908E,935A,943B,986C,993B,1014X"
+  },
+  "Your strumming hand moves down and up all the time, like a pendulum, in eighth notes. Down on every beat, up on every and. One and two and three and four and.": {
+   "f": "1c0f0b314342.mp3",
+   "d": 10.56,
+   "v": "0E,7F,14B,21D,31C,35A,43B,48C,88B,95A,106F,126E,131C,149E,156F,163A,171C,178D,184A,192E,225B,232D,267B,274A,284B,311C,324A,332B,378A,388B,396X,409B,415C,435B,456C,470E,477F,491B,561C,573E,580C,587A,594C,609G,616B,623A,631B,692C,699A,705E,711A,719C,734G,748B,762C,776A,784B,844F,851C,858B,865F,914B,956G,970E,998B,1012C,1033B,1054X"
+  },
+  "The trick is: the hand never stops. To play a pattern, you simply miss the strings on some strokes, but keep the motion going. That keeps you perfectly in time.": {
+   "f": "81951c147b0f.mp3",
+   "d": 10.33,
+   "v": "0X,1B,53F,74B,81X,98B,105C,125B,139C,167B,188E,202A,213B,232X,257B,265A,273H,284C,291B,298A,306C,324G,331B,359X,373B,419A,431B,488C,509B,516F,530B,537E,544A,552B,563E,598C,605B,612C,626A,646B,691A,701E,707F,727C,734E,755F,762E,769B,797X,833B,867F,888A,896F,916B,972C,986D,1000B,1007A,1015B,1029X"
+  },
+  "Let's try. Down, down, down, down, with the up strokes in the air. Your hand still moves up, it just doesn't touch the strings.": {
+   "f": "ff0f4947d18e.mp3",
+   "d": 8.36,
+   "v": "0B,21E,49C,70B,89E,102F,116B,123C,144E,151F,172B,179C,193E,207F,221B,228C,249E,263F,277B,303F,308B,322E,329A,342B,349E,369F,390B,411C,418B,425C,439B,453X,496B,500E,504F,511C,536E,543F,570A,573F,581A,591G,597B,603D,610A,625B,633X,654B,692C,699B,706F,734B,832X"
+  },
+  "Now the classic pattern: down, down up, up down up. Count it: one, two and, and four and. The missed stroke is the down on beat three.": {
+   "f": "1f74c806bb0a.mp3",
+   "d": 9.02,
+   "v": "0C,14E,21G,28F,35B,49C,56B,63A,71C,96B,131X,143B,148C,159E,166F,180B,187C,201E,208C,222A,230C,252A,267B,272C,283F,290C,297D,304A,323B,334C,355B,359C,370E,377B,419X,437B,446E,460C,467B,474F,509B,530G,544E,572B,579C,593B,614X,656B,663A,671B,694E,715B,743F,757B,764C,778E,785F,792A,800E,814A,822B,898X"
+  },
+  "The motion comes mostly from the wrist and forearm rotating, like shaking water off your hand. The arm stays loose. Brush the strings, don't dig in.": {
+   "f": "b80153597a29.mp3",
+   "d": 10.07,
+   "v": "0X,1B,8A,16E,24F,43E,48C,66A,75B,83A,94E,99F,103B,131G,138A,146B,151C,162B,211G,225E,239B,246D,256C,260A,270E,282B,289C,310B,359A,371C,386B,407C,414B,449F,456B,470E,491G,505E,519C,547A,555B,571X,607B,617D,637C,645A,654B,670C,684B,698A,709F,725B,753X,788B,795D,801B,850C,857B,899X,916B,922E,928F,935B,942C,956B,1005X"
+  },
+  "Down strokes usually catch more of the bass strings. Up strokes just catch the top three or four strings. That's natural, and it sounds good.": {
+   "f": "f3374c3379c4.mp3",
+   "d": 8.85,
+   "v": "0B,6C,12E,19C,26B,33E,54C,61B,75F,103B,110C,138B,152A,160E,180G,187A,195C,213B,276X,313B,317C,321A,330B,337E,358C,365B,386C,393B,400C,428B,449D,459C,463A,478B,505E,519G,533E,547B,617X,650B,676C,697B,711E,725F,739B,746X,764B,769C,774B,802C,809E,816A,824F,861B,882X"
+  },
+  "Now with chord changes: G, E minor, C and D, one bar each. Change chords on the last up stroke, so the new chord is ready on beat one.": {
+   "f": "a280893c3984.mp3",
+   "d": 9.9,
+   "v": "0B,6C,18E,25F,32B,39E,60B,95F,144X,171B,248A,259D,271B,278C,292G,299B,399F,403B,410A,418D,441C,447B,493X,531B,539C,546B,567E,595A,611B,616E,620A,628B,632C,636H,650C,657B,678C,685B,699E,727C,741B,786F,807E,835B,891E,898C,905A,913B,941F,948D,969C,983X"
+  },
+  "If a change is late, it's fine to let the last up stroke hit open strings. Professional players do it all the time. Keeping the rhythm is more important than a perfect chord.": {
+   "f": "476c076721bf.mp3",
+   "d": 11.22,
+   "v": "0B,5G,10F,17B,31C,38B,73H,87C,94B,115X,140B,161G,168D,182B,196C,210H,217A,225C,239H,253C,267B,281D,291C,295A,306B,312E,338B,359C,373F,380A,388F,407B,435C,442B,503C,520B,534G,541C,548B,562E,569A,577H,592C,599B,620F,648E,676G,683B,690D,721C,729B,786A,794B,816C,830B,851A,859B,884A,892E,910A,921E,946B,974X,992B,1001A,1009F,1035G,1042B,1056E,1098B,1119X"
+  },
+  "Great strumming is just a steady pendulum with choices. Next, we'll add accents, palm muting and the chuck.": {
+   "f": "a9d4ccad4c07.mp3",
+   "d": 7.23,
+   "v": "0B,12C,19B,47D,54A,62B,109E,116F,123B,172A,180C,195F,216B,223A,232F,247B,261E,268B,289C,296F,324X,359B,366A,373C,383B,418X,436B,441F,446H,453C,460A,468B,475C,488F,523B,544X,562B,567D,579C,585A,600B,647A,655B,677D,691B,719X"
+  }
+ }
+}

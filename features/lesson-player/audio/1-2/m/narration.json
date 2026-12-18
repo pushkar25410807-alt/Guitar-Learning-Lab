@@ -1,0 +1,70 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Where a note sits on the staff tells you which note to play. Its shape tells you how long to hold it. In this lesson you'll learn the four basic note values, the rests, and how to count them out loud.": {
+   "f": "2b2d3499172c.mp3",
+   "d": 12.14,
+   "v": "0B,6C,12B,19C,33E,40B,89E,96C,103B,117A,125D,140C,147G,154E,175F,224C,238A,246B,251C,256A,264H,277C,291B,369C,376B,397E,418F,439C,453E,460A,468E,473F,499E,520F,527B,555X,598B,634H,641C,648B,707F,747B,754G,775E,782A,790C,806B,834C,841E,855C,862G,869C,876E,883C,897B,918X,941B,947C,952B,966C,973B,1015X,1037B,1045A,1053E,1069B,1083C,1114A,1116B,1124A,1132C,1139A,1146H,1163C,1177E,1191B,1212X"
+  },
+  "Everything starts with the beat: the steady pulse you tap your foot to. Listen to the click, and count with me: one, two, three, four.": {
+   "f": "6d648aecaf65.mp3",
+   "d": 8.47,
+   "v": "0B,6C,12G,19B,54A,62D,76C,83G,90F,111A,119B,193C,200B,234A,242E,258F,293B,300C,307A,320C,326E,339G,346F,402B,473C,480F,490E,494H,515C,522B,543X,555B,584C,591E,598A,607F,614B,627A,635C,647B,661X,684B,694E,701A,709B,713F,766B,794G,801E,836B,843X"
+  },
+  "Most music groups beats in fours. Each group of four is a bar, also called a measure. The time signature at the start, four over four, tells you: four beats in each bar, and each beat is a quarter note.": {
+   "f": "1518645ea9be.mp3",
+   "d": 13.06,
+   "v": "0X,1B,4A,7E,13F,26A,34B,56F,84B,91A,99B,148G,162E,190B,211X,241B,259F,280A,290B,294G,312E,333B,347A,355D,392B,406X,418B,425F,432B,439C,446A,453E,479B,493A,504C,511B,525C,532B,546X,593B,602C,623B,630A,639B,688E,695C,702B,716A,724D,738B,780G,794E,815F,822G,843F,850E,864A,882B,889E,902F,942E,947C,965G,979E,986A,994B,1063A,1071D,1104C,1109B,1127C,1134B,1162A,1170B,1217E,1245C,1273A,1281B,1302X"
+  },
+  "The quarter note is a filled-in note head with a stem. It lasts one beat. Here's the open G string, four quarter notes per bar.": {
+   "f": "eeacad412473.mp3",
+   "d": 8.55,
+   "v": "0X,1B,8E,29B,36C,57E,64B,117G,131F,138A,146B,155C,169E,183B,211F,232B,267C,281A,299B,327X,341B,356H,363C,377B,391F,405D,412A,427B,461G,468B,475X,505B,531A,539B,552E,566A,576F,603B,652C,673B,680X,693B,697G,701E,715C,722B,729E,736F,750C,771B,778A,786F,797A,805D,838B,852X"
+  },
+  "A half note is an open note head with a stem. It lasts two beats. Count: one, two, three, four.": {
+   "f": "b9af0a31669e.mp3",
+   "d": 6.53,
+   "v": "0X,1B,7D,25C,33G,40C,47E,61B,89C,103E,110A,120F,134C,148E,155B,176F,204B,232C,246A,265B,279X,293B,301H,315C,322G,336F,357A,365B,450C,465E,472F,479B,500X,514B,523E,530F,572B,600G,614E,642B,649X"
+  },
+  "A whole note is an open note head with no stem. It lasts the whole bar: four beats.": {
+   "f": "f53c61c5e7d0.mp3",
+   "d": 5.85,
+   "v": "0X,1B,8E,28F,35A,43B,49E,55B,97C,104E,111F,118A,126F,137C,158E,165B,172C,191E,196F,214B,221C,235A,243B,257C,278A,292B,300X,336B,342H,355C,369B,383A,391C,398E,419A,430D,457C,464B,490G,504E,511A,519B,580X"
+  },
+  "An eighth note has a flag on its stem, and lasts half a beat. Two eighth notes fit in one beat. We count them by adding and: one and, two and, three and, four and.": {
+   "f": "c38b5369c11c.mp3",
+   "d": 10.47,
+   "v": "0B,6A,12C,18B,37C,51E,58B,93G,107H,114C,121F,135A,143B,172C,186A,229B,242H,249C,256E,263B,277D,291C,298G,305A,313B,362X,401F,427C,434B,455C,462E,469B,483G,497F,532B,539A,547B,586X,616B,640F,654B,661A,669C,708B,715C,750B,764X,788B,794F,799E,806A,814C,834B,841F,873E,880C,904B,946C,960B,967G,988E,1009B,1016C,1023B,1044X"
+  },
+  "Say it out loud while you play: one and two and three and four and. The numbers fall on the beat, and the ands fall exactly halfway between.": {
+   "f": "59f377bfdf7e.mp3",
+   "d": 9.09,
+   "v": "0B,9C,23B,30C,37A,45H,65C,72E,86A,97F,120A,128H,145C,159B,203C,207A,215B,220F,267B,302G,316E,358C,382B,388C,401A,412B,425X,461B,469C,476E,483A,491F,508G,522E,536H,543A,551B,558A,565B,611X,636B,658C,693B,700G,707E,721B,749C,763B,784D,798C,805G,819F,826B,833A,844B,863F,870B,905X"
+  },
+  "Silence is part of music too. A rest tells you to be quiet for a certain length. There's a rest for each note value: a whole rest hangs below a line, a half rest sits on top of a line, and a quarter rest looks like a little squiggle.": {
+   "f": "39e77502eb8b.mp3",
+   "d": 14.95,
+   "v": "0B,14D,21C,28F,42B,63A,71D,91F,105G,112B,147F,196B,230C,244B,251C,258B,272E,286F,293B,307A,315B,338F,352E,359B,373G,387E,394F,422B,429H,450B,485X,532B,550C,557B,571C,578B,592G,599B,641C,648E,655A,668G,675C,682E,689F,717B,757C,764E,785F,799B,806C,820B,834C,848B,869A,880B,892E,899F,906G,913A,921D,938E,945B,966X,983B,988D,1005C,1013G,1027B,1034C,1041B,1104E,1111F,1118C,1132A,1143B,1155C,1162E,1183B,1232C,1246E,1295B,1346A,1352F,1357B,1375H,1382B,1410G,1417F,1431B,1445F,1452E,1473F,1480B,1494X"
+  },
+  "Rests still get counted. Here: play, rest, play, rest, then a half note, then a half rest. Keep counting through the silences.": {
+   "f": "d7feceffd859.mp3",
+   "d": 8.26,
+   "v": "0B,10C,17B,31F,59B,73A,81C,98E,105F,133B,147X,179B,201E,208B,235H,239C,246B,253F,260B,267C,274B,281A,289H,305C,312B,326F,333C,347B,388D,408C,416G,430C,437E,444B,486C,493E,514G,521B,528C,542B,577C,606B,626C,654E,661B,689F,724B,738D,748C,752A,760B,785F,820X"
+  },
+  "Now a mix. Read the rhythm, count out loud, and listen.": {
+   "f": "1a583f38067f.mp3",
+   "d": 3.8,
+   "v": "0X,1B,6C,18E,25B,32A,47C,59B,87X,110B,115F,119B,147C,154F,161B,182A,192B,202E,223F,230C,244A,252H,268C,282E,296B,303A,311B,347C,368B,375X"
+  },
+  "Clapping rhythms is a brilliant way to practise without the guitar. Clap the notes, and say the beats.": {
+   "f": "73a04e1dc42c.mp3",
+   "d": 6.72,
+   "v": "0B,10A,18B,67A,82B,97X,115B,133A,151B,180C,194F,201C,208B,222A,233B,285F,299B,306C,313E,320A,331B,346C,367E,395B,402X,440B,449C,456A,467B,476C,490E,497B,539X,553B,578C,592B,599A,607B,667X"
+  },
+  "Steady counting is the secret skill behind every good musician. Next, we'll play our first notes on the top three strings.": {
+   "f": "6fb2a282fc72.mp3",
+   "d": 8.51,
+   "v": "0X,1B,16C,23G,30B,37C,58E,65B,160F,181B,216E,223F,237B,244A,252D,278B,292C,306G,313B,320F,341B,348A,356B,399A,409B,422X,466B,473C,487B,522X,545B,553H,574C,581E,588G,609F,630C,637E,644B,695A,705C,710B,714D,724C,728A,741B,799C,827B,848X"
+  }
+ }
+}

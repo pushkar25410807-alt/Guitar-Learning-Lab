@@ -1,0 +1,40 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Songs are built from sections, like rooms in a house. Knowing the form helps you learn songs faster, remember them, and arrange them so they build and breathe.": {
+   "f": "5a58fb343768.mp3",
+   "d": 9.09,
+   "v": "0B,15E,22F,43B,78G,85A,93B,158H,165C,172B,186F,193B,235C,263E,277B,298C,334B,340C,353B,374G,388E,395F,409A,418C,425B,452C,480B,494F,508B,522G,536A,548B,558C,579F,593C,614B,635C,642A,650C,674B,695A,704C,712B,740C,754B,761C,768B,782A,790B,824C,838A,846B,903X"
+  },
+  "An intro sets the mood. The verse tells the story. The chorus is the main hook that repeats. A bridge brings contrast near the end. And an outro closes. In film songs, the mukhda is the opening refrain, and the antara is the verse that climbs higher, with an instrumental interlude between them.": {
+   "f": "6da71c9e7bc2.mp3",
+   "d": 17.47,
+   "v": "0B,4C,15B,36C,43B,64C,71B,155G,161B,189C,203H,210B,238E,259B,280C,301B,308E,343C,350B,385C,406B,413F,441B,455F,469A,477B,536C,550D,560C,564A,574B,608A,616B,645D,655C,659A,667B,686C,693B,742C,770B,791C,812B,826C,847B,868C,903B,917C,924B,945C,966B,994G,1001C,1015A,1024B,1039E,1060B,1081A,1091D,1097B,1109E,1123C,1130B,1151C,1165A,1180B,1199F,1206G,1220B,1227C,1241B,1248C,1269B,1290C,1297B,1304D,1332B,1339C,1346B,1374A,1385B,1422C,1429D,1448C,1453B,1513C,1520A,1528B,1542C,1568E,1573F,1591A,1599C,1605F,1625B,1653C,1667A,1676B,1693F,1700B,1707C,1729A,1734B,1742X"
+  },
+  "A good arrangement changes the guitar part between sections. In the verse, play softly: maybe fingerpicking, or just one strum per bar.": {
+   "f": "be2f1838a0a9.mp3",
+   "d": 8.53,
+   "v": "0B,7C,42F,49C,56B,77A,85B,111C,118B,174D,188C,195A,203D,220C,224B,264C,278B,348C,384B,391C,405G,412C,433B,440A,448C,465B,493H,500G,507B,514C,570A,578B,616C,651B,665E,672F,686B,714F,728B,735A,745B,760C,767E,774A,785C,794A,802D,842B,849X"
+  },
+  "In the chorus, open up with fuller strumming. The contrast lifts the song.": {
+   "f": "39d18331a36f.mp3",
+   "d": 4.33,
+   "v": "0B,13E,41F,48E,55B,69C,83A,97B,102D,107A,115F,134A,142F,154B,182D,192C,196A,204C,210B,222C,243B,257D,276C,281B,299C,306B,383E,390F,425X"
+  },
+  "In the bridge, try something different: palm mutes, a different rhythm, or stopping on the first beat. Then return to the chorus with full energy.": {
+   "f": "e78cc7b90c35.mp3",
+   "d": 7.96,
+   "v": "0X,1B,7C,19A,31B,38C,45B,108A,116B,135C,149H,156G,163C,170B,196A,204D,221C,229A,244B,300G,307B,321A,330B,340C,347A,355B,393A,401C,417D,424A,432B,441G,448B,476A,484B,517C,573A,581B,588C,615B,629E,657B,671F,706C,713H,727C,741B,762C,769B,790X"
+  },
+  "When you learn a song, write a map: Intro, Verse, Chorus, Verse, Chorus, Bridge, Chorus, Outro, with the chords of each. Often a song has only two or three different sections, so it's far less to learn than it seems.": {
+   "f": "2d36c9bd6d05.mp3",
+   "d": 11.84,
+   "v": "0X,3B,14C,42B,63E,91A,99C,103B,107C,142B,156X,171B,210F,217G,224B,259E,287B,350E,378F,385B,399A,414B,442E,477B,491C,498E,512C,519B,526C,533B,540F,554B,575E,596B,666C,694B,701E,708F,715G,722B,757E,764C,792B,799C,806B,820F,855B,890G,897B,967C,974B,988C,995B,1002A,1010D,1033C,1047B,1068C,1110B,1117G,1131B,1180X"
+  },
+  "An arrangement that builds and breathes keeps the listener with you to the end.": {
+   "f": "4d00ddf9e528.mp3",
+   "d": 4.39,
+   "v": "0X,5C,25A,33C,37B,62A,68B,74A,80C,86A,94E,130B,151A,159B,227G,234B,276G,283B,304C,311E,318F,325B,381C,416B,430X"
+  }
+ }
+}

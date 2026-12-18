@@ -1,0 +1,40 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Chords have jobs. Some feel like home, some like leaving, and some like a strong pull back. And the way a phrase ends, called a cadence, works like punctuation in a sentence.": {
+   "f": "c14eea2a9d03.mp3",
+   "d": 11.75,
+   "v": "0E,16B,51G,58B,72E,86B,121X,151B,162E,169A,178G,191F,201E,205H,212C,219E,254F,261A,274B,282X,295B,310A,324C,331B,358G,365C,407B,421F,428A,437H,441C,445B,473E,494F,508A,516E,534A,543C,564B,585X,630B,651F,658C,665B,679G,693B,700C,707B,728C,770B,802E,820B,827A,835C,854B,903C,922E,927F,945B,959H,966C,973A,981D,1003C,1010F,1031C,1038B,1087C,1094B,1108C,1150B,1171X"
+  },
+  "Tonic chords, like one and six, feel at rest. Subdominant chords, like four and two, move away. Dominant chords, like five and seven, create tension that wants to return home.": {
+   "f": "556f201d46e9.mp3",
+   "d": 11.61,
+   "v": "0D,9C,13A,21C,27F,46E,60B,88H,95C,102B,109F,144B,158C,172B,193G,207B,214F,221C,235B,249C,263B,291X,333B,349A,357B,367A,375B,384F,412E,419B,467C,479B,486G,493E,514F,577G,584C,591F,598C,619B,633X,678B,684E,689A,697B,713F,734E,748B,769A,777C,799B,806G,820C,827B,834G,841B,862C,869G,876B,942C,949B,963C,977B,1019C,1026F,1040B,1047F,1075B,1082C,1110E,1131F,1152B,1159X"
+  },
+  "The perfect cadence, five to one, is a full stop. It's final and satisfying.": {
+   "f": "83f477e6cf16.mp3",
+   "d": 5.59,
+   "v": "0X,1B,5A,9F,31B,38C,45B,52C,73B,135G,146C,153B,160F,188E,202B,244G,258F,279B,293E,300F,307A,322B,330X,365B,386G,400E,407B,414C,421E,428F,442C,456B,463C,477G,484B,498G,505D,512E,526B,554X"
+  },
+  "The plagal cadence, four to one, is softer. It's the Amen at the end of hymns.": {
+   "f": "985fe91aabbb.mp3",
+   "d": 5.25,
+   "v": "0X,1B,5H,23E,37C,65B,127G,132E,146F,174E,188B,237E,251F,272G,279B,286X,321B,356D,370C,377A,387C,392B,396C,417B,431C,445B,459G,466B,480A,500B,520X"
+  },
+  "The half cadence ends on five. It's a comma, or a question: the music isn't finished.": {
+   "f": "0b5957350f38.mp3",
+   "d": 5.87,
+   "v": "0X,1B,6D,24C,32G,39C,60B,137F,144A,154G,168D,189B,196G,210B,217X,251B,265C,272D,292C,300A,309E,315F,320B,327E,355B,362F,369B,376F,418B,450A,458F,469B,532C,546B,581X"
+  },
+  "And the deceptive cadence goes from five to six minor, instead of home. It's a surprise, a twist in the story.": {
+   "f": "2753f7fa4f3d.mp3",
+   "d": 7.77,
+   "v": "0B,40C,47B,68C,89B,124E,145F,159B,173A,183G,196D,210B,266A,277D,282E,287B,294C,315B,322X,336B,365C,372B,386E,407F,435B,442X,484B,490C,509B,516C,523A,537B,542D,554C,568B,596X,617B,621C,625B,639F,646B,667C,695B,723E,744B,772X"
+  },
+  "Listen for cadences in songs. They'll tell you where every phrase begins and ends.": {
+   "f": "b8f7cc193532.mp3",
+   "d": 5.4,
+   "v": "0B,31G,38A,46C,60B,95C,109B,151E,158F,186B,200X,235B,247E,268F,307E,314C,338G,345B,352G,366B,373C,380B,394A,406B,451C,521B,535X"
+  }
+ }
+}

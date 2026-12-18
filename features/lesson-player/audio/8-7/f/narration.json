@@ -1,0 +1,60 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Film-song arrangers often write Indian ornaments and taals in staff notation, so that every musician in the studio can read them. In this lesson we'll see how meend, kan, murki and gamak are written on the staff, how taals fit into bars, and how Bhatkhande sargam notation compares.": {
+   "f": "5f4223553fc2.mp3",
+   "d": 17.49,
+   "v": "0G,14C,21A,32B,43E,50C,64F,71C,78B,120E,127G,141B,148A,156D,160C,164B,171A,179B,221F,235B,284D,305H,326B,368G,375C,410B,445C,473B,494C,522B,529A,537B,585C,599B,641C,669B,690F,697B,725C,732A,740B,748X,792B,828C,842B,863F,870B,898C,912E,919A,933B,964A,972C,1006B,1020A,1028B,1080A,1088C,1101A,1111D,1118C,1139F,1146B,1167C,1174E,1181F,1188B,1209C,1216E,1223G,1244C,1258A,1270C,1282E,1331B,1366C,1373A,1381E,1402D,1416B,1430C,1458B,1465E,1472A,1480E,1496A,1504B,1511C,1532B,1539C,1553B,1574C,1602A,1610C,1620B,1627C,1641B,1683A,1691C,1725B,1746X"
+  },
+  "A meend, a smooth glide between notes, is written as a straight or curved line joining the two notes, often marked gliss. or meend. On guitar, slide or bend. Here, Ga glides up to Ma.": {
+   "f": "fa709ec7c2dd.mp3",
+   "d": 11.01,
+   "v": "0X,5B,42C,63B,98A,106C,123B,130A,138B,162C,183B,225A,233C,240B,246C,260B,316C,358G,365B,372C,386B,407E,414B,463C,484B,519F,526G,533F,547A,556D,562B,574H,595C,602B,650A,659B,699C,720D,734B,748C,769D,783B,804C,811A,819C,825B,844A,852C,890B,897C,918B,939C,953B,967D,974A,982F,995C,1002B,1051A,1060D,1073C,1079A,1087B,1095X"
+  },
+  "A kan is a touch of a neighbouring note before the main note. On the staff it's a grace note: a small note with a slash. Play it as a very quick hammer-on or pull-off.": {
+   "f": "9bac7d7374b8.mp3",
+   "d": 9.86,
+   "v": "0B,6C,53B,74D,88F,109G,116C,137A,145B,162C,190B,218G,225B,253C,260B,267C,295B,323C,351E,365A,373B,413G,420B,483C,511B,562A,570E,576F,581A,589C,605B,612F,619B,647C,668B,696C,717B,724C,738B,752C,766B,773C,780G,787B,794C,801B,822C,829A,837C,857A,867E,900F,907A,915F,927E,933H,940C,947H,961G,982X"
+  },
+  "A murki is a fast, light cluster around a note. It's usually written out as small sixteenth or thirty-second notes, or as a turn sign. Here's a murki on Re, written as a turn, then written out.": {
+   "f": "c12540520a55.mp3",
+   "d": 12.16,
+   "v": "0B,7A,17E,22B,75C,82G,103B,110A,118B,132F,142E,146H,153C,160A,168D,187E,192F,210E,217G,224B,231E,238B,252C,273B,294C,328B,389F,396B,410C,431B,473A,481F,488B,515C,522B,550F,578B,592C,599B,627A,635B,647C,675B,696E,717B,724C,731B,745C,780B,829C,857B,892C,899A,911E,918F,925B,960D,974C,981F,988B,1009F,1016B,1037C,1051B,1072C,1114B,1121C,1142B,1163C,1177B,1212X"
+  },
+  "A gamak is a heavy shake between notes. It's often written as a trill sign with a wavy line, or with the word gamak above, sometimes with the two notes shown. Play it as a wide, strong oscillation, on guitar with a wide bend vibrato.": {
+   "f": "52ba70e0a470.mp3",
+   "d": 14.29,
+   "v": "0X,1B,6A,11D,24C,30A,38D,43C,61B,68C,96G,103B,124C,145A,156B,179C,207B,242C,263B,284E,291F,298G,305F,319A,327B,346C,360B,367A,377B,390C,397H,404B,425C,432B,460F,474B,502H,509D,516C,523B,537E,551F,565B,586F,593C,600B,621C,628A,638C,655A,667B,685G,692B,706C,713A,721B,725C,741E,745F,778B,806C,820B,848C,869B,890C,911B,918A,926C,946B,981A,989F,1004C,1011B,1046E,1088B,1109C,1116B,1158C,1172E,1193C,1200B,1207C,1228D,1242H,1249F,1256B,1263A,1271E,1282A,1290C,1297B,1304A,1312C,1347B,1354C,1361A,1372B,1378D,1383B,1404C,1411B,1425X"
+  },
+  "Taals map onto Western time signatures. Keherwa, eight beats, is written as two bars of four-four, or one bar of eight-eight. The sam, the first beat, gets an X above it, and the khali, the empty beat, gets a zero.": {
+   "f": "8d464d005e3b.mp3",
+   "d": 12.89,
+   "v": "0B,6E,26F,33B,40C,54A,62E,74F,95C,102B,130C,151B,179C,200B,242C,273A,281C,289B,296C,317G,324D,338C,345B,366A,374B,421F,428B,449C,470B,491A,499D,527B,534G,555B,569G,583E,590F,604B,618F,625B,632A,640D,661B,668G,675C,682B,696C,710B,738C,773B,801C,808E,815A,823B,857C,864B,871A,879B,901C,922B,936C,957B,971A,979D,990G,997C,1004B,1018C,1046B,1053D,1078C,1085B,1130C,1137B,1151A,1159B,1184C,1212B,1247F,1254B,1261C,1268B,1282X"
+  },
+  "Dadra, six beats, fits one bar of six-eight: dha dhi na, dha ti na. X on beat one, zero on beat four.": {
+   "f": "ae69e7eacc3c.mp3",
+   "d": 7.98,
+   "v": "0X,5B,11E,17D,24F,38D,59B,73C,80B,87A,95B,122A,130C,141B,155F,162B,169A,177D,193B,200G,207B,221C,228B,242C,249B,316C,323B,344C,351B,372C,379B,386C,400D,407B,456C,463B,470C,526B,533C,575B,596A,604B,625F,639D,653C,660B,688F,695C,702H,709D,716A,724B,748G,755B,762H,790X"
+  },
+  "Teentaal, sixteen beats, fits four bars of four-four. Its markings are X, 2, 0, 3: clap, clap, wave, clap, on beats one, five, nine and thirteen.": {
+   "f": "5dc5fa2c7504.mp3",
+   "d": 9.39,
+   "v": "0B,33E,40F,47B,96A,104B,158A,166E,173F,180A,188D,213B,220G,241F,255G,262E,269F,283B,297C,311B,346A,354D,359B,392C,413B,483C,490B,539C,574A,582C,610A,627F,635C,649B,656C,684A,692E,702F,709B,751F,758D,772C,779G,793H,800C,814G,821C,828D,842B,877C,884B,933X"
+  },
+  "Bhatkhande notation writes the sargam letters themselves. A dot below means the lower octave, a dot above means the upper octave, a line under the note means komal, and a line above Ma means tivra. A dash holds the note. Here's a phrase in Bhatkhande, and below it, the same phrase on the staff with Sa on C.": {
+   "f": "fc57b441b560.mp3",
+   "d": 18.54,
+   "v": "0X,1B,6D,18C,46B,53C,81B,88C,102B,130A,139C,143B,182C,231B,280C,301H,308B,322C,361B,367C,373B,380D,387A,403B,410C,417B,466C,480F,494C,501E,508B,522C,536B,592C,599A,607C,619G,626B,668A,676F,687B,694E,708B,736G,743C,771H,778C,792B,799C,806B,827C,848A,856B,881C,909A,921E,932A,953B,958C,970D,977A,985C,989B,993C,1000A,1008C,1023G,1030A,1040D,1055C,1059B,1120G,1127B,1134C,1148B,1162C,1183B,1190C,1204B,1218A,1227B,1236E,1250F,1264B,1278C,1299B,1327C,1334B,1376G,1390B,1397C,1404B,1432A,1440D,1452C,1458A,1466C,1485B,1492C,1583B,1618C,1625B,1639G,1653C,1660B,1681D,1688A,1697B,1719C,1726E,1733G,1740F,1747B,1768D,1782E,1796F,1803B,1852X"
+  },
+  "And a phrase with komal notes: re and dha with a line under them. On the staff, with Sa on C, they become D flat and A flat.": {
+   "f": "0be72bca7092.mp3",
+   "d": 8.23,
+   "v": "0X,5B,22G,36C,50B,64F,78A,86C,108A,119E,126F,132A,140C,156B,247C,254B,275C,296F,303B,317C,324D,331B,352D,373C,387B,394C,401A,420C,447B,465F,470A,478B,501C,508E,515G,529B,550E,557D,571B,578D,585B,613A,624C,629B,640C,654A,661B,690G,711D,718C,746B,760G,774C,788B,816X"
+  },
+  "Now you can read Indian music in two scripts, and move freely between them.": {
+   "f": "9d63590dccc4.mp3",
+   "d": 4.42,
+   "v": "0X,6B,12C,25E,39C,60F,74B,88C,102B,158C,179B,186C,200B,270C,312G,340B,361A,372B,387F,394B,422A,435X"
+  }
+ }
+}

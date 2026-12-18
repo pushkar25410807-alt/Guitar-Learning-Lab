@@ -15,7 +15,7 @@ info["feet_y"] = min(W("foot.R")[2], W("foot.L")[2]) - 0.075
 info["H"] = float(H)
 # ---- remove props created by the posing step, reset to rest pose
 for o in list(bpy.data.objects):
-    if o.name in PROPS: bpy.data.objects.remove(o, do_unlink=True)
+    if o.name in PROPS and not o.name.startswith("strap"): bpy.data.objects.remove(o, do_unlink=True)
 for pb in rig.pose.bones:
     for c in list(pb.constraints): pb.constraints.remove(c)
     pb.matrix_basis = Matrix.Identity(4)
@@ -55,11 +55,17 @@ def add_normal(m, img, strength=1.0):
     nm_ = nt.nodes.new("ShaderNodeNormalMap"); nm_.inputs["Strength"].default_value = strength
     nt.links.new(t.outputs["Color"], nm_.inputs["Color"]); nt.links.new(nm_.outputs["Normal"], b.inputs["Normal"])
 SPLIT = []
-def simple_mat(name, img=None, color=(0.8, 0.8, 0.8), rough=0.7, metal=0.0, alpha_img=False, vcol=None):
+def simple_mat(name, img=None, color=(0.8, 0.8, 0.8), rough=0.7, metal=0.0, alpha_img=False, vcol=None, vcol_mul=None):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
     if img:
-        t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+        t = nt.nodes.new("ShaderNodeTexImage"); t.image = img
+        if vcol_mul:   # texture x vertex colour (glTF: baseColorTexture with COLOR_0)
+            c = nt.nodes.new("ShaderNodeVertexColor"); c.layer_name = vcol_mul
+            mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1
+            mi = [i for i in mx.inputs if i.type == 'RGBA']; mo = [x for x in mx.outputs if x.type == 'RGBA']
+            nt.links.new(t.outputs["Color"], mi[0]); nt.links.new(c.outputs["Color"], mi[1]); nt.links.new(mo[0], b.inputs["Base Color"])
+        else: nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
         if alpha_img: nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"]); m.blend_method = 'CLIP' if hasattr(m, "blend_method") else None
     elif vcol:
         c = nt.nodes.new("ShaderNodeVertexColor"); c.layer_name = vcol; nt.links.new(c.outputs["Color"], b.inputs["Base Color"])
@@ -81,6 +87,16 @@ def tinted_alpha_image(src, hexc, res, name):
     px = np.array(im.pixels[:]).reshape(-1, 4); c = lin(hexc)
     px[:, :3] = px[:, :3] * np.array(c) / max(1e-3, px[:, :3][px[:, 3] > 0.5].mean() if (px[:, 3] > 0.5).any() else 1)
     px[:, :3] = np.clip(px[:, :3], 0, 1); im.pixels[:] = px.ravel().tolist(); im.pack(); return im
+def grey_alpha_image(src, HOx, res, name):
+    """strand detail only: the source brightness, lifted like the render shader, colour comes from the vertex colours"""
+    tmp = src.copy()
+    if tmp.size[0] > res: tmp.scale(res, res)
+    im = bpy.data.images.new(name, tmp.size[0], tmp.size[1], alpha=True); im.pixels[:] = tmp.pixels[:]
+    px = np.array(im.pixels[:]).reshape(-1, 4); L = px[:, :3].mean(1)
+    if HOx.get("lmax"): g = 0.55 + np.clip(L / HOx["lmax"], 0, 1) * 0.6
+    else: g = L * HOx.get("lift", 2.2)
+    g = np.clip(g / 1.1, 0, 1); px[:, 0] = g; px[:, 1] = g; px[:, 2] = g
+    im.pixels[:] = px.ravel().tolist(); im.pack(); return im
 if h.data.shape_keys:
     for k in h.data.shape_keys.key_blocks:
         if k.name.startswith("wristfix"): k.value = 0.0
@@ -101,6 +117,31 @@ def bake_mesh(o):
 exported = []
 for o in skinned:
     n = bake_mesh(o); n["src"] = o.name; exported.append((o, n))
+# ---- face morphs for lip sync and blinks: MPFB expression units as shape keys (value 0), eyelashes refitted for the blinks
+from bl_ext.user_default.mpfb.services.targetservice import TargetService as _TS
+from bl_ext.user_default.mpfb.services.clothesservice import ClothesService as _CS
+UNITS = cfg.get("face_units", {"vis_pursing": "mouth-pursing", "vis_protusion": "mouth-protusion", "vis_compression": "mouth-compression",
+                                "vis_puller": "mouth-corner-puller", "vis_retraction": "mouth-retraction", "vis_eversion": "mouth-eversion",
+                                "blink_L": "eye-left-closure", "blink_R": "eye-right-closure"})
+_TU = os.path.join(T, "expression", "units", "caucasian")
+_lash = [(o, n) for o, n in exported if "eyelash" in o.name.lower()]
+LASH_D = {}
+for kn, unit in UNITS.items():
+    sk = _TS.load_target(h, os.path.join(_TU, unit + ".target.gz"), weight=0.0, name=kn)
+    if kn.startswith("blink") and _lash:
+        for lo, ln in _lash:
+            c0 = np.zeros(len(lo.data.vertices) * 3); lo.data.vertices.foreach_get("co", c0)
+            sk.value = 1.0; bpy.context.view_layer.update()
+            try:
+                from bl_ext.user_default.mpfb.entities.clothes.mhclo import Mhclo as _Mh
+                _mh = _Mh(); _mh.load(os.path.join("/tmp/mhassets/ex", AS["eyelashes"])); _mh.clothes = lo
+                _CS.fit_clothes_to_human(lo, h, _mh, set_parent=False)
+                c1 = np.zeros(len(lo.data.vertices) * 3); lo.data.vertices.foreach_get("co", c1)
+                LASH_D[(ln.name, kn)] = (c1 - c0).reshape(-1, 3)
+            except Exception as e: print("lash refit failed", e)
+            sk.value = 0.0; bpy.context.view_layer.update()
+            lo.data.vertices.foreach_set("co", c0); lo.data.update()
+print("FACE UNITS", list(UNITS), "lash deltas", len(LASH_D))
 # wrist morph targets on the body
 bodyx = [n for o, n in exported if o is h][0]
 kb = h.data.shape_keys.key_blocks if h.data.shape_keys else {}
@@ -113,14 +154,38 @@ if "wristfix_L" in kb:
         src = np.array([kb[kn].data[i].co - base.data[i].co for i in range(len(base.data))])
         co += src[idx] * cfg.get("wristfix_amt", 1.5) / max(1e-6, 1.0)
         k.data.foreach_set("co", co.ravel()); k.value = 0
+    for kn in UNITS:
+        k = bodyx.shape_key_add(name=kn, from_mix=False)
+        co = np.zeros(len(bodyx.data.vertices) * 3); k.data.foreach_get("co", co); co = co.reshape(-1, 3)
+        src = np.array([kb[kn].data[i].co - base.data[i].co for i in range(len(base.data))])
+        co += src[idx]; k.data.foreach_set("co", co.ravel()); k.value = 0
+for (lname, kn), d in LASH_D.items():
+    ln = bpy.data.objects[lname]
+    if not ln.data.shape_keys: ln.shape_key_add(name="Basis")
+    k = ln.shape_key_add(name=kn, from_mix=False)
+    co = np.zeros(len(ln.data.vertices) * 3); k.data.foreach_get("co", co); co = co.reshape(-1, 3)
+    if len(d) == len(co): co += d
+    k.data.foreach_set("co", co.ravel()); k.value = 0
 # ---- materials: bake colours
 for o, n in exported:
     nm = o.name.lower()
     if any(k in nm for k in ("hair", "eyebrow", "eyelash")):
         src = first_image(o.data.materials[0]) if o.data.materials else None
         tint = AS.get("hairtint") if "hair" in nm else AS.get("eyebrowstint", "5a5048") if "eyebrow" in nm else "2a2420"
-        im = tinted_alpha_image(src, tint, 512, n.name + "_c") if src else None
-        mt = simple_mat(n.name + "_m", im, alpha_img=True, rough=0.55)
+        HOx = AS.get("hairombre") if "hair" in nm else None
+        if HOx and src:
+            im = grey_alpha_image(src, HOx, cfg.get("hair_res", 1024), n.name + "_c")
+            rzh = np.zeros(len(n.data.vertices))
+            if "restz" in n.data.attributes: n.data.attributes["restz"].data.foreach_get("value", rzh)
+            t_ = np.clip((rzh - HOx["z0"] * H) / max(1e-4, (HOx["z1"] - HOx["z0"]) * H), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
+            cb_, ct_ = np.array(lin(HOx["bottom"])), np.array(lin(HOx["top"]))
+            vc = cb_[None, :] * (1 - t_[:, None]) + ct_[None, :] * t_[:, None]
+            ca = n.data.color_attributes.new("haircol", 'FLOAT_COLOR', 'POINT')
+            ca.data.foreach_set("color", np.concatenate([vc, np.ones((len(vc), 1))], 1).ravel())
+            mt = simple_mat(n.name + "_m", im, alpha_img=True, rough=0.55, vcol_mul="haircol")
+        else:
+            im = tinted_alpha_image(src, tint, 512, n.name + "_c") if src else None
+            mt = simple_mat(n.name + "_m", im, alpha_img=True, rough=0.55)
     elif nm.startswith("jacket"):
         # camel fabric with the darker rolled cuffs as vertex colours; inner faces keep a dark lining
         base = np.array(lin(cfg["jacket"]["color"])); cb = np.zeros(len(n.data.vertices))
@@ -290,7 +355,7 @@ for o in list(bpy.data.objects):
         b = next((n_ for n_ in m0.node_tree.nodes if n_.type == 'BSDF_PRINCIPLED'), None)
         if b and not b.inputs["Base Color"].links: base = tuple(b.inputs["Base Color"].default_value[:3])
         elif nm.startswith("collar"): base = tuple(lin(cfg["jacket"]["color"]))
-    metal = 1.0 if any(k in nm for k in ("chain", "cube")) else 0.0
+    metal = 1.0 if any(k in nm for k in ("chain", "cube", "pendant", "earring", "cylinder")) else 0.0
     mt = simple_mat(o.name + "_m", color=base, rough=0.4 if metal else 0.7, metal=metal)
     for mm in list(o.modifiers):
         for x in [y for y in bpy.data.objects if y]: x.select_set(False)
@@ -298,7 +363,7 @@ for o in list(bpy.data.objects):
         try: bpy.ops.object.modifier_apply(modifier=mm.name)
         except Exception as e: print("apply fail", o.name, mm.name, e)
     o.data.materials.clear(); o.data.materials.append(mt)
-    bone_parent(o, "head" if "mic" in nm or nm.startswith("sphere") else "neck01" if "chain" in nm else "spine01")
+    bone_parent(o, "head" if ("mic" in nm or nm.startswith(("sphere", "earring", "cylinder"))) else "neck01" if ("chain" in nm or "pendant" in nm) else "spine03" if nm.startswith("strap") else "spine01")
     statics.append(o)
 # ---- finalize skinned exports: armature modifier + parent to rig, drop originals
 for o, n in exported:

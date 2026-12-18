@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Every chord is built from a few notes stacked in thirds. Once you know how, you can work out any chord yourself, instead of memorising hundreds of shapes.": {
+   "f": "1e5ad611c244.mp3",
+   "d": 8.64,
+   "v": "0B,4C,8G,15B,22F,43B,106G,113A,121F,126G,138B,145C,159B,194C,201B,250C,264B,299C,334F,348C,362B,383C,432E,439B,467A,475F,479C,483A,491C,501B,529E,543F,557B,571F,578B,592C,599H,613G,620B,683C,697A,706B,719C,726B,740C,747D,761C,768B,817C,824B,859X"
+  },
+  "A triad has three notes: the root, the third and the fifth. Take C major: C, skip D, E, skip F, G. C, E, G.": {
+   "f": "23c520d1f6a4.mp3",
+   "d": 6.89,
+   "v": "0B,7D,35C,42B,91C,105B,140C,147F,154C,168B,224A,233B,238G,249C,263B,270A,283C,304B,311C,318B,346A,355C,363B,377C,391B,440A,449B,454C,466B,508C,543B,592C,620B,648C,662B,683X"
+  },
+  "The third decides major or minor. A major third, four frets above the root, sounds bright. A minor third, three frets, sounds darker. Listen to C major, then C minor.": {
+   "f": "48e9b95095d1.mp3",
+   "d": 10.47,
+   "v": "0X,4B,22C,29B,64C,78B,92C,106B,134C,141E,155F,162A,174B,188C,209B,216C,230B,237C,258B,300C,321B,328G,342F,356G,363B,370C,377B,391A,399B,422F,429B,464C,471A,478B,485A,500B,506C,511B,532C,560A,571B,585C,592B,662G,676C,683A,696B,714E,721A,729B,746C,753E,760C,781A,794C,816B,858C,872B,893A,901C,907B,927C,941B,948C,962B,990A,1002B,1014C,1035B,1042X"
+  },
+  "Lower the fifth of a minor triad, and you get diminished: tense and unstable. Raise the fifth of a major triad, and you get augmented: dreamy and suspenseful.": {
+   "f": "2e0ffeb36134.mp3",
+   "d": 9.49,
+   "v": "0X,1B,4X,5A,9C,18F,39B,53C,60G,67B,74G,81C,88A,99C,106B,134D,141C,148B,155C,162B,169C,183B,190C,211B,225C,253B,306C,319B,340C,361A,371B,389C,396B,403A,414B,436C,464F,478C,485B,513G,527C,534G,541B,548G,555B,562A,570C,575B,580F,601B,615D,622B,636C,643B,650C,692B,699E,706F,713C,748B,776C,790F,804B,818A,826B,842C,849B,877A,885C,908B,915G,922B,943X"
+  },
+  "Now look at an open C chord. From low to high: C, E, G, C, E. Just the three triad notes, some doubled. Every open chord you know works the same way.": {
+   "f": "abe32951c38f.mp3",
+   "d": 9.28,
+   "v": "0X,4B,10C,23E,30F,51B,65C,72A,80F,92B,120F,155B,169C,190G,204A,212B,218C,224B,231E,245D,266C,280B,357C,371B,434C,441B,448C,462B,525C,546B,553C,567B,595A,603C,608B,612C,619A,629B,653C,688G,695B,709C,716A,724F,770B,784C,805F,819B,868C,875B,889F,896C,903B,924X"
+  },
+  "Root, third, fifth. With these, no chord will ever be a mystery.": {
+   "f": "de07542d9aee.mp3",
+   "d": 3.84,
+   "v": "0X,1B,4X,5A,9B,15C,21B,70G,84C,98G,112B,126F,140B,154C,161B,189C,208E,213F,259C,273G,280A,288B,311A,319B,334E,348B,376X"
+  }
+ }
+}

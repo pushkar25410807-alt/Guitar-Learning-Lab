@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "An acoustic guitar can be a drum kit too. In this lesson: the boom-chicka, where the bass note is the kick drum and the strum is the snare, and the chuck, a crisp percussive click.": {
+   "f": "b6a6d7ebba74.mp3",
+   "d": 10.3,
+   "v": "0X,1C,22B,50C,71B,78C,92D,106C,113B,120A,128B,144D,154C,158A,166C,186B,207C,221B,228F,242C,279B,286C,306B,320C,327A,335B,345C,380B,387C,394B,429E,450F,464C,471B,478A,486C,498B,519C,533B,561C,589B,617D,624A,632B,684D,691A,700C,705B,745C,808B,829D,843B,857C,885B,934C,948E,955B,969G,976C,1011B,1025X"
+  },
+  "Boom: pick the bass note of the chord. Chicka: brush the top strings. Boom, chicka, boom, chicka. On G, the boom is the sixth string.": {
+   "f": "dc2a05132c04.mp3",
+   "d": 7.83,
+   "v": "0X,4B,10C,22F,29A,37C,52B,59A,67C,83B,97C,111B,125G,132B,139E,167B,188C,195B,216C,237A,245D,271C,276B,294D,304C,308A,322B,341C,348B,376C,397B,418C,425B,432A,444B,463H,477C,484B,491C,498B,526C,547B,561E,582C,596B,610C,617B,631C,638B,645C,652B,659A,667C,672B,704C,718B,746C,753B,781X"
+  },
+  "Now alternate the bass: sixth string, then fourth string. Boom chicka, boom chicka. It suddenly sounds like a country or folk band.": {
+   "f": "b92cec948bad.mp3",
+   "d": 7.83,
+   "v": "0X,2B,8C,21B,35E,42F,49B,56C,77B,84A,92C,109B,151C,158B,214C,228G,242F,256B,312C,326A,337C,359B,380C,401B,415C,422B,450C,471A,483C,499B,527A,535B,570C,577E,584B,591H,598C,612D,640C,647B,682G,689A,697C,710B,717A,725C,763B,777X"
+  },
+  "On C, the bass alternates between the fifth and fourth strings. On D, the fourth and third. Here's G, C and D.": {
+   "f": "28600755575f.mp3",
+   "d": 6.87,
+   "v": "0B,5D,10B,45A,53C,68B,82E,96F,103C,131B,138A,146B,172C,186G,200C,207G,214B,235G,242E,256B,312C,333D,347B,403G,417B,508C,522B,536C,543B,550A,560B,570C,577B,626C,633B,640C,654B,682X"
+  },
+  "For the chuck, let the side of your palm slap onto the strings as you strum down, stopping them instantly. It's a snare drum on beats two and four.": {
+   "f": "9727194e4129.mp3",
+   "d": 8.09,
+   "v": "0X,2B,8F,13B,20C,27B,41D,48C,55B,76A,84B,110C,117B,138A,146D,169C,177A,186B,203C,210A,219F,228B,270C,291B,333D,340A,348B,352C,377E,384B,412C,419A,430B,449C,470B,498C,512B,526C,554B,603C,617B,645D,655C,659A,668E,673C,678A,686B,718C,732F,753G,767H,795B,802X"
+  },
+  "Some players also tap the body with the fingers for a kick-drum thump. Keep it light, so you don't damage the guitar's top.": {
+   "f": "738136963a61.mp3",
+   "d": 7.04,
+   "v": "0B,14F,21A,31H,39C,46B,53C,67B,81E,88F,95B,123C,139A,141B,149A,157B,225C,232B,274E,281A,289C,312B,319D,329C,333A,343B,359E,366A,379B,390C,411B,425A,433C,441B,455D,462C,469B,525C,539B,546C,560A,568B,607C,621D,642B,649E,677A,689B,697X"
+  },
+  "A full percussive groove: bass, chuck, up, bass, chuck, up. Listen.": {
+   "f": "e1b502adfd42.mp3",
+   "d": 3.99,
+   "v": "0X,2B,8G,21E,28A,36C,69B,97F,104B,111F,118G,125A,133C,149B,184D,198C,205A,213C,243B,278D,285B,292D,302C,306A,340C,347B,361C,389X"
+  },
+  "Now your guitar has a rhythm section built in. Great work.": {
+   "f": "d2c3af4a9892.mp3",
+   "d": 3.86,
+   "v": "0X,3B,9C,22E,29B,36F,43B,64C,78D,99C,106B,113C,120F,127B,183C,190B,225C,239B,260C,274E,302B,316F,337B,379X"
+  }
+ }
+}

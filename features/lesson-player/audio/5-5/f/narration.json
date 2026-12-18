@@ -1,0 +1,50 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Barre chords are a milestone. One finger lies flat across all the strings, like a movable nut. Learn one shape, and you can play every major and minor chord, anywhere on the neck.": {
+   "f": "147b2ac32264.mp3",
+   "d": 10.75,
+   "v": "0X,7B,13D,19C,26F,54B,75C,89A,108C,115F,128B,142C,149B,170C,198F,212B,226G,233B,247C,254H,261D,268B,275C,282B,296G,303A,311B,328D,349B,363E,377B,412C,419B,447H,454B,496G,503A,514B,527C,534D,541B,569C,597B,611C,632F,639E,646B,667C,674B,723A,731C,749B,756C,777G,784B,791A,801C,807B,834C,841B,855A,864C,869B,881E,909F,923B,953C,958B,972F,979C,993B,1000D,1007B,1021C,1049A,1059G,1065B,1071X"
+  },
+  "This is F major. It's an E chord shape moved up one fret, with the first finger barring the first fret. Fingers two, three and four make the E shape.": {
+   "f": "801f4dd0875a.mp3",
+   "d": 8.9,
+   "v": "0X,1B,25C,32B,46C,67G,74C,88B,109C,123B,130C,158B,207E,228F,235B,249C,256B,270A,278C,284B,290D,300C,304A,318F,324B,337G,351C,358B,365F,393B,400G,414C,428B,463A,471D,491C,496B,514G,521B,556G,563B,570C,577B,591C,612B,626G,633C,640B,668C,689B,696F,703B,745G,752F,773A,781C,787B,841C,855B,862A,877B,885X"
+  },
+  "The barring finger should be close to the fret, rolled slightly onto its bony side. The thumb goes behind the neck, around the middle. Pull back gently with the arm, instead of squeezing hard with the thumb.": {
+   "f": "451adc17a66e.mp3",
+   "d": 11.35,
+   "v": "0X,1C,9A,16D,35C,40B,58G,65C,72B,100A,108B,117C,138B,173G,187C,201B,222A,235C,241E,246F,253B,281D,288B,316F,337B,379C,393B,449C,470B,512D,519A,527C,545B,559A,570C,591B,605C,626B,633C,654G,661B,668C,675E,682B,710E,731C,745A,755F,772A,784B,823C,830B,844A,851B,858A,865B,885D,905C,913A,922C,942B,991F,998B,1019C,1026D,1045E,1050F,1068C,1075B,1096C,1103E,1110A,1122B,1130X"
+  },
+  "Pick each string one at a time. If one buzzes, adjust that spot. Usually it's the second or third string, under the barre finger's crease. Move the finger slightly up or down to find a firm spot.": {
+   "f": "2cd430935d7b.mp3",
+   "d": 11.65,
+   "v": "0B,82F,89C,96B,117C,138B,166C,180B,194G,201F,208B,215A,223D,241B,255C,262B,311A,319B,324G,329B,336C,343B,357A,365E,385B,399C,427B,476C,490B,532A,540C,560B,602C,609B,658C,679B,686A,694E,724G,731C,738B,808C,836B,857G,864B,906F,927B,955C,962A,970E,984B,991C,1012E,1019B,1033G,1047B,1068G,1082B,1110A,1118E,1133B,1161X"
+  },
+  "Lift the second finger, and the E shape becomes E minor shape: F minor.": {
+   "f": "1a4331a6406e.mp3",
+   "d": 4.48,
+   "v": "0X,1B,15C,22G,29B,50C,57F,78B,99C,113B,176C,183A,191B,202C,223A,231B,262A,273C,278B,311C,318B,325A,334B,341C,382G,389A,399H,406C,427B,441X"
+  },
+  "Now slide the whole shape. At the third fret, it's G. At the fifth, it's A. The root on the sixth string names the chord.": {
+   "f": "5957f496238a.mp3",
+   "d": 7.13,
+   "v": "0X,1B,7C,19E,33B,40D,50C,54A,65C,69E,87F,101B,115C,122B,129A,146C,166B,187C,194B,208G,222C,229B,236C,243B,313C,320A,333B,338G,357C,371G,378B,406C,427B,441C,462B,476F,490B,504D,514C,518A,526B,544C,558B,586C,621B,649E,684B,705X"
+  },
+  "There's also the A-shape barre, with the root on the fifth string. Here's B flat at the first fret, and C at the third.": {
+   "f": "dbe549fdeeef.mp3",
+   "d": 6.66,
+   "v": "0X,5B,12C,19B,26E,33F,47B,54C,61A,69B,86C,93B,114C,121A,129D,155E,162F,207B,221D,231C,235A,244B,265C,272B,307C,314B,335C,356B,391C,398A,406B,418G,432A,439B,446C,452A,460B,476C,490B,504G,511B,518C,525B,532C,553B,581C,588B,658X"
+  },
+  "Barre chords take a few weeks. Practise in short bursts: one minute, then rest. Starting higher up the neck, around the fifth fret, is easier. And remember: it's technique, not force.": {
+   "f": "89c787a96bfb.mp3",
+   "d": 10.24,
+   "v": "0X,7B,12E,17D,24F,52B,66C,80B,94G,101B,115F,122B,164C,178B,185A,196B,258E,265A,286B,328F,335B,356C,363A,371C,392A,400C,417B,438C,445B,466D,473B,480C,508B,522A,530C,581A,589C,601B,622C,629B,643G,657B,671C,685B,734C,748B,755C,797A,805F,811C,823A,831B,836C,847A,855B,886C,893B,935C,942D,949A,960G,970H,991B,1019X"
+  },
+  "Every barre you play makes the next one easier. Stick with it.": {
+   "f": "0438e008b530.mp3",
+   "d": 3.67,
+   "v": "0X,5B,9C,20F,27A,35E,56B,63H,84C,91B,98A,106C,113B,133C,147B,168F,175C,196B,231C,259B,287F,308B,322C,329B,357X"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Playing a scale straight up and down is just the start. Sequences, called alankars or paltas in Indian music, play the scale in patterns. They train your fingers, your ear and your memory all at once.": {
+   "f": "51fe846abb24.mp3",
+   "d": 11.86,
+   "v": "0X,4B,9C,27B,55C,69H,76B,90C,104D,114C,118A,128B,138C,159E,166C,180B,250D,257B,292C,320B,334F,355B,383F,411B,418C,446B,453C,460D,488B,502E,509A,517E,532B,567C,574B,644C,651A,659H,672B,679A,687B,703C,731H,738B,745A,765B,814C,828A,840C,853B,881F,902G,916B,958F,972B,1000C,1026E,1031F,1049A,1058C,1066A,1074E,1084B,1098E,1105F,1119B,1126F,1140D,1154C,1161B,1182X"
+  },
+  "The first pattern goes up in groups of three: one two three, two three four, three four five. In sargam: Sa Re Ga, Re Ga Ma, Ga Ma Pa.": {
+   "f": "bdd43fa2e99c.mp3",
+   "d": 8.11,
+   "v": "0X,5B,22C,36A,44C,59B,73C,87B,101C,108B,157G,164B,206F,220B,234C,248B,283C,304B,332G,346F,360B,388G,395F,409G,423A,433C,444B,465C,486B,528C,556A,564B,591E,598D,605A,613B,618C,622D,643B,657F,664D,684C,692A,703D,713B,727D,742C,749A,751D,759A,767C,786B,807X"
+  },
+  "Then groups of four: Sa Re Ga Ma, Re Ga Ma Pa, Ga Ma Pa Dha. This one fits neatly into sixteenth notes.": {
+   "f": "0b838f5a1c2a.mp3",
+   "d": 6.7,
+   "v": "0X,4B,10C,22B,64G,85E,99F,113B,127C,134A,142B,147D,164C,172A,183D,201F,208B,215C,229E,237A,239D,247A,255D,277C,299A,301D,309A,316D,331B,352C,380B,387C,415B,443F,450C,464G,478B,520C,534B,604C,632A,645B,666X"
+  },
+  "Thirds skip a note: Sa Ga, Re Ma, Ga Pa, Ma Dha. It sounds instantly more musical, and you'll hear it in countless melodies.": {
+   "f": "7f48bf8ece04.mp3",
+   "d": 7.64,
+   "v": "0X,2B,16C,23B,44C,65B,72C,100B,149C,170E,177G,184B,198A,208D,217C,224E,238A,246D,267C,275A,285H,290C,294B,315D,336C,343B,350C,378B,406C,413E,420B,455C,469B,483A,492E,499B,527F,537E,541H,555C,562F,597B,632A,640C,661B,696C,703B,759X"
+  },
+  "Play each pattern up the scale and back down. Sing it in sargam as you play, with the tanpura drone. Start slow, and raise the tempo only when it's even.": {
+   "f": "9046eecf9b9d.mp3",
+   "d": 9.19,
+   "v": "0X,2B,10C,17B,45A,53C,71B,78F,99B,113C,134B,148F,162A,170C,191B,205C,219E,226F,233B,240C,268B,338C,366A,375B,393C,421B,428F,435B,456C,477A,485E,506B,527C,541B,562C,590B,611H,618A,627B,643H,650D,657C,664F,678C,699A,707C,717B,745C,759A,767F,781A,789C,803B,831F,838C,845B,894C,908B,915X"
+  },
+  "A few minutes of alankars every day builds clean, confident fingers and a strong ear.": {
+   "f": "fc8c04618c57.mp3",
+   "d": 5.06,
+   "v": "0X,3B,9C,15G,22B,29A,37C,48B,62G,69C,76H,83B,90C,111D,118B,132C,146G,153B,167C,181B,230G,237B,279D,300C,307G,314B,335G,349B,391C,398B,433D,440B,475C,496X"
+  }
+ }
+}

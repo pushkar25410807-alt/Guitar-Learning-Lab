@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Analysis sounds academic, but it's a superpower. When you can see the numbers behind a song's chords, you can transpose it instantly, remember it easily, and understand why it sounds the way it does.": {
+   "f": "a3df301e3dae.mp3",
+   "d": 13.18,
+   "v": "0B,4C,15E,22B,71C,78E,85A,94B,102C,116B,130C,144A,152C,162B,176X,205B,239F,260A,276C,294E,308B,329X,372B,442C,449D,456A,464F,476A,484B,496C,510B,538E,545F,566E,608B,629C,663B,669F,689B,703C,710B,717A,725E,741F,748B,811H,832C,846B,853X,880B,889A,899C,907A,915E,932B,988H,995C,1009B,1046C,1051D,1058A,1066B,1100C,1114A,1122B,1132F,1139E,1153B,1188C,1195E,1204A,1206B,1213A,1219F,1239B,1274F,1281B,1316X"
+  },
+  "Step one: find the key. Usually the first and last chords are the home chord. Look for the chord the song keeps returning to. Take this progression: G, E minor, C, D, G.": {
+   "f": "f773341ce0b0.mp3",
+   "d": 11.73,
+   "v": "0X,1B,20A,32B,38E,50C,64G,78C,85B,190F,224B,245G,259F,280B,287A,295H,301C,313E,341B,355A,363E,390A,398E,436B,483A,489F,496B,523C,530E,558A,569B,591E,605F,619B,640A,650B,671C,692B,699F,735A,739B,791C,797B,825A,838B,900X,922B,997A,1008D,1015B,1022C,1036B,1071C,1078B,1099C,1120B,1169X"
+  },
+  "Step two: write the Roman numerals. In G major, G is one, E minor is six, C is four, D is five. So the song is one, six, four, five, one. The famous fifties progression.": {
+   "f": "c29e36c5c306.mp3",
+   "d": 12.67,
+   "v": "0B,16C,23B,30F,58A,66B,88C,95E,109A,117F,143A,152E,176B,190X,225B,259A,267C,275B,282F,310B,359F,366E,380C,394B,415A,427C,435B,442C,449B,484C,491B,519X,536B,542G,548B,562F,576G,583E,611B,657G,671E,685C,692B,699F,706G,713B,734C,754B,760C,766B,787E,794F,801B,822F,836E,843C,864B,878C,892B,906G,920E,941G,962D,976B,990G,997F,1004E,1018C,1039X,1078B,1084C,1090G,1097C,1104B,1111A,1120B,1134A,1142B,1151G,1165B,1179A,1187F,1202B,1216C,1223B,1265X"
+  },
+  "Step three: look for chords that don't belong to the key. They're the interesting bits. In G major, an E major chord instead of E minor is a secondary dominant, leading to A minor.": {
+   "f": "71be96359de2.mp3",
+   "d": 11.84,
+   "v": "0B,16A,27G,39B,74A,82F,88B,94G,101E,136B,157C,164E,178F,188A,192B,200A,209E,216C,223B,244C,311B,347C,352B,401C,408B,429A,437B,447A,460B,485X,517B,558A,567C,574B,580F,608B,615X,631B,663A,673C,680B,686F,700E,735B,770C,784B,819A,832C,840B,847C,861B,875X,893B,909C,916B,972E,986A,994B,1028X,1056B,1094F,1122A,1133D,1145B,1180X"
+  },
+  "A B flat chord in a G major song is borrowed from G minor, and it sounds bittersweet and cinematic.": {
+   "f": "af7a858d810a.mp3",
+   "d": 7.27,
+   "v": "0B,3A,6B,33G,40H,47A,55E,90B,153A,163C,171B,185C,192B,206E,234B,241X,259B,263A,271E,308A,320G,326B,332A,341B,370A,382C,393B,421X,457B,471G,485C,513B,562F,569B,597X,619B,662A,673D,678B,682C,703B,724X"
+  },
+  "Once you see songs as numbers, you'll notice the same patterns everywhere.": {
+   "f": "977e850a2a2f.mp3",
+   "d": 4.76,
+   "v": "0B,7F,41B,76E,90F,111B,118A,131B,140C,154E,161A,169E,182F,196B,203X,233B,239F,245A,253E,260B,315C,322B,329A,340C,357G,364B,415G,422F,443C,450B,471X"
+  }
+ }
+}

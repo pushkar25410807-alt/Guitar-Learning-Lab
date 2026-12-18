@@ -1,0 +1,95 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Every rhythm sits on a grid. The beat can be split into two, three or four equal parts. If you can feel that grid, you can read any rhythm, however tricky it looks. Let's build the grid, then read real rhythms on it.": {
+   "f": "229ab3c2a7da.mp3",
+   "d": 12.05,
+   "v": "0C,7G,14F,28A,36C,43B,99D,106E,127C,134B,155C,169B,176A,184B,226C,240B,310C,317B,359F,373G,387E,394B,415F,429A,437D,455C,460B,492C,520B,541F,562G,576B,583A,591C,629B,643G,650F,685B,699C,706B,720G,727B,748C,783B,790C,797B,839C,853F,860B,881C,923B,993C,1000B,1033C,1046F,1053B,1102E,1109F,1123B,1158E,1165C,1179B,1200X"
+  },
+  "Here's one beat at a time: a quarter, then two eighths, then four sixteenths, then a triplet. Count along: one, two and, three e and a, four trip let.": {
+   "f": "b6513e19298d.mp3",
+   "d": 8.51,
+   "v": "0B,19C,26B,33D,43C,47A,57B,73C,80B,87C,122B,150C,157E,178B,185C,199B,206C,213B,220C,234F,248C,255B,262A,274B,287C,308G,315E,329B,343C,350B,399C,413A,422B,432A,440H,452C,459B,480C,529B,543C,557E,585F,599D,606C,634B,641F,648C,669B,718C,739B,746G,760E,774B,788C,795B,809C,816B,844X"
+  },
+  "The secret: always count the smallest value in the bar. If there are sixteenths anywhere, count every e and a, even through longer notes.": {
+   "f": "ca681c0e8baf.mp3",
+   "d": 8.06,
+   "v": "0X,4B,60A,68E,82F,96B,110C,131E,138B,166A,174E,179B,212C,226B,233F,240B,247C,254A,262E,291C,298B,305C,339B,346G,352B,359C,366B,373C,380B,401C,408B,450C,457B,471F,478C,485A,494C,521B,528C,549G,556B,605C,633B,668G,675B,689F,708E,713C,731B,745C,766B,801X"
+  },
+  "Sixteenth notes combine with eighths into a few common figures. An eighth and two sixteenths: one, and a. Played: long, short short.": {
+   "f": "7d0d823164c0.mp3",
+   "d": 8.04,
+   "v": "0X,1B,56C,77B,98A,106C,121B,142C,156B,163A,171B,190F,211G,232B,239D,253C,260A,268F,281B,288C,316B,330C,393B,456C,463B,519C,533F,547D,561C,582B,589C,603A,611C,636B,643F,664E,699F,734B,755E,769B,797X"
+  },
+  "Two sixteenths and an eighth: one e and. Short short, long.": {
+   "f": "4f685975aa29.mp3",
+   "d": 3.71,
+   "v": "0B,4C,15B,36C,43B,85C,113B,127A,137B,150F,164C,185B,213C,227B,255F,269B,283E,290F,297E,318D,339C,353B,360X"
+  },
+  "And the gallop: sixteenth, eighth, sixteenth. One e, a. It's common in strumming patterns.": {
+   "f": "5d2b1cb162d7.mp3",
+   "d": 5.29,
+   "v": "0X,4B,10C,16B,23C,44E,51C,58A,69B,125C,146B,153A,163B,178C,185B,234C,255F,269C,276B,318C,332B,346C,353D,367C,374A,382C,394B,415D,425C,429A,436B,442A,450C,467B,481C,502B,523X"
+  },
+  "Syncopation means the accent falls off the beat, on an and or an e or a, instead of on the numbers. The classic syncopation is a quarter note starting on the and of a beat. Listen: one, and two, and.": {
+   "f": "5ff5bd4f6699.mp3",
+   "d": 12.33,
+   "v": "0X,1B,17A,25D,44C,49B,74A,82B,117C,131B,145C,152B,159G,173B,201G,208B,215A,223B,268D,289C,338B,345E,366F,373B,380A,388B,417E,431B,438C,452B,494C,501B,508G,515F,522A,530B,548A,557B,585C,620B,676C,683A,691C,710B,752A,767F,774B,788C,809B,830C,837B,865D,879C,893B,907C,921B,928G,935C,949B,984C,1019B,1054C,1073E,1078F,1096D,1110C,1138B,1180C,1215B,1229X"
+  },
+  "The same rhythm is often written with a tie, so you can see where each beat starts. It sounds identical.": {
+   "f": "03c6a58960eb.mp3",
+   "d": 6.36,
+   "v": "0X,4B,9C,13B,27C,34B,41A,54B,71C,85B,99E,113G,120F,134A,144B,171F,178B,192D,220B,227C,234B,269F,283B,318F,325C,332B,423D,430B,465C,486B,521C,528E,535A,543B,554C,561B,568C,582B,589E,610F,624B,631X"
+  },
+  "This rhythm, three plus three plus two eighths, is everywhere in film music and pop. Feel the accents: one, and of two, four.": {
+   "f": "8fc21cdf0952.mp3",
+   "d": 7.55,
+   "v": "0X,4B,32C,39B,81A,93H,98D,102B,130A,138D,154B,168C,182F,189C,203B,210A,219B,247C,261G,268B,275F,282C,303B,317G,331B,345A,360B,380C,401A,409D,423C,429A,455C,477G,491B,498A,506B,515C,536B,550C,571B,603F,609D,623C,644B,665C,686B,693F,700G,714H,742B,749X"
+  },
+  "Triplets divide a beat into three equal parts. Here are two beats of eighth-note triplets. Count: one trip let, two trip let, and keep the three notes perfectly even.": {
+   "f": "7b5657f4fa87.mp3",
+   "d": 10.03,
+   "v": "0X,3B,11A,19C,30B,58G,65C,86A,94B,129C,136B,185F,199A,207D,223C,230A,247B,261C,282B,317A,326B,333C,346A,354B,385C,392G,399C,406B,434C,448B,469A,477C,492B,520C,541B,548C,576E,583B,597F,618B,639A,647C,675B,717A,725C,747B,761C,782B,845C,866B,873A,881C,906G,913B,976C,997X"
+  },
+  "Swing is written as straight eighths, but played long-short, like a triplet with the middle note left out. Here's the same line, straight, and then swung.": {
+   "f": "5e2cd92aa97e.mp3",
+   "d": 8.17,
+   "v": "0B,15F,22B,50A,58B,123C,144B,166A,172C,178A,186C,202B,216C,230F,279B,293H,300C,307B,335A,343B,364F,371B,406E,413F,420C,434B,441C,462G,469B,476C,490B,518C,553B,567C,581B,609C,616B,630D,649C,654B,693C,700B,707C,756B,770F,777D,791C,805B,812X"
+  },
+  "The same grid works for taals. Keherwa's eight beats fit in two bars of four. The bols sit under the beats: dha ge na ti, na ka dhi na. Here's a strumming rhythm aligned with them.": {
+   "f": "078423bfb3cf.mp3",
+   "d": 11.86,
+   "v": "0X,4B,24C,38B,59C,66F,94B,115C,136E,143H,164B,178C,192B,199C,213B,220C,241G,248D,262B,276C,283B,290A,298B,329A,337B,387A,395D,425B,432G,453F,460H,474B,488C,502B,509A,517E,537F,551B,579C,586B,600A,608B,628A,642B,671C,678B,699C,706B,734C,748E,755A,763B,767C,778E,785B,792C,806D,837C,845B,890C,932B,939C,960B,988C,995B,1023D,1033C,1037A,1045B,1057A,1065B,1084A,1094C,1104D,1111A,1119C,1124B,1157C,1164A,1173B,1181X"
+  },
+  "Dadra's six beats fit in one bar of six-eight: dha dhi na, dha ti na.": {
+   "f": "5dea7bb65eda.mp3",
+   "d": 5.89,
+   "v": "0X,6B,11C,15D,22B,43D,57B,78C,85B,92A,100B,126A,134B,163A,171F,178B,184A,192D,210B,217G,224B,238C,245B,252G,259C,273B,287C,315B,357C,364B,413C,434D,448B,497C,504B,511C,532B,539C,567E,574B,581X"
+  },
+  "Here's a method for any rhythm. One: find the smallest value and count that grid. Two: write or say the count under each note. Three: clap it slowly, saying the counts. Four: play it on one string. Five: add the real notes.": {
+   "f": "f2389bf36f0d.mp3",
+   "d": 12.48,
+   "v": "0X,1B,26C,40A,48B,67G,74E,81C,88B,102A,110B,123C,130A,146C,158F,172B,186G,193C,200B,228A,236F,248B,297F,304C,311A,319C,337A,345C,382B,403C,424B,431C,445B,452F,466G,480B,522C,557E,564B,571C,578B,613C,634B,655C,669F,683B,697A,711D,721A,729B,759H,766C,773B,780C,787B,808C,815B,829C,857B,885C,899G,913E,920A,928C,953B,960D,970C,974A,982F,991B,1026C,1033B,1054C,1068G,1089C,1096B,1117C,1145B,1159F,1173B,1180E,1187F,1194B,1201C,1208B,1215A,1225B,1245X"
+  },
+  "Now you try. The counts are hidden. Find the smallest value, count it in your head, then listen.": {
+   "f": "8b6144e53037.mp3",
+   "d": 5.31,
+   "v": "0X,4B,10C,23E,30B,58D,65C,72B,93A,101C,124E,138B,145C,159B,194C,215G,229C,236B,264A,272E,278B,297A,305D,321B,335A,344C,368B,417C,431B,452C,466B,473C,480B,494C,508B,522X"
+  },
+  "Here's one with syncopation.": {
+   "f": "9a63987496fd.mp3",
+   "d": 2.15,
+   "v": "0X,1B,29C,36B,43F,50D,57A,65F,76B,104C,118A,126C,145B,166C,187B,201X"
+  },
+  "And a last one mixing triplets and sixteenths.": {
+   "f": "f32258bd7e58.mp3",
+   "d": 2.97,
+   "v": "0X,4C,24H,31D,45B,59F,73B,80A,88B,129A,137H,148C,155A,166B,173C,193B,207C,214B,284X"
+  },
+  "The grid is always there, under every rhythm. Feel it, and syncopation stops being scary and starts being fun.": {
+   "f": "a56ea9ae9373.mp3",
+   "d": 6.59,
+   "v": "0X,4B,9C,14B,56E,70F,84B,105C,126B,140C,168G,182B,189F,196B,210C,217A,233C,259G,273B,280H,287C,294B,315C,329B,350C,357A,365C,380B,415D,429B,436A,444B,470C,498F,505B,540C,547D,561B,568A,576B,603G,617D,631C,645B,652X"
+  }
+ }
+}

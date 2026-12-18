@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Indian music lives between the notes. Meend, gamak, kan and murki are ornaments that give a melody its Indian soul. On the guitar, we use bends, slides and quick finger movements to create them.": {
+   "f": "df090e0b6481.mp3",
+   "d": 11.58,
+   "v": "0B,59C,66B,73D,87C,94B,101A,109B,133C,161B,196C,224B,266A,274D,286C,292A,301D,307B,313A,321C,367A,376E,383B,425D,432E,446F,453B,460A,468C,474B,494C,501B,515G,522C,550B,592C,599B,648C,655H,669A,684C,717E,731C,738B,759D,794F,808B,843C,878B,906D,920B,948C,955B,976A,987G,996B,1017A,1025C,1029B,1040C,1061B,1103C,1110B,1131C,1138A,1148B,1156X"
+  },
+  "Meend is a smooth glide from one note to another, with every pitch in between. On the guitar, slide slowly, or bend up from Ga to Ma. Let it be unhurried, like a singer's voice.": {
+   "f": "8a5ce0098522.mp3",
+   "d": 10.43,
+   "v": "0X,1B,30C,37B,100A,110H,115D,126B,140G,147A,155F,169C,188E,193F,218C,225D,232B,239C,253F,260B,267C,288B,295A,303B,362F,369B,404C,425B,432D,439B,467C,481E,488D,502B,523F,530B,565C,572B,600F,607A,615C,640B,647C,654A,666G,672B,684D,703C,708B,726A,736D,751C,765B,772C,814B,821A,829B,840C,875E,882F,889B,903H,917B,980A,991C,998E,1004C,1011B,1039X"
+  },
+  "Kan is a grace note: a very quick touch of a neighbouring note just before the main note. On guitar, a quick hammer-on or pull-off does it.": {
+   "f": "993359138d9e.mp3",
+   "d": 8.17,
+   "v": "0X,5B,9D,21C,27A,35C,42B,69C,76B,97C,125B,139C,167G,181C,188B,223A,231B,238D,252B,273C,294A,302B,318C,346B,374C,381B,402G,409B,430A,438C,445B,452C,480B,501C,522E,543C,550B,571C,578E,585D,606C,613B,627A,635C,655A,665E,671D,676A,684B,696A,704F,726C,740H,747G,754B,782C,789B,810X"
+  },
+  "Murki is a fast, delicate cluster of notes around the main note, like a little turn. Play it lightly with hammer-ons and pull-offs, almost as one gesture.": {
+   "f": "60b4652e1bd6.mp3",
+   "d": 9.24,
+   "v": "0X,1B,5A,9B,66C,73G,87D,94A,102E,112B,133C,154B,168A,176C,196B,203C,245B,266C,273B,280C,294B,301A,309C,314B,319C,347B,382C,389B,431C,473B,487C,515B,529C,536B,557C,564D,578B,593A,595B,603A,611C,629A,638F,643D,651C,655A,663B,677A,685E,699B,706C,720H,727G,734B,766E,770F,777A,785B,807C,814B,828F,835B,863C,870B,898C,912B,919X"
+  },
+  "Gamak is a heavy, oscillating shake between notes, much wider than vibrato. Push the string up and down repeatedly, reaching the next note each time.": {
+   "f": "3595ae36eefc.mp3",
+   "d": 9.11,
+   "v": "0X,3C,16A,25D,32C,52B,59C,87G,94B,122E,136B,150C,157B,199C,213A,221B,256C,277B,319A,329D,336B,349F,363C,370B,398G,405C,412A,421B,427D,433B,454C,461B,475C,489A,501F,525B,567C,581A,589C,625E,632C,639F,646A,654B,690C,704B,725F,732B,767C,788B,802C,816B,858C,865E,872C,879B,907X"
+  },
+  "These ornaments will make your film-song melodies sound truly Indian.": {
+   "f": "e50b52f4cbf8.mp3",
+   "d": 4.14,
+   "v": "0B,34F,41B,48A,56B,64F,85A,93C,98B,131G,138B,159A,170B,184D,191C,198A,206C,212B,267C,274E,281C,288A,296B,332C,346B,381C,402X"
+  }
+ }
+}

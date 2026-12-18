@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A bass run is a short walk of single notes on the low strings that leads from one chord to the next. It's what makes country and folk strumming sound so complete.": {
+   "f": "6e705a7c4092.mp3",
+   "d": 9.56,
+   "v": "0X,1B,4X,5A,8C,21B,56D,70C,77B,112E,126F,168B,210H,217C,238A,250B,257A,265D,274C,278A,286C,321B,342C,349B,398C,405B,433G,440A,448F,460B,467E,495B,523C,551B,586C,607B,635H,642B,649A,657C,664B,670C,677D,696C,701B,733G,747C,761B,782D,792C,796A,804B,829C,843E,850C,857B,871C,885B,892A,900B,950X"
+  },
+  "From G to C, walk up: G, A, B, and land on C. Play G on the sixth string, then the open fifth string, A, then B at the second fret, and the C chord arrives on the next beat.": {
+   "f": "8bca960c3d11.mp3",
+   "d": 10.99,
+   "v": "0X,1B,90F,104E,111C,132A,147B,200C,221B,298C,305B,319E,326A,334B,346C,353B,381C,395A,407C,430B,465D,472A,481B,498C,505B,540C,547B,554A,562C,571B,592C,599F,606B,641G,648B,669C,676B,683C,718B,732C,739A,747B,763A,774B,792F,820G,827B,834C,841B,855C,883B,911F,946B,953C,967B,974D,981B,988G,995B,1002E,1009A,1018C,1038B,1045A,1053B,1094X"
+  },
+  "From C to A minor, walk down: C, B, A. The bass falls into the new chord.": {
+   "f": "a298bfd726d0.mp3",
+   "d": 4.5,
+   "v": "0B,6G,12B,40F,61C,68A,80B,94C,115F,122B,143C,157E,164C,185B,241C,262B,290C,297B,311A,322B,384E,405F,412E,419B,440X"
+  },
+  "And from G to E minor, walk G, F sharp, E.": {
+   "f": "d73b767868f3.mp3",
+   "d": 3.22,
+   "v": "0X,1B,6C,18G,25B,95A,107C,113B,118C,125E,132F,153E,160C,167B,188C,195B,209C,223G,230B,244D,251A,259C,277B,312X"
+  },
+  "The run replaces the strums of the last beat or two of the bar. The new chord still lands on beat one. Count out loud until it feels natural.": {
+   "f": "771467b0b054.mp3",
+   "d": 8.7,
+   "v": "0X,5B,11C,17A,26D,36A,45C,52A,59C,74B,144E,151A,162B,168C,181B,188C,195D,202A,214B,218A,226B,248E,262B,311A,319D,347C,354B,361C,382B,410F,438B,459C,466E,473C,508B,515F,522A,530B,561F,568E,582C,589B,596C,639E,646B,653C,660E,667A,675B,689C,703E,717B,766G,773B,780F,794B,801C,815B,843E,864X"
+  },
+  "Bass runs make one guitar sound like a whole band. Have fun with them.": {
+   "f": "3343974c7294.mp3",
+   "d": 4.57,
+   "v": "0X,7B,13C,18B,39A,47C,53E,58C,65B,79C,93B,100F,114C,121B,142C,156E,170B,184C,191E,198B,205H,219B,233E,247F,254A,262C,301B,308C,329A,337C,351G,372B,379F,400B,421C,428A,436B,447X"
+  }
+ }
+}

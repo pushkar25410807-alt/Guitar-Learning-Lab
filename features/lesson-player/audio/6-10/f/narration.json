@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Everything you've learned, scales, chords, rhythm, form, comes together when you write your own music. It doesn't have to be grand. A simple eight-bar melody is a wonderful start.": {
+   "f": "2ee950945115.mp3",
+   "d": 10.09,
+   "v": "0B,6C,11G,18B,53G,67F,74C,102B,109C,144E,151F,193B,214F,221B,249G,263E,277F,284A,294C,309A,319B,325C,351B,358C,365F,386G,400B,407F,428C,442B,484C,498B,505C,526B,547C,589B,596A,604B,611C,653B,667C,709B,730A,738F,762C,769B,776A,784D,805C,813A,822C,834B,876E,883A,896F,901B,920G,927B,948C,962D,976B,1004X"
+  },
+  "One easy way: choose a progression you like, say C, A minor, F, G. Loop it, and hum over it until a little tune appears. Record your humming on the phone so you don't lose it.": {
+   "f": "5cc5c2d68be3.mp3",
+   "d": 10.03,
+   "v": "0X,2B,6F,10C,17A,25C,33B,61F,68C,75B,117A,125C,137B,179D,193C,200B,221C,228B,270C,284A,297B,315C,350G,357A,370B,380C,387B,422A,430C,442B,456C,470D,484C,491A,499C,506B,512G,519E,526B,533C,568B,575C,582H,589E,593F,603B,638A,646B,671C,685B,699C,741F,748C,755F,782E,790H,797D,807C,811A,819B,824C,828D,835A,843B,850G,864B,871C,878B,920C,934B,969C,976B,997X"
+  },
+  "Melodies often work as question and answer. A four-bar phrase that ends away from home, on a note like D, asks a question.": {
+   "f": "801e02e3563a.mp3",
+   "d": 7.59,
+   "v": "0X,2B,6C,24B,59E,73G,80B,94F,101C,108B,129C,143B,171C,185B,227C,241B,248C,276B,283C,297G,311A,319D,335C,342G,356B,363C,370B,398C,426B,433C,440F,447B,468A,476C,491B,505E,533B,540C,554B,575C,589B,650E,663B,684C,705B,754X"
+  },
+  "Then a four-bar phrase that starts similarly and ends on the home note, C, answers it.": {
+   "f": "c7f6a3a84681.mp3",
+   "d": 4.97,
+   "v": "0X,7B,12C,17B,24G,38E,45A,53E,75G,89B,96C,103B,138C,145D,152A,160B,191C,205B,233C,261B,275A,283C,301B,308C,329B,350C,371B,455C,462A,476B,488X"
+  },
+  "Every great songwriter started with a first little tune. This is yours.": {
+   "f": "fcceb3ca990f.mp3",
+   "d": 4.48,
+   "v": "0B,4C,8G,15B,22H,43C,50B,71C,99B,127C,141B,155F,176G,183B,197C,211B,309C,323B,351C,358B,365F,386E,393F,400E,414B,442X"
+  }
+ }
+}

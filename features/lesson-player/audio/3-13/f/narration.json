@@ -1,0 +1,85 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "On the staff, the shape of a note tells you how long it lasts. Whole, half, quarter, eighth and sixteenth notes, each half as long as the one before. Every note has a matching rest, a silence of the same length. Let's see and hear each one.": {
+   "f": "f3abf13c541a.mp3",
+   "d": 13.31,
+   "v": "0B,10A,20F,29B,36C,50E,57G,71B,92C,99A,112B,118C,145B,159C,166E,173F,180B,194C,208F,215C,229B,243C,271E,278B,334E,362F,376D,404H,411E,439B,446C,460A,468C,497B,567C,581B,637D,651H,658G,665B,679E,686F,693B,714F,728A,736C,746G,760E,767F,781B,795C,830G,837B,851C,865B,872C,886B,893C,907B,942F,949C,963B,970C,991B,1005A,1013B,1046C,1060B,1081C,1088B,1095C,1109B,1130G,1137C,1158B,1172C,1179B,1242C,1256E,1263B,1291F,1298E,1312C,1326X"
+  },
+  "A whole note is an open oval with no stem. It lasts four beats: count one, two, three, four, and hold it all the way.": {
+   "f": "92cc5407326f.mp3",
+   "d": 7.1,
+   "v": "0X,2B,8D,28E,35F,42C,56B,98C,105A,113F,129B,136C,150B,157G,164B,178F,185B,192C,206B,234C,255A,267C,292B,306D,327C,334B,341A,351E,364A,372B,416C,437B,444F,451C,458B,528G,542B,570C,577E,598B,612E,626F,640A,648C,661F,668C,696B,703X"
+  },
+  "A half note has an open head and a stem. Two beats each. Two half notes fill a bar of four.": {
+   "f": "2d24272b2221.mp3",
+   "d": 5.67,
+   "v": "0X,5C,12D,33H,40B,47C,61B,68C,117A,132C,159B,208C,236B,261A,269B,337C,351B,379D,400H,407G,414C,428B,449C,463A,471D,497C,504G,518E,553B,560X"
+  },
+  "A quarter note has a filled head and a stem. One beat each. It's the beat you tap your foot to in four-four.": {
+   "f": "0e58aebc432c.mp3",
+   "d": 6.1,
+   "v": "0B,5F,24E,31B,45C,59B,66C,87B,115C,129E,136C,157B,164C,178B,206C,213E,220C,227B,241C,255F,269C,276A,284B,352C,359B,387A,395B,435C,442A,450F,469G,483F,511B,525G,539F,553G,567H,602X"
+  },
+  "An eighth note adds a flag. Two eighths fill one beat, so we count one and, two and. When eighths come in groups, the flags join into a beam, which shows you where each beat starts.": {
+   "f": "9398014ea61e.mp3",
+   "d": 10.41,
+   "v": "0X,3B,8C,27B,48C,69B,76C,90B,111G,125D,146C,153B,167C,181B,188C,195B,202F,209C,216B,223A,235B,268F,282B,324C,331F,338C,359E,366F,380C,408B,415C,429B,436F,443C,478B,485C,520F,527B,534C,548B,555A,566B,571C,590A,598B,604C,630A,644B,661G,675C,696B,724E,731B,752F,766A,774B,817F,824B,852C,866B,887F,894C,901B,936A,944B,958A,971B,984D,994C,998A,1017B,1036X"
+  },
+  "A sixteenth note has two flags, or two beams. Four sixteenths fill one beat: one e and a, two e and a.": {
+   "f": "7c8387250a76.mp3",
+   "d": 6.55,
+   "v": "0X,2B,63C,77B,112C,126B,133G,140B,147D,161C,168B,182E,189F,196B,217A,225B,252A,261B,277C,305G,312E,319F,333B,403E,410F,424D,431A,439B,479F,493B,521C,542B,556C,570B,577F,584B,605C,633B,647X"
+  },
+  "Here they are all together in one bar: a half note, a quarter, and two eighths. Count it as you listen.": {
+   "f": "608cca63fdc1.mp3",
+   "d": 5.74,
+   "v": "0X,1B,20A,28C,45E,59F,66B,87C,108B,115A,123B,137F,144D,151A,159E,196B,203C,210D,231H,238B,245C,280E,308B,322E,329C,350B,357C,371B,406C,455B,511G,518C,525B,539C,560B,567X"
+  },
+  "Every value has a rest. The whole rest hangs below the fourth line. The half rest sits on top of the middle line. A trick: the half rest looks like a hat, the whole rest like a hole.": {
+   "f": "88cd99bb4758.mp3",
+   "d": 10.43,
+   "v": "0B,7G,14B,35C,42B,63C,77B,91F,98C,112B,154E,175F,182A,190C,200B,214C,242B,284G,298E,305F,319B,326E,333F,340C,347B,368C,382B,396D,417H,424G,431B,438C,445B,508D,518C,522A,534B,538G,542B,570E,577F,584C,598H,605C,612B,633C,675B,689C,717B,724C,731D,745C,752G,766C,773B,815C,822B,836C,864B,892E,920F,934C,948B,969C,976B,983D,1004H,1032B,1039X"
+  },
+  "The quarter rest is a squiggle, the eighth rest looks like a seven, and the sixteenth rest has two hooks. In this example, listen to the silences. They are counted just like notes.": {
+   "f": "c46c1a8389ab.mp3",
+   "d": 10.47,
+   "v": "0X,4B,11F,25E,32F,46A,54C,69B,76C,83B,118F,125E,153F,168B,181C,195B,202F,216C,230F,258B,265H,272B,307C,314G,321C,335A,343C,353B,423F,430C,437B,444A,452C,468B,482C,496F,510E,517B,552C,573B,601C,615B,643E,650A,658E,670F,677B,740G,747C,761B,789C,796B,817C,831A,843C,863A,871C,894B,943G,957H,964B,978F,985C,1006A,1022B,1042X"
+  },
+  "When you reach a rest, stop the string. Lift the finger slightly, or touch the open string with your hand. A rest is part of the rhythm, not a pause to look at the next note.": {
+   "f": "8564f9b6f6d3.mp3",
+   "d": 9.66,
+   "v": "0X,1B,6F,25A,33B,44F,58A,68C,74E,80B,108C,129B,171C,178B,199C,220B,227C,234B,241G,248B,255G,262B,283C,297B,311E,318C,325B,353E,367D,386C,391B,416C,430F,451B,493F,513E,521H,528C,563B,577C,598B,612C,619G,626B,633C,640B,654C,661B,668A,676D,692B,699C,713B,720C,727G,734B,748C,755A,765B,770F,775B,789A,797E,814F,835B,849C,898B,912C,933B,961X"
+  },
+  "Beams group notes into beats, so you can see the beat at a glance. In this bar, each beamed group is exactly one beat long: two eighths, then four sixteenths, then two eighths. Find the four beats by looking at the groups.": {
+   "f": "2a80a363a69a.mp3",
+   "d": 12.61,
+   "v": "0X,6B,22A,30B,34C,52A,60C,84B,105C,112A,120B,137A,150B,167C,174B,181F,195B,216A,224C,231A,238B,281H,302C,309E,316C,330B,344C,372B,386C,400B,407A,415D,429C,433B,473A,481B,495C,523A,531B,552C,559B,573C,580B,601F,615B,622A,630B,651F,665D,686B,700C,735H,742C,756A,770B,790C,804G,818E,832B,846C,853B,902C,916B,923C,937B,944C,965A,982B,996C,1024G,1038C,1045B,1066G,1080E,1087A,1095B,1123A,1131C,1141B,1176C,1183B,1197C,1218A,1237B,1256X"
+  },
+  "And in six-eight time, beams group eighths in threes, because the beat is a dotted quarter.": {
+   "f": "dd93eb402378.mp3",
+   "d": 5.44,
+   "v": "0X,5B,14C,35B,49C,56B,70C,77B,84C,112B,126A,137B,177C,191A,199C,224A,232B,318C,325A,334C,360B,374A,382B,425C,432B,460C,467F,495B,537X"
+  },
+  "Now you read. The counts are hidden. Tap the beat, and count each bar in your head. Then the counts will appear and we'll play it together.": {
+   "f": "814a8ae40333.mp3",
+   "d": 7.27,
+   "v": "0X,3B,9C,21E,28F,49B,98C,126E,133C,140B,147C,154G,161C,168B,196C,210B,217C,231A,244B,248A,256B,293A,301C,315E,322B,357A,365D,393B,407C,414E,421C,442B,463C,484B,491C,533E,540F,561A,569B,593C,614F,621A,629C,645B,673C,694B,722X"
+  },
+  "Here's another, with sixteenths and rests.": {
+   "f": "0509a41670ed.mp3",
+   "d": 2.62,
+   "v": "0X,1B,20C,27B,41C,48D,55A,63E,72F,86B,107C,114B,184A,192C,207G,228B,249X"
+  },
+  "And one more, a little longer.": {
+   "f": "d97659f91734.mp3",
+   "d": 2.11,
+   "v": "0X,1B,7G,12B,19A,27D,36C,40A,48F,57E,78F,92C,99G,106B,120F,127C,134D,148C,176B,197X"
+  },
+  "Note values are the alphabet of rhythm. Read them every day, and they'll become second nature.": {
+   "f": "ec98e5eaaf38.mp3",
+   "d": 5.44,
+   "v": "0X,4B,8C,19A,33B,41C,48D,55B,83E,90B,104C,118H,125G,132A,140C,155B,162G,176B,190C,197A,205B,216C,237F,251B,286C,307G,314B,321C,349B,363C,370B,391A,400B,421A,430B,467C,488B,516C,523B,537X"
+  }
+ }
+}

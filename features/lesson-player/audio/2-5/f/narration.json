@@ -1,0 +1,50 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Three techniques turn plain strumming into a groove: accents, palm muting and the chuck. Listen to the same chords, first plain, then with all three.": {
+   "f": "5316a18d51b9.mp3",
+   "d": 8.43,
+   "v": "0X,2B,26C,40B,82C,103A,111C,125B,153D,163C,167A,175B,187F,215B,250F,257G,264C,292B,341A,349D,367C,375A,384B,407C,435B,463D,477B,498C,526B,596C,603B,610F,645B,673C,680B,687A,695C,712B,740C,747F,754B,761E,775F,789B,810C,817B,838X"
+  },
+  "An accent is a stroke played a little louder than the others. Accenting beats two and four, the backbeat, makes strumming feel like it's moving forward.": {
+   "f": "df96ea6518ca.mp3",
+   "d": 8.45,
+   "v": "0X,3C,37B,51C,79B,114C,128B,135A,143C,164B,192E,206H,213C,220B,269C,276E,283C,297B,318C,370B,405A,413B,444C,458F,465C,472B,479G,493E,507F,528B,535A,543D,553C,557A,571B,605C,626B,640D,650C,654A,662B,678G,685B,699F,706H,713C,720B,762G,769B,783G,797E,804F,818B,839X"
+  },
+  "Keep the other strokes light. The contrast is what makes the accent stand out.": {
+   "f": "4524c1623731.mp3",
+   "d": 4.57,
+   "v": "0X,4B,77C,98B,119E,126C,133B,161C,168B,182D,210B,224C,231E,238B,259F,280A,288C,294B,300A,308B,321C,328B,377C,412E,426B,447X"
+  },
+  "Palm muting: rest the edge of your picking hand very lightly on the strings, right where they meet the bridge. The notes become short and thumpy. Listen.": {
+   "f": "3cbcfc8391d9.mp3",
+   "d": 8.41,
+   "v": "0X,3D,20C,28A,40B,84A,92C,102B,123C,137F,158A,166C,178B,192C,220B,241C,248B,269D,276B,304A,312B,343C,350B,378F,392C,399B,413F,420C,427B,441A,449B,465A,473E,491C,498B,526C,554B,561C,582B,610C,624A,632B,657E,664F,678B,685C,699B,706C,713A,722B,750C,771B,785C,792B,806C,827B,834X"
+  },
+  "Too far from the bridge and the notes disappear; too close and they ring normally. Find the sweet spot. Palm-muted eighth notes on the low strings are the heartbeat of rock and pop rhythm.": {
+   "f": "36f037067dae.mp3",
+   "d": 10.52,
+   "v": "0B,19G,33E,47G,54B,68A,84B,92C,99B,134C,155B,190A,198B,220C,234B,262H,283C,290B,311C,332B,339A,348B,354E,374F,381A,389B,395C,414B,421C,428B,442G,456C,463B,505F,512B,526A,534E,554B,575C,589A,601D,623C,629B,661C,675B,696C,717B,731E,739A,743C,751A,759C,781B,788C,802B,823D,830A,840D,858C,866A,874B,904C,911G,918A,926B,932D,944B,965A,973D,981C,985A,993B,1027C,1048X"
+  },
+  "The chuck is a percussive click, like a snare drum. As you strum down, let the palm of your hand land on the strings to stop them instantly. You hear a crisp chk.": {
+   "f": "7e56feb9d09d.mp3",
+   "d": 9.75,
+   "v": "0X,4B,10C,15B,29C,36B,73A,75B,81A,86D,109B,123A,131H,146C,160H,181B,216C,230B,258D,268C,272A,280B,295C,330B,358D,368C,372A,380B,386C,399E,413C,427A,433C,439A,447D,460C,466A,474F,480G,485F,492C,513F,527C,548E,562A,570B,580C,594B,629A,637C,645A,656B,718C,739B,753C,781B,851C,858B,907C,914B,928C,949B,970X"
+  },
+  "Put the chuck on beats two and four, and it sounds like a drummer is playing with you: down, up, chuck, up, down, up, chuck, up.": {
+   "f": "cc1815df19e7.mp3",
+   "d": 7.06,
+   "v": "0X,4B,11F,25B,39C,46F,60A,68B,87F,115B,129G,143E,164F,171C,192B,206C,213E,220F,234B,269D,276A,285C,295B,302A,310C,328B,342F,349B,384C,412B,419C,440E,447C,468D,475A,490B,504C,518B,532D,539A,553B,563C,577E,584C,598D,605A,624B,638C,645B,666C,673A,687B,699X"
+  },
+  "Here are E minor, A and D with the chuck on two and four. Keep the pendulum going, and let the chuck land in time.": {
+   "f": "e0300f837728.mp3",
+   "d": 6.85,
+   "v": "0X,1B,6G,10B,24C,31B,38D,45B,75A,77D,85A,93B,98C,117B,177A,185F,192B,205C,212B,226D,233F,261B,282F,303G,317H,331B,345C,359A,371B,396A,404C,420B,441A,449C,481B,488C,509B,516C,523A,531C,546B,567H,588C,602B,623C,651B,679X"
+  },
+  "Brilliant. Next, the two great rhythms of Indian popular music: Keherwa and Dadra.": {
+   "f": "0d1300a97922.mp3",
+   "d": 5.63,
+   "v": "0X,6B,61C,82B,110C,124B,145C,159B,166A,174B,212C,233B,254A,262D,270C,274A,282F,298C,305B,333C,347B,361C,431G,438D,459C,466B,480E,494F,508B,522D,550B,557X"
+  }
+ }
+}

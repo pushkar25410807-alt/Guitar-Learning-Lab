@@ -1,0 +1,40 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Playing the right notes is only half of music. Phrasing is how you shape them: where you breathe, which notes you lean on, how loud or soft, how short or long. It's the difference between reading words and telling a story.": {
+   "f": "b115ec76cdf2.mp3",
+   "d": 12.42,
+   "v": "0X,2B,9C,22B,29C,43A,51C,56B,60C,88B,123C,130B,158D,172H,179G,186C,193B,221C,235B,249C,270B,277G,291C,298B,319C,333B,340C,361B,396C,403B,424C,431B,445C,459F,473C,480F,487A,495B,532A,540B,565C,579B,600G,614B,621C,628E,642C,670F,677B,698C,705E,712B,719E,740B,754E,768G,775C,803B,824E,831B,852E,887D,894C,901B,908C,942B,950G,957B,971C,978G,992B,1048G,1055B,1083F,1090B,1125C,1132B,1139C,1160B,1188E,1209B,1237X"
+  },
+  "Here's the melody played flat: every note the same.": {
+   "f": "a5b5ebb3fa96.mp3",
+   "d": 3.16,
+   "v": "0X,1B,21C,35B,49A,57C,63B,83C,104B,118G,132B,139C,146B,167C,181G,195B,202C,209B,251C,272B,279A,291B,299X"
+  },
+  "Now shaped: rising a little in volume towards the top of the phrase, G, then relaxing as it comes down, with a slight lengthening at the end. Listen to the difference.": {
+   "f": "672062072526.mp3",
+   "d": 9.54,
+   "v": "0X,1B,6C,18E,25B,39C,60B,123C,137B,144F,154E,158H,165B,172A,180D,193B,214F,263B,270D,277A,285F,296G,303B,310G,324B,331C,345B,422C,436F,443C,450D,457A,464B,490C,511B,518C,539A,548B,563C,577E,591F,612B,668C,689B,731C,759B,773A,783C,811B,881C,895G,909B,916C,930B,951X"
+  },
+  "The best guide to phrasing is your voice. Sing the melody first, and notice where you naturally breathe and which notes you stress. Then make the guitar do the same.": {
+   "f": "515da4370f72.mp3",
+   "d": 9.17,
+   "v": "0X,5B,11C,16B,23C,65B,86G,100B,135C,149F,177G,184E,198B,226C,247B,282A,290D,296B,323G,337B,365C,407B,435F,442C,449B,456C,477B,505A,513F,530B,558C,572F,579B,600C,614B,663C,684B,698C,726A,734C,753A,761C,769B,783C,797B,804D,823C,828B,874E,881C,888B,895A,904B,912X"
+  },
+  "The guitar has its own tools: a slide into a note, a hammer-on for a smooth connection, and vibrato on a long note, like a singer's voice.": {
+   "f": "41bf121f04cc.mp3",
+   "d": 8.45,
+   "v": "0X,5B,23C,37D,58C,72B,100C,107B,114F,163B,177C,198B,205C,212F,240A,248B,267F,288B,295C,323B,330C,372A,382B,389D,396C,403G,410E,424B,473C,487B,515C,536F,543A,551E,577B,591C,598B,633C,640E,647C,682B,711C,718B,738G,759B,780A,788E,804B,839X"
+  },
+  "Use them sparingly, on the notes that matter. Like spice in cooking, a little goes a long way.": {
+   "f": "db40c8d72d70.mp3",
+   "d": 5.7,
+   "v": "0X,1B,35A,43B,64C,78B,120E,127A,135B,141C,161B,189C,199A,201C,207A,212B,224C,231B,238A,251C,272B,286C,293B,307A,315E,322B,350A,358F,372E,376C,416B,430F,444E,465B,472C,479A,492E,519F,526C,540B,561X"
+  },
+  "Phrasing is where your personality comes through. Make every melody sing.": {
+   "f": "33cb68cc7b35.mp3",
+   "d": 4.46,
+   "v": "0X,1G,14B,21C,28B,42C,49B,77F,84C,91B,98C,105A,113C,138B,145C,166B,187D,201C,208A,217B,245C,252B,266C,287B,294C,329G,336B,343A,352C,360H,367B,402C,409B,437X"
+  }
+ }
+}

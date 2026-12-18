@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A film-song ensemble can have strings, flute, harmonium, keys, guitars, bass, dholak, tabla and drums. Each has a role. Knowing these roles helps you find yours as a guitarist.": {
+   "f": "7433bb12df51.mp3",
+   "d": 11.16,
+   "v": "0X,1B,24F,31A,42B,52E,59C,66D,73A,81B,91E,98A,106E,123C,144G,151B,165C,179B,214G,221B,242D,262C,270A,279C,287B,315A,323B,361A,369B,384C,398E,405D,412B,419A,427C,450B,485E,499F,506C,513B,534D,541A,549C,564D,585C,599B,606C,613E,620A,631B,650C,671B,706C,713B,720C,727A,738D,746E,753F,760B,774C,795B,802C,830B,865E,879F,893B,900E,914B,935G,949C,956B,977C,984E,998C,1005B,1040C,1054E,1061D,1068B,1075C,1082B,1110X"
+  },
+  "The singer carries the melody. Flute, violin or the strings answer the voice in the interludes, the musical pieces between lines. Harmonium or keys hold the harmony. Bass and dholak or tabla drive the rhythm.": {
+   "f": "05cde071a68e.mp3",
+   "d": 13.01,
+   "v": "0X,4B,33C,40A,48C,70B,98C,112B,147C,168G,182C,189B,203A,211C,231B,238C,252B,259C,280H,287B,350C,364B,371C,378B,392G,399E,406B,476C,483B,539F,560A,568B,641C,669B,704C,718B,732D,746C,753A,762C,767B,785C,792A,800B,804E,815F,822A,832G,838B,865D,879H,886A,901D,917C,925A,933C,954B,961C,997B,1001C,1012B,1033C,1040B,1075E,1089F,1096C,1103D,1110E,1131F,1138B,1145D,1155C,1159A,1167D,1181C,1187A,1202B,1217C,1231B,1245C,1252G,1259B,1273C,1280A,1288B,1296X"
+  },
+  "The guitar can strum the rhythm, often with a capo in the singer's scale, play picked arpeggios in soft songs, or play a melodic fill in an interlude. In a big ensemble, choose one role and leave space for the others.": {
+   "f": "c83461fd0d28.mp3",
+   "d": 12.59,
+   "v": "0X,5B,10C,21B,28C,35D,49B,84D,94C,98A,108B,119G,126B,140C,147A,160B,180E,194G,201B,222A,230D,245C,252A,260F,284B,340C,361B,368E,375B,405A,413C,427B,434C,441D,448A,456C,497B,539E,546F,553B,574E,602B,616C,637E,644A,652H,668C,675B,689A,697C,705D,719C,733B,740G,747E,754F,761B,824C,838B,859C,873B,904C,918B,925E,939F,953B,967D,974A,989B,993A,1001B,1031A,1039D,1053C,1060A,1068C,1074E,1079H,1100C,1107B,1156C,1163B,1205C,1212E,1219B,1254X"
+  },
+  "Knowing your role makes the whole ensemble sound better, and you with it.": {
+   "f": "0c157b558ee7.mp3",
+   "d": 4.33,
+   "v": "0X,4B,9C,27B,41C,48E,55G,69E,76F,90A,98C,109B,130E,151B,158D,172C,179A,189B,207A,222B,247C,261A,269C,283B,290C,304B,311C,343E,350F,374B,388C,395A,409B,424X"
+  }
+ }
+}

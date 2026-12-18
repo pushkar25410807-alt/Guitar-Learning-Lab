@@ -1,0 +1,80 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Time to put it all together and play a real melody from sheet music: the Ode to Joy, by Beethoven. You've almost certainly heard it. Here's how it goes.": {
+   "f": "0a0d29949742.mp3",
+   "d": 8.94,
+   "v": "0X,4B,9D,21C,28B,35A,43F,59B,66E,73F,80B,94C,115B,122C,129B,136A,144C,178F,192B,213A,222C,228B,255G,262A,270B,311A,319B,337C,351B,365C,379A,391B,406C,420B,427A,435B,463E,477B,484A,492C,502A,510C,526B,547G,561C,568B,582C,589B,603G,610E,617F,624A,634C,641B,662C,669B,697C,711B,718C,739B,776C,790B,797C,804E,811F,818B,832C,846F,888X"
+  },
+  "We'll learn it the way good musicians learn any piece: rhythm first, then the notes, then slowly with both together, and finally up to speed.": {
+   "f": "96dfc402055e.mp3",
+   "d": 7.91,
+   "v": "0X,2B,21C,49B,63F,70C,77F,98B,105A,113B,168H,175C,196B,203A,211B,253C,288F,295B,309A,318G,329D,348C,353B,371C,420B,441A,449C,474B,488H,495C,502F,509B,530A,538C,549B,570C,591B,605C,612B,626C,640G,654A,662B,696A,704B,728A,736B,784X"
+  },
+  "First, just the rhythm. It's mostly quarter notes: one beat each. Near the end of the line there's a dotted quarter and an eighth, then a half note.": {
+   "f": "cf14fc0594f3.mp3",
+   "d": 8.32,
+   "v": "0X,1G,14C,35B,77C,84B,98C,105A,113B,123C,130A,138C,151B,158C,172B,200E,221B,228C,256B,284F,298B,305A,313B,397C,425A,434B,463C,477B,498H,519B,547F,575B,596E,624B,638C,687B,701G,708A,716C,734D,762H,769G,776C,804B,825X"
+  },
+  "A dot adds half the note's value. So a dotted quarter lasts one and a half beats, and the eighth note fills the last half. Clap along: one, two, three, four, one, two, three, four, one, two, three, four, one, and two, three four.": {
+   "f": "2a7eaa19a97f.mp3",
+   "d": 12.35,
+   "v": "0X,1B,16E,23F,30C,51B,65D,79C,86G,93B,100C,121B,142C,156B,184C,205B,212E,219F,226B,254F,282B,289C,310B,324F,338C,352D,373H,380G,387B,429C,436B,457C,464B,485C,506B,513G,527B,555C,583B,604D,618B,625G,639C,667B,674C,688A,702B,708C,713E,741C,762F,769C,804B,846G,853B,867F,881B,951G,958B,972A,984F,991C,998B,1061G,1075E,1082F,1103C,1110B,1138C,1159B,1187G,1201E,1208F,1229X"
+  },
+  "Now the note names. Read along: E, E, F, G, G, F, E, D, C, C, D, E, E, D, D.": {
+   "f": "0ed08da6cc01.mp3",
+   "d": 6.02,
+   "v": "0X,5B,11C,17E,24C,80B,87A,96B,109C,130F,144B,151E,158F,165E,179C,207B,221C,235B,249C,256G,263B,312C,326G,333B,382C,396B,431C,445B,459C,473B,487C,494B,529C,536B,550C,571B,592X"
+  },
+  "It only uses five notes: C and D on the second string, and E, F and G on the first string. Here they are.": {
+   "f": "0c94d1281542.mp3",
+   "d": 6.61,
+   "v": "0X,3B,12C,26A,34B,82A,90D,98A,106C,111B,116G,123C,137B,228D,235A,243B,262A,273B,300C,328B,370C,384G,398B,440D,447A,456B,462G,474C,488B,544C,565B,586C,600B,621D,649B,656X"
+  },
+  "Now let's read line one note by note. For each note: where it sits on the staff, and where your finger goes. Then we'll play it slowly, and then at a good tempo.": {
+   "f": "94de27002a4f.mp3",
+   "d": 9.15,
+   "v": "0X,2C,15E,29F,36C,43B,50F,71B,85H,92D,99B,113F,120C,148B,155A,163E,178C,206B,234C,241B,248G,255F,262B,297C,304B,325F,346B,353C,360B,395D,402A,412B,431C,445E,452G,466B,473F,487C,494B,501F,515G,529B,536C,571B,578F,597E,602C,634B,641C,648F,655C,662A,674B,722C,736B,764C,778B,785C,806B,855C,869A,885B,913X"
+  },
+  "And line two the same way. Only the last few notes are new.": {
+   "f": "f98f193572f2.mp3",
+   "d": 3.75,
+   "v": "0X,5B,11C,17B,24D,31B,101C,108B,115A,123F,128C,140B,147A,155C,179E,186F,193B,214C,221H,228C,235E,242B,256A,265C,289B,324C,352B,366X"
+  },
+  "Now slowly, with the fingers. Watch which finger plays each note, and keep the hand relaxed.": {
+   "f": "dfaabff8a29a.mp3",
+   "d": 5.25,
+   "v": "0X,1C,22E,29B,50H,57C,64F,71B,85F,106G,127B,176C,197F,211C,218B,232F,239B,260F,274A,282C,303B,338C,359B,394A,402C,426E,433B,454H,468C,482B,517X"
+  },
+  "Notice how the melody moves mostly by step, to the very next note. That's what makes it so singable.": {
+   "f": "9be855f78363.mp3",
+   "d": 5.87,
+   "v": "0X,1C,14B,49C,64A,68B,76A,85C,90B,116A,127C,133B,139G,146B,188A,196C,212B,233C,240A,251B,276G,283C,290B,304C,318B,332C,353B,374C,395B,416C,430B,437F,444B,451A,459C,467B,481C,488B,502C,516B,544A,552E,566F,573B,580X"
+  },
+  "The second line is almost the same. Only the ending changes: D, then C, landing home on C.": {
+   "f": "4e4e71a3a0f4.mp3",
+   "d": 6.02,
+   "v": "0X,4B,23C,30A,41B,47H,53D,67B,74C,81B,88A,96E,103F,110A,118C,126B,175A,183B,196C,203A,212C,231B,245A,253B,266C,273B,315C,322B,416C,430B,458C,486B,500C,521A,529D,537A,545B,563C,570B,591X"
+  },
+  "When a phrase ends on C here, it feels finished, like the full stop at the end of a sentence. The first line ends on D, which feels like a question. That question and answer is how melodies breathe.": {
+   "f": "f44f209054a1.mp3",
+   "d": 11.75,
+   "v": "0X,1B,8F,15G,36C,43B,64C,92B,99F,106B,155C,162A,170B,189G,196B,217A,225C,249B,277C,291B,298C,305B,319G,340F,354B,361A,369D,378A,386B,416C,430B,465C,472B,528C,556B,570G,577B,584C,598B,612D,626B,640C,668B,675E,682B,731F,738B,752G,759B,780H,787C,794B,801C,822B,857A,866C,894B,908C,929B,950C,985B,1006C,1020B,1027C,1034B,1041C,1055E,1062A,1075C,1081B,1108A,1116B,1171X"
+  },
+  "Let's play the whole thing together, a little faster. Ready? One, two, three, four.": {
+   "f": "54ad6e8e819b.mp3",
+   "d": 4.46,
+   "v": "0B,6C,19A,27C,42A,50E,74F,81B,116C,137B,144C,158F,179G,193A,205B,222C,236B,243C,257A,270C,276B,302F,316B,330C,351B,393G,400B,407H,435X"
+  },
+  "Lovely. If you made mistakes, that's completely normal. Practise each line on its own, slowly, until it's clean, then join them.": {
+   "f": "edf1ead0c9c8.mp3",
+   "d": 7.4,
+   "v": "0B,4A,8D,14H,19G,26C,33B,61G,68B,75A,83C,92B,99A,107B,126C,133B,140C,147B,154G,161C,175B,196A,204B,246E,267F,274A,282E,291C,298B,305C,319A,340B,412E,419C,426B,433D,440A,448B,463C,491B,512C,519E,526B,554C,561B,568C,575B,638A,646C,664B,685E,692B,713C,720A,735X"
+  },
+  "Congratulations: you just played your first melody from sheet music. That's a real milestone. In Level two, we'll work on the picking hand.": {
+   "f": "2039c74939ed.mp3",
+   "d": 8.3,
+   "v": "0X,5F,19C,33B,54C,68B,89C,103B,145A,153C,171B,178F,199G,213C,227B,234A,242C,248B,275G,282A,290B,355C,369B,383C,418B,432F,446B,467A,482C,489B,517C,531B,552C,566B,594C,601G,608B,615A,629B,636C,649B,656F,670B,684F,698C,705D,715C,719A,721C,728A,734C,741B,761C,803B,824X"
+  }
+ }
+}

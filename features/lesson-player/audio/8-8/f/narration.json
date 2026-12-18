@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A vibrating string doesn't just make one pitch. It vibrates in halves, thirds and quarters too, creating overtones, called harmonics. They shape the colour of every note, and you can play them directly.": {
+   "f": "961bbe5e0e97.mp3",
+   "d": 11.69,
+   "v": "0B,6G,11C,18A,26B,50C,71B,106E,120B,162C,183B,190F,197D,204A,212C,231B,259C,287B,301A,309C,318A,326B,367C,374D,408C,416G,423B,486C,493E,514B,542C,556B,591C,598B,612C,640B,647C,668B,689F,703E,710H,717D,731C,738A,747E,752C,771B,792C,820A,828C,836B,885D,906C,913E,920G,927C,948G,955B,962C,976B,990C,1011B,1025F,1039C,1067B,1088C,1109B,1165X"
+  },
+  "Touch the string lightly directly above the twelfth fret wire, without pressing, and pluck. You hear a bell-like tone an octave higher. That's the string vibrating in two halves.": {
+   "f": "dd4ceaefebf0.mp3",
+   "d": 10.09,
+   "v": "0X,2B,8C,20B,48C,62B,76C,90B,118C,132F,139B,181A,191B,198G,205B,219F,240B,275F,282C,289B,303C,310B,338C,345E,352A,363B,384C,412A,420D,435C,439B,465C,493B,521C,528E,535A,543E,564F,571C,578D,585C,592B,599C,627B,655E,662A,670B,691G,698C,712B,726C,740B,747C,754A,764C,785B,834G,841C,848A,861B,866C,871B,934F,941D,969H,976G,983B,1004X"
+  },
+  "Over the seventh fret, the string divides in three: an octave and a fifth higher. Over the fifth fret, in four: two octaves higher.": {
+   "f": "f8c8a0230d16.mp3",
+   "d": 7.55,
+   "v": "0X,5B,10C,15G,22A,31B,47C,54G,61B,75G,89B,96C,103B,159G,166B,208F,229B,264C,278E,285B,327G,334C,341B,348G,376A,384D,406B,413C,427B,434C,476G,483B,504C,511B,532G,539B,546C,567B,581G,595E,609F,616B,623C,644F,651E,658B,686G,693D,714B,721C,742B,749X"
+  },
+  "Harmonics also help you tune. The harmonic at the fifth fret of one string matches the harmonic at the seventh fret of the next. If they beat, wobbling against each other, adjust until the beating stops.": {
+   "f": "8f8562509362.mp3",
+   "d": 12.18,
+   "v": "0A,3D,13C,17A,25D,29A,37C,43B,62E,69F,83B,90C,118A,126B,201C,215A,238D,251C,257A,267D,278C,299A,310B,317G,338B,352G,359B,366C,373B,380C,387G,401F,408C,422B,471A,481C,486B,526D,540C,547A,557E,565C,593B,621C,628G,635B,656G,663B,698C,726B,754C,782B,803G,810C,817A,825B,867F,881A,889B,900C,935B,977C,984B,991C,1019B,1040C,1047E,1054B,1089E,1096F,1103A,1111B,1171E,1178F,1185A,1195B,1214X"
+  },
+  "Modern instruments use equal temperament: twelve equal semitones, so every key sounds equally good. Indian music and the tanpura use just intonation, with pure intervals tuned by ear. That's why singing against a drone sounds so sweet, and why some notes in a raga sit slightly differently from the guitar's frets.": {
+   "f": "9da23a5836b1.mp3",
+   "d": 18.26,
+   "v": "0B,5A,9D,14B,25A,33B,63A,71C,76B,122F,141E,146C,169A,171B,179A,187C,198B,212C,219A,236F,241C,252H,259A,267B,281F,302B,316C,351B,386E,393F,400C,407G,414B,463C,470E,477B,505F,526B,533F,561B,575C,612B,680C,701B,708C,729A,737E,747B,796C,803B,831C,852B,887F,901A,909F,934E,941B,969G,976B,1025A,1033B,1083C,1097B,1104C,1153B,1167E,1174B,1216C,1244B,1272C,1279B,1307C,1314E,1321B,1335C,1342B,1370F,1377B,1398C,1433F,1440C,1447B,1461C,1489B,1524F,1531D,1564C,1569B,1587A,1597B,1614D,1621B,1663G,1670B,1691G,1698B,1726D,1754B,1768G,1775B,1782C,1789A,1803B,1821X"
+  },
+  "Harmonics reveal the physics inside every note. Beautiful, isn't it?": {
+   "f": "644596d4abfc.mp3",
+   "d": 4.42,
+   "v": "0B,6D,15C,19A,26D,32A,40C,47F,75G,82B,96A,104B,110G,123B,186A,194C,200B,205C,226G,233B,247C,261B,289C,296A,304B,341G,348F,355A,363B,392C,406A,419B,434X"
+  }
+ }
+}

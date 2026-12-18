@@ -1,0 +1,5 @@
+. /tmp/av/p9.sh
+F='"macro":{"gender":0.0,"age":0.6,"height":0.55,"muscle":0.5,"weight":0.5},"exp":-0.2,"targets":{"head/head-oval":0.35,"mouth-corner-puller":0.45,"mouth-upward-retraction":0.15,"cheek/l-cheek-trans-up":0.2,"cheek/r-cheek-trans-up":0.2},"skin":"d8ad94","eyecolor":"grey","mic":true,"shirt":"ffffff","pants":"222222"'
+FAS='"hair":"hair/long01/long01.mhclo","eyebrows":"eyebrows/eyebrow010/eyebrow010.mhclo","eyelashes":"eyelashes/eyelashes02/eyelashes02.mhclo","teeth":"teeth/teeth_base/teeth_base.mhclo","skin":"skins/young_caucasian_female/young_caucasian_female.mhmat","skintint":"d9a98c","skinmix":0.35,"eyebrowstint":"4a3a30","hairombre":{"top":"4a3628","bottom":"eab27c","z0":0.70,"z1":0.88,"lift":3.2}'
+STRIPE='"clothes":["clothes/female_casualsuit01/female_casualsuit01.mhclo","clothes/shoes05/shoes05.mhclo"],"lowertint":"keep","uppercolor":"ffffff","stripes":{"a":"1d2230","b":"eeeae2","period":0.022,"duty":0.42,"ztop":0.80}'
+FF(){ /tmp/bvenv/bin/python -I build.py -- "{\"out\":\"/tmp/av/$1.png\",$2,\"samples\":${S:-16},\"nosuit\":true,$F,\"assets\":{$FAS,$3}}" 2>&1 | grep -E "MIC|ombre|Traceback|Error|line [0-9]" | head -8; }

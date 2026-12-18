@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Dictation means hearing a melody and writing it down. It joins your ear and your reading together. Start with short phrases of four notes.": {
+   "f": "0f1d87a7cb4c.mp3",
+   "d": 9.34,
+   "v": "0B,11C,32B,60A,68B,107F,114B,135A,146C,151H,155A,163B,189X,204B,227C,234B,283C,297E,304F,325B,392E,406B,420F,441E,448F,455B,476C,483B,497X,511B,522C,529E,536F,557B,585C,606B,634X,666B,670A,678D,694B,701F,722G,729B,743E,757C,764G,778B,785C,792B,799F,827B,834G,841C,848G,855E,869C,883E,890A,898B,930X"
+  },
+  "Listen to this phrase. First, find the rhythm: here, four even notes. Then the shape: up, up, down. Then the first note, compared with home. Then fill in the rest.": {
+   "f": "e1a3ce33fd8c.mp3",
+   "d": 10.77,
+   "v": "0X,1B,25F,46B,67G,81B,88C,95B,130X,157B,163F,183B,197G,211C,218B,239F,246B,267A,281B,321F,328G,342E,356B,377G,384C,405E,412A,420B,450X,481B,524C,538B,545A,556B,579D,583A,592B,598A,603D,611C,615A,633B,643C,664E,671F,690E,695C,719B,747G,754F,782C,789E,796B,824A,832C,849B,856F,863B,870E,891F,919B,962G,983F,990B,1011C,1018B,1025C,1039B,1074X"
+  },
+  "Here it is written: C, D, E, C.": {
+   "f": "def7f26d6e73.mp3",
+   "d": 2.71,
+   "v": "0B,13F,20B,48F,62A,77B,103X,117B,132C,139B,153C,174B,188A,196C,218B,239C,246B,267X"
+  },
+  "Try this one. Sing it back, work out the shape, then write it down.": {
+   "f": "7a3e4e933eb9.mp3",
+   "d": 4.35,
+   "v": "0B,16D,23B,58F,65E,72C,86B,93X,107B,143A,151C,173B,187F,201E,222A,234B,255C,262B,269A,280B,288X,308B,318C,332E,346B,367C,388E,402F,409A,417B,430X"
+  },
+  "Each phrase you write strengthens the bridge between ear and page.": {
+   "f": "f343570ede27.mp3",
+   "d": 4.42,
+   "v": "0X,1B,28G,35B,42C,49B,63F,91B,98X,120B,130D,137B,186G,193F,200B,208A,210B,217A,233B,240C,247B,261A,274B,283F,290B,325E,332F,339B,353C,360A,369C,395B,437X"
+  }
+ }
+}

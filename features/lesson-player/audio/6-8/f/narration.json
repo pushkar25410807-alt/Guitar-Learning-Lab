@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Writing music down is the best way to really understand notation. The notation builder lets you enter notes, rhythms and chords, then hear them played back.": {
+   "f": "97c408b7fb86.mp3",
+   "d": 9.66,
+   "v": "0B,5A,10C,17B,66C,73B,87C,101E,108H,115C,122B,136A,144C,163B,177F,226B,254D,261A,269B,304C,318A,326C,337B,344C,365B,379C,400B,407C,442B,456C,470B,477C,491B,512A,520B,540C,568B,596C,617B,624C,652B,680F,694B,708C,715A,725B,746E,767F,774B,795C,830B,851C,858B,872A,881C,897B,904A,912C,939B,960X"
+  },
+  "Choose a duration first, like a quarter or a half note, then tap the staff where the note goes. The app snaps it to the right line or space. Add sharps and flats with the accidental buttons.": {
+   "f": "f9aab594c87d.mp3",
+   "d": 11.24,
+   "v": "0B,25F,53B,60C,67B,95G,102B,144C,165E,186B,193E,228C,235D,256H,263B,270C,284B,305A,313C,333B,340C,361B,396C,403E,410G,424F,431B,438C,466B,480C,494B,501F,520E,525C,550B,571C,578B,606C,613B,669A,680C,685B,704D,711B,767C,774B,802C,823B,840C,844B,872D,882C,886A,904B,913C,927G,934B,941C,948A,961B,970F,977B,998C,1012B,1026C,1040F,1054A,1068B,1120X"
+  },
+  "Listen back after every bar or two. Your ear will tell you if something's wrong.": {
+   "f": "a9d60162eb44.mp3",
+   "d": 4.57,
+   "v": "0X,3B,34A,42C,70E,77B,84C,112B,119A,127D,152E,159F,166B,180C,201B,208C,229E,236B,271F,278B,285C,311E,316F,334B,362A,372B,405E,440B,447X"
+  },
+  "You can add chord symbols above the staff, making a lead sheet: melody plus chords. That's how most songs are written for bands. Add lyrics underneath to remember the words.": {
+   "f": "9bf8770ec11a.mp3",
+   "d": 9.75,
+   "v": "0B,21C,42B,49E,77B,105A,115B,134A,142B,149G,155B,176C,197E,204G,218C,225B,253C,274B,323C,344B,365A,377B,392E,420F,434B,448C,497B,504C,511E,518A,528C,533B,559E,566F,580B,587C,601B,629G,636C,643B,650C,685B,692C,713B,730C,734B,741H,755C,776B,790C,804B,839F,867A,875C,881F,901B,908F,922B,971X"
+  },
+  "When you can write music, you can keep every idea you ever have.": {
+   "f": "7789eb2a1400.mp3",
+   "d": 3.93,
+   "v": "0X,1B,6F,18B,25C,53A,61D,67B,72A,80B,112C,126B,133C,140B,189C,217G,224B,231D,245B,273C,280F,301C,315G,322C,350E,364B,385X"
+  }
+ }
+}

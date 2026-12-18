@@ -1,0 +1,50 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Music has a lot of words, and nobody remembers them all at once. This short lesson shows you where to find any term, table or chord shape the moment you need it.": {
+   "f": "2083f4ac48a2.mp3",
+   "d": 9.47,
+   "v": "0X,2B,26A,34C,52B,87G,94F,108C,115B,143C,185A,193F,202B,216A,224F,228C,246B,281A,289F,307B,321F,335D,342B,377C,398B,447F,454A,462C,479B,514C,521B,542F,549C,556B,577G,591B,605C,619B,633C,668A,678B,692C,706A,714E,730F,737E,779B,786F,793B,807C,814B,842A,850C,854B,858C,872B,914C,921B,942X"
+  },
+  "At the end of the guide there's a glossary: every technical word in this course, explained in plain language. If a lesson uses a word you don't know, look it up there.": {
+   "f": "e44485da6091.mp3",
+   "d": 9.26,
+   "v": "0X,1C,8A,14B,30C,44B,65C,86H,93B,121C,128B,135A,143F,160E,167F,188B,202C,237G,244B,258C,272B,307F,321C,328B,363F,398B,454C,461B,489A,497C,512B,526C,540B,547H,561B,589C,624B,645H,659A,667B,728F,756B,777C,817E,822F,840B,861D,868A,879B,885C,919X"
+  },
+  "Here are a few you'll meet very soon.": {
+   "f": "66284f0d1948.mp3",
+   "d": 2.41,
+   "v": "0X,1B,6G,10B,24C,31E,45C,52G,66B,80C,94F,101A,110B,136C,150B,185C,192B,199F,220B,227X"
+  },
+  "You can also search the whole guide. The search box at the top of the contents finds any word, in any chapter.": {
+   "f": "866ccb333773.mp3",
+   "d": 6.46,
+   "v": "0X,1B,28E,42F,49B,84C,98B,119E,154C,161B,196C,224B,252C,266B,273A,281E,301C,308B,315C,322B,336D,343A,351F,359G,366B,373D,394B,401C,422B,429A,438D,453B,474C,481B,495F,509B,516C,523B,586C,593A,602B,607C,633B,640X"
+  },
+  "The reference chapter collects the tables you'll come back to again and again: the notes on every string, the keys and their chords, intervals, scale formulas, and how Western note names line up with sargam.": {
+   "f": "9d68ff5bb9b2.mp3",
+   "d": 11.84,
+   "v": "0X,5B,10C,14A,22C,35G,42B,70C,77A,85B,91C,104F,125B,132C,139B,160C,181A,192B,199F,220D,234C,241A,251C,264F,283E,288C,334B,341C,376B,390C,418B,432C,453B,467E,474F,481C,495G,502B,537C,544B,572A,580B,625C,646E,681B,747G,754B,789C,817H,824G,838E,845A,853F,859C,872B,886C,942E,949F,956C,963B,984C,1012B,1019C,1033B,1082C,1089A,1097F,1113B,1127C,1155E,1162A,1171B,1179X"
+  },
+  "For example, the twelve notes, which repeat every twelve frets: C, C sharp, D, D sharp, E, F, F sharp, G, G sharp, A, A sharp, B, and back to C.": {
+   "f": "7c373239b5c9.mp3",
+   "d": 9.26,
+   "v": "0X,3B,8G,12B,33C,40A,48F,64B,78F,85C,92E,99G,106C,120B,155F,162A,170B,192C,206G,213B,227F,248G,262B,269C,276A,290B,309C,337B,400D,407A,415B,485D,492A,500B,538C,552G,559C,580B,594C,601D,608C,615B,685E,692D,699A,707C,731B,738C,752B,766D,780B,787A,795B,825C,832A,840C,852B,894C,901B,922X"
+  },
+  "And the cheat sheets put the essentials on one page: the notes on the neck, the keys at a glance, and the open chord shapes. You can print the page, or save it as a PDF from your phone's share menu.": {
+   "f": "3fcf6447b659.mp3",
+   "d": 11.5,
+   "v": "0X,5B,9C,27B,83A,91F,100B,135C,142B,177D,184A,192F,200D,207A,215C,235B,270C,291B,298C,319B,340E,347A,358C,387B,457C,464A,472C,507B,535C,549A,557F,577E,598F,605B,626C,633B,640A,649B,662C,694E,701F,725A,733B,740A,747C,753A,761C,790B,811C,825E,846B,853C,867G,874B,881C,895B,902A,910B,955C,976G,983F,990A,998F,1015G,1022C,1036B,1078C,1092A,1101C,1132B,1146X"
+  },
+  "Many players keep the cheat sheet open beside them while they practise. There's no shame in looking things up. That's how everyone learns.": {
+   "f": "b9e83e93d6ef.mp3",
+   "d": 7.77,
+   "v": "0X,1B,20A,28H,37C,44B,51C,65B,114C,128B,156C,177A,185F,197B,232C,239B,260A,273F,277A,285C,291B,297A,311B,316C,320B,369C,383A,395B,423C,444B,458C,472B,479A,487C,503B,559C,566D,573A,595C,632B,639C,653E,660C,674G,681B,688F,695D,702A,710B,771X"
+  },
+  "That's everything for Level zero. You know how the app works, your guitar is in tune, and you're sitting well. In Level one, we start reading music and playing your first notes and chords. See you there!": {
+   "f": "f35fd5020dd1.mp3",
+   "d": 11.26,
+   "v": "0X,5B,10C,21B,28C,42G,49B,77G,84C,91H,98C,105G,112B,140F,154B,161C,168B,182C,203B,210C,245E,252B,266C,273A,292F,299C,313B,327C,334B,355C,369E,376D,383B,404C,418B,474F,495B,544C,558E,565B,572C,593B,621D,631C,635G,642A,650D,664C,671A,680F,685B,725F,732B,788C,809A,817C,836B,864G,878C,892B,906C,920B,948E,976F,983B,1004C,1032B,1088C,1116B,1123X"
+  }
+ }
+}

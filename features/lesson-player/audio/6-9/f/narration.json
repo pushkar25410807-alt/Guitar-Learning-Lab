@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "In Indian music, every singer has their own Sa, their own scale, like safed char or kali paanch. Accompanying a singer means finding their Sa and playing the song in that key, comfortably.": {
+   "f": "b55291fefdf6.mp3",
+   "d": 11.05,
+   "v": "0X,1B,33C,47B,75C,82A,92B,114C,119G,126B,154C,168B,196C,203E,210C,217B,245E,252D,273B,280C,287E,294C,301B,329C,348E,353F,371B,385C,392B,413C,427A,437B,450E,485F,492D,520B,527A,535D,550C,554B,580C,608B,629C,650A,658B,717C,731B,766A,774B,805C,826B,840D,850C,854A,864B,872A,880C,902B,937E,944B,958C,979B,1033D,1041C,1045A,1053G,1057B,1061A,1069C,1087B,1101X"
+  },
+  "Ask the singer to sing Sa, and hold it. Find that note on the guitar by sliding up the fifth or sixth string until it matches. That note names the key.": {
+   "f": "5bd78f5f6208.mp3",
+   "d": 9.17,
+   "v": "0B,16G,23B,72C,86B,128C,135D,163C,170E,184F,191B,198C,205B,226C,255B,260G,264C,320B,327E,348A,356B,371C,392D,399A,407C,425B,439E,446F,453B,467C,488B,516C,523B,530G,537B,544E,558B,572C,586B,649C,656B,677A,685C,691B,738C,808B,822C,829B,913X"
+  },
+  "The scale names map to keys: safed ek is C, safed do is D, safed teen is E, safed char is F, safed paanch is G, safed chhe is A, safed saat is B. Kali ek is C sharp, kali do is E flat, kali teen is F sharp, kali char is A flat, and kali paanch is B flat.": {
+   "f": "16d87fd085bc.mp3",
+   "d": 16.17,
+   "v": "0B,15C,29E,36F,43C,50B,71D,78A,86B,91C,102B,151C,158B,172G,179C,186B,200C,207A,215B,283C,290B,297F,318B,374C,381B,409C,416B,458C,465B,493D,500E,507B,514C,528B,549C,556B,563A,571D,588C,592B,667C,674A,682B,723C,730B,772C,786B,807C,821B,835E,842B,863A,871C,886B,900C,928B,935C,942D,963B,970C,977A,985B,1037D,1047C,1051A,1063C,1067D,1085B,1099F,1113B,1148G,1162C,1169B,1183D,1208C,1215B,1260C,1274B,1295D,1302A,1315D,1341C,1346B,1364D,1378E,1385B,1399G,1413D,1420B,1427C,1462D,1483B,1490A,1498D,1522B,1536A,1544B,1564G,1571B,1578C,1585B,1613X"
+  },
+  "If the song is in G with chords G, C and D, and the singer's Sa is A, put a capo at the second fret and play the same shapes. If their Sa is F, try C shapes with the capo at the fifth fret, or just play F with a barre.": {
+   "f": "9f6734bba701.mp3",
+   "d": 13.33,
+   "v": "0X,1B,9G,16B,37E,51B,114F,121B,128E,156F,163B,170A,181B,187C,192B,234C,241B,297C,318B,381D,402B,416C,437B,451A,467B,473C,479D,493C,500A,508E,520F,534B,555A,566B,577G,584B,591C,598B,605C,619A,627C,647B,675C,682B,710C,717B,724A,734B,746C,781B,805G,812C,826B,840D,854E,861B,875C,896G,903A,914B,921C,928B,977C,991F,1019D,1033C,1040A,1048E,1063F,1077B,1091C,1098B,1119G,1126C,1133B,1154C,1168E,1175F,1189B,1203A,1211C,1228B,1242C,1256G,1263F,1270A,1278D,1304C,1312A,1320B,1328X"
+  },
+  "Accompaniment should support, not compete. Play softer during the singing, and fill in the gaps between phrases. Follow the singer's tempo, even if it changes. Watch and listen to them.": {
+   "f": "82d0a96e4cba.mp3",
+   "d": 10.41,
+   "v": "0B,5C,10D,20C,24A,32B,48A,56C,60F,78B,92A,100E,124A,132C,138D,144A,152B,163A,171B,211C,218A,226H,241C,248B,290F,311B,346C,388G,409C,430A,438C,457B,471A,479B,513G,527C,534B,555C,562B,583C,604A,612E,628C,635B,670C,684B,698C,712A,720C,739B,760G,767C,781B,788G,795B,816C,823B,872C,886F,907E,914B,935C,963B,1005C,1019A,1036X"
+  },
+  "A guitarist who can follow any singer is always welcome at a gathering.": {
+   "f": "bb472c1bd795.mp3",
+   "d": 4.14,
+   "v": "0X,5B,11C,23B,30D,51E,58B,79F,107G,114E,121C,135F,142C,149B,184C,198B,226E,240F,254B,275F,282C,310A,318B,323C,328B,342C,370B,405X"
+  }
+ }
+}

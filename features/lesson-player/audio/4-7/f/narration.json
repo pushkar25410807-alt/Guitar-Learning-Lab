@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The minor scale gives music its sad, serious or mysterious colours. And the modes are the major scale started from different notes, each with its own mood. Let's hear them all.": {
+   "f": "98e6a942e63e.mp3",
+   "d": 10.15,
+   "v": "0X,4B,13A,21C,28B,49C,70E,77C,91B,98G,105B,154A,164B,183C,197B,239F,246B,260C,267B,281E,288F,295A,303B,357D,378H,385C,399B,413C,455B,462A,472C,480B,508C,515B,522C,543B,571C,599H,606B,648G,655F,662B,683G,690C,718A,732B,774F,795B,816C,823B,837A,845C,857B,871A,880C,911B,925G,939B,960A,968E,1000B,1007X"
+  },
+  "The natural minor scale follows: whole, half, whole, whole, half, whole, whole. Compared with major, the third, sixth and seventh notes are lowered. Here's A minor in fifth position.": {
+   "f": "bf0357e5c5fa.mp3",
+   "d": 10.33,
+   "v": "0X,4B,11C,24B,45A,56B,79C,100B,107G,128C,149B,170E,191F,212D,232C,240G,247E,268F,282E,303F,324D,345H,352G,359E,373F,394C,408E,415H,422B,443C,464B,478A,486C,497F,518B,525C,539B,560C,574B,602C,616B,644C,658B,693C,700G,707B,728C,735B,756C,777F,784C,791B,805C,826B,868C,882A,895B,902C,915B,936G,943C,950G,957B,1027X"
+  },
+  "A minor uses the same notes as C major, just starting from A. They're relatives: every major key has a relative minor, three frets lower.": {
+   "f": "229ff1c2a27e.mp3",
+   "d": 8.83,
+   "v": "0X,3B,11A,21D,30B,37C,44B,114C,149B,205A,214C,220B,240C,247B,268H,275B,296D,303B,331G,338B,345A,353C,375B,396C,424A,432C,443B,450C,457B,464D,471H,478B,485C,499B,506G,513B,527C,562G,569B,576A,584C,591B,639C,653B,660C,667F,674C,681B,709G,716A,727B,737C,751B,793G,800B,849F,863B,877X"
+  },
+  "If you play the C major scale but start and end on a different note, the centre of gravity shifts, and the mood changes. Those are the modes. Listen to each one from the same root, A, so you can hear its colour.": {
+   "f": "4d5a72cd7fd9.mp3",
+   "d": 11.73,
+   "v": "0X,1B,39D,46B,88A,97C,102B,134C,155A,163F,180B,201C,208B,229C,257B,271F,278B,292G,299B,306C,327B,348C,355A,369B,384C,391F,419A,431B,438E,444G,451B,479C,486G,514C,528B,535A,543B,551A,565B,634C,662B,676C,690B,704E,718B,725A,740C,747B,760F,767B,788C,809B,879F,900G,907B,942C,949B,963F,970C,977B,1012C,1023B,1037C,1076E,1083F,1107C,1114B,1121D,1142H,1149B,1170X"
+  },
+  "Ionian is the major scale, bright and settled. Dorian is minor with a raised sixth, cool and soulful. Phrygian has a flat second, dark and Spanish.": {
+   "f": "02266c40b14f.mp3",
+   "d": 9.39,
+   "v": "0X,4B,28D,35B,49C,63B,84A,92C,100B,128C,149E,156A,173B,224C,231B,245E,252B,266C,287B,301E,315B,350A,360C,366B,386F,393B,400A,408C,426B,461C,475B,496F,523E,531H,545C,559B,566E,580F,587G,601F,608B,622C,636B,650G,664C,671B,692C,713B,720G,734B,769A,777C,807B,821D,835C,842F,863B,884C,905B,933X"
+  },
+  "Lydian has a raised fourth, dreamy and floating. Mixolydian is major with a flat seventh, bluesy and rocking. Aeolian is the natural minor. And Locrian, with its flat fifth, is unstable and rarely used.": {
+   "f": "bebca5d0df7b.mp3",
+   "d": 12.27,
+   "v": "0B,35C,49B,56C,63F,77C,84B,105G,112B,133A,141B,168A,176B,203G,210B,217C,245B,252A,263C,288B,295F,309B,323A,331B,347C,368B,382C,396B,424F,431B,445G,459B,487C,494G,501B,515A,523B,574F,581A,589D,595C,614B,621A,631C,650B,657C,678E,685B,699C,713B,741C,748D,755B,776F,783A,793B,805C,819B,833C,861F,875D,882B,959D,966B,980G,994C,1001B,1029A,1037E,1046A,1056B,1089A,1100B,1144C,1151B,1221X"
+  },
+  "Many modes have Indian cousins among the thaats: Ionian is Bilawal, Dorian is Kafi, Phrygian is Bhairavi, Lydian is Kalyan, Mixolydian is Khamaj, and Aeolian is Asavari.": {
+   "f": "4ceffcf2eba0.mp3",
+   "d": 11.71,
+   "v": "0X,1B,6C,11B,25A,33C,41B,62C,69G,76B,104C,132B,195D,209C,216A,235B,249C,270B,284C,291B,305D,312B,354A,366G,371C,375F,382C,389H,403F,410E,431B,438E,445B,466C,473B,480D,500C,508G,522B,543G,564B,592C,599B,606A,612D,618A,626B,642C,649G,656B,698C,719B,726A,734D,756C,763D,784B,798C,819B,826C,833B,847C,854B,896D,924B,931A,940D,959F,966B,980C,987B,1008C,1022B,1071C,1078B,1106D,1116C,1120G,1127B,1134E,1141B,1169X"
+  },
+  "Next, we'll hear the modes over a drone, which is the best way to feel their moods.": {
+   "f": "b48b8eeab125.mp3",
+   "d": 4.8,
+   "v": "0X,5B,11C,23B,87A,91B,99A,112C,121B,128F,135B,142C,156G,163E,170B,177H,191C,198B,205F,226C,240F,247B,282A,290C,310B,324F,338B,359G,373B,387F,394B,401C,415B,471X"
+  }
+ }
+}

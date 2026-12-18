@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Drums are written on a five-line staff too, but the lines and spaces mean different drums, not different pitches. The clef is two thick bars, the percussion clef. Once you can read a drum part, you can lock in with any drummer. And tabla rhythms can be written the same way, alongside their bols.": {
+   "f": "65fae7de3c3e.mp3",
+   "d": 18.73,
+   "v": "0B,6D,14C,18A,29B,34E,39F,46B,67C,81E,88C,95G,109C,123G,130F,137D,144E,151B,179C,193A,201F,236A,246B,304H,311D,325B,381C,388B,423A,431B,461G,468B,496D,506C,510A,526B,561C,568D,582B,596G,603B,610A,618B,682X,726B,733H,754C,761G,775B,782F,810B,831A,839D,876E,883F,897B,922A,929C,953B,974H,995C,1009G,1030B,1037X,1075B,1131F,1138B,1159E,1180A,1189D,1203C,1207B,1233X,1258B,1281A,1295D,1302B,1330F,1337B,1379D,1386A,1394D,1406B,1413X,1443B,1457C,1471A,1484H,1490D,1502B,1509F,1516B,1530A,1541B,1558A,1566B,1630C,1644B,1658F,1665C,1679B,1693X,1715B,1723A,1732E,1739F,1746B,1760E,1767C,1774B,1795A,1803E,1819F,1840B,1868X"
+  },
+  "The kick drum, the bass drum, sits in the bottom space. The snare is in the third space up. The hi-hat sits above the staff, written with an x instead of a round note head. Cymbals also use x heads.": {
+   "f": "0017b86880d0.mp3",
+   "d": 13.42,
+   "v": "0X,1B,6C,24B,52D,59E,66A,81B,95A,103C,117B,152D,162C,166A,197B,214F,242A,250E,263B,279A,283B,291A,299C,323B,351X,389B,408A,416C,421B,426C,440B,447F,468B,475F,517B,538C,545B,566D,573A,593B,637E,656C,670A,678B,713A,721E,730F,737G,744B,758A,766D,794B,808X,832B,856F,877B,884C,905B,968C,975B,982G,989E,996B,1003C,1010E,1017A,1025B,1034C,1048E,1055B,1062C,1083B,1104X,1139B,1159A,1170E,1178F,1185B,1192E,1213B,1220E,1227F,1248B,1262C,1276B,1283C,1304B,1339X"
+  },
+  "The basic rock beat: hi-hat on every eighth note, kick on beats one and three, snare on beats two and four. The snare on two and four is called the backbeat. Watch the cursor and listen.": {
+   "f": "9b08f0dcfca8.mp3",
+   "d": 11.65,
+   "v": "0X,1B,5A,9C,24B,45E,66A,77B,142C,156B,163C,184B,191A,198C,220G,227B,234C,248B,269C,276E,290B,311X,331B,341E,355C,362A,370B,399F,413B,502C,523E,530C,537A,545B,566F,608G,622E,650B,657X,696B,701C,705B,719C,740E,754F,796G,810E,824B,845E,866F,880A,888C,905B,912A,920B,966C,980F,1015B,1022F,1071B,1078C,1099B,1162X"
+  },
+  "Variations move the kick around. Here the kick also plays on the and of three, a very common pop groove.": {
+   "f": "e890c18d12d7.mp3",
+   "d": 7.3,
+   "v": "0C,20B,34C,41B,90A,104F,120G,127A,135C,150E,154F,173B,180C,194E,201A,209B,226X,262B,288C,316B,361E,368A,376H,386C,400B,414E,421A,429B,434C,453B,460G,467B,530X,546B,555G,562C,569B,583D,603C,611A,620F,631A,639D,649C,654A,665F,705G,726X"
+  },
+  "A fill leads into a new section, often with sixteenth notes on the snare and toms. And accents with a cymbal mark big hits the whole band plays together. As a guitarist, you'll often strum the hit with the drummer.": {
+   "f": "7502b5ae22e7.mp3",
+   "d": 14.1,
+   "v": "0B,7G,21B,28F,49B,91F,112B,154C,161B,203X,227B,233E,238G,245F,266B,329C,343E,350B,400A,408B,435C,463B,484E,512F,519A,535B,553X,593B,602C,623B,658F,665B,700A,708E,714F,720A,732D,746C,750B,769X,787B,808C,815B,864E,885A,895C,933A,941H,954C,961B,975C,1003B,1010E,1017G,1024B,1031X,1075B,1106C,1127E,1134B,1183X,1195B,1201F,1214E,1228G,1235F,1242B,1263E,1277A,1291B,1312F,1347B,1368D,1375A,1384B,1408X"
+  },
+  "Tabla parts can be written the same way: the bayan, the bass drum, in the lower space, and the dayan, the treble drum, higher up, with the bols written underneath. Here is keherwa: dha ge na ti, na ka dhi na.": {
+   "f": "e8914854a8a2.mp3",
+   "d": 14.89,
+   "v": "0B,6C,12A,20D,28A,36D,49C,55A,63B,83A,91B,106A,118B,155C,162B,169A,178F,186C,200B,214X,245B,252A,259C,279B,330A,337C,355B,390D,397A,405B,439A,449E,461F,468B,475A,483C,497B,546C,560F,567B,574C,595B,668A,680B,708D,715A,728C,754B,761F,768B,775D,782A,798B,811C,831B,837F,843A,851E,877F,891B,926C,933D,940B,1003X,1043B,1061F,1068B,1082C,1103B,1110E,1124G,1138D,1159B,1166X,1194B,1234C,1241B,1269C,1276D,1283A,1292B,1298C,1325B,1354D,1378C,1384B,1437E,1444B,1451C,1458D,1472B,1486X"
+  },
+  "And dadra, in six-eight: dha dhi na, dha ti na.": {
+   "f": "2643cb31b0e4.mp3",
+   "d": 4.86,
+   "v": "0B,15E,71B,141C,148B,176X,207B,254A,262B,296E,310C,324E,345B,399C,406B,413E,434B,441C,469E,476B,483X"
+  },
+  "Read the drum part, and you'll always know where the groove is.": {
+   "f": "73c8affefa7c.mp3",
+   "d": 3.71,
+   "v": "0X,1B,6F,11B,18A,31B,57D,64A,76D,93C,97B,123X,149B,164E,171F,178E,192F,206B,220C,234E,241F,262C,269B,283F,318G,325C,332B,367X"
+  }
+ }
+}

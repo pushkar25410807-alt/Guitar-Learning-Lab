@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Many film songs and ballads are in a minor key. Minor keys have their own family of chords, and one important twist that gives them their drama.": {
+   "f": "9bdaceec24bf.mp3",
+   "d": 9.64,
+   "v": "0B,3A,6B,30G,44E,51F,58A,69B,86E,93F,114B,128A,136C,147E,154F,168B,202E,215B,222A,232C,239B,302X,342B,350A,358C,363B,367C,374B,444G,451B,458C,465A,473E,489F,503G,517E,524A,532B,549G,556E,591B,647C,661F,675A,683B,691A,700E,724B,752F,759C,766B,794X,818B,869A,880B,918D,928C,932A,941B,960X"
+  },
+  "The natural minor key has these chords: one minor, two diminished, three major, four minor, five minor, six major and seven major. In A minor: A minor, B diminished, C, D minor, E minor, F and G.": {
+   "f": "41c2c7c29972.mp3",
+   "d": 13.99,
+   "v": "0X,1B,7C,27F,41A,51C,58B,71C,106B,148E,183B,218C,241B,247C,253A,269C,275B,315F,333B,347A,355B,359C,370B,431A,440C,449B,456F,477G,498E,512A,524C,532B,560G,574C,588B,595G,602A,613C,622B,685A,693C,699B,747C,754G,761B,775A,783C,789B,815E,822B,829X,876B,891A,902D,915B,943X,975B,983A,994D,1000E,1005B,1012C,1019A,1027B,1057A,1067B,1075C,1082B,1180A,1193C,1199B,1205A,1213C,1220B,1256A,1268C,1275B,1281C,1302B,1323C,1328G,1335B,1398X"
+  },
+  "Listen to E minor going home to A minor. It's gentle, a bit weak.": {
+   "f": "b7693eb19933.mp3",
+   "d": 4.84,
+   "v": "0X,1B,69A,78D,91B,105E,161F,196A,209D,215E,221B,249X,282B,321C,328E,356F,363B,370X,385B,392A,398B,418F,439B,446A,462G,467B,479X"
+  },
+  "Now E major to A minor. The G sharp in E major pulls strongly up to A. That's borrowed from the harmonic minor scale, and it's what makes minor-key songs so dramatic.": {
+   "f": "44b9e11a0cda.mp3",
+   "d": 11.35,
+   "v": "0B,5C,17E,24B,45A,55C,63B,70F,119A,133C,139B,173X,208B,259D,266A,275B,311A,321C,329B,336F,350C,357A,365E,379F,393B,400E,421F,435B,449A,457B,489C,510B,524X,564B,581A,589E,612F,633B,640G,647A,655B,659D,671C,677A,685E,690B,709A,717C,724B,744C,765B,772F,793B,814X,827B,841F,862A,877C,884B,897A,911C,916B,969E,983F,1004B,1036E,1050B,1071A,1082C,1086B,1132X"
+  },
+  "Some favourites: A minor, F, C, G, which is used in countless songs. And A minor, D minor, E, A minor, a classic sad sequence. And A minor, G, F, E, which descends with real passion.": {
+   "f": "7d7a76644459.mp3",
+   "d": 13.06,
+   "v": "0B,8E,15A,23B,34C,41B,48G,55B,90X,111B,119A,129D,135E,141C,176G,190B,260F,274B,295F,316B,337A,345C,365A,373H,380C,386B,407E,414F,435B,449X,490B,505A,515C,522B,528A,536B,578A,586D,593B,607C,614B,665F,672A,684E,694B,701C,708B,715A,723C,734B,748C,755B,783C,797B,825F,853B,874X,889B,900X,912B,927A,937D,945B,952F,966B,1015C,1036G,1057B,1158C,1186F,1200G,1207F,1221B,1228F,1235A,1243C,1265B,1300X"
+  },
+  "Minor keys give you a whole new palette of moods. Enjoy them.": {
+   "f": "2f9f42b840a5.mp3",
+   "d": 4.27,
+   "v": "0X,1B,4X,6A,10C,16B,22C,29B,118F,132D,139E,160F,188A,196C,211E,218B,232G,239A,252F,262A,280B,304X,332B,362E,376B,404A,412B,424X"
+  }
+ }
+}

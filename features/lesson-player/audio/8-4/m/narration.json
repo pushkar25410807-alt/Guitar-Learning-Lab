@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Being able to hear a tune and play it back is one of the most rewarding skills. It's how most film songs are learned by guitarists. It starts with call and response: hear it, sing it, play it.": {
+   "f": "33f59b733bcf.mp3",
+   "d": 12.52,
+   "v": "0X,1B,17A,25F,35B,49F,70E,77B,105F,140B,147C,154A,162H,176C,183B,190A,198C,222B,250X,267B,277F,291B,298G,305B,312A,322E,328F,334B,355F,369E,376B,425E,439F,467X,509B,522C,536E,543A,554E,560F,566B,573G,587B,594F,601A,615B,629E,636F,657B,664E,671A,682F,699A,707C,725B,739C,760D,767B,871D,881C,885A,893F,914E,956F,963C,977B,991A,999E,1010F,1031B,1052X,1078B,1098F,1112B,1201H,1207C,1214B,1249X"
+  },
+  "Listen to this short phrase. Then sing it back. Then find it on the guitar.": {
+   "f": "6321cb692b90.mp3",
+   "d": 4.99,
+   "v": "0X,1B,30F,51B,79E,93C,100G,114B,121C,135B,170X,196B,250A,258C,285B,306X,331B,354G,361D,368E,375B,396E,410A,418F,425B,438C,452E,480B,494X"
+  },
+  "Find the first note first, by sliding up a string until it matches. Then ask: does the next note go up or down? By a step, or a leap?": {
+   "f": "6de545dfd657.mp3",
+   "d": 9.24,
+   "v": "0X,1G,8D,14E,21B,35G,49F,70C,77E,84A,95G,108F,129B,150X,171B,198H,205C,212B,233A,243B,302F,330B,337A,347C,359F,401B,408X,444B,522X,543B,567C,581B,595C,609E,637F,644A,652E,666B,673C,701E,708F,722B,761E,768F,775B,789C,803A,818B,847E,867F,874B,888A,903B,921X"
+  },
+  "To transcribe a song, loop a short section, slow it down without changing the pitch, and find the notes one by one. Write them down as you go, in tab, sargam or notation. Start with the melody of the chorus.": {
+   "f": "698a06f070ad.mp3",
+   "d": 14.1,
+   "v": "0B,5F,10B,24C,38B,52D,59A,67B,93E,107F,128B,135X,152B,158F,164A,172F,209E,216B,230C,237B,279C,300B,311E,325F,332B,346C,360E,367A,376F,385B,392C,399B,413C,420B,448A,456B,527C,541G,555C,562B,576C,590E,597B,618F,625B,632A,640C,656B,663F,670E,684A,692B,705X,747B,771A,778B,785C,806E,813A,821B,828F,841C,869E,876F,897X,914B,932C,953A,973B,996F,1015E,1036F,1043A,1056E,1072B,1100C,1114B,1219D,1226A,1236F,1268A,1280C,1287F,1300B,1314F,1321G,1328B,1335E,1377B,1405X"
+  },
+  "Every melody you work out by ear makes the next one easier.": {
+   "f": "24316092daa5.mp3",
+   "d": 4.03,
+   "v": "0X,1B,11G,18B,25A,36C,42F,54B,82F,108E,113C,131E,138A,146C,173B,222X,240B,246C,251B,272C,286B,307F,314E,321A,329B,400X"
+  }
+ }
+}

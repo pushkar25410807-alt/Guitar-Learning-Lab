@@ -1,0 +1,110 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "In this lesson you'll learn the names of the six strings, how the tuning pegs work, and two ways to tune: with the tuner, and by ear. Tune every time you pick up the guitar. It takes a minute, and everything you play will sound better.": {
+   "f": "410cfbb30fcc.mp3",
+   "d": 12.78,
+   "v": "0X,3B,10C,30B,37C,51B,65F,86B,93C,135B,156C,163B,184C,198B,261C,268A,277C,289E,296B,331A,339C,361B,375F,389B,403C,417B,452F,459B,543F,557B,564C,571B,599C,627A,635B,668C,696B,703C,724B,759C,780G,787B,801D,822B,836A,844C,856A,864D,872C,876A,888B,904C,925E,946C,967A,978B,993C,1014B,1028C,1098G,1105B,1133A,1141H,1155C,1162B,1176F,1183B,1204C,1211E,1218A,1226C,1236G,1243B,1250C,1271X"
+  },
+  "The strings are numbered from the thinnest. String one is the thin high E, nearest the floor. String six is the thick low E, nearest your face.": {
+   "f": "f085a86b9400.mp3",
+   "d": 8.3,
+   "v": "0X,4B,56C,70B,77A,89F,95B,101G,108B,143C,164B,192C,206B,248F,255D,262C,269B,311C,318D,343C,350B,409F,416B,437G,451E,458H,472A,488C,495B,558C,572B,586C,593B,649H,656C,663B,670F,677C,684B,726F,733B,740F,768G,775C,789B,824X"
+  },
+  "From thick to thin, the notes are E, A, D, G, B and E. Listen to each one.": {
+   "f": "7532fdc75674.mp3",
+   "d": 4.48,
+   "v": "0G,7B,13A,21B,33C,54B,68C,89B,96C,110B,131D,145C,159B,180C,194B,257A,266B,285C,306B,334G,341B,376E,383B,411E,425A,434B,442X"
+  },
+  "A handy way to remember them: Eddie Ate Dynamite, Good Bye Eddie. E, A, D, G, B, E.": {
+   "f": "a128bbf20a35.mp3",
+   "d": 5.65,
+   "v": "0X,5C,25B,46F,53C,60B,67E,81A,89C,96A,103F,113B,120C,127A,135C,157B,185C,199B,234A,242C,248B,254F,275A,283D,291C,295A,303B,313C,320B,327C,334B,355C,376B,397C,411B,439C,460B,516C,530B,558X"
+  },
+  "The two E strings are the same note, two octaves apart. The low one is big and deep, the high one is bright.": {
+   "f": "99ef3fa9ec7a.mp3",
+   "d": 6.34,
+   "v": "0X,4B,14C,28B,35F,42B,98C,105B,133C,140B,147C,168B,196C,210F,224E,231B,252G,259B,266A,274D,292C,297B,315C,336B,350C,371F,385C,399B,406A,414B,431C,459B,508C,536F,550B,564A,578B,585D,591B,626X"
+  },
+  "Each string winds around a tuning peg on the headstock. Turning the peg tightens or loosens the string. Tighter makes the note higher. Looser makes it lower.": {
+   "f": "700a1e38f106.mp3",
+   "d": 9.02,
+   "v": "0B,65F,72B,93C,100B,107C,128B,156A,164C,180E,184F,203A,211B,217C,229B,243E,257B,278C,292A,306B,312C,325B,339A,347C,367B,388D,395B,409C,423B,437E,444F,458B,465C,479B,542C,549B,563C,577A,592B,598D,610B,624C,631A,639C,648B,669C,683B,690D,718C,739B,795C,802A,810C,822B,864E,871F,878B,899X"
+  },
+  "Turn slowly, a little at a time, and keep the string ringing while you turn, so you can hear the pitch slide.": {
+   "f": "fcfd5033c61d.mp3",
+   "d": 5.72,
+   "v": "0X,4B,10C,37B,51C,65B,86C,93A,101B,129C,136B,143C,164B,171C,178A,187C,201B,271A,281B,307F,314B,335C,356E,363B,384C,391B,461A,469B,500F,514E,521H,528C,535B,563X"
+  },
+  "If you're not sure which way a peg goes, pluck the string and turn just a tiny bit. Listen: did the note go up or down? Now you know.": {
+   "f": "c16e48261e10.mp3",
+   "d": 7.36,
+   "v": "0X,3B,15C,22D,43B,57E,64F,99C,106A,114C,132B,146C,160F,174A,182D,196C,200B,268C,303B,331C,338B,352D,359B,387C,394B,415C,450B,464C,471B,478C,499B,527C,541B,569H,576A,584E,601B,608C,622E,636C,664E,678C,713F,727X"
+  },
+  "The easiest way to tune is with the app's tuner, under Tools. Play one string and let it ring. The tuner shows the note, and a needle shows whether you're flat, which means too low, or sharp, which means too high.": {
+   "f": "d95e7dbd784a.mp3",
+   "d": 11.82,
+   "v": "0X,4B,54A,63F,68C,73B,80C,87B,122C,136B,150A,158B,175C,182A,200B,260A,268F,308B,322C,329A,337H,353B,360A,368D,384C,391B,419C,461B,475F,482H,489C,496B,524C,558B,587C,601B,608C,622B,643C,664B,685C,699B,727E,741F,748B,762C,769F,790C,797F,825G,839B,846D,853B,867A,875B,929C,943F,964B,971E,985F,1006B,1020D,1030C,1034A,1052F,1059B,1121F,1128D,1149C,1156B,1177X"
+  },
+  "Here's the low E string, a little flat. I tighten the peg, bit by bit, until the needle sits in the middle and turns green.": {
+   "f": "99e3d7e081c4.mp3",
+   "d": 7.4,
+   "v": "0X,2B,18C,25B,46A,57C,71F,78B,134C,155B,169F,183G,197D,204B,232C,253B,267C,274B,281D,302B,316C,323A,331C,355B,369C,376A,384C,395B,416C,423B,444C,465B,472F,479B,507E,514F,521B,535C,542B,577A,585B,592E,606F,613C,669B,690F,697B,732X"
+  },
+  "An important trick: always tune up to the note. If you go too high, go back below the note and come up again. The string settles better, and stays in tune longer.": {
+   "f": "7636ea2d6f57.mp3",
+   "d": 9.45,
+   "v": "0X,1B,18A,26E,44B,79C,90A,92B,100A,107E,121F,135B,177D,184A,192B,212C,240B,261C,289B,303G,310C,331B,338C,352F,359D,387B,394C,415A,431B,457H,464C,471B,478C,499B,506C,520A,528C,544A,552C,562B,569C,639B,702C,709B,723A,731C,745B,759C,794B,815C,822B,885F,892E,899F,906B,941X"
+  },
+  "The app's tuner can also go through all six strings for you, one by one, and turn each one green as you get it right.": {
+   "f": "0ec2559f1eb2.mp3",
+   "d": 7.06,
+   "v": "0X,3B,16C,23B,72C,79F,93C,100E,121B,128C,156B,163F,198E,205F,219B,233C,240B,303C,317A,328C,343F,357D,364A,372D,384C,389A,397D,420C,490B,525F,532B,581C,595B,644A,652E,666B,701X"
+  },
+  "Now, tuning by ear, also called relative tuning. It's useful when you have no tuner, and it trains your ear. Assume the low E string is in tune.": {
+   "f": "6d979eea94c6.mp3",
+   "d": 9.07,
+   "v": "0X,3B,9C,28B,63A,71C,85B,106C,113A,121E,136F,143B,157C,164F,185B,199F,206C,213B,269C,283B,290A,300C,324B,359F,373G,380F,401B,408C,422G,429C,450B,464F,478C,506B,576E,590B,611C,625B,632C,653B,667C,674B,723A,731C,741F,748B,790C,797B,804A,812B,859C,894B,901X"
+  },
+  "Press the low E string at the fifth fret. That note is A, the same note as the open fifth string. Play them one after the other, and turn the A string's peg until they match.": {
+   "f": "9eaa43bf8830.mp3",
+   "d": 10.15,
+   "v": "0X,3A,11B,38C,59F,73B,143G,157B,164G,171B,178G,192C,199B,227C,248B,262C,290B,318C,339B,374C,409B,458C,465A,473F,498G,512C,519G,526B,582C,596A,606H,623C,630A,638B,646A,657F,664D,684H,691B,712C,726H,733B,768C,796B,852A,860C,904B,925E,932F,939C,946B,953A,963E,969B,1010X"
+  },
+  "When two notes are slightly different, you hear a wobble, a slow beating. As they get closer, the wobble slows down, and when they match, it disappears.": {
+   "f": "1cafaf9e1216.mp3",
+   "d": 8.7,
+   "v": "0X,3B,45C,59B,73C,80B,94D,101B,143G,157B,171A,179B,201C,208E,229F,243A,254H,271C,285B,299H,306C,320A,328B,352C,366B,394C,422B,436C,443B,457C,471B,478H,492C,499B,520C,527B,541F,555A,567B,588H,595C,602B,630C,644E,658F,665B,679C,686F,700C,714B,721A,734C,739B,799A,807B,865X"
+  },
+  "Do the same up the strings: fifth fret on the A string matches the open D. Fifth fret on D matches open G.": {
+   "f": "5f20197e396c.mp3",
+   "d": 6.89,
+   "v": "0X,5B,37C,44B,51A,53D,60A,74B,104C,125B,153G,167C,174B,188G,195B,209E,216F,223A,232B,291A,299C,309B,323A,330B,336A,344C,353B,360F,381B,388C,395B,416C,430B,444G,458B,465G,472B,479G,493B,500E,514B,542A,551C,555B,594C,601B,608F,636B,685X"
+  },
+  "Here's the one exception: from G to B, use the fourth fret, not the fifth. Fourth fret on the G string matches open B.": {
+   "f": "c7e1ac55739f.mp3",
+   "d": 7.15,
+   "v": "0B,19C,26A,34E,40F,60D,67C,74B,88C,95B,130C,137A,148B,192C,199A,207B,263G,284F,298G,312B,319C,326A,339D,343A,351C,361G,382C,389B,410C,431B,438G,445F,466B,473G,480B,487C,494D,504C,508A,516B,584A,592B,646F,667B,674C,681B,709X"
+  },
+  "And then fifth fret on the B string matches the open high E. That's all six.": {
+   "f": "86b964179483.mp3",
+   "d": 4.76,
+   "v": "0X,5C,33G,47C,54B,68G,82B,96D,103A,111B,118A,125B,178A,186C,191B,209A,217B,244A,261B,267D,290C,296B,342C,377B,391F,405B,419C,440B,468X"
+  },
+  "When all six are tuned, play a chord to check. E minor is perfect for this: second and third fingers on the second fret of strings five and four. In tune, it sounds full and calm. Out of tune, it sounds sour.": {
+   "f": "eaccac8ac744.mp3",
+   "d": 12.31,
+   "v": "0X,1B,6F,10C,17E,24F,31B,45C,52B,66C,73B,101A,109C,124B,131C,138E,152F,159B,194C,215B,271A,282C,287B,299F,313B,320A,328C,358G,365B,379G,386F,393B,400C,407B,456C,477B,505C,519B,526G,533C,540B,568E,575A,583B,602A,610B,625G,639B,653G,660B,667C,681B,695A,703H,717B,724G,731B,738G,752E,759F,773B,787C,801B,857C,871B,892E,899A,907B,917G,931H,952C,966D,993C,1001A,1009B,1016C,1030A,1040C,1059B,1150C,1157E,1164B,1185C,1192E,1213B,1227X"
+  },
+  "One more thing: the standard reference pitch is A equals four hundred and forty hertz. If you play along with a recording that sounds a little off, tune to the recording instead.": {
+   "f": "31888824ce7a.mp3",
+   "d": 9.83,
+   "v": "0B,5F,17B,24A,32E,38F,43B,57C,64B,118D,125B,132C,139B,146A,154C,161G,168B,182A,190C,207B,235C,242B,284A,292F,312D,331C,336B,354C,368G,382B,410C,424B,459C,487B,508G,515A,523H,538C,545B,552C,566D,580C,587B,601F,608E,629F,636B,643C,650B,692C,699E,706C,713B,734F,748E,769G,790B,853F,860E,881F,888C,895B,944C,958B,979X"
+  },
+  "Well done. Tune every time you play, and within a few weeks your ear will start to notice when a string drifts. Next, we'll look at how to sit and how to hold the guitar.": {
+   "f": "3662d8b6379c.mp3",
+   "d": 9.43,
+   "v": "0X,2B,6F,10C,17E,24D,44C,52A,60B,93C,107G,114B,121C,142B,156A,164H,174C,188B,209C,216F,237B,244G,258B,272F,279B,300C,307E,321B,342F,363B,391H,398B,412C,433B,454F,475B,538C,545B,552G,566B,580C,608B,636C,643B,664F,671B,678F,692B,699C,720B,755C,769B,783C,818B,832C,839E,853F,860B,888D,916E,930B,937X"
+  }
+ }
+}

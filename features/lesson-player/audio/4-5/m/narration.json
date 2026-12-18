@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Once you know a few positions, the next step is connecting them, so you can travel smoothly up and down the neck. Three notes per string patterns are the perfect tool.": {
+   "f": "3aaf6f1a39b7.mp3",
+   "d": 10.01,
+   "v": "0X,1B,36C,43E,50F,57G,71B,120C,141B,155X,181B,187C,207B,228C,235A,243B,279C,286B,328C,335A,349B,355C,375B,438E,445G,452B,473A,481F,489A,497B,523D,530A,538C,560B,567C,581E,588A,596B,601C,626B,647X,688B,716C,723E,730B,737A,745C,763B,791A,799C,815G,822B,857X,873B,877D,881B,888A,896F,918G,925C,932A,940F,990B,997X"
+  },
+  "In a three-notes-per-string pattern, every string has exactly three notes of the scale. The pattern is very regular, which makes it great for picking and for speed.": {
+   "f": "f04c9437aee4.mp3",
+   "d": 10.15,
+   "v": "0B,9C,16B,44C,51E,58B,72A,80E,96B,124A,132C,148G,155B,190X,202B,208C,214G,221B,256C,284B,312D,326B,382C,389E,396B,417G,424B,438C,459B,466E,473F,494X,535B,541A,547C,570G,577B,612G,619C,626B,647F,654C,661F,689B,703X,729B,735F,747A,755B,802C,816B,823G,830A,838C,867B,895X,918B,940C,947B,954A,962B,1012X"
+  },
+  "Because each string has three notes, the hand shifts slightly as you go up. That shift is the link between positions.": {
+   "f": "46323035af1a.mp3",
+   "d": 7.59,
+   "v": "0B,6C,19B,75C,103B,138C,152E,159B,194X,216B,222C,255B,283G,290B,311E,325B,360C,367F,381E,402F,409D,416A,435B,444X,488B,493C,505B,533G,540B,561X,575B,596C,603H,617B,624A,641B,650F,657B,720A,736B,755X"
+  },
+  "Another way to connect positions is to shift along one string. Play up a position, and when you reach the third string, slide up with the first finger into the next position. Listen.": {
+   "f": "645b6e2981e5.mp3",
+   "d": 11.56,
+   "v": "0B,6C,12D,19G,26C,33F,40C,47B,82C,96A,104B,131F,166B,180X,194B,242G,249B,256E,270F,277A,285E,303F,310D,317A,326B,424H,430C,437B,444A,457B,503C,524B,568F,610B,638F,673B,701C,708B,736X,753B,769H,776C,783B,790D,804F,818A,829B,835G,847F,868B,882G,889B,896F,910E,924B,931F,938B,945C,966B,973A,981B,1027A,1035B,1053X,1095B,1119C,1147B,1154X"
+  },
+  "Practise slowly, and look ahead to where the hand is going next.": {
+   "f": "94a91ea247fc.mp3",
+   "d": 4.01,
+   "v": "0B,51E,72F,79B,107X,133B,141A,152B,191F,219E,226B,240C,275B,296E,317F,324C,359A,369B,396X"
+  },
+  "Now the neck is one connected space, not separate boxes. Well done.": {
+   "f": "4205f813c6db.mp3",
+   "d": 4.8,
+   "v": "0X,1C,22E,29G,36C,64B,92F,134C,148B,190C,197B,245D,256B,270C,277A,292B,296A,304E,315F,371X,404B,408F,412E,419B,426D,440C,447A,455B,476X"
+  }
+ }
+}

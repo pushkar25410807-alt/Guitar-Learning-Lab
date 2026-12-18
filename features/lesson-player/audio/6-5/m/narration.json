@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Note names and tab are great training wheels. But to really read, you need to let them go. The app can fade them out gradually, so you rely more and more on the staff itself.": {
+   "f": "6ba27a01bc91.mp3",
+   "d": 11.26,
+   "v": "0X,1B,8E,14A,22C,51B,93C,114B,128A,137F,155B,183A,192B,211C,218B,239F,301B,339E,352F,366B,429X,453B,524A,532E,563F,584X,625B,635C,649B,677G,691C,698B,719A,728C,734B,747A,760B,769C,776F,797B,860F,880E,888H,895D,909B,916A,927E,952C,959A,967E,998C,1005B,1019A,1027C,1046G,1053F,1060B,1081C,1088H,1102G,1123X"
+  },
+  "Here's the same line without names. Read it by landmarks: the top line is F, the space above is G, the bottom line is E. Everything else is one step up or down from a landmark.": {
+   "f": "ac0778221bd1.mp3",
+   "d": 12.33,
+   "v": "0B,54C,61B,68A,79H,86D,92C,99B,106F,120B,127C,134A,142C,167B,209X,249B,254F,272A,280C,297B,304H,311C,325A,342D,355B,397X,411B,430A,438E,465B,493C,514B,551C,558B,565A,573C,588B,602A,610F,628G,635B,724A,731E,748B,762A,771B,777D,789E,796B,866X,904B,910C,916G,923B,958E,965F,972B,1007F,1021B,1049A,1057D,1065C,1069A,1077E,1097C,1118E,1125C,1132G,1139B,1146A,1151B,1159A,1170C,1189A,1197D,1209B,1230X"
+  },
+  "Good readers don't read note by note. They see the shape: up a step, repeated note, down a skip. Your fingers learn the same shapes. Look for patterns, and read a little ahead of where you're playing.": {
+   "f": "141f33fe10fb.mp3",
+   "d": 12.27,
+   "v": "0B,60E,74A,82F,92B,106C,113E,120A,128E,150B,164E,178F,206X,239B,246C,252B,308C,315B,322A,334B,362D,370A,378C,395B,416C,423A,439C,452B,460A,468B,508C,515E,522B,557C,564E,571A,579C,586B,614C,621A,635B,679E,686G,707B,735E,756A,764B,785C,792B,820C,827B,869X,898B,904F,910B,917G,924A,932C,954G,961C,982B,1031F,1038B,1052C,1059B,1066G,1073H,1087C,1101B,1115G,1122F,1129C,1136B,1143C,1150E,1157A,1165H,1179C,1193B,1221X"
+  },
+  "Every time you read without help, the skill grows. Soon the names won't be needed at all.": {
+   "f": "e8e6e55c4258.mp3",
+   "d": 5.61,
+   "v": "0X,1B,10G,17B,24C,45B,52F,73B,108F,115B,122C,129B,136C,157H,164A,177B,185X,205B,219F,247B,254E,282F,289A,299B,318X,350B,355F,381B,388C,409B,416A,425B,434F,441B,448A,456B,485F,506B,513E,527H,548B,555X"
+  }
+ }
+}

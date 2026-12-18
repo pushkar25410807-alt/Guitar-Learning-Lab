@@ -1,0 +1,40 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The pentatonic scale has just five notes, and it's almost impossible to play a wrong note with it. It's the sound of blues, rock and folk around the world, and in sargam, it's Sa Re Ga Pa Dha, raag Bhupali.": {
+   "f": "e8a0cf99d41e.mp3",
+   "d": 14.57,
+   "v": "0B,4A,8C,22B,29C,36D,46C,50A,58B,77C,91B,98E,105F,112B,147C,154B,161G,182C,189B,196G,203C,217B,259X,289B,314F,321A,330E,337B,357A,365D,381B,388A,396E,410B,417A,425H,440C,447F,454E,482C,510A,519F,527B,569X,619B,658C,679B,693A,701F,760B,767X,782B,787E,806C,820B,834G,848F,862B,883C,890A,898B,905F,918E,932B,960C,984B,1009F,1030E,1051F,1058A,1073B,1081X,1106B,1137D,1151B,1158F,1165B,1172D,1186C,1193A,1201D,1223C,1229B,1254D,1289B,1303X,1324B,1339D,1346C,1353B,1360A,1368F,1379A,1387D,1415C,1422B,1453X"
+  },
+  "Here's the A minor pentatonic in its first box, at the fifth fret. Two notes on every string. The first finger plays fret five, and the third or fourth finger plays the other.": {
+   "f": "2dc9abe5faef.mp3",
+   "d": 11.33,
+   "v": "0B,48A,59C,65B,70C,77A,85C,99F,120B,127D,137C,141A,149C,153B,199G,206F,220A,228D,258C,265B,289X,311B,334G,348B,369G,383B,418X,454F,474C,481E,488B,509E,516C,544G,551B,586C,593B,654C,661G,674E,681F,695B,702G,709C,723A,731H,745C,752B,766G,773B,780C,787B,794G,801D,815E,822C,829B,836G,843B,864X,876B,892F,927A,939F,965G,979E,1000G,1014B,1028A,1036H,1053C,1060B,1067A,1075B,1089D,1096A,1106B,1129X"
+  },
+  "It's the minor scale with the second and sixth notes removed: one, flat three, four, five, flat seven. Those five notes all sound good together, which is why it's so beloved for soloing.": {
+   "f": "708e60c5cb4c.mp3",
+   "d": 12.35,
+   "v": "0B,25A,34C,38B,63C,84B,91E,98F,119B,133C,140B,161C,182B,224C,238B,266A,277F,285A,305B,345X,360B,367E,381C,402B,424G,428H,435B,498G,512E,519F,533G,554D,575B,582G,589B,596X,610B,615G,619H,626B,654C,661G,668B,696X,740B,747F,760G,774C,781B,788G,795C,809B,830E,837F,851B,865C,872E,879F,900B,914C,933E,938F,956B,1030F,1037E,1044B,1079E,1086A,1097B,1105A,1115E,1122F,1128G,1135B,1142G,1149C,1156B,1170E,1177F,1184A,1192F,1202E,1209B,1230X"
+  },
+  "The same shape, moved down three frets, becomes the major pentatonic. At the second fret, it's A major pentatonic, bright and country-sounding.": {
+   "f": "95de8f17cd6a.mp3",
+   "d": 9.92,
+   "v": "0X,1B,20C,27B,62C,69A,87B,109A,116F,135E,149F,156A,164B,191G,205B,212C,219B,247C,275B,281E,293F,300A,311B,328A,340C,350B,357F,371A,379C,395B,402C,416B,423D,437B,472X,515C,522B,578G,592B,599C,606B,627X,649B,670A,683C,688B,706A,714C,748D,767C,772B,797X,821B,836E,843B,850C,878D,897C,902B,934C,941E,948B,990X"
+  },
+  "Add one note to the minor pentatonic, the flat fifth, and you get the blues scale. That extra note is called the blue note. Use it as a passing tone, sliding through it.": {
+   "f": "0ef669a27ca3.mp3",
+   "d": 11.07,
+   "v": "0B,6C,12B,19F,33C,54E,61F,89A,99D,107E,114C,121A,129C,172B,179D,186A,194C,200B,219X,241B,249G,263H,270B,284G,298B,347X,359B,365F,378B,406A,425F,448E,454C,479B,486F,507X,549C,556B,562C,581E,586F,604C,618E,625B,660E,681F,695B,702A,722F,737C,744E,758F,779B,818F,829B,864A,872D,890C,895B,920E,941F,969B,1006H,1013C,1020B,1048F,1076B,1104X"
+  },
+  "Here's a little blues lick, with a bend on the third string.": {
+   "f": "755b0cba568e.mp3",
+   "d": 3.97,
+   "v": "0B,17C,31B,38C,45A,53G,60E,67A,75F,104A,112B,120H,134C,148B,162X,186B,192F,198A,206C,252B,266E,273A,283B,288F,321B,391X"
+  },
+  "This one box will give you years of fun. Make it sing.": {
+   "f": "70634f6c247f.mp3",
+   "d": 3.71,
+   "v": "0X,1B,20F,27D,37C,41A,49D,73B,87F,101B,122G,129F,143B,192G,213D,227C,248X,268B,275A,281C,288F,302B,323C,330B,365X"
+  }
+ }
+}

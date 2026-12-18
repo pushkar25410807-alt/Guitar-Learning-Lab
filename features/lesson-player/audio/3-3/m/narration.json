@@ -1,0 +1,95 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Every rhythm sits on a grid. The beat can be split into two, three or four equal parts. If you can feel that grid, you can read any rhythm, however tricky it looks. Let's build the grid, then read real rhythms on it.": {
+   "f": "17ac10e4dfdf.mp3",
+   "d": 13.65,
+   "v": "0X,1B,7C,12G,19B,26F,40B,54A,66B,103A,111B,132C,139B,167X,197B,205A,213B,251A,259B,268A,276F,292B,313C,320F,383B,404F,411G,425E,439A,447B,459F,473A,481D,497C,505A,523B,587G,593B,600F,621G,628B,642F,649H,656C,663B,684C,691B,719X,740B,772F,779B,814F,821B,842A,862C,878E,885C,892G,899F,906B,941F,976B,1023G,1040B,1045C,1050B,1078E,1085F,1099B,1120C,1127B,1155X,1178B,1183C,1201F,1208B,1257E,1264F,1278B,1299A,1311B,1320E,1334C,1341B,1362X"
+  },
+  "Here's one beat at a time: a quarter, then two eighths, then four sixteenths, then a triplet. Count along: one, two and, three e and a, four trip let.": {
+   "f": "5832d9a6e680.mp3",
+   "d": 9.73,
+   "v": "0B,33F,40B,47A,55B,73C,80F,87B,94C,115B,143X,164B,171E,198B,205E,212F,219G,226B,233F,268C,282A,298B,324X,338B,344C,356G,370E,384B,454A,474C,487B,508A,516F,540B,554X,596B,601C,613E,627A,636E,647F,668B,675X,689B,695E,707C,721B,728F,761E,766C,784B,840C,868B,875G,889E,896B,917A,925H,940C,947B,968X"
+  },
+  "The secret: always count the smallest value in the bar. If there are sixteenths anywhere, count every e and a, even through longer notes.": {
+   "f": "391f73646059.mp3",
+   "d": 9.0,
+   "v": "0X,1B,70X,85B,99F,106B,120C,141A,149B,175A,183E,194H,201C,208A,218G,226C,240F,254B,268A,276D,316B,330X,375B,382G,388B,395C,409B,416D,423B,493C,500B,514F,521C,528B,567A,575C,591B,598C,619G,626B,675C,710B,724X,744B,772F,800A,808E,814F,819B,833C,847F,854A,862B,895X"
+  },
+  "Sixteenth notes combine with eighths into a few common figures. An eighth and two sixteenths: one, and a. Played: long, short short.": {
+   "f": "d35d3b18960d.mp3",
+   "d": 9.09,
+   "v": "0B,42G,49C,56E,70B,98A,106D,123B,130F,137B,144C,158B,165A,173B,200F,221G,235F,249D,259C,263A,271B,279A,287B,300F,342X,384B,392A,400C,409B,444F,479B,577X,592B,599E,619C,626A,636C,646B,653C,667B,674A,682H,703C,710B,738X,755B,763A,771E,808F,836B,864E,878B,906X"
+  },
+  "Two sixteenths and an eighth: one e and. Short short, long.": {
+   "f": "698b92ba63c3.mp3",
+   "d": 4.16,
+   "v": "0F,22B,85C,120A,135B,150X,175B,182C,188A,196B,245C,259B,294E,308B,329E,343C,357E,406B,413X"
+  },
+  "And the gallop: sixteenth, eighth, sixteenth. One e, a. It's common in strumming patterns.": {
+   "f": "287650717812.mp3",
+   "d": 6.12,
+   "v": "0B,7A,15C,39H,46C,53A,64B,72X,88B,147G,154B,168C,175B,217C,224B,280X,315B,321F,326E,333A,341B,383C,404B,432D,452C,460A,468B,513D,520A,529B,533A,541C,559B,566C,573A,588B,608X"
+  },
+  "Syncopation means the accent falls off the beat, on an and or an e or a, instead of on the numbers. The classic syncopation is a quarter note starting on the and of a beat. Listen: one, and two, and.": {
+   "f": "9f71c62aff19.mp3",
+   "d": 14.1,
+   "v": "0X,1B,18C,25A,33C,47B,75A,83C,90B,124C,131B,166G,180E,187F,194B,201E,208G,215B,222A,230B,273X,296B,301E,312A,320C,374B,381E,409B,458E,472A,480C,501B,522X,536B,562C,569B,576G,583D,590A,599B,604C,609D,616A,627F,654B,688X,701B,721C,728B,763A,771C,790B,853C,860E,881B,895C,909E,916B,958D,979B,986E,1007A,1018F,1038C,1045B,1052G,1059A,1067B,1117X,1162B,1192C,1213B,1220X,1243B,1249E,1269C,1276B,1290C,1309E,1314F,1357E,1364C,1388B,1409X"
+  },
+  "The same rhythm is often written with a tie, so you can see where each beat starts. It sounds identical.": {
+   "f": "eefb70441665.mp3",
+   "d": 7.04,
+   "v": "0X,1C,8B,22C,29B,36A,47F,53B,72A,85B,115E,129G,136F,164B,192F,199B,213C,227E,234C,241B,248C,255B,294F,319B,361F,375C,382E,389B,417A,425B,461A,469D,481C,486A,503B,526X,560B,590C,597E,604C,611B,618C,625B,660E,681F,688B,702X"
+  },
+  "This rhythm, three plus three plus two eighths, is everywhere in film music and pop. Feel the accents: one, and of two, four.": {
+   "f": "ad103a89e203.mp3",
+   "d": 8.36,
+   "v": "0B,47A,63B,83A,91C,108B,122G,129B,136A,144D,163E,168F,193C,207A,222B,246X,261B,276C,290G,297F,318C,332B,346G,360E,367F,374A,390B,432A,440D,452C,457A,474B,482X,521B,526G,531B,559C,573B,587C,615B,636X,659B,667E,681C,723B,730F,765A,773G,790E,825B,832X"
+  },
+  "Triplets divide a beat into three equal parts. Here are two beats of eighth-note triplets. Count: one trip let, two trip let, and keep the three notes perfectly even.": {
+   "f": "4eaf42c4c1ac.mp3",
+   "d": 11.14,
+   "v": "0B,8A,16F,33B,54G,61C,68B,75C,82A,90B,134C,148B,190F,211A,219D,233C,240A,258B,281X,313B,336F,343D,357F,378A,386B,419C,426G,433C,447B,468C,475E,489B,510A,518H,535B,603C,618E,625F,639B,653X,675B,681F,686B,714A,722H,735C,742B,777F,798B,812C,826B,833C,840B,889C,921B,963C,970E,977B,984A,992E,1011F,1018B,1074G,1081C,1095B,1109X"
+  },
+  "Swing is written as straight eighths, but played long-short, like a triplet with the middle note left out. Here's the same line, straight, and then swung.": {
+   "f": "efa3cedd2e3e.mp3",
+   "d": 9.54,
+   "v": "0B,13F,20C,27F,48B,76C,97B,118C,125A,133C,154B,161A,171B,197C,212B,219A,226H,239C,253B,260A,271E,277F,290B,311E,318B,346X,367B,372C,377F,391B,405A,413F,460A,471B,481F,488A,496C,503E,510A,519H,530C,537G,551C,565B,593X,638B,693C,707B,721H,728D,742C,749B,791C,805B,826X,851B,903F,910D,924C,945B,952X"
+  },
+  "The same grid works for taals. Keherwa's eight beats fit in two bars of four. The bols sit under the beats: dha ge na ti, na ka dhi na. Here's a strumming rhythm aligned with them.": {
+   "f": "eda19f37e04c.mp3",
+   "d": 13.33,
+   "v": "0X,1B,19C,26B,68F,96B,103G,110C,117D,145E,152F,166B,220C,252G,259D,280B,287A,295C,303B,310A,318B,356G,363B,384F,412A,420D,445B,459G,480E,515B,549A,556E,572F,586B,614G,621C,628F,642A,650B,772C,779B,814C,821D,828A,839B,846C,874B,888X,904B,910D,940C,948B,993E,1000B,1014D,1042B,1049X,1083B,1124C,1131B,1152D,1159A,1167B,1179F,1186B,1207A,1224E,1231F,1237H,1244D,1251E,1258B,1272F,1279B,1300C,1307A,1319B,1331X"
+  },
+  "Dadra's six beats fit in one bar of six-eight: dha dhi na, dha ti na.": {
+   "f": "40665a97f5fe.mp3",
+   "d": 6.55,
+   "v": "0X,1B,8D,15A,31B,37D,54C,58B,91A,99B,139G,153B,174F,195A,206D,229B,236G,243B,278C,299B,313X,355B,393C,400B,449F,456C,477E,498B,505X,521B,560C,567B,574C,595E,602B,609C,637E,644B,651X"
+  },
+  "Here's a method for any rhythm. One: find the smallest value and count that grid. Two: write or say the count under each note. Three: clap it slowly, saying the counts. Four: play it on one string. Five: add the real notes.": {
+   "f": "ca5d500a48ed.mp3",
+   "d": 14.55,
+   "v": "0X,1B,27A,35C,43F,57B,64G,71E,85B,99F,106B,127A,136B,146X,173B,179E,191C,212G,226C,233B,261A,269E,281H,288C,295G,309C,323F,344B,372E,379A,387B,492F,530B,560D,567B,574E,588B,602C,609B,623C,651E,658C,672F,686B,714C,721E,728B,770X,783B,839C,853A,864B,886E,907B,942C,949B,970C,998E,1005B,1047X,1060B,1066G,1072E,1086A,1098H,1115C,1122B,1129G,1136E,1143A,1154E,1164A,1172B,1198C,1205B,1233X,1262B,1268G,1274D,1288B,1295C,1302G,1316B,1323C,1330A,1339F,1368B,1375F,1389C,1403E,1410A,1417B,1453X"
+  },
+  "Now you try. The counts are hidden. Find the smallest value, count it in your head, then listen.": {
+   "f": "954eb73cfaed.mp3",
+   "d": 6.1,
+   "v": "0X,1B,7C,20F,41E,76C,90B,97X,116B,122C,148E,155F,176B,262G,266C,273B,308A,316E,330C,337B,344A,352C,361E,368F,396A,404C,418E,425B,453C,460E,467B,474C,488B,516X,530B,579C,600B,607X"
+  },
+  "Here's one with syncopation.": {
+   "f": "41fc840bc7e0.mp3",
+   "d": 2.3,
+   "v": "0B,21C,28B,35F,49E,63A,79B,87X,100B,107G,114B,135C,149A,157C,172B,193C,200A,215B,227X"
+  },
+  "And a last one mixing triplets and sixteenths.": {
+   "f": "fb4aaa974f7b.mp3",
+   "d": 3.14,
+   "v": "0X,1B,6C,11E,18H,25D,39B,53F,67E,74A,90B,134A,142F,163B,184X,203B,245A,253B,308X"
+  },
+  "The grid is always there, under every rhythm. Feel it, and syncopation stops being scary and starts being fun.": {
+   "f": "70d12e352135.mp3",
+   "d": 7.32,
+   "v": "0X,1B,24A,32B,53E,74F,81B,102C,123B,154F,168C,189G,196B,203F,217B,231A,239B,251X,282B,287G,298B,305F,319B,347X,364B,400A,408C,425B,467D,476A,478B,485A,491B,518C,546B,588C,595B,602A,610D,622C,627A,629B,637A,644B,672G,686D,696C,700A,716B,729X"
+  }
+ }
+}

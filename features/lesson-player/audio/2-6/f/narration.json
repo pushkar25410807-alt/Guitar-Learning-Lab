@@ -1,0 +1,55 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Most Hindi film songs ride on two rhythms from the tabla: Keherwa, in eight beats, and Dadra, in six. Learn these two strums and you can accompany a huge number of songs.": {
+   "f": "83098404d9ad.mp3",
+   "d": 10.6,
+   "v": "0X,2B,26C,40B,61G,68B,75F,82A,92B,101E,108F,136B,143C,150B,157E,171B,178C,192B,199A,210B,265D,286C,300E,307B,328C,335A,344C,363B,370C,391G,398D,405B,426C,447B,454A,462B,503C,510B,517C,524H,538B,552D,559B,608C,622B,643C,671B,692C,706B,783E,790A,803B,824F,852A,865B,873A,881B,972A,981B,987G,993B,1007E,1014F,1035B,1056X"
+  },
+  "Keherwa is eight beats: dha ge na ti, na ka dhi na. Think of it as one bar of four, counted in eighth notes. Its feel is a gentle sway.": {
+   "f": "889ffb237509.mp3",
+   "d": 9.37,
+   "v": "0X,5C,45G,52D,73C,80B,94C,101B,108A,116B,134A,147B,179C,186B,200C,207B,235C,242D,249A,257B,261E,272C,279B,286C,300D,319C,324B,363C,370B,377C,391E,398C,405B,412C,419B,440F,454G,461B,468C,482B,489A,497E,511A,522D,542B,549C,556G,570E,577F,591A,599C,612E,619B,647C,668B,675A,686B,693C,713B,734C,762B,825C,832B,846C,853B,888F,895C,923B,930X"
+  },
+  "A classic guitar Keherwa: down, then down up, a chuck, up, then down up. One, two and, three, and four and. Listen with the click.": {
+   "f": "fd6fd6028e81.mp3",
+   "d": 7.64,
+   "v": "0X,1B,7C,33B,61C,75D,89C,103B,110C,131G,138D,152B,159C,180E,187C,201B,215C,229E,236C,243A,251C,267B,288D,295C,323B,337C,344B,351C,365E,372C,379D,386A,406C,432F,446C,453B,467C,481B,551G,558E,586C,614B,621C,642B,677F,684B,698A,711B,718C,738B,759X"
+  },
+  "The chuck on beat three is like the tabla's khali, the lighter part of the cycle. It gives the rhythm its lilt.": {
+   "f": "52e020cde22c.mp3",
+   "d": 6.61,
+   "v": "0X,4B,9C,13B,27C,34D,48C,55A,63B,131C,138B,152C,166B,187D,197C,201A,214D,272B,279C,293B,314C,321H,328D,335B,349A,357D,376B,383C,397B,425C,432E,453A,466C,480A,492C,503B,552F,559B,573A,581C,587B,613C,620E,627F,655X"
+  },
+  "Here it is with G, E minor, C and D, one bar each. This progression and this strum fit countless songs.": {
+   "f": "eff8f93d0fc1.mp3",
+   "d": 6.61,
+   "v": "0X,2B,41F,62A,70B,135A,147C,152B,156C,170B,205C,233B,247F,254B,261A,269D,291C,297B,343C,371B,385A,399B,416C,423B,437C,451B,500D,507A,520B,535A,543C,566B,608C,615E,636B,657X"
+  },
+  "Dadra is six beats: dha dhi na, dha ti na. It's a lilting three-plus-three, like a waltz that sways. Count: one two three, four five six.": {
+   "f": "2dc55bcf1f88.mp3",
+   "d": 9.66,
+   "v": "0X,9C,12A,20D,26B,39D,65C,70B,88C,95B,186C,193B,242D,249B,298C,305B,319C,326B,333C,354B,368D,382C,389B,396C,410B,424C,431A,441B,491A,499D,513B,562E,576F,590E,597F,618B,646F,653C,667B,695C,716B,723C,751B,765F,779B,849G,863F,877G,891C,898B,919C,933B,961X"
+  },
+  "A simple guitar Dadra: down, down up, down up, on the first three, then the same on the second three. Accent beat one, and a little on beat four.": {
+   "f": "b0e3bf10e28b.mp3",
+   "d": 8.47,
+   "v": "0X,1B,24A,32E,43B,57C,78E,99F,113B,127D,148B,162C,176E,183C,190B,197C,211E,218C,232A,242B,248C,260E,267C,274B,281A,289F,308B,322C,336B,385C,392B,413C,427B,434A,442E,447B,473C,501B,550C,578B,620C,627A,635B,664F,671D,685C,699B,720C,727F,741B,748D,758C,762A,770B,792G,806F,813H,834B,841X"
+  },
+  "Here it is again with chords: E minor and A minor, in six.": {
+   "f": "3606bfee21d6.mp3",
+   "d": 3.69,
+   "v": "0B,48C,76F,83B,90E,111F,125B,146C,160B,181A,192C,199B,206C,227B,241A,252B,270C,305B,319C,333B,361X"
+  },
+  "The best way to feel these rhythms is to strum along with a tabla. In the app, the Strumming library has both patterns with a tabla loop, and you can slow them down.": {
+   "f": "2a14ad498943.mp3",
+   "d": 9.56,
+   "v": "0X,5B,22C,36B,43F,50C,57B,71G,85F,92A,100B,125F,132B,167C,181B,209D,223C,230A,239B,243C,254E,275F,282B,296D,306C,310A,318C,339E,353C,388B,423C,437A,458B,485D,495C,499A,507B,514C,521D,531C,535A,543E,561B,617A,625C,639B,674F,681B,695D,705C,709A,717D,750C,757B,764A,782C,808B,857C,871B,892C,927E,934C,948X"
+  },
+  "With these two strums, you can already accompany a singer on many film songs. Next, fingerstyle with p, i, m and a.": {
+   "f": "b0588cd1a7ae.mp3",
+   "d": 7.51,
+   "v": "0X,5B,9A,17B,82E,89A,98B,111F,125C,132E,139F,146B,160A,168C,184A,192B,256D,263A,274C,281B,301E,308F,315A,325B,337E,365B,379C,407X,419B,430C,437B,479C,493B,514D,521E,528F,535B,542A,550B,586A,598H,618C,625B,639C,674A,682C,694B,701C,722B,743X"
+  }
+ }
+}

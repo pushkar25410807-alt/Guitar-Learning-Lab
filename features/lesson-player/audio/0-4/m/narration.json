@@ -1,0 +1,80 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Most of your tone comes from your hands. But a guitar with old strings, or strings set too high, makes everything harder. In this lesson: strings, setup, the capo, and caring for your guitar.": {
+   "f": "9352899ba3bb.mp3",
+   "d": 12.78,
+   "v": "0X,1B,6E,11F,18B,32G,39F,46B,53E,74F,88E,109A,118B,131A,139C,145E,150B,157C,199B,213X,251B,280D,315F,329B,336E,343F,350B,511F,546D,567B,574C,581B,610C,617B,624C,645G,652B,673C,680D,699C,704B,729X,775B,812H,819C,826G,840C,861B,868X,893B,919C,926B,996D,1006C,1010A,1020C,1028A,1036C,1049D,1063C,1070A,1078E,1100F,1107B,1121C,1135B,1149C,1163B,1184G,1191B,1198F,1205A,1213B,1225D,1260E,1267B,1274X"
+  },
+  "Strings come in different thicknesses, called gauges. Lighter strings are easier to press and to bend. Heavier strings are louder and fuller. On a steel-string acoustic, most beginners start with light or extra light.": {
+   "f": "1374d11a3983.mp3",
+   "d": 13.95,
+   "v": "0B,35E,56A,64B,86G,100B,135C,142B,197E,223C,251B,258F,307B,321C,342B,348H,353C,360B,423F,430B,472C,486A,497B,503C,509G,516B,523C,551B,558A,566C,597B,618X,658B,664C,670G,677B,740F,747A,758C,766E,773F,787C,815G,829E,836F,857B,871X,908B,913A,921B,950F,964B,985C,1004E,1009F,1034B,1041C,1055B,1062C,1090A,1103E,1108F,1120A,1133B,1169A,1177D,1186C,1190A,1198F,1215E,1223H,1230D,1237E,1244B,1285E,1296B,1303C,1310B,1324F,1338A,1350D,1365B,1393X"
+  },
+  "Strings wear out. When they sound dull, feel rough, or won't stay in tune, it's time to change them. With regular playing, that's every one to three months.": {
+   "f": "e3604976189f.mp3",
+   "d": 10.11,
+   "v": "0B,53F,60C,74B,81C,88B,116X,149B,153F,157B,164C,171B,185C,206B,220E,255F,269G,283B,290F,311B,318D,332B,353X,369B,374E,378A,387F,393B,420C,427B,483F,511B,551C,565B,607C,614B,642C,649A,662B,670X,682B,718F,731B,738F,759A,767H,785C,799B,838C,845B,852C,866G,880B,887F,901A,909B,950A,961D,965A,973B,1005X"
+  },
+  "Change strings one at a time, so the neck keeps an even tension. Loosen the old string, remove it, and thread the new one through the bridge and up to its peg.": {
+   "f": "d99d2c865138.mp3",
+   "d": 10.18,
+   "v": "0X,1B,15C,22B,78F,92A,100F,113B,120D,148B,155A,165B,173X,191B,217C,238B,301G,308B,322C,343B,364A,379B,387X,435B,440F,458B,486E,500F,514B,603A,607F,615A,624G,632B,681C,695B,730F,765D,772A,780F,814A,831B,837C,842B,877X,897B,902C,907D,914A,922F,949B,956A,964C,993B,1014X"
+  },
+  "Wind it on so the string comes off the inside of the post, toward the centre of the headstock. Two or three neat wraps are enough. Then tune it up to pitch.": {
+   "f": "3a1d342bdb05.mp3",
+   "d": 9.49,
+   "v": "0B,6F,12B,26E,47A,60B,67C,74B,123E,144A,153B,160E,166G,180B,229D,236C,243F,257B,264A,272E,289F,303B,338F,373E,380B,415C,422B,436E,443C,450G,457B,499D,513C,520B,534X,570F,607B,656F,663B,670C,677A,693B,706E,720C,734E,748B,769X,801B,840F,847B,861D,868A,876B,882C,888A,896B,946X"
+  },
+  "New strings stretch. Pull each one gently away from the fretboard a few times, and retune. Repeat until they stay in tune.": {
+   "f": "0e68721e8b07.mp3",
+   "d": 8.43,
+   "v": "0F,30B,100C,107B,135X,165B,170E,182F,189B,210F,224B,252C,259B,280F,294C,308G,322A,330B,335G,347A,355E,375B,389G,396F,403B,410C,431B,445A,456B,471X,483B,533F,561B,609A,617B,663X,681B,693E,707F,714H,721B,742C,749B,798F,833B,840X"
+  },
+  "The action is the height of the strings above the frets. If it's too high, every chord is hard work and barre chords hurt. A guitar technician can lower it in a few minutes. It's one of the best investments you can make.": {
+   "f": "ceb8088c454c.mp3",
+   "d": 13.93,
+   "v": "0X,1B,12C,26F,47B,82C,89E,110B,131G,138B,208A,216E,227F,234G,241B,248G,262B,269C,276A,288B,311X,349B,357F,406D,427B,434C,441B,455X,475B,485G,492B,499E,527A,535B,552D,566C,573A,587F,617B,631X,651B,659A,667D,678C,683A,692E,721B,742G,749F,770B,784X,827B,849C,863D,870B,877C,898B,905A,913B,940C,961A,976E,982F,988B,1037G,1044B,1051F,1058A,1066C,1072B,1167F,1174A,1182B,1191A,1199C,1221B,1256G,1263C,1277B,1284A,1292B,1303F,1324B,1345A,1353C,1362B,1390X"
+  },
+  "Intonation is whether the guitar stays in tune higher up the neck. Here's a quick test: play the harmonic at the twelfth fret by touching the string lightly right above the fret wire, then press the same fret normally. They should be the same note.": {
+   "f": "71a0115ef3db.mp3",
+   "d": 14.91,
+   "v": "0X,1B,20C,34B,97F,104B,111F,132B,139D,174B,188C,195B,223F,263E,268C,286B,300C,307B,321C,349B,370X,411B,439C,453B,460F,467B,481C,502B,530X,559B,564H,569C,576B,583D,597C,604A,613E,621A,629C,637B,679F,686E,693G,721B,765C,772F,800B,807C,821B,877H,884C,891A,899B,920F,927B,934C,941B,948A,956E,967F,974G,981B,988G,1002B,1016F,1030E,1044C,1058B,1116A,1128B,1136C,1143B,1171C,1185B,1206G,1220B,1241C,1248E,1255A,1263F,1269B,1296X,1332B,1338C,1343B,1357A,1365B,1408C,1415B,1443E,1450F,1457A,1465B,1489X"
+  },
+  "If the fretted note is sharp or flat compared with the harmonic, the saddle needs adjusting. That's another job for a technician.": {
+   "f": "6005b5523902.mp3",
+   "d": 8.51,
+   "v": "0B,5G,10B,24G,38B,66C,73E,87B,144D,154C,158A,168E,200G,214H,221B,249A,258B,277F,305D,319C,326A,338E,343A,351B,430C,437G,444E,451B,535E,542B,591X,629B,635C,640G,647B,654C,668E,675F,689B,717E,724A,742G,749B,770C,784B,791A,799B,846X"
+  },
+  "A capo clamps across all the strings, like a movable nut. It lets you play the same chord shapes in a higher key, to match a singer.": {
+   "f": "fe92e4b5776c.mp3",
+   "d": 8.81,
+   "v": "0C,7D,21C,28A,36E,60C,67B,74C,81A,89F,104E,125B,146E,153F,167B,244X,267B,273C,279B,293A,307F,317G,324A,335B,343C,350D,360C,364A,376B,393X,436B,445H,459E,466F,473E,480H,501C,508B,536C,550B,557E,592B,613C,620B,627A,637B,662D,690C,697B,760X,773B,783A,793C,802B,879X"
+  },
+  "Place it just behind the fret, straight, with only enough pressure to stop the buzzing. Too tight pulls the strings sharp. Retune slightly after putting it on.": {
+   "f": "0f924af72f2f.mp3",
+   "d": 9.75,
+   "v": "0B,5H,9C,16B,51E,58B,79E,100B,121G,135B,198C,205B,226X,253B,267E,274B,302D,312C,316G,323A,334B,340C,345F,359B,380A,388E,394F,407B,414A,422E,438F,445B,480X,516F,536B,543E,564C,571A,579E,595F,609B,686D,696C,700A,719B,727X,755B,759F,805B,819H,826C,833A,841B,862D,876C,883A,891F,900B,914F,928E,949A,959B,971X"
+  },
+  "A capo also changes the tone. Higher up the neck it sounds brighter, almost like a mandolin, which is lovely for a second guitar part.": {
+   "f": "dccaa64681d2.mp3",
+   "d": 9.28,
+   "v": "0B,7D,21C,28A,36E,56F,63E,77F,105B,119C,126B,133F,168B,182E,210F,238X,256B,273D,291C,298F,305B,312C,319B,333C,354B,396C,403F,410A,414B,422A,436B,443C,449F,477B,484X,508B,515F,521A,529C,535B,540H,554B,568A,582C,593B,600C,607B,642X,669B,675F,680B,694F,708B,715E,722G,729B,764G,771E,785B,799C,806B,841E,862A,870D,894C,900B,925X"
+  },
+  "Look after your guitar and it will last a lifetime. Wipe the strings after playing, so sweat doesn't corrode them. Keep the guitar away from direct sun, heaters and damp places.": {
+   "f": "90ca9b39f1b8.mp3",
+   "d": 12.03,
+   "v": "0F,7C,28B,49C,56E,63C,70B,77C,91E,119B,126X,140B,157F,164B,171A,181C,190E,197B,211C,218E,239C,246G,253D,274C,281B,302X,317B,324E,341B,347F,353C,360B,409C,416B,437C,444E,451C,458A,466H,480C,494B,543C,550G,557B,571F,578C,585B,606F,620C,627E,641F,648E,662F,676B,697A,709B,759A,767B,790D,818E,825F,839C,853B,860G,867A,875B,879C,897B,911C,918B,946D,960C,981B,988X,1002B,1019F,1033E,1040B,1061X,1076B,1092E,1106F,1113A,1122H,1137C,1144B,1151F,1193B,1200X"
+  },
+  "Wooden guitars react to the air. In very dry weather, a humidifier in the case prevents cracks. In very humid weather, keep the guitar in its case with a dehumidifier pack.": {
+   "f": "b0d7b35a3d31.mp3",
+   "d": 11.86,
+   "v": "0X,1F,8A,17B,47C,54E,82B,110C,124B,131F,145B,166C,173B,180C,194B,208X,246B,257G,264C,271B,299E,313C,320B,327F,362B,369X,389B,395F,422B,436G,450D,457E,478B,492C,513B,527A,542B,549G,555C,569B,597C,611B,646X,686B,704G,711C,718B,746F,753A,769F,780C,787F,808B,822X,836B,846A,854B,859C,877D,912E,919B,940C,968B,1003X,1017B,1023F,1028B,1056F,1084B,1098G,1112E,1119B,1126A,1134C,1161B,1182X"
+  },
+  "A well-set-up guitar with fresh strings feels like a different instrument. Next up: the glossary and cheat sheets, your quick reference for everything in this course.": {
+   "f": "59cfb45b8ea1.mp3",
+   "d": 9.96,
+   "v": "0B,5E,9F,16C,23H,30B,44C,58A,66F,82E,124F,145G,152B,159C,166B,236G,250B,257F,271B,278H,285C,292F,299B,320G,334E,341B,383A,391B,415X,458B,465C,471B,492D,499A,515B,523X,551B,566H,573D,580B,643C,650B,713X,735B,742E,755C,762F,769B,790G,804B,825G,839C,860G,867B,930F,965B,993X"
+  }
+ }
+}

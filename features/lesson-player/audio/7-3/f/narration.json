@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Drums are written on a five-line staff too, but the lines and spaces mean different drums, not different pitches. The clef is two thick bars, the percussion clef. Once you can read a drum part, you can lock in with any drummer. And tabla rhythms can be written the same way, alongside their bols.": {
+   "f": "77b6aac551c2.mp3",
+   "d": 15.91,
+   "v": "0X,1B,11E,18A,28B,35E,42F,49B,70D,84B,91G,105C,112B,119G,126F,133D,140B,168C,182G,189C,210B,224A,233C,243A,251B,256H,268C,282B,303C,317B,331C,338B,408G,415B,436C,443E,450A,460B,473D,480B,501G,508C,515A,523B,552C,559B,580C,615B,622C,643A,651G,658B,714A,722D,756C,763B,787C,808B,822C,857G,878C,906F,920C,927B,941F,969B,997D,1004A,1013D,1027B,1055C,1104B,1118F,1125B,1160E,1167A,1175B,1189C,1224B,1231D,1241C,1245A,1253D,1269C,1276G,1283B,1318A,1326B,1389C,1396B,1403A,1411F,1417C,1423B,1437C,1451A,1459C,1475B,1489C,1496B,1517A,1525E,1538H,1566B,1587X"
+  },
+  "The kick drum, the bass drum, sits in the bottom space. The snare is in the third space up. The hi-hat sits above the staff, written with an x instead of a round note head. Cymbals also use x heads.": {
+   "f": "056eadaebe3b.mp3",
+   "d": 11.73,
+   "v": "0X,3B,28A,42B,48C,54E,61C,75A,83C,93B,114D,128C,135A,147B,167A,177B,198A,209B,227A,235B,252C,266B,287C,308B,336C,371B,420C,427B,455C,462B,476C,483D,490A,512C,573B,587G,601B,615A,625B,665D,679H,686G,700F,707B,728F,742B,749C,784B,840G,847C,854B,861C,896B,903C,931B,945C,959B,994A,1007B,1030F,1044B,1093C,1107B,1121C,1142B,1170X"
+  },
+  "The basic rock beat: hi-hat on every eighth note, kick on beats one and three, snare on beats two and four. The snare on two and four is called the backbeat. Watch the cursor and listen.": {
+   "f": "c7b524382cff.mp3",
+   "d": 10.54,
+   "v": "0X,4B,18C,25B,39C,46B,60D,67B,74A,82B,117C,138B,145C,166B,173C,194G,208B,215C,222B,250C,271B,278C,299D,313B,355F,362B,432C,446B,453D,460B,516F,523B,537G,544F,554E,558H,565B,579C,607B,635C,656D,670B,677C,691F,698C,712G,719F,726E,740B,754F,775B,782A,790C,798A,804B,810A,816B,858C,879F,893C,900B,921C,949B,963C,991B,998C,1005B,1019C,1047X"
+  },
+  "Variations move the kick around. Here the kick also plays on the and of three, a very common pop groove.": {
+   "f": "0dcaa1e451e4.mp3",
+   "d": 6.61,
+   "v": "0X,3B,8C,20F,27B,34C,41B,104G,111B,118C,153B,167C,174E,188C,195B,202C,230B,244C,251B,258C,279B,286E,307B,321A,329H,345C,352B,373D,380A,390C,408B,415G,422B,471C,485G,492B,499C,506B,520D,540C,548A,557C,561A,569D,581C,587A,597C,620B,627F,634G,648B,655X"
+  },
+  "A fill leads into a new section, often with sixteenth notes on the snare and toms. And accents with a cymbal mark big hits the whole band plays together. As a guitarist, you'll often strum the hit with the drummer.": {
+   "f": "a7f842afcac7.mp3",
+   "d": 12.5,
+   "v": "0B,5C,9G,23B,37E,44F,51B,72C,86F,107B,149C,156B,198C,212E,226G,233F,254B,275C,282B,324C,338B,359A,367B,394C,436E,464A,479B,498C,519B,542C,556B,584F,612B,633C,640A,648E,656F,663A,672D,683C,690B,711C,732B,760E,781A,789C,814B,821A,829C,845B,866C,894B,901C,908B,915C,964B,985D,1013E,1020B,1034F,1069E,1083G,1090B,1111D,1125C,1132A,1141B,1151C,1158B,1165A,1173F,1191B,1198D,1212C,1219A,1227C,1239B,1246X"
+  },
+  "Tabla parts can be written the same way: the bayan, the bass drum, in the lower space, and the dayan, the treble drum, higher up, with the bols written underneath. Here is keherwa: dha ge na ti, na ka dhi na.": {
+   "f": "538c0321a545.mp3",
+   "d": 12.52,
+   "v": "0X,3B,8D,12A,20D,29C,33A,41D,60C,65B,83A,90B,97A,104B,153C,160B,167F,181C,195B,202C,209B,230C,244B,279A,287C,301B,329E,336A,344B,350C,376F,383B,397A,405C,418B,460C,481B,530A,542B,563C,570E,577A,587C,606B,627D,634A,647G,653F,658C,665A,673E,699F,706B,741C,755B,811C,839B,867F,874B,888C,909B,916C,930G,937D,951C,958B,986C,993B,1007C,1014B,1049C,1056D,1063C,1091B,1105C,1112D,1137C,1144B,1196D,1203B,1210C,1238E,1245X"
+  },
+  "And dadra, in six-eight: dha dhi na, dha ti na.": {
+   "f": "5ba22fa9083c.mp3",
+   "d": 4.42,
+   "v": "0X,6C,13B,20D,39C,44B,62D,76B,132C,146B,167C,174B,216C,223B,244C,251B,272C,279B,286C,300E,314B,349C,356B,370E,384B,391C,419E,426B,433X"
+  },
+  "Read the drum part, and you'll always know where the groove is.": {
+   "f": "d614162aca13.mp3",
+   "d": 3.26,
+   "v": "0X,3B,18A,32B,49E,56A,65D,80C,84B,110C,117F,131A,139E,150F,164B,185C,206F,220B,269G,276C,283B,318X"
+  }
+ }
+}

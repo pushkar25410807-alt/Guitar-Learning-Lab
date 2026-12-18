@@ -1,0 +1,65 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Most bands don't read full arrangements. They read a lead sheet: the melody on one staff, with chord symbols above and lyrics below. Or just a chart of chords. In this lesson you'll read a lead sheet, a slash chart and a number chart, and learn to turn sargam into staff notation.": {
+   "f": "595d16b8306f.mp3",
+   "d": 15.77,
+   "v": "0X,1B,9C,16B,23A,31C,63B,84C,91B,98F,105B,119G,133H,140C,154B,161C,168B,189A,197C,210B,224C,252B,266F,273B,294H,301C,315B,375C,402B,423D,430C,437F,444B,472C,479E,486G,500F,507E,535B,563A,575B,590C,597A,610B,632C,660B,667C,674B,695C,723F,730B,737C,744F,765B,779C,786B,814D,821B,835E,870F,877B,891C,919B,940C,954B,968C,982F,1024B,1045A,1054B,1106C,1127B,1141E,1148A,1156B,1180D,1187B,1194C,1222B,1229A,1239B,1262D,1269B,1290C,1311B,1325C,1339B,1353C,1388B,1402C,1430A,1438B,1477C,1491G,1498C,1533B,1575X"
+  },
+  "Here's a lead sheet of Ode to Joy, a tune in the public domain. The melody is on the staff. Each chord symbol starts where it's written, and lasts until the next one. A singer reads the melody, and you play the chords.": {
+   "f": "d1dfa973377e.mp3",
+   "d": 12.61,
+   "v": "0X,1B,12C,26B,96G,103C,124B,166E,180B,201C,208A,216B,266C,273A,281D,289A,297C,329A,337C,353B,374C,395B,409C,416D,430B,472D,479A,491B,507C,528B,535G,549B,596F,617B,645A,655B,677D,698B,712C,719B,740F,747B,761C,796D,815C,820B,838C,852E,866F,873B,880C,894B,915F,922D,936B,943C,992B,1006C,1034F,1041B,1076C,1090B,1125C,1132B,1146A,1154C,1172B,1193E,1228B,1256X"
+  },
+  "Now listen as the guitar plays just the chords, while you follow the melody on the page. C for one bar, G for one bar, C, then G.": {
+   "f": "48998d60de18.mp3",
+   "d": 7.87,
+   "v": "0X,4C,25B,60C,81B,109C,123D,130A,138C,163B,205E,233F,240B,254C,268F,275C,282B,296G,310E,317C,331B,338C,359B,387D,394A,396C,402A,408C,422B,464C,485B,520G,527E,534F,548A,556D,580C,586B,618G,625E,632F,639B,646A,654D,679C,686B,717C,731B,745C,752B,780X"
+  },
+  "A chord chart drops the melody. Slashes show the beats. Here, each bar has four slashes: four beats. When two chords share a bar, each gets two slashes.": {
+   "f": "d4c4b5594c9d.mp3",
+   "d": 8.85,
+   "v": "0B,4C,8F,22E,29F,36B,50C,57D,77C,85A,97B,112A,120C,125B,178D,185A,194B,202C,209B,230C,237B,251C,258B,300C,328B,342C,356B,370A,378D,404B,418A,426F,444B,465A,473B,497A,505F,518A,526B,568C,582F,589B,603C,617F,645B,666C,680B,687A,695D,711C,715B,755C,776B,790C,804B,825C,839B,846C,853B,881X"
+  },
+  "Some charts show rhythm slashes with stems and beams: hits that the whole band plays together. Here, the band hits on one, the and of two, and four.": {
+   "f": "32fb4b96243b.mp3",
+   "d": 8.55,
+   "v": "0B,13C,20A,30B,45D,64C,69B,87F,101B,115A,123B,136C,143A,151B,162C,169F,190B,211C,218B,246A,254B,280A,289B,296C,331B,352C,359A,368C,373E,392A,400C,426A,434C,459B,466C,494B,501C,508B,522C,543B,571C,578B,592A,600C,620B,627C,634B,655F,662A,672F,678D,690C,697A,705B,738G,745C,766B,773F,787C,801G,815B,822H,850X"
+  },
+  "The Nashville number system writes chords as numbers in the key. In C major, one is C, four is F, five is G, and six minor is A minor. The chart one, six minor, four, five works in any key: just say the key first.": {
+   "f": "2a98426718fc.mp3",
+   "d": 12.91,
+   "v": "0X,5C,32B,46E,53F,60D,67A,75B,106C,120A,132B,140C,147B,161F,196B,238A,247B,275C,282B,331C,352B,401A,409C,414B,439F,453C,467B,509G,523E,530B,551C,572A,580D,590C,597A,605B,661C,675B,689C,696B,710A,719C,725B,731C,745B,768A,770D,778A,786B,792C,804B,818C,839B,867D,881F,895D,909C,916B,930C,937B,951A,960C,965B,970C,984G,998H,1019B,1029A,1031B,1039A,1046C,1056G,1063F,1077B,1112C,1147B,1154C,1161B,1175C,1189B,1224G,1238B,1287X"
+  },
+  "Here's that chart played in C, then in G. Same numbers, different key.": {
+   "f": "a6c83e68cc2f.mp3",
+   "d": 4.35,
+   "v": "0X,1B,22C,29B,64D,71A,91B,96C,100B,142C,149B,156A,164C,189B,217C,224B,245C,259B,273C,280B,287C,308A,316F,327B,355G,362B,369C,397B,425X"
+  },
+  "Many film songs are taught in sargam. To write sargam on the staff, first choose where Sa is. With Sa on C, Sa Re Ga Ma Pa Dha Ni Sa is C D E F G A B C: the C major scale.": {
+   "f": "57ca7acc63f4.mp3",
+   "d": 11.99,
+   "v": "0B,7C,14B,28G,35B,49A,59B,69E,76F,90B,97C,104F,125B,167C,188E,195A,212C,236F,250A,259C,266B,287C,294A,302C,314A,322D,330A,339B,360C,367E,381C,388B,395C,409A,417B,453F,460C,474B,488F,495D,502B,509C,516B,544C,579B,609D,623B,630D,637C,644B,700C,707D,714A,722C,729D,738C,742A,750D,757A,764D,779B,800D,814B,842C,863B,870C,877B,947C,961A,969B,993A,1001B,1053C,1067B,1109C,1123B,1151C,1172E,1179F,1186B,1193X"
+  },
+  "Komal notes become flats. With Sa on C, komal Re is D flat, komal Ga is E flat, komal Dha is A flat and komal Ni is B flat. Tivra Ma is F sharp. Here's the scale of raag Bhairavi, with all four komal notes.": {
+   "f": "e58d2626bd73.mp3",
+   "d": 14.81,
+   "v": "0C,13B,20A,31E,36F,47B,54C,61B,82C,103A,111G,122B,129C,136B,171C,192B,227D,241B,248D,255C,262B,283A,293C,318A,326E,338F,345B,401G,415C,422B,429C,450B,457A,469B,502C,509B,544G,558B,565C,572B,600C,635E,642B,670D,684C,691B,719G,733B,761A,769C,792A,804E,809F,814B,849A,857B,875G,889C,896B,917C,931B,966G,973E,980A,992D,1008C,1022B,1029C,1043G,1050B,1064D,1074C,1078A,1101C,1116B,1137C,1144B,1165C,1193B,1207G,1214B,1221D,1228C,1235A,1243E,1253A,1261B,1278C,1285G,1292B,1306F,1313B,1320E,1327F,1341G,1355E,1369C,1390B,1397A,1408E,1418F,1425C,1439B,1446A,1457B,1476X"
+  },
+  "If Sa is on another note, say G, the same sargam moves up. Sa Re Ga becomes G A B, and the key signature has one sharp, because Ni is F sharp.": {
+   "f": "e87468f59ef6.mp3",
+   "d": 9.28,
+   "v": "0B,6G,11B,25D,44C,49B,74C,81D,88H,95C,130B,228C,235B,263C,291A,307C,315B,329C,336A,360C,391B,412D,422C,426A,434B,441D,455C,462A,472B,480C,501A,503B,511A,519B,546C,553B,595C,609B,616A,628G,632B,692C,699B,720F,727B,755D,762A,782B,850C,864G,871B,885E,892D,899A,914B,922X"
+  },
+  "Let's write a short sargam phrase on the staff. Sa Re Ga, Ga Re Sa, Re Ga Ma Ga Re, Sa. With Sa on C, it reads like this. Read the names under the notes and follow along.": {
+   "f": "4fe7e748b204.mp3",
+   "d": 10.33,
+   "v": "0X,1B,7C,12A,21B,33C,40B,75E,82F,89B,103C,117B,131A,139G,154C,161B,182A,190B,213C,227G,255B,284E,291D,298A,306B,313D,334B,341C,348D,367C,372B,397D,418B,425E,439F,446A,455D,479C,487G,494B,522C,529B,543C,550A,558B,588E,595D,616C,623B,658C,672B,707C,714B,728C,735B,763C,784F,798B,819C,840B,882C,896B,938G,952H,959C,973F,980C,994H,1008B,1029X"
+  },
+  "Lead sheets, charts and sargam are three windows onto the same music. Learn to move between them, and you can play with anyone.": {
+   "f": "e65e843e8605.mp3",
+   "d": 7.21,
+   "v": "0X,1B,81C,88D,98C,102G,109B,137C,165A,173D,183H,190B,225F,239B,246C,260B,316C,323B,365C,379B,393C,421B,435C,456B,463A,472C,479G,493B,528C,542A,553C,563B,584F,598A,606C,624B,631F,638C,666B,680F,687E,701C,708B,715X"
+  }
+ }
+}

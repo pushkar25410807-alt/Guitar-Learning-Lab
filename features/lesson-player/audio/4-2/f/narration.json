@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "An interval is the distance between two notes. Every melody and every chord is built from intervals, so learning to see them on the neck and hear them by ear is one of the most useful things you'll ever do.": {
+   "f": "df8bdfae813c.mp3",
+   "d": 11.82,
+   "v": "0X,1B,6C,11B,39G,46B,88C,95B,102C,109B,172C,179B,214C,228B,235A,247B,267C,288B,301C,315G,322B,329A,339C,355B,376C,383B,390C,404G,411B,418E,453B,509G,516B,551G,558B,586C,600B,621C,656B,719A,727D,735A,743C,788B,809C,816B,830A,840C,851B,886C,900B,907C,921B,935F,949B,956G,963B,970A,978C,985B,1033G,1040B,1047G,1061B,1082F,1110C,1124G,1131C,1159B,1180X"
+  },
+  "On one string, intervals are just fret counts. One fret is a minor second. Two frets, a major second. Three frets, a minor third. Four frets, a major third. Listen to each from C.": {
+   "f": "85f513fcf817.mp3",
+   "d": 10.86,
+   "v": "0X,1B,11A,21D,30A,38B,45C,59B,157F,164B,178G,185C,227E,234B,262C,283F,297B,311G,325C,332B,360A,370B,402A,410C,420B,469G,483C,490B,504C,525B,560C,588B,602F,616B,630G,644C,651B,672A,682C,687B,720C,727B,748C,755G,769E,776F,783G,797C,804B,825C,846B,916C,937B,951F,965B,986C,1007B,1084X"
+  },
+  "Five frets is a perfect fourth. Six is the tritone, the most unstable interval. Seven is a perfect fifth, and twelve is the octave.": {
+   "f": "45aff5440d57.mp3",
+   "d": 8.34,
+   "v": "0X,1B,7G,13A,23B,32G,46B,53C,60B,88A,96C,118B,132C,139B,146G,160E,167F,181G,195C,216B,237C,244B,279C,286B,300C,307B,314C,328B,349A,357C,364B,370C,391A,403B,420C,427A,435B,481G,488B,509C,530B,544C,579B,586A,594C,617B,624C,631B,645G,652C,659B,666G,673B,680C,701B,708F,715C,729H,736G,743B,750A,758B,772E,779B,786C,807G,814B,828X"
+  },
+  "Each interval has its own character. A trick for recognising them is to link each one to the start of a famous tune.": {
+   "f": "e6e327ae2e46.mp3",
+   "d": 7.08,
+   "v": "0B,60H,67C,81B,88C,95B,109C,130B,137C,172B,179C,200B,207C,249B,291A,299B,317C,338B,366C,373A,381B,387C,400B,407C,435B,484F,498B,540E,554B,568C,582G,596B,610C,617B,624A,632B,703X"
+  },
+  "A perfect fifth sounds open and strong, like the first two notes of Twinkle Twinkle. A major third sounds bright and happy. A minor third, a bit sad.": {
+   "f": "f42359764cf9.mp3",
+   "d": 9.28,
+   "v": "0C,6A,11C,31G,45B,59G,66C,73B,108C,115E,122A,130B,142C,149A,157F,173B,208E,236B,243C,257B,292C,299B,334C,355B,425F,460B,474C,523B,565C,572B,600C,607A,614B,621A,636B,642C,647B,668C,682A,690B,723C,758A,769B,801C,815B,857A,867B,880C,887E,901B,922X"
+  },
+  "Across strings, intervals become shapes. A perfect fifth: from a note on the sixth or fifth string, one string up and two frets higher. That's the power-chord shape.": {
+   "f": "ef6791747c07.mp3",
+   "d": 9.17,
+   "v": "0B,5C,9D,28C,33B,51C,58B,107G,114B,142C,156A,164B,181C,188B,223C,237B,258A,266C,286B,314G,328C,335B,342G,349B,356A,364B,372A,380C,401B,408E,422A,430B,454C,461B,489G,496B,531C,538B,559F,566B,601C,615A,625B,661G,675C,682A,690B,695D,713C,727B,734C,748A,760C,780B,794A,802C,819E,847F,861B,868C,882B,889A,904B,912X"
+  },
+  "A perfect fourth: the next string, same fret. A major third: the next string, one fret lower. Learn these shapes, and you can see intervals anywhere on the neck.": {
+   "f": "d5cdde2ba81a.mp3",
+   "d": 9.19,
+   "v": "0C,6A,11D,25C,31G,45B,59G,66B,101C,122B,185C,192B,206G,220C,227B,255C,276B,283C,304B,346C,353B,388C,402B,451A,463F,468B,479G,493B,514C,528H,542B,556C,577B,591C,605B,640C,647B,654A,662B,691F,705B,761G,768B,789C,803B,817F,824C,838E,852A,861C,887B,915X"
+  },
+  "Intervals are the atoms of music. The better you know them, the easier everything else becomes.": {
+   "f": "02c249bb9e19.mp3",
+   "d": 5.59,
+   "v": "0X,4B,27G,34D,41H,48B,62D,76B,97A,105B,117C,124A,134B,141C,148G,155B,190C,204B,218C,239B,253A,268B,291C,319B,333C,340A,342C,348A,354B,418C,432G,439B,488A,496C,513E,520A,535B,557X"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "How do you learn a new piece without getting overwhelmed? The play-along in this app guides you through five stages. Each one adds a little, so you're always successful.": {
+   "f": "eb2c87a7841e.mp3",
+   "d": 9.19,
+   "v": "0A,4C,15B,43C,71B,85A,93B,123F,137B,144C,172B,186C,207G,214C,221F,235C,242E,249A,257B,272C,293A,301C,350E,357B,371C,385B,399C,406A,421C,442B,498G,512A,520C,526B,552C,559B,580C,587B,608C,636B,685C,699B,734E,741F,748B,762C,776E,790B,797E,811F,825C,832B,867C,874B,888E,902F,909B,916X"
+  },
+  "Stage one is listening. Hear the whole piece several times while following the score. Get the tune in your head before your fingers.": {
+   "f": "fe3bdb3250e2.mp3",
+   "d": 7.42,
+   "v": "0B,17C,24B,45F,59D,73C,87B,129C,143B,157C,178B,192A,200C,212E,226A,234B,278C,292G,299E,306C,334B,355F,362D,369H,376G,383D,390B,432E,460F,467B,481C,488A,497B,509A,515C,521A,529B,575C,582E,589C,610B,617A,628B,634G,647E,654B,675G,682C,689B,738X"
+  },
+  "Stage two is rhythm. Clap or tap the rhythm on one note, ignoring pitch. If the rhythm's right, the music already makes sense.": {
+   "f": "cc08646734b1.mp3",
+   "d": 7.51,
+   "v": "0B,15C,22B,43C,57B,64F,71B,85F,99C,106B,113C,120A,128B,140C,154D,168C,175A,183E,198C,226A,237B,243C,249F,256B,270A,278D,286A,294F,309C,330B,358A,368C,381E,395B,402A,410C,437B,451C,479B,493G,500B,507G,514B,528A,536B,555C,562B,618E,639F,646B,660A,668C,683B,697C,725B,746X"
+  },
+  "Stage three: notes, slowly, with note names and fingering shown. Accuracy, not speed.": {
+   "f": "02c19327b169.mp3",
+   "d": 5.18,
+   "v": "0B,19C,26B,40F,54B,75C,89B,117E,131F,138B,152F,159B,166C,208B,215A,223B,259H,273C,280B,301C,308B,336C,343B,362C,368F,396B,424C,431D,438A,446B,454A,462C,475B,510X"
+  },
+  "Stage four: raise the tempo step by step, with the metronome and the backing. Stay at each tempo until it's comfortable.": {
+   "f": "c21dbfcb3cbc.mp3",
+   "d": 7.13,
+   "v": "0B,19C,26B,40G,47F,89C,96B,124C,138A,146C,162B,183A,191C,210B,238C,245B,252F,284E,291C,315B,329C,350A,358C,372B,379A,395C,418B,439C,467B,488C,495B,544C,558A,567F,593C,600B,607C,614B,635D,649C,656A,664B,672A,680E,693F,700B,707X"
+  },
+  "Stage five is performance: from start to finish, without stopping, no matter what. If you slip, keep going. That's what performers do. Record it, and listen back.": {
+   "f": "58109a13d8f4.mp3",
+   "d": 9.3,
+   "v": "0B,16C,23B,44G,51D,58B,65A,73C,84B,91A,102B,109G,122E,129A,137F,150B,171F,185A,193B,206C,213D,220B,262C,269B,276F,290B,297C,304B,332A,340C,401B,408F,422E,436B,450C,485B,499G,506B,527C,534A,542B,567C,602B,609C,630F,644A,652F,666G,680E,687A,695B,709C,730F,737B,744C,751B,765F,800C,814B,821C,835B,870A,878C,903B,924X"
+  },
+  "Step by step, any piece becomes yours.": {
+   "f": "98fc71b8a9cb.mp3",
+   "d": 2.69,
+   "v": "0X,1G,14B,21A,29C,47B,68C,75B,82C,96B,103A,111B,149C,170A,180B,187C,200E,207F,214E,221B,256X"
+  }
+ }
+}

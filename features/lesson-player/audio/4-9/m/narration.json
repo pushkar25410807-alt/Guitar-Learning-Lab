@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The natural minor has two famous variations: harmonic minor and melodic minor. They add exotic and jazzy colours, and they're everywhere in film music.": {
+   "f": "29e1214de608.mp3",
+   "d": 10.6,
+   "v": "0X,1B,5C,21E,25F,51A,61C,68B,116A,124F,155G,162C,169B,176A,184B,201C,208B,229C,236B,243F,278B,292X,321B,325G,329D,336A,344E,350B,370A,382D,389E,396C,410G,417B,424X,439B,450A,458C,470E,477B,498A,509D,514B,554X,597B,602C,606B,613C,634B,641C,648B,662E,669B,683A,691B,730C,744B,758C,779E,786F,819E,824C,844B,852A,860B,864C,868B,875C,896G,903F,924C,931E,945B,959G,980E,987F,1022B,1057X"
+  },
+  "Harmonic minor raises the seventh note of the natural minor. That creates a step and a half between the sixth and the seventh: an exotic gap you'll recognise instantly.": {
+   "f": "ec11b18b0e58.mp3",
+   "d": 11.71,
+   "v": "0A,4D,12C,16A,24E,30B,49A,62D,71B,78F,92B,122C,136B,192C,199G,206B,227C,241E,248B,276X,293B,299G,304B,311C,330E,335F,360A,371D,377B,418X,464B,470C,475B,482F,503B,510C,517B,531C,538B,559C,566A,584B,592X,613B,619C,625D,632E,667G,674B,730C,737B,813C,820G,827C,834A,843B,866C,887B,901C,915B,929F,936B,943C,971A,988B,1001F,1022B,1050D,1064B,1127H,1141C,1169X"
+  },
+  "Its fifth mode, called Phrygian dominant, starts on the fifth note. It's the sound of Middle Eastern and Spanish music, and close to some Indian ragas.": {
+   "f": "5ef7c3c0d52d.mp3",
+   "d": 10.43,
+   "v": "0B,17G,24B,31G,45A,57E,76F,90B,109E,125F,139G,153B,160D,167B,195E,209A,217B,249X,275B,286D,296C,300A,312B,321F,328A,336B,340G,344B,379C,393F,400A,408B,427X,473B,498C,505B,512C,533E,540B,554G,561A,573B,577E,595F,602B,665A,673C,701B,715A,723F,737B,800C,807E,828F,835B,870F,877A,893B,941C,948E,969D,1008C,1015B,1039X"
+  },
+  "Melodic minor raises both the sixth and the seventh. It's minor at the bottom and major at the top, smooth and sophisticated, a favourite of jazz players.": {
+   "f": "4006dfca766e.mp3",
+   "d": 10.75,
+   "v": "0B,3A,6E,9A,16E,22A,28B,44A,55C,63B,70C,91F,98B,105C,112B,140A,148E,158F,165G,172B,200C,214B,255A,263B,284C,298B,333X,378B,397A,410C,417B,438C,445A,453E,471B,478E,485A,501B,532A,540C,546B,552F,573C,580B,594D,608C,615A,633B,641X,663B,680A,688F,727B,748G,762B,783C,804B,867C,874G,895C,902B,909G,916B,930A,947G,960B,974C,988B,995A,1003H,1022C,1029B,1036F,1071X"
+  },
+  "Its fourth mode, Lydian dominant, sounds bright and playful. Its seventh mode, the altered scale, is the jazz sound over tense dominant chords.": {
+   "f": "e6c7a3766702.mp3",
+   "d": 9.88,
+   "v": "0B,14G,28E,42G,49A,60E,70B,142E,156A,164B,195X,215B,227C,234E,241C,248B,255A,271B,277D,282C,310A,318H,330C,337B,344G,351B,379X,426B,457C,464G,471B,478G,485A,495E,504B,546E,560F,581B,588C,609B,616E,630F,637B,714C,735B,756C,770E,777B,819C,854B,875E,882A,895B,897A,905B,910E,942B,984X"
+  },
+  "These scales add spice to your playing. Use them where the music calls for drama.": {
+   "f": "9f677de637ed.mp3",
+   "d": 5.31,
+   "v": "0B,26C,47B,54E,61F,75B,82X,96B,100C,104B,125A,133D,146C,153B,188F,195A,203H,217C,231B,291F,311B,325C,332A,350F,359B,373A,381F,392B,406E,434F,448B,455G,462F,469B,483D,493C,497A,505C,512E,519B,526X"
+  }
+ }
+}

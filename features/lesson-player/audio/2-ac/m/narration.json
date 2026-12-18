@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "On an acoustic guitar, you are the whole band. Two tools make your accompaniment sound professional: dynamics, so the song rises and falls, and the capo, so you can play in any key.": {
+   "f": "2b6bb6ac8ef5.mp3",
+   "d": 12.1,
+   "v": "0B,5A,10F,15A,20B,25F,51B,65A,73B,85C,99D,118C,123B,141F,162C,169E,183F,190A,198C,233B,254X,296F,340A,354B,363A,371C,375F,400B,421A,429B,449A,457F,466B,487C,494E,501A,516B,521G,533C,540B,554A,562E,569F,582B,589C,619B,625C,645E,652A,660C,671B,699X,718B,724C,737B,758E,765F,793B,800D,807C,814F,842B,856G,870E,905B,919X,942B,959D,973C,980A,988F,1019B,1033X,1047B,1060F,1087E,1095H,1109C,1116B,1130C,1144B,1207X"
+  },
+  "In a verse, play lightly: fewer strokes, maybe just down strokes on the beat, brushing the top strings. Listen.": {
+   "f": "8e9cd004a6ca.mp3",
+   "d": 7.08,
+   "v": "0B,14G,21F,42A,50H,67C,74B,81H,88D,95B,154G,161B,168F,182B,189E,224C,231B,238C,259B,266A,274B,298C,305B,319C,326E,333C,340B,354E,375C,382B,389A,396B,403A,409B,477D,484B,512D,522C,526A,539B,559C,566B,608X,644B,670C,698B,705X"
+  },
+  "In the chorus, open up: full strums, all six strings, with accents. The song suddenly sounds bigger.": {
+   "f": "6427f6d4a414.mp3",
+   "d": 7.13,
+   "v": "0B,15E,50B,99C,103A,111F,127D,137C,141A,155B,187G,194E,201F,215B,236D,246C,250A,266B,278E,299B,376F,397B,404C,418B,432G,439C,460B,481X,516B,538E,545F,566B,580C,587B,622C,636E,643C,650A,658C,694B,708X"
+  },
+  "A useful trick is to build: start a song softly and add a little more each time it comes round. The audience feels it, even if they don't know why.": {
+   "f": "b016589e4f7c.mp3",
+   "d": 9.62,
+   "v": "0B,8F,36G,43F,50B,71C,78B,113A,121B,141E,155B,176X,205B,209A,217D,227C,231G,238C,245B,259E,266F,287B,301E,308B,366C,385B,406F,420A,429E,458B,486C,507A,515D,531C,539A,548B,567C,574E,588B,661E,675B,710G,724B,731E,738B,773X,794B,830G,837B,844C,851E,872C,886E,893F,914D,928C,935B,956X"
+  },
+  "A capo clamps all six strings at one fret, like a new nut. Your familiar open chord shapes now sound higher. With a capo on the second fret, a G shape sounds as an A.": {
+   "f": "2ff547723d1f.mp3",
+   "d": 11.67,
+   "v": "0B,5D,18C,24A,32F,46E,50C,76A,84B,98E,105F,112B,189C,196F,210B,224G,238B,266X,293B,299F,340C,354D,361A,377B,430F,436G,443B,450A,460B,465F,483A,491E,502A,510F,529E,564F,578B,599A,608B,615C,635E,642B,656C,663E,670C,677D,705B,719E,726B,733X,775B,787C,794D,808C,815A,823E,841F,855A,863B,909G,923B,930C,937B,951X,976B,1025C,1032A,1044B,1058C,1065E,1072A,1081B,1093C,1100B,1107C,1142B,1163X"
+  },
+  "When a singer says a song is too low, move the capo up. Too high? Move it down, or play different shapes. You'll learn to work out the exact fret in the transposing lesson.": {
+   "f": "6258ca8cb5eb.mp3",
+   "d": 10.65,
+   "v": "0B,40C,54B,75C,82B,96E,103F,110B,131F,152A,162B,168E,180F,201A,223G,230D,244C,251A,259E,267F,281D,288A,301B,338F,358D,379C,400B,407X,430B,437A,444F,456B,477C,491E,498F,519B,540E,544A,552H,565C,572B,593G,600B,621C,628B,677C,704B,709F,770C,784A,792B,830C,844B,858G,872B,941C,955A,963E,982B,996C,1017B,1031C,1038A,1049B,1062X"
+  },
+  "Place the capo just behind the fret, straight across, and as lightly as possible. Then quickly retune, because a capo often pulls strings slightly sharp.": {
+   "f": "53c8685b2b47.mp3",
+   "d": 10.15,
+   "v": "0B,5H,9C,16B,37C,51D,58A,66E,84B,105C,112A,120B,133E,154B,168G,189B,217X,232B,258F,272E,307B,342X,354B,359C,370B,385A,390C,398A,406B,431A,439D,457B,471A,482B,504X,546B,559F,580B,643F,671B,730D,744C,751A,759E,775F,782E,796G,803F,810A,818E,835F,849B,919H,926C,933B,940A,948B,969D,979C,983A,1003B,1011X"
+  },
+  "Dynamics and the capo are the two things that make a simple acoustic part sound like a record. Enjoy them.": {
+   "f": "5d3e71270950.mp3",
+   "d": 7.62,
+   "v": "0X,1B,7C,13B,20C,34A,42C,49B,70C,84B,91D,105C,112A,120F,148B,162X,174B,191F,219B,233C,240B,296A,304C,308B,347A,355E,370F,405B,426A,434D,455C,461B,507C,514E,521A,539C,566B,573E,601B,629X,670B,701E,708B,729C,736A,749B,759X"
+  }
+ }
+}

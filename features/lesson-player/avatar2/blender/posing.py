@@ -185,14 +185,23 @@ for sd in ("L", "R"):
     print("WRIST BEND", sd, round(math.degrees(fa.angle(hd)), 1))
 print("IK reach L", round((W("wrist.L") - tL.location).length, 3), "R", round((W("wrist.R") - tR.location).length, 3))
 
-if STAND and cfg.get("strap", True):
-    pts = [G(-0.265, 0.0, -0.05), G(-0.28, 0.02, -0.11), Vector((-0.16, 0.09, 0.6 * H)), Vector((-0.02, 0.13, 0.72 * H)),
-           Vector((0.12, 0.08, 0.835 * H)), Vector((0.15, -0.03, 0.835 * H)), Vector((0.13, -0.10, 0.76 * H)), G(0.19, 0.03, -0.035)]
+if (STAND and cfg.get("strap", True)) or cfg.get("strap"):
+    if STAND: dl, dl2 = Vector((0, 0, 0)), Vector((0, 0, 0))
+    else:   # seated: the torso has moved; carry the body-side points along with the neck and the lower spine
+        bpy.context.view_layer.update()
+        dl = W("neck01") - rig.matrix_world @ rig.data.bones["neck01"].head_local
+        dl2 = W("spine03") - rig.matrix_world @ rig.data.bones["spine03"].head_local
+    pts = [G(-0.265, 0.0, -0.05), G(-0.28, 0.02, -0.11), Vector((-0.16, 0.09, 0.6 * H)) + dl2, Vector((-0.02, 0.13, 0.72 * H)) + (dl + dl2) / 2,
+           Vector((0.12, 0.08, 0.835 * H)) + dl, Vector((0.15, -0.03, 0.835 * H)) + dl, Vector((0.13, -0.10, 0.76 * H)) + dl, G(0.19, 0.03, -0.035)]
+    so = cfg.get("strapout", 0.0)   # clothing thickness: keep the strap on top of a jacket
+    if so:
+        pts[2] += Vector((0, so, 0)); pts[3] += Vector((0, so, 0)); pts[4] += Vector((0.01, so * 0.6, so)); pts[5] += Vector((0.012, 0, so))
+        pts[5] += Vector((0, -cfg.get("strapfront", 0.0) * 0.5, 0)); pts[6] += Vector((0.01, -so - cfg.get("strapfront", 0.0), 0))
     cu = bpy.data.curves.new("strap", 'CURVE'); cu.dimensions = '3D'
     sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1)
     for k, p in enumerate(pts): sp.points[k].co = (*p, 1)
     sp.use_endpoint_u = True; sp.order_u = 3; cu.bevel_depth = 0.003; cu.extrude = 0.02; cu.resolution_u = 16
-    so_ = bpy.data.objects.new("strap", cu); bpy.context.collection.objects.link(so_); so_.data.materials.append(pm("strapm", "2b211b", 0.6))
+    so_ = bpy.data.objects.new("strap", cu); bpy.context.collection.objects.link(so_); so_.data.materials.append(pm("strapm", cfg.get("strapc", "2b211b"), 0.6))
 
 # --- wrist corrective shapes: restore skin thickness around bent wrists (rest-space deltas = morph targets)
 if cfg.get("wristfix", True):
