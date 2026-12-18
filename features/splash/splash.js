@@ -3,7 +3,7 @@
    which is strummed again; the view flies into the guitar while the app fades in underneath. 6 seconds, every cold start.
    Soundtrack: startup.mp3 (original, made for this app). It plays by default and follows the phone's silent mode (iPhone:
    "ambient" audio session). Where the phone only allows sound after a touch (iPhone), the soundhole waits after drawing itself
-   with a glowing pick in the middle of the strings ("Tap the pick to strum") while its dots twinkle; the tap is the first
+   with a glowing pick in the middle of the strings ("Tap the pick to / Enter the world of guitar") while its dots twinkle; the tap is the first
    strum (the pick sweeps across the strings) and the music starts with it. Once playing, a tap skips.
    Settings has switches for the animation and its music.
    Removing this folder (and its name from features/enabled.json) removes the feature completely. */
@@ -130,11 +130,12 @@ function prompt(x,r,a){ x.save(); x.globalAlpha=a;
   const hop=nudgeAt>0? Math.max(0,1-(now()-nudgeAt)/0.5) : 0, bounce=Math.sin(hop*Math.PI*3)*hop*8;
   pickAt(x,HX,HY-bounce,-0.4+Math.sin(r*2.2)*0.18,0.7+0.3*Math.sin(r*3),a);
   x.strokeStyle='#F2B24D'; x.globalAlpha=a*(0.3+0.25*Math.sin(r*3)); x.lineWidth=1.5; x.beginPath(); x.arc(HX,HY,46+5*Math.sin(r*3)+hop*10,0,7); x.stroke();
-  // the label above the soundhole, its letters slowly shimmering through the string colours
-  x.globalAlpha=a; x.font=`800 20px ${FONT}`; const txt='Tap the pick to strum', tw=x.measureText(txt).width, w=tw+36, y=HY-160;
-  x.fillStyle='rgba(8,11,16,0.78)'; x.strokeStyle=`rgba(242,178,77,${0.35+0.25*Math.sin(r*2.6)})`; x.lineWidth=1.5; x.beginPath(); x.roundRect? x.roundRect(200-w/2,y-20,w,40,20) : x.rect(200-w/2,y-20,w,40); x.fill(); x.stroke();
-  const g=x.createLinearGradient(200-tw/2,0,200+tw/2,0), off=(r*0.25)%1; for(let k=0;k<=10;k++){ const q=k/10; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,(q+off)%1)), 0.75)); }
-  x.fillStyle=g; x.textAlign='center'; x.fillText(txt,200,y+7); x.restore(); }
+  // two lines above the soundhole: the instruction, then the promise, which shimmers slowly through the string colours
+  x.globalAlpha=a; x.textAlign='center'; x.shadowColor='rgba(0,0,0,0.75)'; x.shadowBlur=10;
+  x.font=`700 19px ${FONT}`; x.fillStyle='#C3CAD6'; x.fillText('Tap the pick to',200,HY-200);
+  x.font=`800 25px ${FONT}`; const L2='Enter the world of guitar', tw=x.measureText(L2).width, g=x.createLinearGradient(200-tw/2,0,200+tw/2,0), off=(r*0.2)%1;
+  for(let k=0;k<=10;k++){ const q=k/10; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,(q+off)%1)), 0.6)); }
+  x.fillStyle=g; x.fillText(L2,200,HY-168); x.restore(); }
 function strumFx(x,d){ if(d<0||d>0.5) return;      // after the tap: the pick sweeps across the strings with a colour trail
   const fade=1-cl((d-0.32)/0.18), u=eio(cl(d/0.32)), fx=lerp(X0,X1,u);
   for(let k=10;k>=0;k--){ const tx=lerp(X0,X1,eio(cl((d-k*0.012)/0.32))); x.save(); x.globalAlpha=(1-k/11)*0.7*fade; x.fillStyle=colAt(tx); x.beginPath(); x.arc(tx,HY,9*(1-k/14),0,7); x.fill(); x.restore(); }
