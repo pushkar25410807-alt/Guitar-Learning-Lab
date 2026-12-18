@@ -42,10 +42,11 @@ files_js = ["js/legacy.js", "js/app/core.js", "js/app/sound.js", "js/app/guitar.
 files_css = ["css/legacy.css", "css/app.css"]
 # optional, self-contained features (see features/README.md): switched on by features/enabled.json
 _fe = os.path.join(ROOT, "features", "enabled.json")
+feature_assets = []   # extra files a feature wants cached for offline use
 for _name in (json.load(open(_fe)) if os.path.exists(_fe) else []):
     _man = os.path.join(ROOT, "features", _name, "feature.json")
     if os.path.exists(_man):
-        _m = json.load(open(_man)); _i = files_js.index("js/app/main.js"); files_js[_i:_i] = _m.get("js", []); files_css += _m.get("css", [])
+        _m = json.load(open(_man)); _i = files_js.index("js/app/main.js"); files_js[_i:_i] = _m.get("js", []); files_css += _m.get("css", []); feature_assets += _m.get("assets", [])
 h = hashlib.sha1()
 for f in files_js + files_css: h.update(open(os.path.join(ROOT, f), "rb").read())
 h.update(guide.encode())
@@ -97,7 +98,7 @@ html = f"""<!DOCTYPE html>
 """
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
 
-assets = ["./", "index.html", "manifest.webmanifest"] + files_js + files_css + ["icons/" + f for f in sorted(os.listdir(os.path.join(ROOT, "icons")))]
+assets = ["./", "index.html", "manifest.webmanifest"] + files_js + files_css + feature_assets + ["icons/" + f for f in sorted(os.listdir(os.path.join(ROOT, "icons")))]
 sw = f"""/* Offline support: everything the app needs is cached on install; fonts and pdf.js are cached the first time they load. */
 const V="gll-{VERSION}";
 const ASSETS={json.dumps(assets)};

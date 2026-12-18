@@ -1,0 +1,13 @@
+{
+  "name": "Startup animation",
+  "about": "6-second particle animation with music when the app opens. Remove this folder, or take it out of features/enabled.json, to switch the feature off completely.",
+  "js": [
+    "features/splash/splash.js"
+  ],
+  "css": [
+    "features/splash/splash.css"
+  ],
+  "assets": [
+    "features/splash/startup.mp3"
+  ]
+}

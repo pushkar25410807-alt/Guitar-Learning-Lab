@@ -5,6 +5,7 @@ Each folder here is a self-contained feature. `enabled.json` lists the ones buil
 To switch a feature off: remove its name from `enabled.json` and run `python3 tools/build.py`.
 To remove it completely: also delete its folder. Nothing outside `features/` refers to it except `tools/build.py`, which reads `enabled.json`.
 
+- `splash` — 6-second startup animation (particle soundhole that becomes an electric guitar) with an original soundtrack (`startup.mp3`, made with `tools/soundtrack.py G1E3`). Settings → Startup has switches for the animation and its music. A tap skips it; it is skipped when the phone asks for reduced motion.
 - `lesson-player` — animated teacher videos (prototype, lesson 1-5). The 3D player and three.js (MIT licence) load only when a video is opened.
 
 ### Lesson-player narration
