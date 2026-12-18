@@ -579,3 +579,21 @@ details.qgroup .chipset{padding:0 0 10px}
 .updbtn .udot{position:absolute; top:-1px; right:-1px; width:9px; height:9px; border-radius:50%; background:var(--accent, #2563eb); border:1.5px solid var(--surface, #fff)}
 @keyframes updspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){ .updbtn[data-state="busy"] svg{animation:none} }
+/* ---------- header band (K1): every screen header is an edge-to-edge band in the dock colour, always on.
+   Self-contained: delete this block to return to the plain header that only gets a line once you scroll. ---------- */
+html{overflow-x:clip}   /* the band's shadow reaches past the page edges; never let it widen the page */
+.screen > .shead{--hb:var(--cock-bg); background:var(--hb); color:#fff;
+  /* the band reaches the screen edges and the top of the screen (status bar), but never below the header */
+  box-shadow:-50vw -40px 0 40px var(--hb), 50vw -40px 0 40px var(--hb), 0 -40px 0 40px var(--hb);
+  clip-path:inset(-100vmax -100vmax -24px -100vmax)}
+.screen > .shead::after{opacity:1; height:18px; bottom:-18px; left:-50vw; right:-50vw; background:linear-gradient(rgba(0,0,0,.16), rgba(0,0,0,0)); box-shadow:none}
+.screen > .shead h1{color:#fff}
+.screen > .shead .kick, .screen > .shead .ssub{color:var(--cock-off)}
+.screen > .shead .back, .screen > .shead .uchip, .screen > .shead .instbadge{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.16); color:#fff; box-shadow:none}
+.screen > .shead .uchip .mi{color:var(--cock-off)}
+.screen > .shead .pill{background:rgba(255,255,255,.10); color:#fff}
+.screen > .shead .phonesw{background:rgba(255,255,255,.08); border-color:rgba(239,68,68,.55); color:#fff}
+.screen > .shead .phonesw.on{background:rgba(255,255,255,.08); border-color:rgba(34,197,94,.55)}
+.screen > .shead .act :is(button, a):not(.uchip):not(.phonesw):not(.instbadge){color:#fff}
+.screen > .shead .updbtn:not(.has):not([data-state="ok"]){background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.16); color:var(--cock-off)}
+.screen > .shead .updbtn .udot{border-color:var(--hb)}
