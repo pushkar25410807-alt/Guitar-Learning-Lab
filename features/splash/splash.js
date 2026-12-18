@@ -3,7 +3,8 @@
    which is strummed again; the view flies into the guitar while the app fades in underneath. 6 seconds, every cold start.
    Soundtrack: startup.mp3 (original, made for this app). It plays by default and follows the phone's silent mode (iPhone:
    "ambient" audio session). Where the phone only allows sound after a touch (iPhone), the soundhole waits after drawing itself
-   with "Strum to begin": the user's swipe or tap is the first strum, and the music starts with it. Once playing, a tap skips.
+   with a glowing pick in the middle of the strings ("Tap the pick to strum") while its dots twinkle; the tap is the first
+   strum (the pick sweeps across the strings) and the music starts with it. Once playing, a tap skips.
    Settings has switches for the animation and its music.
    Removing this folder (and its name from features/enabled.json) removes the feature completely. */
 (function(){
@@ -56,6 +57,7 @@ const P=[];
 /* the soundhole is drawn by a share of the particles: three thin rings and six fine strings; the rest wait inside the hole */
 const role2=i=>{ const r=rnd(i*2.31+0.7); return r<0.05?0 : r<0.10?1 : r<0.15?2 : r<0.27?3 : 4; };
 const R2=P.map((_,i)=>role2(i));
+const TW_SP=P.map((_,i)=>0.6+rnd(i+31)*1.4), TW_PH=P.map((_,i)=>rnd(i+37)*6.28);   // twinkle speed and phase per dot
 function start(i,t){ const k=R2[i]; if(k<3){ const a=-Math.PI/2+rnd(i)*Math.PI*2, r=RINGS[k][0]+(rnd(i+2)-.5)*RINGS[k][2]*0.45; return [HX+Math.cos(a)*r, HY+Math.sin(a)*r]; }
   if(k===3){ const sidx=i%6, u=rnd(i+5), yy=HY-240+u*480; const dt=t-1.3-sidx*0.04, amp=dt>0?7*Math.exp(-dt*2.4)*Math.sin(Math.PI*u)*Math.sin(2*Math.PI*(8+sidx)*dt):0; return [HX-62+sidx*24.8+amp, yy]; }
   const a=rnd(i+7)*Math.PI*2, r=Math.sqrt(rnd(i+8))*80; return [HX+Math.cos(a)*r, HY+Math.sin(a)*r]; }
@@ -102,9 +104,11 @@ function frame(t){
   gx.setTransform(1,0,0,1,0,0); gx.clearRect(0,0,glowCv.width,glowCv.height); design(gx); gx.globalCompositeOperation='lighter';
   const fin=ease(seg(t,0,0.35));
   for(let i=0;i<P.length;i+=sparse){ const p=P[i]; const [px,py,g,h]=pos(i,t); const tw=0.75+0.25*Math.sin(t*7+i*1.3);
-    let a=(g<0.05? 1.0 : 0.25+0.75*g)*fin*tw*(p.role==='guard'?0.55:1)*vis(i,t,g)*(1-h*0.7); if(a<=0.01) continue;
+    // while the pick waits, the soundhole and string dots rest a little dimmer and now and then flare softly, each on its own
+    const wv=(waiting && g<0.05 && R2[i]<4)? Math.pow(Math.max(0,Math.sin((now()-waitStart)*TW_SP[i]+TW_PH[i])),14) : 0;
+    let a=(g<0.05? (waiting? 0.5+0.5*wv : 1.0) : 0.25+0.75*g)*fin*(waiting&&g<0.05? 1 : tw)*(p.role==='guard'?0.55:1)*vis(i,t,g)*(1-h*0.7); if(a<=0.01) continue;
     let flash=1; for(const s0 of STRUMS){ if(p.role==='hw' && t>s0 && t<s0+0.65) flash=Math.max(flash,1+1.5*Math.exp(-(t-s0)*4)); }
-    const r=(p.role==='str'? 0.65 : 0.55+0.45*p.z)*(1-(1-g)*0.15)*(1+h*3);
+    const r=(1+wv*0.9)*(p.role==='str'? 0.65 : 0.55+0.45*p.z)*(1-(1-g)*0.15)*(1+h*3);
     gx.globalAlpha=cl(a*flash); gx.fillStyle=colr(i,t,p,g); gx.fillRect(px-r,py-r,r*2,r*2); }
   x.setTransform(1,0,0,1,0,0);
   if(glow){ x.save(); x.globalCompositeOperation='lighter'; x.filter=`blur(${Math.round(6*dpr*k)}px)`; x.globalAlpha=0.55; x.drawImage(glowCv,0,0); x.restore(); }
@@ -113,32 +117,28 @@ function frame(t){
 }
 
 /* ---------------- "Strum to begin" (only where sound needs a touch first) ---------------- */
-const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-const WAIT_T=1.24, PER=2.4, GL=0.5;                     // the soundhole is complete at 1.24 s; the fingertip glides 1.2 s, then rests
+const WAIT_T=1.24;                                       // the soundhole is complete at 1.24 s
 const STRX=i=>HX-62+i*24.8, X0=STRX(0)-34, X1=STRX(5)+34;
 const colAt=fx=>{ const f=cl((fx-STRX(0))/(STRX(5)-STRX(0)))*5; const i=Math.min(4,Math.floor(f)); return mix(SC[5-i],SC[4-i],f-i); };
-const prog=r=>{ const ph=(r%PER)/PER; return ph<GL? eio(ph/GL) : 1; };
-const restFade=r=>{ const ph=(r%PER)/PER; return ph<GL? 1 : 1-cl((ph-GL)/(1-GL)/0.6); };
-function finger(x,r){ const ph=(r%PER)/PER; if(ph>=GL+0.06) return; const u=prog(r), fx=lerp(X0,X1,u), al=ph<GL? Math.min(1,Math.sin(Math.min(1,ph/GL)*Math.PI)*1.4) : 1-(ph-GL)/0.06;
-  for(let i=0;i<6;i++){ const sx=STRX(i), su=(sx-X0)/(X1-X0); if(u<su) continue; let pp=ph; for(let q=0;q<40;q++){ if(eio(pp/GL)<=su) break; pp-=0.005; } const d=(ph-pp)*PER, k=Math.exp(-d*5); if(k<0.03) continue;
-    x.save(); x.strokeStyle=SC[5-i]; x.globalAlpha=0.9*k; x.lineWidth=1.6; x.shadowColor=SC[5-i]; x.shadowBlur=12; x.beginPath();
-    for(let q=0;q<=40;q++){ const uu=q/40, yy=HY-240+uu*480, xx=sx+3*k*Math.sin(Math.PI*uu)*Math.sin(2*Math.PI*(9+i)*d); q?x.lineTo(xx,yy):x.moveTo(xx,yy); } x.stroke(); x.restore(); }
-  for(let k=14;k>=0;k--){ const pp=ph-k*0.008; if(pp<0||pp>GL) continue; const tx=lerp(X0,X1,eio(pp/GL)); x.save(); x.globalAlpha=al*(1-k/15)*0.7; x.fillStyle=colAt(tx); x.beginPath(); x.arc(tx,HY,9*(1-k/18),0,7); x.fill(); x.restore(); }
-  const c=colAt(fx); x.save(); x.globalAlpha=Math.max(0,al); x.shadowColor=c; x.shadowBlur=22; x.fillStyle=c; x.beginPath(); x.arc(fx,HY,10,0,7); x.fill(); x.shadowBlur=0; x.fillStyle='rgba(255,255,255,0.85)'; x.beginPath(); x.arc(fx,HY,4.5,0,7); x.fill(); x.restore(); }
-function sweepFill(x,r,x0,x1){ const u=prog(r), rf=restFade(r), g=x.createLinearGradient(x0,0,x1,0);   // letters take each string's colour as the fingertip passes
-  for(let k=0;k<=20;k++){ const q=k/20, w= q<=u? rf : Math.max(0,1-(q-u)/0.06)*rf; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,q)), cl(w))); } return g; }
-function prompt(x,r,a){ x.save(); x.globalAlpha=a; finger(x,r);
-  // heading in a pill above the soundhole
-  x.font=`800 20px ${FONT}`; const tw=x.measureText('Strum to begin').width, w=tw+36, y=HY-160;
+const PICK=new Path2D('M0 -60 C60 -60 62 20 0 70 C-62 20 -60 -60 0 -60 Z');
+let nudgeAt=-1;
+function pickAt(x,px,py,rot,glowAmt,alpha){ x.save(); x.globalAlpha=alpha; x.translate(px,py); x.rotate(rot); x.scale(0.5,0.5);
+  const gr=x.createLinearGradient(-60,-60,60,70); gr.addColorStop(0,'#F6C56A'); gr.addColorStop(0.5,'#F2B24D'); gr.addColorStop(1,'#C2702A');
+  x.fillStyle=gr; x.shadowColor='#F2B24D'; x.shadowBlur=30*glowAmt; x.fill(PICK); x.shadowBlur=0; x.globalAlpha=alpha*0.35; x.fillStyle='#fff'; x.beginPath(); x.ellipse(-18,-24,10,22,-0.5,0,7); x.fill(); x.restore(); }
+function prompt(x,r,a){ x.save(); x.globalAlpha=a;
+  // a pick rests on the strings in the middle of the soundhole, rocking gently, with a soft halo; a refused touch makes it hop
+  const hop=nudgeAt>0? Math.max(0,1-(now()-nudgeAt)/0.5) : 0, bounce=Math.sin(hop*Math.PI*3)*hop*8;
+  pickAt(x,HX,HY-bounce,-0.4+Math.sin(r*2.2)*0.18,0.7+0.3*Math.sin(r*3),a);
+  x.strokeStyle='#F2B24D'; x.globalAlpha=a*(0.3+0.25*Math.sin(r*3)); x.lineWidth=1.5; x.beginPath(); x.arc(HX,HY,46+5*Math.sin(r*3)+hop*10,0,7); x.stroke();
+  // the label above the soundhole, its letters slowly shimmering through the string colours
+  x.globalAlpha=a; x.font=`800 20px ${FONT}`; const txt='Tap the pick to strum', tw=x.measureText(txt).width, w=tw+36, y=HY-160;
   x.fillStyle='rgba(8,11,16,0.78)'; x.strokeStyle=`rgba(242,178,77,${0.35+0.25*Math.sin(r*2.6)})`; x.lineWidth=1.5; x.beginPath(); x.roundRect? x.roundRect(200-w/2,y-20,w,40,20) : x.rect(200-w/2,y-20,w,40); x.fill(); x.stroke();
-  x.fillStyle=sweepFill(x,r,200-tw/2,200+tw/2); x.textAlign='center'; x.fillText('Strum to begin',200,y+7);
-  // the gesture hint below it, with one arrow pointing the way
-  const txt= (nudgeAt>0 || IOS)? 'Tap the strings to strum' : 'Swipe across the strings', hy=HY+153; x.font=`600 14px ${FONT}`; const sw=x.measureText(txt).width, aw= txt==='Swipe across the strings'? 26 : -8, pw=sw+aw+34, left=200-pw/2;
-  x.fillStyle='rgba(8,11,16,0.7)'; x.beginPath(); x.roundRect? x.roundRect(left,hy-15,pw,30,15) : x.rect(left,hy-15,pw,30); x.fill();
-  const tx0=left+16, f=sweepFill(x,r,tx0,tx0+sw+8+aw); x.fillStyle=f; x.strokeStyle=f; x.textAlign='left'; x.fillText(txt,tx0,hy+5);
-  if(txt!=='Swipe across the strings'){ x.restore(); return; }
-  const nud=(r%PER)/PER<GL? prog(r)*6 : 6*(1-restFade(r)), ax0=tx0+sw+8, ax1=ax0+aw-6+nud*0.6;
-  x.lineWidth=2; x.lineCap='round'; x.lineJoin='round'; x.beginPath(); x.moveTo(ax0,hy); x.lineTo(ax1,hy); x.moveTo(ax1-6,hy-5.5); x.lineTo(ax1,hy); x.lineTo(ax1-6,hy+5.5); x.stroke(); x.restore(); }
+  const g=x.createLinearGradient(200-tw/2,0,200+tw/2,0), off=(r*0.25)%1; for(let k=0;k<=10;k++){ const q=k/10; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,(q+off)%1)), 0.75)); }
+  x.fillStyle=g; x.textAlign='center'; x.fillText(txt,200,y+7); x.restore(); }
+function strumFx(x,d){ if(d<0||d>0.5) return;      // after the tap: the pick sweeps across the strings with a colour trail
+  const fade=1-cl((d-0.32)/0.18), u=eio(cl(d/0.32)), fx=lerp(X0,X1,u);
+  for(let k=10;k>=0;k--){ const tx=lerp(X0,X1,eio(cl((d-k*0.012)/0.32))); x.save(); x.globalAlpha=(1-k/11)*0.7*fade; x.fillStyle=colAt(tx); x.beginPath(); x.arc(tx,HY,9*(1-k/14),0,7); x.fill(); x.restore(); }
+  if(d<0.35) pickAt(x,fx,HY+Math.sin(u*Math.PI)*-8,-0.4+u*0.8,0.8,1-cl((d-0.25)/0.1)); }
 
 /* ---------------- sound ---------------- */
 // The music plays through the app's own audio (legacy ctx()), so unlocking it here also turns "Phone sound" on.
@@ -169,7 +169,7 @@ function begin(){ if(!waiting) return; waiting=false; shift+=now()-waitStart; be
 /* Phones allow sound only from a finished touch or a click; iPhones refuse it when the finger slid (a swipe).
    So the strum is taken when the finger lifts: if sound really starts, the animation and music go on together;
    if the phone refused (a swipe on iPhone), the strings shimmer and the hint asks for a tap instead. */
-let tried=0, nudgeAt=-1;
+let tried=0;
 function attempt(){ if(done) return;
   if(!waiting){ return; }
   if(!ac || !wantSound){ begin(); return; }
@@ -189,7 +189,7 @@ function loop(){ if(done) return; let t=animT();
   const r=waiting? now()-waitStart : 0, tt=waiting? WAIT_T+0.02*Math.sin(r*1.7) : t;
   const fs=performance.now(); frame(tt);
   if(waiting){ design(x); prompt(x, r, ease(cl(r/0.35))); }
-  else if(begunAt>0 && now()-begunAt<0.3){ const d=now()-begunAt, fx=lerp(X0,X1,eio(d/0.3)); design(x); x.save(); x.globalAlpha=1-d/0.3; x.fillStyle=colAt(fx); x.shadowColor=x.fillStyle; x.shadowBlur=22; x.beginPath(); x.arc(fx,HY,10,0,7); x.fill(); x.restore(); }
+  else if(begunAt>0 && now()-begunAt<0.5){ design(x); strumFx(x, now()-begunAt); }
   const cost=performance.now()-fs;
   // keep it smooth on slower phones: drop the glow, then every other particle
   if(++frames>8){ if(cost>30) slow++; else slow=Math.max(0,slow-1); if(slow>6){ if(glow) glow=false; else if(sparse===1) sparse=2; slow=0; } }
