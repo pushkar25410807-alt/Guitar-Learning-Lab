@@ -71,7 +71,12 @@ export async function attach(ctx){
   rotWorld(B.upperleg01R, X, FIT.thigh*Math.PI/180); rotWorld(B.lowerleg01R, X, -FIT.thigh*Math.PI/180); AV.updateMatrixWorld(true);
   const legSnap={}; ["upperleg01L","upperleg01R","lowerleg01L","lowerleg01R"].forEach(n=>legSnap[n]=B[n].quaternion.clone());
   /* a wooden stool: round seat, three splayed legs and a foot ring */
-  { const hip=W(B.upperleg01R), knee=W(B.lowerleg01R); const seatY=Math.min(hip.y,knee.y)-0.075, cz=hip.z-0.03;
+  { const hip=W(B.upperleg01R), knee=W(B.lowerleg01R);
+    /* the seat goes right under the lowest point of the seated hips (measured on the posed clothes), so the teacher sits on it */
+    let low=1e9; const vp=V();
+    AV.updateMatrixWorld(true); AV.traverse(m=>{ if(!m.isSkinnedMesh) return; m.skeleton.update(); const n=m.geometry.attributes.position.count;
+      for(let i=0;i<n;i+=2){ m.getVertexPosition(i,vp); m.localToWorld(vp); if(Math.abs(vp.x)<0.17 && vp.z>hip.z-0.16 && vp.z<hip.z && vp.y<hip.y && vp.y<low) low=vp.y; } });
+    const seatY=(low<1e8? low+0.008 : Math.min(hip.y,knee.y)-0.075), cz=hip.z-0.08;
     const top=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.18,0.04,40), stoolM); top.position.set(0, seatY-0.02, cz);
     var stoolParts=[top];
     for(let i=0;i<3;i++){ const a=i*2*Math.PI/3+Math.PI/2, rT=0.12, rB=0.2, yT=seatY-0.04;
