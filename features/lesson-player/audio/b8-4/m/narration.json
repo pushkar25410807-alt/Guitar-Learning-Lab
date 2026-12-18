@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The five-string bass adds a low B string, extending the range down to B. It gives modern pop, gospel, metal and film scores their deep, powerful low end.": {
+   "f": "853178e128c5.mp3",
+   "d": 10.82,
+   "v": "0X,1B,7G,27C,34B,69A,77C,90B,111C,132B,139C,146A,156B,162E,168F,175A,183B,226C,233B,310C,331B,345C,352B,366C,373B,401C,415E,422B,429A,437B,481X,526B,551G,558B,565A,575D,584G,591B,598A,606D,618C,623A,637B,671E,689A,697E,713F,727B,743A,750C,757G,764E,771F,792G,799E,806F,813A,822B,828E,854B,917A,928B,947A,955C,969E,976G,990F,997A,1006E,1023F,1030C,1058B,1079X"
+  },
+  "On the B string: open B, C at one, D at three, E at five, the same E as your open E string, F at six, G at eight, and A at ten.": {
+   "f": "b5ce58ccc1d1.mp3",
+   "d": 9.45,
+   "v": "0X,1B,6A,11B,16A,21B,88X,113B,118E,122F,143A,151B,222F,229E,243A,251B,273C,280G,294B,361A,369G,382D,396C,403B,410G,417B,466C,473B,522F,536A,544E,556A,564F,575B,624C,631B,667C,680G,687F,694B,715C,722B,785F,792B,799C,806B,834X,858B,865C,872D,879A,891B,898C,918A,935B,943X"
+  },
+  "The low B lets you play lines in one position instead of shifting. A line in D can stay around the third to fifth frets, using the B string for the low notes.": {
+   "f": "1e630101cd27.mp3",
+   "d": 11.03,
+   "v": "0B,6C,12E,26A,36B,78H,85E,92F,106A,114H,126C,133B,140H,147D,161E,168B,203F,217B,287X,312B,340C,347B,382G,389B,424X,473B,483H,490D,504E,511B,539C,567B,617C,624B,645C,652A,660B,666G,672F,707B,721G,735B,749A,761G,768B,775C,782A,793B,821C,844E,849F,867B,881A,889B,955C,976B,990G,997B,1004C,1011A,1020E,1033F,1040C,1054E,1061A,1076B,1101X"
+  },
+  "More strings means more muting. Rest the thumb on the B string when playing higher, and use the floating thumb technique across both low strings.": {
+   "f": "b61fdde79296.mp3",
+   "d": 9.32,
+   "v": "0X,1B,7E,19B,68A,76C,81B,100A,110E,124A,133B,180X,222B,276D,286C,290A,308E,310A,317B,323A,329B,384F,405A,413H,424C,438B,445C,452D,473B,480C,494B,522X,537B,544F,571B,578G,592F,606B,641D,648A,656B,663C,684B,726X,748B,753E,772B,779A,787E,801F,815B,822A,835E,845F,859B,929X"
+  },
+  "Use the low B for impact. A little goes a long way.": {
+   "f": "4d303014526b.mp3",
+   "d": 3.93,
+   "v": "0F,28B,35C,42E,63A,73B,105G,112E,119B,133A,144C,171B,192X,218B,224C,230B,244E,286B,300G,307A,317E,345F,352C,373B,387X"
+  }
+ }
+}

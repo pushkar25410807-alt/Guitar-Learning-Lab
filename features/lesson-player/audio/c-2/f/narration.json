@@ -1,0 +1,50 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Now let's build both strokes properly, the foundation of all classical playing. A good stroke gives a round, warm tone, even on a simple open string.": {
+   "f": "82f58c0104de.mp3",
+   "d": 9.34,
+   "v": "0X,2B,6C,24F,31C,45B,94C,101B,122C,143B,150A,158D,168A,176B,229C,236E,243B,250C,264B,285C,299A,307E,324F,331H,338C,359B,380A,388C,422B,443C,471D,485C,506B,534C,541B,576C,583G,590B,597C,611E,618B,632F,646E,660A,668B,673C,699B,748G,755D,762A,770B,795A,803F,816A,824C,832B,839A,847F,867B,895C,902B,930X"
+  },
+  "Every stroke begins with preparation: the fingertip touches the string before it plucks. Place, then press slightly into the string, then release. Place, press, release.": {
+   "f": "4ea160c5dfa7.mp3",
+   "d": 9.71,
+   "v": "0B,5C,9G,16B,44C,51B,58A,66B,107F,126A,128B,136A,144E,160C,167B,188C,202A,211C,219A,235B,298D,312B,368C,382B,389A,397C,407G,414E,428B,435A,443D,461C,466B,484C,498A,509H,524C,531B,552C,566A,579B,611H,618C,625B,660A,669B,701C,708B,715A,723C,749F,756B,805C,812A,821H,839C,846B,860A,873B,878C,883E,890B,904F,911C,918B,967X"
+  },
+  "Preparing the finger gives you control and accuracy, and it keeps the hand quiet and relaxed.": {
+   "f": "87370874f181.mp3",
+   "d": 5.59,
+   "v": "0X,1A,7C,13A,19C,43B,92C,99B,113G,120B,134F,155B,169E,190H,204C,225B,232F,260B,274C,281B,295C,337B,365A,373C,400B,428F,435B,470C,477A,485F,491H,496C,510B,552X"
+  },
+  "For the rest stroke, the finger pushes through the string toward the soundboard, and lands on the next string. Use it for single melody notes you want to sing out. Alternate i and m: index, middle, index, middle.": {
+   "f": "94caf75db269.mp3",
+   "d": 11.86,
+   "v": "0X,2F,15B,22A,30C,35B,68C,75B,117A,124C,131A,138F,157B,185C,206B,234F,276B,297C,304E,311A,319F,337B,344C,393B,400E,407A,415C,434B,490C,518B,560G,567B,616A,624C,634B,655C,669B,697F,704B,739C,767B,788C,809E,830B,837C,865B,872A,880E,888A,896C,902B,914C,921B,928C,956B,1012C,1026B,1047C,1061B,1068E,1075A,1083B,1094A,1102B,1108C,1127B,1155E,1169F,1176B,1183X"
+  },
+  "Keep the two fingers equal in volume and tone. Record yourself, and listen for any difference between i and m.": {
+   "f": "abd2988d6329.mp3",
+   "d": 6.81,
+   "v": "0X,4B,64G,78B,113F,141C,148B,155G,169E,176B,197C,246B,253F,260B,274C,309F,316C,323F,365B,379C,386E,400G,414C,421B,463G,470B,477C,484B,505G,519B,568C,582B,589C,596B,610C,617B,624C,652A,665B,673X"
+  },
+  "For the free stroke, the finger plucks slightly outward and passes over the next string, curling into the palm. It's lighter, and lets neighbouring strings keep ringing.": {
+   "f": "3d19fba0c5ef.mp3",
+   "d": 9.05,
+   "v": "0X,1B,7G,12B,26G,33B,68C,75B,82F,89B,131A,138C,145A,151D,164C,171B,192H,206B,234C,248E,255F,269B,283A,291C,306B,334C,341B,362C,376B,397C,411B,432A,440C,479B,507A,515D,549C,557A,565B,581C,609B,644F,651B,672C,721B,735C,749A,757B,787C,801B,836A,844B,859C,880B,901X"
+  },
+  "Use free strokes for arpeggios and chords, where the notes should blend together.": {
+   "f": "0595f1926dc0.mp3",
+   "d": 4.5,
+   "v": "0X,1B,34G,41B,76C,83B,104E,111D,118A,126C,169B,183C,190F,211E,218F,232B,253C,267F,281B,288C,316B,330F,344A,352C,377B,391C,412B,440X"
+  },
+  "Here's a short study. The melody on the first string uses rest strokes, and the accompaniment uses free strokes.": {
+   "f": "2aefee28adac.mp3",
+   "d": 6.63,
+   "v": "0B,15C,29B,57E,71F,92B,134C,148B,169C,176D,190B,211D,218A,221G,229A,237C,261B,289C,317B,338F,345C,352B,387C,394B,401F,408B,429C,436B,450A,458D,468C,473A,481B,500A,508C,512B,565G,572B,607C,614B,621F,628B,656X"
+  },
+  "Beautiful. Next, arpeggio patterns with p, i, m and a.": {
+   "f": "61559a2429ac.mp3",
+   "d": 3.69,
+   "v": "0X,8B,36G,50E,57F,64C,85B,99A,107C,121F,135A,143C,162B,176F,190A,198B,240D,247B,268C,289A,300C,342B,363X"
+  }
+ }
+}

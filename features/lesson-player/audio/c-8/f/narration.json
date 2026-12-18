@@ -1,0 +1,50 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The Minuet in G, from the notebook Bach wrote for his wife Anna Magdalena and now credited to Christian Petzold, is one of the best-loved first pieces. It's elegant, it's in three-four time, and it sits beautifully on the guitar. Listen.": {
+   "f": "df0860df7de4.mp3",
+   "d": 13.95,
+   "v": "0X,3C,23B,37F,44C,58B,121G,128B,142C,163A,171F,179A,187E,219C,226F,233C,240A,253B,278F,292C,299B,306A,319B,330C,351B,379C,393B,400C,449B,477C,491B,547A,555C,568B,589E,596F,610B,617C,638B,652A,660E,667C,673B,680A,688C,712B,719H,733C,740E,747B,782A,790B,821C,828B,856C,877B,912C,947B,954C,961B,1024G,1031E,1038B,1045C,1059E,1066H,1073B,1080C,1108B,1136A,1144B,1178G,1185B,1206D,1213A,1221B,1238C,1252D,1273H,1280B,1294C,1315B,1339C,1352B,1359C,1387B,1394X"
+  },
+  "A minuet is a dance in three. Count one, two, three, with a gentle stress on one. Notice the key signature: one sharp, F sharp. Every F is played as F sharp.": {
+   "f": "235efcd5b5de.mp3",
+   "d": 10.03,
+   "v": "0X,1B,38C,45B,73C,80B,94A,102C,113B,127C,141B,183C,197A,207C,229E,236F,250C,257B,264C,278B,285F,306B,327F,341B,355C,362F,383B,404C,411B,425F,432A,444E,457C,464B,471C,499B,506C,520B,555C,590B,632C,639B,653F,660C,674B,688C,695D,702A,710C,730G,737B,751D,761C,765A,783B,805C,809G,816B,830C,851G,858B,872A,884B,890C,895B,923C,937G,944B,958F,965D,972A,989B,998X"
+  },
+  "The first bar: D, then G, A, B, C as eighth notes, flowing up. Then D, G, G. Use rest strokes, alternating i and m.": {
+   "f": "94f481e07a86.mp3",
+   "d": 7.4,
+   "v": "0B,17G,24D,31B,38A,46D,61C,65B,105C,119B,133C,140B,154C,168B,217C,224B,231C,245B,266C,273B,301G,308C,315H,329C,336D,343A,356B,365C,407B,484C,505B,568C,575B,596E,610B,617C,631B,652C,659E,666C,694B,701C,715A,727B,735X"
+  },
+  "Bars three and four: E, then C, D, E, F sharp, and G, G, G. The same shape, one step higher.": {
+   "f": "20d996b2aadf.mp3",
+   "d": 5.89,
+   "v": "0X,7B,12A,20D,26B,66G,80E,94F,108B,122A,130C,150B,178C,206B,227C,241G,248B,262D,269A,287B,308C,322B,364C,371B,392C,399B,427C,434B,469A,482F,488B,494A,502B,519A,527D,555B,562C,576B,583X"
+  },
+  "The next phrase winds back down: C, D C B A, B, C B A G, F sharp, G A B G, and ends on a long A, a question that the next phrase answers.": {
+   "f": "0ba12e0f2d84.mp3",
+   "d": 9.17,
+   "v": "0X,4B,9C,27B,41G,48B,55C,62B,76F,83B,97A,105C,113B,134C,148E,155A,163B,262A,270B,295C,302A,310B,348A,356B,404C,418G,425B,439D,446A,454B,484A,492B,520C,527B,541C,590B,597D,604E,611A,619E,626C,716B,744F,758B,765C,786B,807G,814B,821C,828B,842C,856B,912X"
+  },
+  "Once the notes are secure, make it dance: lighter eighth notes, a slight lean on each downbeat, and a lift at the end of each phrase. Later, you can add the bass line with your thumb.": {
+   "f": "8f172d3eb1ac.mp3",
+   "d": 10.01,
+   "v": "0X,2B,8C,14B,35C,49B,84F,126A,134B,162C,176E,183C,190B,204C,232B,239H,246B,253E,274C,281B,309C,323B,344C,351B,414C,421F,428B,463C,470E,477A,485B,504C,518B,525C,539G,546B,560C,567A,575B,588C,602B,609A,617B,640G,647B,654C,668B,703C,724B,745C,759B,773C,780B,794C,836A,842C,848A,856C,871B,885E,892F,899C,906B,920F,948B,962C,969E,976A,995X"
+  },
+  "Let's go through bars one to four note by note: each note on the staff, and where it's played. Remember the key signature: F is F sharp. Then slowly, and then at tempo.": {
+   "f": "eab5bbbfa0cc.mp3",
+   "d": 9.83,
+   "v": "0B,5C,16B,23C,44B,58A,66D,97B,111F,118B,139G,153E,160B,167C,181B,188A,196C,235B,288C,309D,323C,330A,339B,363D,373C,377G,391B,405F,412C,419B,440A,454B,459C,470B,484C,505A,517F,528C,549B,556C,598B,647C,682G,689B,710C,724G,731B,738D,748C,752A,778C,796B,803C,817B,831H,838C,845B,873C,915B,929C,936A,944F,971B,978X"
+  },
+  "And bars five to eight.": {
+   "f": "b63aa4f0b9b5.mp3",
+   "d": 1.83,
+   "v": "0X,4B,9C,13A,21D,52B,59A,68D,73A,81C,87B,113C,127B,169X"
+  },
+  "Your first classical piece. Enjoy every elegant bar.": {
+   "f": "2b945ddd9db5.mp3",
+   "d": 3.61,
+   "v": "0X,2B,7F,19G,33C,75B,96A,104B,158C,186B,200E,207B,221C,235G,242B,256C,270B,291A,299D,343B,350X"
+  }
+ }
+}

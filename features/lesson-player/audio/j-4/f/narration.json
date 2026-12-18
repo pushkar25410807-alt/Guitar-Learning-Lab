@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Drop-2 voicings are the jazz guitarist's favourite four-note chords. They sound full but smooth, they fit easily under the fingers, and they let you play the same chord in four places on just four strings.": {
+   "f": "ea149598edcf.mp3",
+   "d": 12.33,
+   "v": "0X,2B,9D,15A,25B,32C,45F,52G,59E,66B,80C,87B,108C,122B,150C,164B,185D,213B,227G,234A,242C,251B,258G,265B,272A,283G,294F,301C,322E,350F,364B,378C,399A,411C,425B,439C,453E,460B,467G,481F,502A,510F,523B,605C,609B,616G,623B,749C,763B,777C,833B,840C,854B,861A,876B,882C,887B,915C,929B,936E,957B,971C,978B,992G,1006E,1013A,1021H,1033C,1040B,1075D,1089C,1096B,1103C,1110B,1124G,1138E,1152B,1180C,1187B,1229X"
+  },
+  "Take a seventh chord stacked closely, like C, E, G, B. Take the second note from the top, G, and drop it down an octave. The result spreads out nicely on the guitar.": {
+   "f": "504a0da85b42.mp3",
+   "d": 9.88,
+   "v": "0B,41C,48G,55B,62F,90B,118C,125B,132C,160B,195C,209B,230C,258B,307A,316B,345C,352B,359C,366A,374B,399A,411C,444B,451G,458B,472D,486C,493A,515B,551C,565D,575C,579A,587C,604B,611C,618E,625C,639D,646A,656B,662C,675B,682G,696C,724B,759E,773F,787A,795C,805B,826C,833B,840C,854D,861B,903D,910A,918B,932C,953D,974B,981X"
+  },
+  "On the top four strings, C major seven has four inversions. Each one has a different note on top, so you can choose the melody note you want.": {
+   "f": "8adac12e3c21.mp3",
+   "d": 8.3,
+   "v": "0X,1B,20D,30C,34A,46G,56B,84C,91B,154A,162C,169B,197G,204C,218B,253A,261E,282B,303G,310C,324B,373C,401X,414B,439D,453C,460B,488G,495B,502C,523B,530D,564C,572A,587B,627C,648B,690C,711B,732C,753B,774F,788D,802B,823X"
+  },
+  "From any drop-2 shape, lower the seventh by one fret for a dominant seven, then lower the third for minor seven. One finger at a time.": {
+   "f": "4ba2b14dd569.mp3",
+   "d": 8.11,
+   "v": "0X,1B,7F,12A,20C,25B,51A,59B,109C,116A,126B,151C,158F,165B,193C,207B,221A,229C,241B,248F,262B,269G,283C,290A,298G,305F,319B,326C,333A,341B,380C,387B,394C,401B,415C,422B,436C,464F,471B,506C,520B,541A,551B,589C,596B,603C,617A,627C,660B,666F,672C,686G,700B,714C,721B,749D,774C,781B,805X"
+  },
+  "With drop-2 voicings, you can harmonise any melody. They're worth every minute.": {
+   "f": "a0732e48cfd5.mp3",
+   "d": 4.86,
+   "v": "0X,4B,32D,39A,49B,54C,72F,79G,86E,93B,149F,163D,177C,184A,192C,221B,228C,235B,249A,257C,262B,301C,328B,342F,363C,370B,398C,405G,419B,426A,434C,451B,479X"
+  }
+ }
+}

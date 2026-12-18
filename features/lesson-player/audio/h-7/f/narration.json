@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "High gain makes everything louder, including mistakes and noise. Great rock and metal players sound tight because they control every string that isn't meant to ring. Listen to a sloppy riff, then a tight one.": {
+   "f": "23881aace050.mp3",
+   "d": 12.05,
+   "v": "0D,20C,41B,55A,63C,72B,86C,100G,107B,128C,156E,163B,170C,177A,185B,238A,246C,252B,272C,293B,307C,335H,349C,356B,377C,398B,410C,433B,440A,451E,461F,489B,496C,503F,510A,518C,547B,575C,582E,589C,596B,603D,617B,631A,639C,660B,674C,681B,723D,730F,744C,758G,765B,800C,807B,856A,864C,871F,891B,898C,905B,926C,954B,989F,1017B,1038A,1046B,1068F,1075C,1082B,1089G,1103B,1110C,1124B,1131D,1152C,1159A,1167E,1182C,1196B,1203X"
+  },
+  "Use less gain than you think. Too much turns chords to mush and adds hiss. Set it so chords are still clear, then add a noise gate if needed.": {
+   "f": "de651a464794.mp3",
+   "d": 8.13,
+   "v": "0X,1B,24C,38A,46C,63B,84C,105B,172A,180D,186B,199C,224E,231F,255B,283A,295D,302B,322C,343B,371C,385B,413C,441B,455C,462B,497E,525B,560E,567A,575B,600C,607B,628C,635A,643C,654B,661C,682E,689B,703A,711C,723B,737C,751B,779C,786B,807X"
+  },
+  "The fretting hand mutes strings below and above the notes you play. The tip of the finger touches the next string down, and the underside of the fingers rests lightly on the higher strings. Lift slightly off a note to stop it instantly.": {
+   "f": "c35407b6dc0b.mp3",
+   "d": 13.18,
+   "v": "0X,1B,10G,24B,45C,73B,171C,192F,206C,213B,220A,231B,243G,250C,278B,299A,307H,318C,332B,353C,374B,395C,409A,421B,426G,430B,472D,491C,496B,535C,549B,598D,619E,633B,647C,675B,689D,703B,731H,738C,759B,836G,850H,864B,906A,915B,929C,936B,971C,999B,1013C,1049B,1056C,1069G,1076B,1090E,1104C,1111B,1132F,1139G,1146F,1153C,1167B,1209A,1217C,1226B,1282C,1303B,1317X"
+  },
+  "The picking hand palm rests on the low strings you aren't playing, and moves with you as you cross strings. Together, both hands cover every string.": {
+   "f": "d414ce481d06.mp3",
+   "d": 8.45,
+   "v": "0X,1B,8A,14C,24B,38C,73A,81D,108C,116A,124F,135C,142B,170A,178F,183C,215B,236F,264D,271A,279C,309B,323C,372B,379G,386F,435B,456E,484B,512C,519B,554C,575B,596C,617B,673C,687E,694C,701B,708C,729G,736F,743C,764G,771B,792C,813B,841X"
+  },
+  "Silence between notes is as important as the notes. That's what makes it tight.": {
+   "f": "e192a9fcd47b.mp3",
+   "d": 4.91,
+   "v": "0B,5G,16C,23B,30C,44B,72F,79B,86C,114B,149C,156B,170A,180E,199B,227C,241B,255C,276B,283C,290B,311C,353B,367F,381A,389C,397B,411C,418B,432D,446B,467G,481X"
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "London Bridge Is Falling Down. Traditional England. In this video we'll read the song on the bass clef staff, find every note on the bass, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "1ab87e5ba644.mp3",
+   "d": 13.72,
+   "v": "0B,5D,17F,24A,32H,47C,54B,89A,100B,126C,147E,161A,169F,185C,199B,220E,227F,234B,255H,262C,283B,290C,311B,332C,346B,353A,361B,366F,427B,462E,483A,490C,497A,503C,517B,524C,552G,559B,573C,580E,594G,622B,636C,657G,664B,678C,692B,699D,709C,713A,721C,726B,737C,744B,772C,807B,814G,828B,835C,842B,849A,857E,865B,879G,886B,893C,907B,935C,942A,951C,973A,981E,996B,1003C,1024B,1045C,1059B,1080C,1087B,1108A,1116C,1145B,1152C,1166A,1175C,1191A,1206C,1231G,1245B,1294C,1301B,1315A,1323B,1342C,1363B,1370X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in C major.": {
+   "f": "02f1014c9152.mp3",
+   "d": 7.91,
+   "v": "0X,6B,15G,22E,29B,36A,44H,60C,74B,81F,88B,130A,138C,144B,164A,173B,194C,201B,208C,222B,250D,264B,271G,292C,313B,334C,362B,376D,386C,390A,407B,416E,423F,430G,444B,451C,458B,479C,486A,494B,531C,545B,566C,594B,608C,615B,636E,650B,685C,699B,727A,736C,744B,765C,779B,786X"
+  },
+  "The time signature is four-four: four beats in every bar, counted one, two, three, four. The tempo is about 100 beats per minute.": {
+   "f": "4a5331c04034.mp3",
+   "d": 8.04,
+   "v": "0X,5B,14C,35B,56C,75E,80F,98B,119G,126B,140G,154E,161F,182B,196G,203F,210A,218B,260C,274G,281B,288A,296D,316C,324A,332C,350B,364A,372H,379C,392B,455G,469E,476F,490A,500C,524B,545C,566B,573C,594B,601A,609C,621A,642F,646B,650A,658D,671C,678B,685A,693B,728A,736C,772B,800X"
+  },
+  "This song uses six different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "d7d9726ec0c2.mp3",
+   "d": 7.85,
+   "v": "0X,5B,30D,44C,65B,107C,114B,135G,142B,156C,177B,205C,219B,240A,248C,257B,271E,278G,285B,292A,300B,310C,324B,338D,366C,373B,394C,401A,409B,450F,464B,499F,506C,513B,520A,529G,545B,559D,566A,574B,587A,607D,619C,624G,631C,645F,652C,659B,666F,687G,694C,701B,729C,743B,750F,778X"
+  },
+  "Bars one to two. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "46be87257d14.mp3",
+   "d": 5.06,
+   "v": "0X,6B,11E,15D,36B,43F,57B,85C,92B,120F,141C,148B,211C,232B,246C,274B,302G,309F,323B,337C,344D,365H,372D,393C,400B,435A,443C,463B,498X"
+  },
+  "Bars three to four.": {
+   "f": "d965364388c4.mp3",
+   "d": 1.73,
+   "v": "0A,3C,30B,58A,66B,96G,110E,145B,159X"
+  },
+  "Bars five to six. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "1319c82f7c25.mp3",
+   "d": 5.31,
+   "v": "0X,9B,16D,36B,43A,51C,66B,101C,115B,136C,157F,171C,178B,241C,262B,283A,291C,307B,335G,342F,356C,370D,398H,405C,426B,461A,469C,491B,526X"
+  },
+  "Bars seven to eight. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "e6704910e300.mp3",
+   "d": 5.27,
+   "v": "0X,6B,12D,30C,35B,53C,60G,67B,88C,102B,137C,144F,165C,172B,235C,256B,277C,298B,326G,333F,347C,368D,389H,396B,403D,422C,427B,459A,467C,485B,520X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the left hand.": {
+   "f": "3e071385197c.mp3",
+   "d": 4.82,
+   "v": "0X,1B,7C,20D,27F,41E,62F,76B,111C,132A,140C,158A,174C,193G,207B,228C,253E,260F,284A,293B,313C,327E,334B,355F,362C,369B,390H,397C,460B,474X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play London Bridge Is Falling Down all the way through.": {
+   "f": "58adaa64b3ca.mp3",
+   "d": 6.17,
+   "v": "0X,3B,8F,12C,33D,54C,61B,71A,79C,86B,120F,127B,141G,148C,162B,190C,211B,232C,260B,274C,281B,295A,303C,324B,338D,345B,366A,378B,382C,386B,428G,435B,463C,477E,491B,498E,512F,519A,527E,533F,545B,580C,594B,608X"
+  }
+ }
+}

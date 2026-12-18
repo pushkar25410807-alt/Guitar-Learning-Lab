@@ -1,0 +1,40 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "With an electric guitar and a little overdrive, the pentatonic scale becomes a soloing machine. In this lesson, you'll connect the first two boxes and play your first licks.": {
+   "f": "9127ebfead7a.mp3",
+   "d": 10.15,
+   "v": "0X,3B,17C,45B,66C,73B,87D,122C,136B,164F,178A,186C,197G,211B,225D,232B,260A,268C,287B,308D,322C,336B,343C,364E,371A,379B,387C,408A,417B,426C,433B,461C,475H,482B,545C,573B,593C,612B,626C,633B,647C,682F,696B,710C,724B,759C,773B,794A,802E,824C,831B,838C,845B,866A,874C,891B,898F,919G,926B,968C,982B,1010X"
+  },
+  "Box one of A minor pentatonic sits at the fifth fret. You know it already. Play it with some gain, and let the notes sustain.": {
+   "f": "f21b5009cf76.mp3",
+   "d": 7.21,
+   "v": "0X,5B,10E,22B,36F,43B,64A,76B,89A,97C,125B,139D,153B,202C,216B,223G,230B,244G,251B,258G,272C,279B,300C,321B,342C,356F,363B,370E,391A,399B,433C,440A,448C,465E,469F,495B,509A,517C,549B,556C,591B,605C,626B,668C,682B,717X"
+  },
+  "Box two starts where box one ends, around the eighth fret. Its top notes on the first and second strings are perfect for bends.": {
+   "f": "f33671a27fb1.mp3",
+   "d": 7.62,
+   "v": "0X,7B,13F,18B,67C,74D,88B,102F,109C,116A,130B,156F,163C,205B,212A,220C,230B,237C,244E,251B,265C,272B,293G,314B,321C,328B,349C,384B,402C,416A,424C,448B,462E,469A,478C,485G,498C,519B,540G,554C,561B,582C,596B,617C,624A,632C,654B,668C,675B,682G,689A,697C,736B,757X"
+  },
+  "Moving between the two boxes lets your phrases climb higher, and gives you more places to bend.": {
+   "f": "99704191736c.mp3",
+   "d": 5.63,
+   "v": "0X,2B,10C,17G,24B,31A,39B,65C,72B,79C,93A,101E,122B,164H,171C,178F,206G,220C,227B,255D,276C,283A,291D,315B,322C,336B,343C,371B,392G,399B,413A,423E,427A,435C,452B,487C,494A,502C,527B,555X"
+  },
+  "A lick is a short phrase you can reuse. Here's a classic one: down the top strings of box one, with a bend on the G string that reaches up one whole step.": {
+   "f": "95d3051db5a6.mp3",
+   "d": 9.28,
+   "v": "0X,4B,12X,15A,17C,24A,31B,82E,103G,117C,124B,152C,180F,187B,243C,264B,292C,299B,306A,314D,332C,337B,355C,362B,369F,376C,383B,408C,413E,420A,428B,435D,444C,448A,458B,466C,480B,501A,509E,529C,536B,550F,557D,571B,578C,585A,593B,607A,615C,643B,650E,664A,673B,723C,730B,814F,828B,835C,842E,856F,870B,891C,898B,905A,916B,924X"
+  },
+  "And one that slides from box one into box two, ending on the root.": {
+   "f": "79ef42ebe773.mp3",
+   "d": 4.25,
+   "v": "0X,5B,9C,13F,20A,28D,38C,52B,59F,80D,94B,122A,130D,146B,160F,170E,174H,181C,195B,202A,210E,226C,240B,247C,268B,296C,310B,331C,338D,352B,359G,366B,415X"
+  },
+  "Soloing is a conversation. Say something short, listen, then answer. Have fun.": {
+   "f": "cb9e8da47766.mp3",
+   "d": 4.74,
+   "v": "0B,14E,21F,35B,70D,80C,84A,92B,166C,173B,194C,208B,222A,230B,264E,278F,285B,292C,299B,313C,320B,327C,341A,358B,380C,408G,415A,423D,451B,465X"
+  }
+ }
+}

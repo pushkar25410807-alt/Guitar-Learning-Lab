@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Legato means smooth and connected. With hammer-ons, pull-offs and slides, you pick only some of the notes, and the rest flow from the fretting hand. With a little gain, legato sounds fluid and fast.": {
+   "f": "641d8a7413f0.mp3",
+   "d": 11.41,
+   "v": "0B,5C,9D,28C,33B,51C,79B,142C,149B,156C,177B,184C,198B,219C,240F,254B,261C,275A,283E,300A,308B,315A,322E,340A,348C,353H,365B,400E,407F,414C,428B,449A,457C,491B,526A,534G,541B,548C,576A,586B,593C,606B,620C,634B,648G,662C,669B,676G,683B,704G,711B,739C,781B,795C,831B,847A,855B,866E,873D,894C,901B,943D,964B,971C,985B,999C,1006E,1013B,1034G,1041B,1048F,1055B,1083G,1090C,1104E,1111B,1139X"
+  },
+  "Pick the first note, hammer the second and third. Then on the way down: pick the first, pull off to the second and third. Every note should be equally loud.": {
+   "f": "cc825af617e6.mp3",
+   "d": 8.51,
+   "v": "0X,2B,7C,18B,25C,32G,46B,67C,81B,88F,95B,116A,124F,129B,155C,176B,225C,232B,246C,274B,281C,295D,302A,310B,316F,329B,343C,364E,371F,385A,393C,411B,425G,439B,467A,485B,489A,497F,510B,573C,594B,629C,671G,678B,685C,706B,720A,728B,754F,775B,796D,810E,824B,845X"
+  },
+  "Slides move you along the neck without picking, connecting one position to the next. A run that slides between positions sounds seamless.": {
+   "f": "a7aff08aa0d3.mp3",
+   "d": 8.38,
+   "v": "0B,17D,31B,52C,66A,74F,94A,102D,113C,120B,127C,146E,151F,169B,176C,183E,190A,198C,228B,249C,263B,284C,298B,326F,333A,341F,358B,414C,442B,477C,491B,505C,512B,519G,526D,536C,540A,550C,559B,587E,594C,601B,615A,623B,645A,653B,693C,700B,728C,735E,742A,750B,786A,794C,810B,831X"
+  },
+  "Smooth and fluid. Let the left hand sing.": {
+   "f": "9c7fb6fcb10a.mp3",
+   "d": 2.54,
+   "v": "0B,26C,33B,61G,68B,82F,89C,96H,117A,128B,134H,140D,147B,154C,168E,175C,182B,203C,210B,238X"
+  }
+ }
+}

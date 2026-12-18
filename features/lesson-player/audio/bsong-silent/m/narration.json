@@ -1,0 +1,95 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Silent Night. Franz Xaver Gruber 1818. In this video we'll read the song on the bass clef staff, find every note on the bass, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "c28db11e5ada.mp3",
+   "d": 16.98,
+   "v": "0B,13C,20B,41C,55E,62B,90X,122B,128G,133C,154B,168C,175B,182G,189F,210A,218E,229F,243D,250C,257B,264C,271E,278B,292C,313B,320C,334B,362C,383B,432X,472B,501A,509B,538F,573B,615E,622F,629E,636A,643B,649A,655C,669B,683C,711B,718A,726C,745E,752G,766B,794G,808D,815E,822B,829C,857G,864B,871C,878E,885B,892E,906F,913A,921C,940B,975X,995B,1007A,1016F,1026B,1047G,1061C,1075B,1082A,1090C,1105B,1112G,1126B,1133C,1140B,1189X,1206B,1213E,1220A,1228C,1249E,1270B,1298X,1318B,1354E,1368F,1375B,1417C,1438B,1445C,1459A,1468E,1482F,1496B,1536G,1549F,1556B,1621C,1628B,1663C,1670A,1683B,1695X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in C major.": {
+   "f": "872dd6ec1683.mp3",
+   "d": 8.9,
+   "v": "0X,1B,6G,18E,25B,32F,39H,60C,74B,88X,100B,106F,112B,154D,161E,168B,189C,196B,224D,231B,280C,294E,301B,322X,362F,382C,389E,396F,403B,417D,427C,431A,450B,461E,482G,496C,503A,511B,550C,578B,599A,607B,627E,634B,655C,678B,685E,692F,699B,720E,727F,755B,825A,835C,844B,851F,865B,886X"
+  },
+  "The time signature is three-four: three beats in every bar, counted one, two, three. The tempo is about 72 beats per minute.": {
+   "f": "e5e6da8f0e97.mp3",
+   "d": 8.62,
+   "v": "0X,1B,10C,31B,73F,94B,136G,150E,185C,209B,228A,236B,276A,284C,297B,304A,312D,348B,355X,373B,379C,391B,412F,419E,433A,441F,495B,537X,581B,586C,605A,613E,634F,641B,655A,663C,676A,686B,700C,707G,714B,728F,749A,757B,784A,798B,808A,818B,858X"
+  },
+  "This song uses eleven different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "0dd906b0f02d.mp3",
+   "d": 9.13,
+   "v": "0X,1B,30E,37F,65B,72F,79B,107C,114H,121C,128G,135B,156G,170B,177C,191F,198A,205B,234X,268B,305C,312B,319D,326G,333B,340A,355B,359E,370B,391D,426B,433C,440B,447X,478B,485E,491B,519F,526E,533A,545B,553X,565B,589F,596E,603B,652E,659F,666B,680A,693B,715G,729X,754B,768F,775C,782B,789C,796E,803G,824B,845E,873F,880A,888B,907X"
+  },
+  "Bars one to two. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "eda06dc355d9.mp3",
+   "d": 5.42,
+   "v": "0X,1B,7D,26B,33A,41E,54C,61B,68C,82F,124B,131X,156B,162F,196E,217B,231C,252A,260B,280X,302B,309F,315A,323F,335G,342E,349F,363B,377D,405B,412D,433C,440B,482G,489C,503F,531B,538X"
+  },
+  "Bars three to four. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "8fd3cab029d9.mp3",
+   "d": 5.65,
+   "v": "0X,1B,6D,28C,34B,66F,87G,101E,129B,136X,161B,168F,203E,224B,238C,266A,274B,295X,319B,323E,334F,355G,362E,369F,383A,391B,399D,427B,434C,462B,504G,511C,525B,560X"
+  },
+  "Bars five to six. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "1cc14f432622.mp3",
+   "d": 5.76,
+   "v": "0X,1B,8D,22E,29F,43G,57D,64E,71B,106C,120B,148X,176B,182F,208B,222E,236B,257C,278F,292B,306X,329B,333E,344A,355F,367G,381F,388E,395A,403B,416D,430C,437G,444C,472B,514G,521C,535F,570X"
+  },
+  "Bars seven to eight. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "1b078fb8dd1b.mp3",
+   "d": 5.65,
+   "v": "0B,6D,24C,29B,54C,61G,68F,96C,103B,138X,166B,172F,205B,212E,226B,254C,268E,275A,283B,302X,324B,328E,339F,360G,367E,374F,381E,388A,396B,406D,434B,441C,462B,469F,490B,504G,511C,525F,560X"
+  },
+  "Bars nine to ten. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "b03a7e3b8847.mp3",
+   "d": 5.74,
+   "v": "0X,1B,7D,26B,40C,54F,61E,68B,96C,117B,145X,176B,181F,221E,235B,256C,277E,284A,292B,313X,334B,341E,348A,356F,367B,374G,381F,395B,416D,444B,451C,472B,521C,535F,563B,570X"
+  },
+  "Bars eleven to twelve. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "a221b82024c8.mp3",
+   "d": 6.27,
+   "v": "0B,6D,25E,32B,46C,53H,67C,74G,81B,109C,123B,130F,144E,158F,172G,186X,219B,226F,232C,239B,253F,260B,267E,281B,309A,319C,325F,330A,338B,380E,394B,415G,422E,429F,436E,443A,451B,462D,490B,497C,511E,518B,574C,588F,616B,623X"
+  },
+  "Bars thirteen to fourteen. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "96e2ed0f4b15.mp3",
+   "d": 6.23,
+   "v": "0X,1B,8D,28B,42F,63B,126G,147E,154B,203X,234B,241F,276E,290B,311C,332F,346B,360X,382B,389F,395A,403F,410B,417G,424E,431F,438A,445B,451A,457C,462D,487B,494C,515B,522A,531B,561G,568C,582F,610B,617X"
+  },
+  "Bars fifteen to sixteen. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "58d62fba24d5.mp3",
+   "d": 6.14,
+   "v": "0X,1B,7D,27F,41G,69B,97C,104B,146C,174B,195X,211B,215F,240B,254E,268B,296C,310F,317A,325B,345X,367B,374E,380F,401B,408G,415C,422F,429A,436B,442A,448D,478B,485C,506B,513A,523B,559C,566E,573F,608X"
+  },
+  "Bars seventeen to eighteen. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "e61358d8bda5.mp3",
+   "d": 6.23,
+   "v": "0X,1B,8D,27C,32B,50C,57G,64B,92F,113B,120C,127B,183X,214B,219F,252B,259E,273B,301C,315E,322F,336B,350X,372B,379E,385F,406B,413G,420E,427F,434A,440B,446A,452D,472C,480G,487D,508C,515B,557G,564C,571E,578F,613B,620X"
+  },
+  "Bars nineteen to twenty. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "0c406f83ad62.mp3",
+   "d": 6.27,
+   "v": "0X,2B,9D,29F,43C,50D,57E,64B,113C,127B,134F,148B,190X,222B,227F,260B,267E,281B,309C,323F,330A,338B,358X,379B,386E,393F,400B,414G,428F,442B,449A,457C,462D,487B,494C,515B,571C,578E,585F,620X"
+  },
+  "Bars twenty-one to twenty-two. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "c462952d4b8b.mp3",
+   "d": 6.53,
+   "v": "0X,1B,5D,23E,30F,37B,51F,58B,79F,93E,100C,114B,128C,142B,149F,156B,177F,205A,256B,261F,266C,273B,294F,301E,322B,329C,357F,371B,385X,407B,414E,420A,429F,442G,449E,456F,463E,470A,478B,487D,515B,522C,550B,592G,599C,613F,641B,648X"
+  },
+  "Bars twenty-three to twenty-four. Watch the dotted note: hold it for one and a half times its value. There's a tie: play the note once, and hold it through both values.": {
+   "f": "9c6ba432d497.mp3",
+   "d": 10.6,
+   "v": "0B,6D,23C,27B,102C,116F,130B,144G,158E,186X,222B,227F,231B,259E,280B,294C,308E,315A,323B,343X,364B,369E,380F,401G,408C,415F,429B,450D,464C,471G,478C,492E,506B,548G,555C,569F,597B,604X,642B,660C,667B,674C,688E,695C,702B,709C,716B,730X,748B,753H,757C,764B,778C,785E,792B,806F,813D,827C,834B,855X,869B,876C,882E,896A,904B,939A,951E,973F,980A,988C,1005E,1009F,1035B,1056X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the left hand.": {
+   "f": "4a9eb6e07c74.mp3",
+   "d": 5.53,
+   "v": "0X,1B,6C,24E,31F,38E,59F,73B,87E,94F,101B,122C,136A,146E,159F,180X,214B,220E,226A,234F,243B,250C,257F,278C,285B,299E,313A,321B,333A,341D,357C,365G,372B,386X,403B,409F,450B,457C,464H,471C,478G,485C,527B,548X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Silent Night all the way through.": {
+   "f": "689b621a39fb.mp3",
+   "d": 5.8,
+   "v": "0B,7C,14B,21D,49C,63B,70X,92B,97C,102B,130F,137E,144C,158G,165B,172C,179B,207E,228C,235B,277X,289B,293F,332A,340H,354C,361B,382D,389C,396B,417C,424D,431E,438B,469E,476F,483A,491C,500F,514C,521B,542F,556A,564B,576X"
+  }
+ }
+}

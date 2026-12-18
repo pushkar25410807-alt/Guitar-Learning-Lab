@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "In jazz, chords change quickly, and a good soloist makes each change audible. The tool for that is the arpeggio: play the chord's own notes as it goes by.": {
+   "f": "97f133acf894.mp3",
+   "d": 9.51,
+   "v": "0X,2B,28C,49B,63E,84F,91B,119C,126B,140F,159E,164C,182B,203C,210B,217C,238B,259C,266E,273B,280F,287C,294B,308A,316C,321B,382C,389B,410E,424F,431B,438A,446E,466C,501B,522E,536F,550G,557A,565C,575B,582C,603B,624D,631A,639C,684B,691C,698A,706C,725B,788C,795B,816C,830B,858C,865B,886A,894D,923C,928B,946X"
+  },
+  "Here's D minor seven: D, F, A, C. Then G seven: G, B, D, F. And C major seven: C, E, G, B. All in one area of the neck.": {
+   "f": "aaa554708bb6.mp3",
+   "d": 8.21,
+   "v": "0G,7B,14C,28B,49A,59C,77B,91C,98G,105F,119B,147C,161G,175C,182B,217C,224B,266C,273G,280F,294B,315A,323B,378C,392G,406C,434B,455A,463C,470B,505C,512F,533B,547C,554B,575C,582B,617A,626C,637B,651E,658F,665B,679F,700A,707C,730B,737F,744B,751G,758B,765C,793B,814X"
+  },
+  "The most important notes are the thirds and sevenths. When the chord changes, land on the new chord's third. From D minor seven's C, step down to B, the third of G seven. From G seven's F, step down to E, the third of C major seven.": {
+   "f": "37aac852c8f4.mp3",
+   "d": 14.17,
+   "v": "0X,5B,12A,20C,26B,46A,62B,82C,103B,131F,145B,201C,215B,229C,236G,243C,250B,271C,285A,297F,318E,339B,367C,374B,395C,402B,430C,458E,465F,472A,480B,499E,520B,562C,569B,583C,597A,609F,620B,648A,658C,662B,694C,701G,708B,757A,765C,779B,793C,800E,807B,814A,822B,890A,898B,934G,948C,955G,962C,976B,983C,997A,1009F,1025B,1060G,1067C,1074G,1081B,1109C,1123G,1130B,1137A,1145C,1154A,1165B,1173C,1180E,1187B,1201C,1236B,1264C,1271B,1320A,1329C,1337B,1379C,1386B,1393C,1407B,1414X"
+  },
+  "Over all three chords, the C major scale fits: D Dorian over D minor seven, G Mixolydian over G seven, C Ionian over C major seven. Use the scale to connect your arpeggio notes, landing on chord tones on the beat.": {
+   "f": "3ee3b406440e.mp3",
+   "d": 14.31,
+   "v": "0B,6C,12G,19E,40F,47B,68F,89E,96B,103F,110B,159A,168C,173B,199C,220B,234G,248C,255A,268B,285C,313B,331E,359B,373C,394G,401B,429A,440C,445B,478C,485B,492C,513B,541A,549B,589C,617G,624B,673C,680G,687C,701B,729F,736C,743B,785C,799G,806B,841A,850C,857B,891C,898B,905C,919B,933C,961B,1017C,1031B,1052C,1071E,1076F,1101B,1108A,1116C,1176B,1204C,1218B,1225C,1239B,1246C,1253D,1267C,1274E,1302A,1311B,1318C,1331B,1359A,1367B,1374A,1381B,1427X"
+  },
+  "When you hear the chords in your solo, you're really playing jazz.": {
+   "f": "36e0c84cc641.mp3",
+   "d": 3.58,
+   "v": "0X,1B,17F,24B,38C,59B,66E,87F,94B,143C,150B,157C,171B,178F,206A,214B,239A,247C,274B,302C,309E,316B,351X"
+  }
+ }
+}

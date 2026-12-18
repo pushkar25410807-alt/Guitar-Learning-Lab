@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Classical guitarists practise scales with careful fingering in both hands: rest strokes alternating i and m, and a left hand that stays relaxed and economical. Two-octave scales are the daily bread.": {
+   "f": "7e8f08b3a9c6.mp3",
+   "d": 11.88,
+   "v": "0C,17B,24F,38A,46B,54C,68D,82B,103A,111D,125B,153C,174B,181F,206E,213C,237G,251B,258G,265B,307A,315C,329B,343C,378B,385C,413F,427C,434B,455C,476B,490E,497B,518C,532B,546C,553D,567H,574B,588C,595B,602C,630B,637C,665B,672C,693B,700C,721B,756C,770B,777F,805A,813C,819B,880C,887D,894A,902C,906F,931B,938C,959B,987F,994E,1001B,1029C,1050B,1078C,1085B,1099C,1113B,1127A,1143B,1150C,1156B,1184X"
+  },
+  "Use rest strokes, alternating index and middle. Never use the same finger twice in a row, even when crossing strings. Listen to the evenness.": {
+   "f": "9204a52c7f14.mp3",
+   "d": 9.0,
+   "v": "0X,1B,20F,34B,41C,48B,83C,104B,111A,119E,128F,135B,142C,163B,184A,192C,200B,214C,228B,249C,263A,271B,276E,295C,330B,344C,351B,407C,421B,428G,442B,456A,465B,472F,478E,485B,506C,520B,534C,541B,548F,555B,590A,600F,605B,644C,651B,721C,749B,763C,770B,840G,847C,868B,896X"
+  },
+  "Also practise with m and a, and with i and a. Each pair has its own challenges.": {
+   "f": "ef740c9b05dc.mp3",
+   "d": 5.31,
+   "v": "0X,4B,31C,38A,53B,81F,95B,102C,123A,132B,137C,163B,177C,191F,198B,212D,219A,227C,231B,249C,270B,291C,318B,335A,343C,383B,411C,418B,453E,460B,523X"
+  },
+  "In the left hand, keep fingers down when you can, and move only what you must. When shifting position, slide the guiding finger lightly along the string.": {
+   "f": "82677a27a064.mp3",
+   "d": 8.45,
+   "v": "0X,3B,9C,36B,43C,78B,106G,113B,120A,128B,153C,160E,174F,181B,188C,230B,244C,272B,279G,286C,300B,321F,335B,356A,365D,372B,399C,420B,434F,441B,469C,476G,483B,497A,505B,524C,531B,580C,587H,594C,601B,615C,629B,657G,664B,678C,692A,703H,709D,715B,743C,750E,771B,806C,813B,841X"
+  },
+  "Practise scales in different rhythms: quarter notes, eighths, triplets, and dotted rhythms, long short, long short. Each variation strengthens a different part of the technique.": {
+   "f": "8c5137bf5dcb.mp3",
+   "d": 10.11,
+   "v": "0X,1B,13C,20B,55C,69E,76B,111G,125B,132F,139B,153C,160A,171B,187C,201B,208F,222B,243C,264B,285C,299B,306A,321B,342A,350C,367B,388C,395B,430F,444B,458C,465A,474B,496C,510E,531B,545E,559F,587D,601C,608B,622E,629F,643B,657C,691B,712A,720C,727B,747C,754B,768C,775B,852C,866G,873E,880A,888D,903B,910C,924B,938C,952B,980A,996G,1001B,1006X"
+  },
+  "Beautiful scales make beautiful music. Ten minutes a day is plenty.": {
+   "f": "1f2525fec26c.mp3",
+   "d": 4.39,
+   "v": "0X,6B,34G,41B,55C,90H,97B,104A,112C,120A,128B,169G,176F,183A,191F,205B,212C,226B,240C,254B,261C,282A,290C,308B,322C,343B,357A,365C,382B,403C,410B,431X"
+  }
+ }
+}

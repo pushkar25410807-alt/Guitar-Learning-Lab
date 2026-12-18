@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Film-song bass has changed over the decades: from the walking, jazzy lines of the golden era, to the disco octaves of the eighties, to the deep synth-like grooves of today. Let's hear each style.": {
+   "f": "98aca025b716.mp3",
+   "d": 13.14,
+   "v": "0X,2B,8E,21F,28B,42E,49F,56A,64C,79B,135C,149B,170E,184F,191G,198B,212C,254B,289X,325B,334A,343C,349F,362E,376B,418X,433B,448C,462B,476H,483D,497E,504B,532G,539B,546E,560F,581B,609F,623B,651X,664B,669C,674B,702E,723F,730E,744A,752B,766A,774B,782E,789G,796B,810C,817B,831C,852B,937A,945B,983G,990H,997C,1004B,1018F,1060B,1067F,1081C,1116B,1130X,1171B,1211F,1218E,1225B,1253A,1261D,1285E,1299F,1306B,1313X"
+  },
+  "Golden-era songs often used upright bass or bass guitar with walking lines and root–fifth patterns, gentle and swinging.": {
+   "f": "d28cb5bb2ce0.mp3",
+   "d": 8.55,
+   "v": "0X,1B,8E,15F,29B,43F,50E,64B,71E,85F,106B,120X,134B,139E,144G,151F,186B,193D,203C,207A,220B,231A,239C,259B,308A,316C,340B,361D,392E,400F,431B,459H,466D,480B,537F,565B,572G,586B,593A,601C,619B,668X,703B,717C,731E,752F,759B,803F,810B,852X"
+  },
+  "The disco era brought bouncing octaves in eighth notes, with funky slides. Pure dance energy.": {
+   "f": "38ebadbf5bb0.mp3",
+   "d": 6.46,
+   "v": "0X,1B,29E,50F,57B,71F,78E,85A,93E,114A,122C,142E,149B,170E,184B,233C,254B,261G,268C,282E,296B,338X,353B,360F,373G,380B,422H,429D,448C,453B,507A,515F,531B,538C,552E,559C,566B,580C,587B,643X"
+  },
+  "Modern film songs favour deep, sustained, synth-like bass: long notes, few of them, sitting low and warm under the mix. Sometimes just one note a bar.": {
+   "f": "9b7f68d7ba60.mp3",
+   "d": 10.41,
+   "v": "0B,4A,7E,13B,39E,46F,53A,62B,74E,81F,102B,109G,116C,123B,130G,137B,186X,208B,243C,257B,313G,320H,334C,341A,349C,372B,428A,439E,445F,464C,471E,478B,520G,527F,541G,548B,555C,562A,577B,599F,610B,631A,639E,649F,691E,705A,714D,724F,745A,755C,766B,794X,829B,836C,843A,851B,857E,869B,904C,911A,920F,934B,969C,976A,984D,1013C,1018B,1036X"
+  },
+  "Know the styles, and you'll always play the right part for the song.": {
+   "f": "097a3e1a7d54.mp3",
+   "d": 3.86,
+   "v": "0X,1B,7C,12E,19F,26B,40A,48D,64B,71E,85F,99B,106X,131B,137F,156E,170F,184B,191A,199H,211C,218B,232C,239B,260A,268D,291B,298G,305B,340D,354C,382X"
+  }
+ }
+}

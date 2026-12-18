@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Chord melody is the art of playing the melody and the harmony together, on one guitar. The melody sits on top, and chords sit underneath. Let's arrange a simple tune: Twinkle Twinkle Little Star.": {
+   "f": "edfaa1963539.mp3",
+   "d": 11.37,
+   "v": "0E,12F,19B,26C,54B,96D,110B,117C,124A,132C,153B,174C,188B,216C,237D,251C,258A,266B,286C,307B,321D,331C,335A,344F,352B,380C,394E,401D,415C,422B,429C,457B,464C,485B,527C,534B,562D,572C,576A,584C,608E,636F,643B,678C,692B,755C,783B,790C,797B,818A,826C,832B,887A,895E,904B,980F,1001B,1022F,1043B,1092C,1106B,1134X"
+  },
+  "Step one: move the melody up an octave so it sits on the top strings, with room underneath for chords. Here, C on the second string, first fret, and G on the first string, third fret.": {
+   "f": "f76bfdb3fe31.mp3",
+   "d": 10.41,
+   "v": "0B,6A,11X,12C,18A,26E,48C,62A,71B,94C,108B,129C,143B,157D,164A,174B,178C,189B,210H,217B,238C,245B,266A,274B,281D,290C,294A,306B,324C,331B,366F,373B,387F,394B,401A,410D,419B,468E,496F,510B,531C,559B,594C,608B,643A,651B,669A,677B,701C,715B,736G,750C,764B,778G,785B,792C,813B,855E,862A,871G,878B,891C,905B,919C,933B,982G,996B,1003C,1010B,1038X"
+  },
+  "Step two: on the important melody notes, usually the first beat of each bar, play a chord shape that has the melody note on top. C chord with C on top, then C with G on top, F with A on top, then back to C.": {
+   "f": "92e6724fec4f.mp3",
+   "d": 12.48,
+   "v": "0B,13C,20A,30B,37C,51B,58F,65B,72E,86B,107A,115E,130B,144C,165B,193C,207B,242F,256B,277G,291C,305B,312A,320B,336A,344B,360A,368D,380C,386A,397C,418B,425F,460B,481C,488B,509C,523B,544C,558B,579C,600B,607E,621F,628D,642C,649A,663B,676C,711B,732E,760F,781B,809D,816C,823E,844A,857B,870C,891B,912A,920F,936B,957D,964C,971E,999A,1010C,1045G,1059F,1066B,1073D,1094B,1101D,1111C,1115A,1130B,1147C,1154A,1162C,1175B,1245X"
+  },
+  "Between chords, play the melody notes alone. The ear remembers the harmony, so it still sounds full.": {
+   "f": "535034356686.mp3",
+   "d": 5.82,
+   "v": "0X,6B,40F,75B,82A,90C,108B,122C,143B,171C,185B,206C,234B,255C,276B,311C,318A,324B,330A,336C,344A,351B,356C,367B,374C,381D,395C,402A,410C,414B,439E,446C,453B,495C,502E,509A,517B,533G,540H,568B,575X"
+  },
+  "Chord melody turns your guitar into a complete solo instrument. Enjoy arranging.": {
+   "f": "948399b7b2be.mp3",
+   "d": 5.27,
+   "v": "0X,4F,27A,44C,51B,78C,97E,102F,127B,141C,169B,183F,204B,218A,235G,242B,248A,260B,271C,299F,306B,334A,342C,357B,364C,413B,427E,434B,448C,455A,463C,468B,494C,501B,522X"
+  }
+ }
+}

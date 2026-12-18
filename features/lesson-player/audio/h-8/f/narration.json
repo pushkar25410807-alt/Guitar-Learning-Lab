@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Tapping and sweep picking are showpiece techniques of rock and metal. Tapping uses the picking hand to hammer onto the fretboard, and sweeping glides the pick across strings for fast arpeggios.": {
+   "f": "d03e2b1596a8.mp3",
+   "d": 11.26,
+   "v": "0B,5C,9A,17C,31B,80A,88C,133D,152C,157B,217C,224B,273C,280G,287A,295B,300D,311C,353B,367E,388C,428B,433C,438A,446C,456B,512A,520C,529B,550C,578B,585C,613A,621E,636B,657G,664B,671A,679E,703F,710B,717C,759B,780A,788B,805A,818C,824E,830C,837B,858A,866C,887F,901B,915D,922B,936C,950B,985G,1006C,1013E,1020B,1027D,1037C,1041A,1049C,1094B,1122X"
+  },
+  "Tap the twelfth fret with the picking hand's middle finger, then pull it off to the first finger at the fifth fret, hammer on to the eighth fret, and tap again. Tap, pull, hammer: one smooth cycle.": {
+   "f": "67c58f00319c.mp3",
+   "d": 10.65,
+   "v": "0X,2B,7C,12A,20C,34H,48C,55H,62G,83C,90B,97F,104B,111A,119C,129B,150C,178B,206F,213G,227B,241C,255B,262C,269B,283C,290A,298E,315B,322E,336F,350B,385C,399B,420F,455B,462G,469C,476B,490G,504C,511B,532C,539A,548C,565A,573E,590C,604B,625C,632B,653G,667C,674B,695C,702B,709C,730B,737C,772A,783C,804B,824C,830B,844A,852F,881C,895E,902A,911B,925F,939B,1023E,1044F,1051B,1058X"
+  },
+  "Mute the other strings carefully; with high gain, they'll ring otherwise.": {
+   "f": "dc951a42f2de.mp3",
+   "d": 4.1,
+   "v": "0X,4B,18A,26B,101C,136G,143B,150C,164B,171C,178F,192B,199D,220B,227C,255B,290A,298B,313E,327A,335E,345F,352C,366B,401X"
+  },
+  "For a sweep, let the pick fall through the strings in one motion, like a slow strum, while the fretting hand plays one note at a time and lifts each finger right after. Start with three strings, very slowly.": {
+   "f": "fbe3d9157809.mp3",
+   "d": 11.58,
+   "v": "0X,2B,8G,14B,35F,42B,70C,80A,82B,88A,93C,106A,117G,124B,180C,194B,229F,243C,264B,313C,320B,334F,353E,358C,376B,404D,414C,418A,426B,437C,458F,465C,472B,479G,493B,514C,542A,550C,572B,586F,600C,621B,628C,649B,656C,684B,691A,699C,724B,787C,815B,822C,829B,836C,850E,857G,871C,885B,899C,920B,941C,948D,955A,966F,973B,1029C,1036B,1071C,1078B,1106C,1120B,1155X"
+  },
+  "Use these sparingly, like fireworks, and they'll always impress.": {
+   "f": "602ebb4380bb.mp3",
+   "d": 3.67,
+   "v": "0X,1B,53A,61C,78B,127C,134B,141G,155H,162B,169F,190B,204C,232F,239E,253F,267B,288A,305B,314C,328B,356X"
+  }
+ }
+}

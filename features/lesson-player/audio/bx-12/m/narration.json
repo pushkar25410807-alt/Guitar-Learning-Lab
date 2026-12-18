@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "A strong, independent fretting hand lets you play any line cleanly, and smooth shifts let you move around the neck without gaps. A few targeted exercises build both.": {
+   "f": "1537ab69953b.mp3",
+   "d": 11.71,
+   "v": "0B,21E,70B,84C,91A,99C,111B,139G,153B,160C,167B,174C,209A,217B,266F,285A,293H,304C,311B,339H,346D,360B,437X,466B,493A,503F,521B,549G,563B,584X,601B,616F,630A,639F,649G,656E,663B,670C,677A,685B,691C,710B,731X,744B,756C,798A,818B,841X,888B,892C,896G,910B,917F,924E,945B,973C,994B,1008C,1015B,1029D,1036B,1064A,1072F,1103A,1112E,1134F,1162B,1169X"
+  },
+  "Instead of always one, two, three, four, mix the order: one, three, two, four. Then two, four, one, three. Each permutation trains a different finger combination.": {
+   "f": "e8f69283705f.mp3",
+   "d": 10.5,
+   "v": "0B,26C,33B,40E,54F,68B,82F,89D,103C,117F,145B,180G,194E,215B,271E,285F,299B,313X,343B,347F,351D,365C,372B,400F,435G,449E,456F,477B,508X,521B,536F,585G,599E,620F,627D,641C,648B,697X,734B,751A,759C,777A,785B,790C,809B,851C,858B,900G,907B,921G,935F,956D,966C,970A,978F,987C,1001B,1043X"
+  },
+  "To shift, slide the hand along the neck with a light touch, guided by a finger on the string. Look ahead to the target fret, and shift on the beat before you need it.": {
+   "f": "11144a7009e8.mp3",
+   "d": 10.2,
+   "v": "0B,87D,101B,115C,150E,164A,172E,178F,191B,198C,217E,222F,247B,289C,296E,303C,310B,324C,358D,378B,385A,393E,411B,418G,439B,446F,474E,481A,489B,525C,532B,560X,595B,602A,608C,622B,643F,664B,678E,706C,713B,720G,734B,741C,748B,769X,793B,827G,834B,841E,848A,855B,862A,869B,927C,932G,939E,946B,953F,960B,1016X"
+  },
+  "A free, relaxed hand makes every line easier.": {
+   "f": "0cf777eb038d.mp3",
+   "d": 3.24,
+   "v": "0X,1B,6G,25B,72E,76H,90C,97B,111E,132F,139B,153A,161C,170B,202C,206G,213B,227H,234D,241E,248B,318X"
+  }
+ }
+}

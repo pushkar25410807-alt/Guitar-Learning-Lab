@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A bend that hits the right pitch sounds powerful and vocal. One that falls short sounds sour. With distortion, out-of-tune bends are even more obvious. Let's make every bend land.": {
+   "f": "19f4368162fc.mp3",
+   "d": 10.82,
+   "v": "0X,1C,43B,85G,99C,106A,114C,129B,157C,164B,171A,179C,200E,214G,221F,228H,235C,263B,277E,305C,340F,354C,368B,382G,389B,431E,438F,452B,459C,473E,480C,487B,501C,515E,522H,529C,536B,543C,550A,559B,599E,613F,620B,641A,649C,667F,681G,688B,709A,717C,745B,752E,766B,780G,787F,794A,802E,828B,877C,905B,912C,919A,929B,936C,950B,957A,965C,977G,984B,991A,999C,1062B,1076X"
+  },
+  "Play the target note first, two frets up. Then go back and bend until you hear the same pitch. Alternate: target, bend, target, bend.": {
+   "f": "65025534b3dd.mp3",
+   "d": 8.06,
+   "v": "0X,5B,11C,17B,24G,31E,52B,73C,87B,157G,164B,171C,178B,192C,199A,220C,237B,244C,274A,279B,287A,302B,306A,314C,330B,372C,393B,435C,442B,449A,457C,473B,501C,529F,543B,550C,592B,620D,634C,648A,656C,692B,699E,720C,734A,742C,789B,803X"
+  },
+  "Put the first and second fingers behind the third finger to help push. Hook the thumb over the neck for leverage, and rotate the wrist, like turning a door handle. The fingers stay firm; the wrist does the work.": {
+   "f": "ba3250d36bfd.mp3",
+   "d": 11.71,
+   "v": "0X,3B,10F,23B,30G,44B,58C,65B,100C,107B,128G,135B,163A,171B,184C,191B,226C,240B,247G,254B,289C,310H,318A,326F,366C,380F,408B,443D,453C,457A,465C,470B,474G,481B,488C,509B,516G,523B,544G,551B,558C,565B,586C,600A,608C,615B,621C,642B,663F,670C,677B,733C,754B,775F,803E,810C,824A,832B,839E,860C,895B,909G,923B,965C,972B,979G,993B,1042C,1049F,1056C,1063B,1091E,1098F,1112B,1119F,1133B,1168X"
+  },
+  "A pre-bend is bent silently, then picked and released: a crying sound. A unison bend plays a note on the next string while bending up to match it: a powerful rock sound.": {
+   "f": "ab8f61b45b0a.mp3",
+   "d": 10.13,
+   "v": "0B,5A,9B,25A,33C,51B,65A,73C,99B,120C,127B,176C,183A,191C,214B,235C,242A,250C,256B,332G,339C,353B,381C,388E,402B,416C,444B,451C,479B,500A,508C,527B,534A,542C,564B,578C,606B,613C,627A,635B,641C,660B,688C,695B,709F,716A,724C,736B,757D,764A,772B,789A,800B,824C,831B,845C,866A,874C,897E,911G,918E,946C,953B,967C,981E,988C,995B,1009X"
+  },
+  "In tune bends are what make a solo sing. Keep checking your ear.": {
+   "f": "631d677bb2fa.mp3",
+   "d": 4.01,
+   "v": "0B,49A,57C,87B,94E,101F,122A,130B,165E,172F,179B,207C,214B,235C,242A,251B,270A,285B,321C,328E,342B,356C,384B,391X"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Jazz is built on seventh chords. Jazz guitarists play them as compact voicings that leave room for the bass and other instruments. The simplest are shell voicings: just root, third and seventh.": {
+   "f": "b7320e886ddb.mp3",
+   "d": 11.73,
+   "v": "0B,10C,31B,38C,45B,66E,73B,80E,94A,102B,120C,127G,134B,141E,169F,183B,204C,231B,242C,249E,256B,277D,298E,305B,319A,327H,343C,350B,357C,364A,372C,378B,398A,406C,425B,432A,440E,454B,468C,475B,531G,538F,545B,559A,567F,581B,595C,602B,630C,637D,651B,658E,665B,700A,708C,722B,736C,771B,799A,807B,814C,820B,841C,855B,876C,883E,911B,953C,967B,988F,1009B,1121C,1128G,1135C,1142B,1170X"
+  },
+  "The third tells you major or minor. The seventh tells you the type of seventh. The fifth adds little, so we leave it out. Three notes, and the chord's identity is complete.": {
+   "f": "11e054514742.mp3",
+   "d": 9.71,
+   "v": "0X,4B,28C,35B,49C,70B,91A,102C,109B,143E,157F,164A,177B,197C,211B,218C,239B,260C,267G,274B,295C,309B,337D,351C,358A,370B,393C,400G,407B,414A,424G,435C,456B,470G,477C,484B,491G,498C,512A,520B,582C,589B,610A,620B,624C,642E,649F,656B,663C,684B,712C,733B,754C,768B,775E,796B,824C,838B,908A,916B,937A,954B,966X"
+  },
+  "With the root on the sixth string at the third fret: G major seven, G seven, and G minor seven. Only one note changes between them each time.": {
+   "f": "84e5615b0542.mp3",
+   "d": 9.09,
+   "v": "0X,3B,8F,19B,26A,38B,54E,75A,84B,105C,112B,147C,161B,217G,224B,231C,238B,252C,273B,301A,310C,318B,353C,360G,367C,381B,423C,437G,444C,451A,459C,478B,506A,516B,525C,539B,553C,581B,588C,602A,612C,627B,655F,662B,669C,690B,718C,725B,795C,809B,851C,872B,886A,895B,903X"
+  },
+  "With the root on the fifth string: C major seven, and D minor seven. Mute the sixth and first strings by touching them lightly with your fingers.": {
+   "f": "319dfb2ed20d.mp3",
+   "d": 8.36,
+   "v": "0X,2B,7F,19B,26A,36E,40B,51E,72A,81B,95C,102B,109G,116B,165C,179B,207A,215C,222B,256C,263G,270C,284B,291C,298B,333A,343B,353C,367B,381C,388G,395C,409B,423C,444B,451A,460B,503C,510B,538G,552D,566B,580C,594B,608A,616C,627B,634D,648B,683F,697D,704B,732F,767G,781B,788C,809B,830X"
+  },
+  "Jazz rhythm guitar, called comping, often plays short chords on beats two and four, or in the classic swing style, four soft strums per bar. Keep it light, and let the music breathe.": {
+   "f": "8183885e7108.mp3",
+   "d": 10.39,
+   "v": "0X,3B,16C,30B,37A,45B,79C,93E,100D,107F,128B,135D,149C,156A,164C,179B,207D,214H,221G,228F,235A,243H,251C,258B,286E,293B,300F,328B,342E,349B,391C,405B,412F,419B,426G,440C,447E,454B,468E,496B,510C,531B,538C,545F,580B,601C,608B,615E,622G,643F,657B,678G,685B,699C,713A,715B,723A,731C,739A,747D,778C,785B,792C,820A,828B,839A,847C,858B,872D,879B,893C,928B,963C,970A,978B,1033X"
+  },
+  "Three notes are all you need to sound like a jazz player. Enjoy the colours.": {
+   "f": "0e2b0747fabb.mp3",
+   "d": 4.57,
+   "v": "0X,1B,30C,44F,51B,65F,72A,80E,94B,157C,164E,171G,178C,185B,220A,228C,234B,240A,248H,259C,273B,280C,343B,357E,364B,385D,404C,409B,448X"
+  }
+ }
+}

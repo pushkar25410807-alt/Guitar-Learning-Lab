@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Now let's take slap further: octave patterns, thumb ghost notes, hammer-ons and the double thumb. These turn simple slaps into real funk grooves.": {
+   "f": "9815bb9c4afa.mp3",
+   "d": 9.73,
+   "v": "0B,4C,15E,22B,50C,71B,92A,100F,139B,160X,192B,225A,233C,245B,301X,322B,330E,337A,345F,383E,388C,406F,420B,458C,474A,483E,503C,517B,545F,552E,566A,577B,602D,612C,616A,637B,700C,728B,749A,761B,782H,789C,796A,804B,827F,855C,862E,869G,883D,890C,904F,932A,949B,969X"
+  },
+  "The basic slap groove: slap the root on E, pop the octave on D. Add muted thumb ghosts in between: slap, ghost, pop.": {
+   "f": "684c50cdeb89.mp3",
+   "d": 8.47,
+   "v": "0X,1B,5A,9C,19B,61C,68A,77F,115G,129X,152B,168A,176C,195F,209B,216E,230B,287D,292A,300B,322E,329F,357G,364E,371A,379B,433X,469B,475C,480A,502B,540E,547A,555E,579F,586B,607A,615C,624B,638F,645C,652B,702F,715C,722A,730E,741A,749E,770F,784B,791A,799D,810C,815A,832B,843X"
+  },
+  "Slap a note, then hammer onto a higher fret with the fretting hand. It adds notes without more slaps, and sounds slinky.": {
+   "f": "94406d8cbad6.mp3",
+   "d": 7.98,
+   "v": "0B,14C,21A,34B,39C,51E,58A,66B,83X,103B,121E,142A,151E,167F,188E,216B,223F,230G,244B,272X,284B,289F,301G,315B,322C,329B,336C,385B,406X,451B,461C,475B,489F,524B,531F,552B,559E,566F,573A,582E,598B,612H,619C,626A,643B,663X,679B,704C,711E,718F,725B,795X"
+  },
+  "The double thumb: the thumb slaps down through the string, then plucks it upwards on the way back, like a pick. Two notes for one motion. It's advanced, so practise it very slowly.": {
+   "f": "f23995836670.mp3",
+   "d": 11.39,
+   "v": "0X,1B,8D,18C,22A,33B,44G,58E,65F,72A,90B,98X,121B,127C,132B,139E,146F,153A,167B,180H,187A,197B,213C,220E,227A,236F,255B,325C,348B,360A,368D,380B,408D,418C,422A,430F,446B,460E,467A,475C,482F,489B,496A,504C,529B,560A,566C,580A,588C,606A,621G,633X,673F,690C,704B,725G,732C,739F,753A,768E,774F,808B,822X,848B,859G,866B,880G,887C,908B,936X,951B,960E,967A,981B,1031G,1038C,1045B,1073E,1094F,1101B,1136X"
+  },
+  "Keep it loose, keep it in time, and keep it funky.": {
+   "f": "bcb8ed9c8308.mp3",
+   "d": 3.26,
+   "v": "0B,10A,18B,27F,55A,63B,106A,114B,141D,176B,183A,202C,208B,227A,235F,244B,251G,265E,272C,307B,321X"
+  }
+ }
+}

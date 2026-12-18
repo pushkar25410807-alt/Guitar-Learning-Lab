@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Sometimes the bass steps into the spotlight: playing the melody, or taking a solo. The secret is to play higher on the neck, with a clear tone, and to phrase like a singer.": {
+   "f": "ba49d99467f6.mp3",
+   "d": 11.14,
+   "v": "0B,7E,14A,22B,27D,38C,45B,66A,74C,91B,126A,134B,150F,171B,178A,186E,198A,215D,225B,253C,273B,279H,284C,291B,312A,320C,325F,330A,338B,382E,387B,394C,408B,457E,464F,471A,479E,491F,498B,505X,551B,579F,600B,628C,635A,643H,653C,688B,702F,716E,723A,731B,737C,763B,798X,811B,863E,891F,919B,926X,943B,963G,984B,991C,998B,1026H,1033B,1068C,1089B,1110X"
+  },
+  "Melodies sound clearest on the D and G strings, from the fifth fret up. Use the bridge pickup or plucking near the bridge for definition, and let notes sing with vibrato.": {
+   "f": "d89a58d4fbfd.mp3",
+   "d": 11.39,
+   "v": "0B,3A,6C,11B,58C,72E,79B,114F,121B,142E,156F,163A,171B,237C,251B,307X,338B,345A,353B,359G,378B,399C,406A,417B,422C,427B,434D,441A,460B,468X,514B,526F,540B,547A,564B,570C,575B,582A,590C,625A,640B,663E,667A,675D,688B,737F,751A,769B,811C,825G,832C,846B,920C,927H,941B,955C,962E,969B,1004C,1011B,1039F,1046G,1053B,1060A,1068E,1097B,1104E,1118F,1125B,1132X"
+  },
+  "For a solo, start with the pentatonic box, short phrases and space, just as guitarists do. Mix in slides and hammer-ons, and always keep a sense of the groove underneath.": {
+   "f": "904f418b6a3e.mp3",
+   "d": 11.97,
+   "v": "0X,1B,8E,21B,35E,42F,49A,57E,64F,85B,99D,109C,113A,121F,138B,145A,153C,169F,183B,190D,197A,205B,212A,219E,247C,254B,275X,299B,315E,329C,336G,343B,357C,364B,434C,441B,506E,513B,555D,583E,597B,611F,646A,654B,662X,701B,709A,716C,721B,767H,774D,788C,802B,844A,852E,874C,888B,902X,931B,937C,943E,957F,971B,999A,1009B,1031C,1045B,1052C,1059G,1066F,1073B,1087A,1113G,1122D,1129B,1192X"
+  },
+  "The bass has a voice of its own. Let it be heard.": {
+   "f": "b6a46fa771f9.mp3",
+   "d": 3.33,
+   "v": "0X,1B,5A,9C,30B,58C,72B,79G,93E,107B,121C,135G,142B,156E,170F,184A,193B,205X,227B,234C,240B,247A,255B,271E,299F,306B,327X"
+  }
+ }
+}

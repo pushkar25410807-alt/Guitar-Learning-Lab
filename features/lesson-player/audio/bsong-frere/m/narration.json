@@ -1,0 +1,55 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Frère Jacques. Traditional France. In this video we'll read the song on the bass clef staff, find every note on the bass, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "e46fdaf81248.mp3",
+   "d": 14.53,
+   "v": "0X,2B,7G,11B,46C,60B,81F,130C,137E,144F,151G,165D,172B,214X,253B,279A,287B,316F,351B,393E,400F,414A,420B,426A,432C,447B,461C,489B,496A,504D,521C,529G,543B,571G,578D,592E,599B,606C,627G,634B,648C,655E,662B,669D,676A,684B,691A,698C,719B,747X,768B,780A,788F,797B,818G,832B,839C,846B,860A,868C,884G,905B,912C,919B,968X,981B,988C,994B,1001A,1009C,1020B,1034C,1041E,1048B,1076X,1090B,1126E,1140F,1147B,1182C,1203B,1210C,1224A,1233E,1253F,1260B,1267X,1302B,1306G,1310E,1324F,1338B,1373C,1380B,1415C,1422A,1430B,1450X"
+  },
+  "Before you play, read the signs at the start of the staff. The key signature has one sharp: F sharp. So every F is played sharp. The song is in G major.": {
+   "f": "2e53f995287f.mp3",
+   "d": 10.3,
+   "v": "0X,1B,7G,19E,26F,33A,41H,55C,62B,83F,90B,125D,139E,146B,181A,189D,203B,217G,224B,238A,246C,266E,273B,294X,334B,369F,383B,404F,418E,432B,446F,460B,481D,491C,495A,513B,521X,546B,576E,590A,610B,618X,636B,647E,654F,661C,668G,675B,689C,710G,717B,724A,732H,746C,753B,774E,788A,808B,823C,843B,864E,878F,885B,920C,934B,962A,973C,978B,1003E,1024X"
+  },
+  "The time signature is four-four: four beats in every bar, counted one, two, three, four. The tempo is about 100 beats per minute.": {
+   "f": "5ac711b5d7e9.mp3",
+   "d": 8.98,
+   "v": "0X,1B,9C,30B,37A,46B,83F,97B,118G,132E,139F,146G,160E,195C,221B,226G,231E,238A,246B,286C,307B,314A,322D,355C,361B,383C,397E,404F,418B,425F,432E,439C,453F,502B,523G,537E,565B,572X,616B,622C,642A,650E,666F,673A,684B,698A,706C,725B,732F,746E,753C,760B,781A,789B,816A,824C,842A,853B,860C,866B,894X"
+  },
+  "This song uses seven different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "134867a26cb4.mp3",
+   "d": 9.02,
+   "v": "0X,1B,30E,37F,58B,107C,114G,121B,142A,153B,161C,175E,182A,199B,219X,253B,290C,297B,304D,311G,318B,325A,345E,356B,377C,412B,419C,426B,433X,463B,505F,512E,519A,530B,538X,550B,576F,583E,590B,639E,646A,654B,666A,674C,691E,698G,705B,719X,741B,756F,763C,770B,777C,784E,798G,812F,833E,861F,868A,879B,897X"
+  },
+  "Bars one to two.": {
+   "f": "a15fe41c7eb3.mp3",
+   "d": 1.64,
+   "v": "0A,3D,30E,37F,75E,82C,124B,131F,152B,159X"
+  },
+  "Bars three to four.": {
+   "f": "b20fe2e254d6.mp3",
+   "d": 1.73,
+   "v": "0X,1B,8D,27C,32B,78F,106G,120E,155B,169X"
+  },
+  "Bars five to six.": {
+   "f": "a8119bbaa4bd.mp3",
+   "d": 1.64,
+   "v": "0X,1A,5D,31C,38B,62D,69E,76C,83B,111C,125B,160X"
+  },
+  "Bars seven to eight.": {
+   "f": "0d8da11cc1fc.mp3",
+   "d": 1.62,
+   "v": "0B,7D,26C,31B,56C,63G,70F,105C,112B,154X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the left hand.": {
+   "f": "4a9eb6e07c74.mp3",
+   "d": 5.53,
+   "v": "0X,1B,6C,24E,31F,38E,59F,73B,87E,94F,101B,122C,136A,146E,159F,180X,214B,220E,226A,234F,243B,250C,257F,278C,285B,299E,313A,321B,333A,341D,357C,365G,372B,386X,403B,409F,450B,457C,464H,471C,478G,485C,527B,548X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Frère Jacques all the way through.": {
+   "f": "90a95d8e25e4.mp3",
+   "d": 5.63,
+   "v": "0B,6C,19D,54C,68B,75X,97B,137F,151B,158G,172B,193C,200F,207B,214E,228C,235B,249A,261B,275X,291B,296F,335A,343H,355C,362B,369G,383B,418C,425B,452E,459F,466A,474C,488F,495C,502B,523F,537A,551B,559X"
+  }
+ }
+}

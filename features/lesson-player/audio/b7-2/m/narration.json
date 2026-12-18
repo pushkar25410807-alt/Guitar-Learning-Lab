@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "In a band, you'll often get a chart, not a full part. Counting bars and following the road map, the repeats, endings, signs and codas, keeps you in the right place, even when the singer improvises.": {
+   "f": "3a393b18bf42.mp3",
+   "d": 12.91,
+   "v": "0B,5C,9A,17C,52E,59F,83E,90G,97B,125C,132B,146D,160B,194C,201B,215G,236F,243A,251D,272C,277B,302X,348B,354C,366B,387A,395D,428F,442B,449G,463E,484B,498C,505E,519B,533A,541C,557B,571X,596B,612A,620B,677X,697B,701C,705B,782D,789E,796B,824C,831E,852F,883E,891C,922B,932A,940F,967B,981C,988B,1002A,1010H,1029C,1036B,1071X,1092B,1107G,1114F,1135B,1163E,1184B,1191A,1199B,1217G,1224C,1231B,1259G,1266B,1287X"
+  },
+  "Count bars as you play: one two three four, two two three four, three two three four. Sections are usually four, eight or sixteen bars. Count rests too, so you come back in exactly at the right moment.": {
+   "f": "ea85c85bd79d.mp3",
+   "d": 13.06,
+   "v": "0C,20A,28D,52C,57B,75F,82A,90H,105C,119B,140X,155B,162E,169F,197B,225G,239E,267B,283F,333B,361G,375E,396B,424F,452B,480G,494E,501F,508H,529X,572B,586C,593B,628F,663B,677G,691E,726C,740B,746C,751B,765A,773E,785B,834A,842D,872C,880B,931C,945E,952C,959B,966C,980B,987F,1036B,1064C,1069F,1076E,1097A,1106C,1114B,1142C,1149B,1170C,1177B,1205C,1212B,1247A,1256E,1262F,1268A,1276B,1302X"
+  },
+  "Repeat signs send you back. First and second endings change the last bars. D.S. means from the sign, D.C. from the beginning, and To Coda jumps to the ending. Mark them in pencil before you play.": {
+   "f": "675f1df3c589.mp3",
+   "d": 13.57,
+   "v": "0X,1B,7A,12B,51D,58E,65B,100C,107F,121A,129C,152B,200G,214F,228G,235B,263C,270B,284A,292C,297B,350C,357B,385C,392H,406B,420A,428E,469F,490B,511X,523B,544C,565B,593X,606B,614A,621B,655A,663B,684D,698E,705B,719A,727B,837A,844B,851A,857B,884C,891B,919X,931B,949E,977F,991B,1012A,1020B,1058C,1072B,1114X,1142B,1149A,1156D,1166B,1188A,1195B,1201A,1209C,1234B,1241E,1248A,1260B,1265G,1276E,1283B,1290F,1297A,1305H,1323C,1337B,1351X"
+  },
+  "Counting is your safety net. Never stop counting.": {
+   "f": "60c3b2cfde13.mp3",
+   "d": 3.54,
+   "v": "0A,3C,12E,19A,27B,70F,98B,112C,119B,147C,168A,180G,186B,192X,214B,221C,227G,234C,241B,255E,262A,289C,295E,301B,350X"
+  }
+ }
+}

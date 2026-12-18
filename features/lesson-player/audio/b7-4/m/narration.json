@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "A fill is a short phrase at the end of a section that leads into the next. Bass fills tell the band and the listener: something new is coming. They should be short, tasteful and in time.": {
+   "f": "459713aa1f8c.mp3",
+   "d": 11.9,
+   "v": "0B,7G,21B,28E,35F,49B,84E,98C,105G,119B,126C,133B,154A,162B,180C,187B,201G,208B,222C,229B,271X,284B,289C,293B,363C,391B,426X,473B,478C,483B,504G,511F,525E,532F,539E,560A,568B,574A,579C,618B,625C,646B,653A,661B,680C,701B,708X,732B,741E,748A,756B,794F,808B,815D,829C,836A,844B,872X,902B,908C,913F,920A,928B,947F,968E,982B,1003X,1020B,1024C,1035B,1049A,1059G,1064E,1069F,1090B,1097C,1104B,1125D,1153C,1160B,1167A,1181B,1189X"
+  },
+  "Fills usually come in the last beat or two of a four or eight-bar section: before a chorus, before a bridge, or at the end of a verse. Watch the drummer: if they're filling, you might keep it simple, so you don't collide.": {
+   "f": "88707929ef8d.mp3",
+   "d": 13.59,
+   "v": "0X,2B,8F,63B,70D,84C,91A,99B,111C,118H,125C,139B,146A,154B,169F,232G,260E,302A,310C,317B,324A,332D,357B,371C,378B,399C,448B,462G,469E,483C,490E,518B,560X,577B,587G,594E,608A,626B,632C,638B,673X,691B,698E,705B,712C,719B,733C,747B,761G,768B,775G,782F,803B,838X,883B,890F,911B,932D,939A,948B,969X,992B,1011C,1018B,1025G,1046B,1053H,1060B,1100F,1105A,1114C,1118B,1143A,1153B,1183A,1192E,1205F,1212B,1226X,1238B,1266E,1280F,1287E,1301F,1308D,1329C,1336B,1357X"
+  },
+  "A walk up the scale to the next root. An octave jump. A quick pentatonic run. Or simply a pause, a dramatic silence before the downbeat.": {
+   "f": "8cf418e739f0.mp3",
+   "d": 9.39,
+   "v": "0B,7F,20B,34A,46B,62C,83B,90E,97F,111B,118C,132B,146F,181B,195X,227B,236C,243E,250F,278G,285B,306D,313A,332B,340X,370B,374C,378B,399A,407C,422E,426F,445B,459E,466A,474C,480B,500D,514C,549X,561B,567F,573B,615A,623E,658B,686X,701B,724A,735C,743G,750B,778D,785B,827G,841E,855B,862C,890A,898B,936X"
+  },
+  "A good fill is like a wink: brief, but noticed.": {
+   "f": "aad291547531.mp3",
+   "d": 3.5,
+   "v": "0B,6F,26B,33G,47B,54E,68F,82B,96H,103C,124F,138B,173X,196B,224G,238B,268C,282E,289B,310G,317B,345X"
+  }
+ }
+}

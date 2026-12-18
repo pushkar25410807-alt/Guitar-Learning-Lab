@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Reggae and Latin music give the bass a starring role, with deep tones and rhythms that leave the downbeat open. They feel very different from rock.": {
+   "f": "b54ad425a826.mp3",
+   "d": 9.37,
+   "v": "0X,1B,40C,47A,55H,65C,72B,142X,160B,172G,179A,187C,206B,220C,227B,241D,262B,276E,297F,325X,359B,364F,368B,403E,431F,452B,466F,473C,480B,494A,510B,576G,583B,604C,618E,625A,633B,651E,665A,683B,708X,747B,752C,757B,764G,771B,778F,785G,799C,806B,841G,848B,862G,876A,889E,905C,919B,933X"
+  },
+  "Reggae bass is deep and round, played near the neck with a soft touch. It often leaves beat one empty, the famous one drop, and plays melodic phrases that are as catchy as the vocal.": {
+   "f": "db0a9d5bba8f.mp3",
+   "d": 12.01,
+   "v": "0B,4A,8B,26A,34C,48B,104A,112C,135F,142B,149C,163E,170A,178B,203X,215B,221H,226C,233B,268C,296B,310F,324B,345E,359G,366B,380D,390C,394A,402B,429X,479B,493E,500G,507B,549A,557B,583F,597C,625A,633B,701C,708G,721C,728B,735A,743B,752F,766B,780E,801A,819B,831C,852B,856A,864H,875C,882B,896A,906E,920A,928B,945G,959C,973B,1037E,1058B,1065C,1086B,1142G,1149E,1163C,1177B,1198X"
+  },
+  "In Latin music, the tumbao pattern anticipates: the bass plays on the and of two, and on beat four, tied into the next bar. It floats over the clave rhythm and pushes the band forward.": {
+   "f": "370914474e8d.mp3",
+   "d": 12.2,
+   "v": "0B,5H,16C,23B,79A,90B,99X,123B,136E,143F,150A,160E,173A,181C,203G,210C,224B,259A,267C,282B,317X,345B,352A,359C,372B,379A,387H,398C,405B,419E,433A,444B,448E,459C,466B,473F,522B,529X,549B,556C,563F,570A,581B,603G,624E,652B,673C,691B,698C,705B,740C,754B,768A,776D,807B,821X,839B,854X,866B,876G,890H,897B,918E,925F,939C,967B,974G,988B,1009A,1021B,1029X,1048B,1052A,1060F,1077B,1105A,1113C,1153G,1167E,1181F,1202B,1216X"
+  },
+  "Different feels open new worlds. Enjoy them.": {
+   "f": "32134683024a.mp3",
+   "d": 3.37,
+   "v": "0B,8G,15B,29G,43C,50E,64F,78B,94E,99A,107F,166E,180B,215X,237B,274E,281B,302C,309A,319B,332X"
+  }
+ }
+}

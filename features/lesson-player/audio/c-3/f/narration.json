@@ -1,0 +1,40 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Arpeggios are chords played one note at a time. On the classical guitar, a handful of right-hand patterns covers a huge amount of music, from studies to film songs.": {
+   "f": "bb771ef2dd86.mp3",
+   "d": 10.5,
+   "v": "0D,4A,12C,27B,48C,55B,76E,104B,111A,119H,131C,145B,152F,159C,187B,194C,208B,222D,247C,254B,285C,306B,320E,327C,359E,366F,390B,404C,418D,446C,495G,509H,516C,523G,530A,538B,544C,549B,556C,584A,592C,602B,637C,658B,686C,693B,735C,742A,752C,760B,809C,823B,830C,844A,864B,930G,937B,958E,965A,976B,988E,1002F,1023B,1044X"
+  },
+  "The first pattern goes up: thumb, index, middle, ring. On A minor, the thumb plays the fifth string.": {
+   "f": "4b011a11a137.mp3",
+   "d": 5.67,
+   "v": "0X,5B,22C,36A,44C,58B,72C,86B,100C,107D,114A,127B,144C,151E,158A,168B,187C,208B,250A,258B,266C,273B,294C,315E,329C,336A,347B,362C,369B,404E,411A,423C,441B,476C,483B,490G,497B,511C,532B,560X"
+  },
+  "The second pattern comes down: thumb, ring, middle, index.": {
+   "f": "ca2ad545336d.mp3",
+   "d": 3.52,
+   "v": "0X,2B,26F,40A,48C,63B,98A,107B,123C,137E,144C,158B,172D,182C,186A,209B,238A,246B,253E,259F,266B,294C,315B,343X"
+  },
+  "Combine them: p, i, m, a, m, i. Six notes that flow up and back, like a wave. This one fits beautifully in three-four and six-eight time.": {
+   "f": "d2dfef398cd7.mp3",
+   "d": 8.36,
+   "v": "0X,6B,11C,15A,23D,38B,45C,59A,67B,86H,107B,121C,163B,170C,184A,192C,197D,208H,215B,250C,257B,271C,285B,313G,327C,334F,341C,349A,351B,359A,366C,421F,435C,442B,463G,470B,477C,505B,533F,540B,575A,583B,615G,622B,678G,692F,699E,706B,713C,727B,762C,769B,776C,804B,832X"
+  },
+  "And p, m, i, m: a lovely rocking pattern on the inner strings.": {
+   "f": "80da4c53e312.mp3",
+   "d": 4.25,
+   "v": "0X,8C,12A,20B,50C,71A,79B,100H,107C,114B,128C,156B,163C,191A,201C,206H,210G,217B,224A,237B,259A,267C,278B,299C,306B,362C,376B,418X"
+  },
+  "Now through A minor, E and C. The thumb follows each chord's root: fifth string for A minor and C, sixth string for E.": {
+   "f": "aba6c8404113.mp3",
+   "d": 7.17,
+   "v": "0X,2B,7C,18E,25F,53C,60A,73B,87C,108B,136C,150B,164C,171B,199C,213B,241D,251C,255A,267G,272D,277A,285C,292B,327E,348F,355B,369F,376C,383B,418G,425C,432B,453C,467B,481G,488B,495A,505D,511B,516C,544B,600C,607B,614G,621B,656G,663F,670C,677B,712X"
+  },
+  "These four patterns will carry you through a great deal of the classical repertoire. Well done.": {
+   "f": "e60d42d3be89.mp3",
+   "d": 5.23,
+   "v": "0X,5B,40E,47A,55C,72B,100F,114C,142B,170F,198C,205B,268C,275G,282B,289C,310B,338A,345C,352A,358B,382E,403C,438F,452C,459B,466C,480E,487B,515X"
+  }
+ }
+}

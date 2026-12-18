@@ -1,0 +1,65 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Twinkle, Twinkle, Little Star. Traditional French melody, 1761. In this video we'll read the song on the bass clef staff, find every note on the bass, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "500589895970.mp3",
+   "d": 18.45,
+   "v": "0B,7F,42B,49F,84B,105G,112B,126A,134D,162H,169B,202F,208B,242C,249F,263G,270B,277C,284B,298A,306C,311B,350X,365B,371F,377A,387B,394C,401E,408B,436C,443G,450B,457D,471F,485B,548F,555E,569A,578B,590X,633B,662A,670B,697F,732B,774E,788F,809A,817C,830B,858G,865C,872B,879A,887C,905E,912G,926B,954G,968C,975B,989C,1010G,1017B,1031C,1038E,1045B,1052D,1059A,1066B,1073A,1079C,1102B,1130X,1153B,1165A,1173F,1187B,1201G,1215B,1222C,1229B,1243A,1251C,1266B,1273G,1287B,1294C,1301B,1336X,1361B,1365C,1369E,1376B,1383A,1391C,1405E,1426F,1447B,1454X,1473B,1507E,1521F,1528B,1563C,1584B,1598C,1612A,1620E,1641F,1648B,1655X,1693B,1698G,1702F,1723G,1730B,1769C,1776A,1784B,1813C,1820A,1829B,1844X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in C major.": {
+   "f": "872dd6ec1683.mp3",
+   "d": 8.9,
+   "v": "0X,1B,6G,18E,25B,32F,39H,60C,74B,88X,100B,106F,112B,154D,161E,168B,189C,196B,224D,231B,280C,294E,301B,322X,362F,382C,389E,396F,403B,417D,427C,431A,450B,461E,482G,496C,503A,511B,550C,578B,599A,607B,627E,634B,655C,678B,685E,692F,699B,720E,727F,755B,825A,835C,844B,851F,865B,886X"
+  },
+  "The time signature is four-four: four beats in every bar, counted one, two, three, four. The tempo is about 96 beats per minute.": {
+   "f": "02fbf3cf4140.mp3",
+   "d": 8.98,
+   "v": "0X,1B,8C,28B,35A,44B,77F,98B,119G,126E,140G,154E,189C,215B,220G,224E,231A,239B,282C,296G,303B,310A,318D,353B,360X,378B,384C,390E,397F,411B,418F,425E,439C,446F,481B,516G,537E,565B,572X,616B,628C,642A,650E,662F,676B,690A,698C,711A,719C,739B,788A,796B,818A,826C,845A,856B,896X"
+  },
+  "This song uses six different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "6a76dab003f7.mp3",
+   "d": 8.83,
+   "v": "0X,1B,31E,38F,73B,136G,150B,157C,171E,178A,194B,213X,246B,283C,290B,297D,304G,311B,318A,337E,355F,362B,369D,404B,411C,418B,425X,456B,497F,504E,511A,523B,531X,543B,567F,574C,581B,630E,637A,647B,656A,664C,679E,686G,693B,707X,731B,746F,753C,760B,767C,774E,781G,795B,816E,844F,851A,859B,878X"
+  },
+  "Bars one to two.": {
+   "f": "a15fe41c7eb3.mp3",
+   "d": 1.64,
+   "v": "0A,3D,30E,37F,75E,82C,124B,131F,152B,159X"
+  },
+  "Bars three to four.": {
+   "f": "b20fe2e254d6.mp3",
+   "d": 1.73,
+   "v": "0X,1B,8D,27C,32B,78F,106G,120E,155B,169X"
+  },
+  "Bars five to six.": {
+   "f": "a8119bbaa4bd.mp3",
+   "d": 1.64,
+   "v": "0X,1A,5D,31C,38B,62D,69E,76C,83B,111C,125B,160X"
+  },
+  "Bars seven to eight.": {
+   "f": "0d8da11cc1fc.mp3",
+   "d": 1.62,
+   "v": "0B,7D,26C,31B,56C,63G,70F,105C,112B,154X"
+  },
+  "Bars nine to ten.": {
+   "f": "4e0ed47049ed.mp3",
+   "d": 1.81,
+   "v": "0A,3D,35B,42C,56E,70B,103F,112B,119C,168B,175X"
+  },
+  "Bars eleven to twelve.": {
+   "f": "0431f227d547.mp3",
+   "d": 2.2,
+   "v": "0A,3D,28E,35B,63H,70C,77G,84B,130F,144B,158F,165E,179F,193G,214X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the left hand.": {
+   "f": "4a9eb6e07c74.mp3",
+   "d": 5.53,
+   "v": "0X,1B,6C,24E,31F,38E,59F,73B,87E,94F,101B,122C,136A,146E,159F,180X,214B,220E,226A,234F,243B,250C,257F,278C,285B,299E,313A,321B,333A,341D,357C,365G,372B,386X,403B,409F,450B,457C,464H,471C,478G,485C,527B,548X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Twinkle, Twinkle, Little Star all the way through.": {
+   "f": "8ddf20d7bdbf.mp3",
+   "d": 7.08,
+   "v": "0B,7F,14B,21D,35C,42A,50B,67X,90B,126F,140B,154G,161B,168C,175B,182C,189F,196B,203E,217C,231B,238A,251B,316F,323A,331H,344C,358B,372F,379E,414F,442B,449E,470F,477B,491X,507B,519F,533B,554D,573C,578B,600E,604F,611A,619E,630F,637C,644B,665F,679A,693B,704X"
+  }
+ }
+}

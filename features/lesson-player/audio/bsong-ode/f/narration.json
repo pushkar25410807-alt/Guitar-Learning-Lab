@@ -1,0 +1,75 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Ode to Joy. Ludwig van Beethoven 1824. In this video we'll read the song on the bass clef staff, find every note on the bass, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "b799b1f953cc.mp3",
+   "d": 15.49,
+   "v": "0B,5C,10F,24B,59E,73B,115H,122B,129H,143B,157C,171A,179C,188B,195F,209G,216F,244A,252C,275E,282B,296C,317B,324C,338F,352B,380F,387B,408G,422F,429H,436B,450C,471B,492C,506B,513A,521B,528F,563B,577F,584B,619E,640H,647A,655B,660C,665B,672C,679B,686C,714B,735C,742E,756G,770B,777G,784B,805C,826G,833B,840C,861F,875A,882B,889A,895C,913B,934C,976B,983G,997B,1004C,1011B,1018A,1026C,1040B,1047G,1061C,1068B,1103C,1117A,1128C,1148B,1155A,1163E,1174B,1181C,1195B,1223C,1230B,1258C,1265F,1279B,1286A,1294C,1321B,1328C,1342A,1350C,1365B,1386C,1407B,1414G,1421B,1491H,1498C,1505B,1519C,1540B,1547X"
+  },
+  "Before you play, read the signs at the start of the staff. The key signature has two sharps: F sharp, C sharp. So every F and every C is played sharp. The song is in D major.": {
+   "f": "9c844d992f1a.mp3",
+   "d": 10.56,
+   "v": "0X,6B,13G,27B,34A,42C,64B,71F,85B,155C,162B,183C,190D,197B,204C,218B,246C,260B,267G,281C,309B,323C,351B,393C,400B,428C,435B,456D,466C,470A,489B,498C,512G,519B,533D,540A,548B,588D,598C,602A,617C,626B,640F,647C,661G,668B,682C,696B,717C,731G,738B,787A,795H,808C,815B,843E,857A,866B,876C,897B,918E,925F,932C,946B,995A,1004C,1010B,1030C,1051X"
+  },
+  "The time signature is four-four: four beats in every bar, counted one, two, three, four. The tempo is about 104 beats per minute.": {
+   "f": "d58299573812.mp3",
+   "d": 8.41,
+   "v": "0X,4B,15D,29C,36F,57B,78F,92B,113A,125B,140G,154E,161F,192B,196G,200F,207A,215B,254C,275B,282A,290D,311C,318A,326C,346B,367F,374C,381B,451G,465E,472F,486A,495C,510A,532B,536C,575F,582B,596A,604C,615A,638F,645C,652D,666F,680B,701G,715E,722A,730B,760A,768C,806B,834X"
+  },
+  "This song uses six different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "d7d9726ec0c2.mp3",
+   "d": 7.85,
+   "v": "0X,5B,30D,44C,65B,107C,114B,135G,142B,156C,177B,205C,219B,240A,248C,257B,271E,278G,285B,292A,300B,310C,324B,338D,366C,373B,394C,401A,409B,450F,464B,499F,506C,513B,520A,529G,545B,559D,566A,574B,587A,607D,619C,624G,631C,645F,652C,659B,666F,687G,694C,701B,729C,743B,750F,778X"
+  },
+  "Bars one to two.": {
+   "f": "038fe60ec5d4.mp3",
+   "d": 1.64,
+   "v": "0A,3E,18D,39B,46F,67B,102C,116B,123F,130B,144C,151X"
+  },
+  "Bars three to four. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "dff7ad8f7e59.mp3",
+   "d": 5.16,
+   "v": "0X,9B,14D,31C,35B,82G,96F,103H,124E,131F,145C,152B,173E,187B,215C,236B,257C,285E,292F,299C,306B,313E,320F,334B,348C,355D,376H,383B,390D,409C,414B,446A,454C,475B,510X"
+  },
+  "Bars five to six.": {
+   "f": "184587d6545a.mp3",
+   "d": 1.71,
+   "v": "0A,3D,34B,41A,49H,65C,72B,107C,121B,156X"
+  },
+  "Bars seven to eight. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "e6704910e300.mp3",
+   "d": 5.27,
+   "v": "0X,6B,12D,30C,35B,53C,60G,67B,88C,102B,137C,144F,165C,172B,235C,256B,277C,298B,326G,333F,347C,368D,389H,396B,403D,422C,427B,459A,467C,485B,520X"
+  },
+  "Bars nine to ten.": {
+   "f": "ae12fb5bb72d.mp3",
+   "d": 1.69,
+   "v": "0A,4E,16H,23D,37B,44C,65B,93C,135B,156X"
+  },
+  "Bars eleven to twelve.": {
+   "f": "eb1b383964b2.mp3",
+   "d": 1.98,
+   "v": "0A,4E,16A,24D,34B,48C,69G,76C,90B,125F,132C,146E,153F,160G,167B,188X"
+  },
+  "Bars thirteen to fourteen.": {
+   "f": "386b03c8b0f1.mp3",
+   "d": 2.15,
+   "v": "0A,4D,31C,36B,54C,61B,103C,110G,131E,138B,145C,159B,201X"
+  },
+  "Bars fifteen to sixteen. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "2f3f90a456aa.mp3",
+   "d": 5.8,
+   "v": "0X,6B,11D,34C,40B,72C,86B,121C,128B,177C,198F,212C,219B,282C,303B,331C,345B,373G,380F,394C,415D,436H,443B,450D,464C,471B,478A,486B,509A,517C,539B,574X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the left hand.": {
+   "f": "3e071385197c.mp3",
+   "d": 4.82,
+   "v": "0X,1B,7C,20D,27F,41E,62F,76B,111C,132A,140C,158A,174C,193G,207B,228C,253E,260F,284A,293B,313C,327E,334B,355F,362C,369B,390H,397C,460B,474X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Ode to Joy all the way through.": {
+   "f": "f2ebc6feeaf1.mp3",
+   "d": 5.18,
+   "v": "0X,2B,7F,11C,18B,25C,32D,53C,60B,67A,75C,84B,119F,126B,140G,154B,189C,203E,210B,224A,234C,254B,289A,297C,313B,327C,341B,383E,390B,404E,418F,425G,432B,439F,446C,453B,481C,495B,509X"
+  }
+ }
+}

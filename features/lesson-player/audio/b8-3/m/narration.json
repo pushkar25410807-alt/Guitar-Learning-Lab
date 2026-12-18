@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The bass can sing like a voice, with slides and glides between notes. A fretless bass takes this further, with a smooth, vocal mwah. And in Indian music, that glide is called meend.": {
+   "f": "bee8acebb681.mp3",
+   "d": 12.59,
+   "v": "0X,1B,5A,9C,20B,27F,55B,76C,104B,118G,132E,146B,174X,196B,200F,232D,246C,253B,295H,302D,316B,330A,344B,354F,361B,368C,389E,396F,403A,411B,438X,478B,485G,499B,506A,515B,544C,551B,572C,593B,628G,635E,649F,663B,684C,706B,740A,750F,780G,787A,795E,838F,845C,852A,862F,867D,893B,900X,935B,1007A,1015B,1042A,1052B,1061X,1086B,1111H,1118D,1132B,1160E,1188A,1209B,1256X"
+  },
+  "Pluck a note and slide the finger to the new fret, keeping pressure so it sounds the whole way. Slide into a note from a couple of frets below for a smooth entrance, or slide off a note at the end of a phrase.": {
+   "f": "f89c469db9c8.mp3",
+   "d": 13.55,
+   "v": "0B,6D,11C,46F,60B,106H,113C,120B,141G,155B,176C,197B,204F,232G,246B,253C,260B,281X,312B,316A,324B,340A,353B,360C,366F,394B,401X,417B,426E,433F,440B,461C,468E,475A,483B,490C,497E,518F,537E,542C,560B,574X,627B,631F,649D,656C,663B,677F,705C,719E,726A,742G,753A,761C,779A,792B,800G,814A,822B,870X,883B,895E,902F,909G,916E,930B,944A,953F,962A,970B,975C,1001B,1036C,1064F,1078B,1099H,1106D,1113B,1120E,1127F,1146E,1151C,1169F,1183B,1197X,1213B,1238C,1252B,1266G,1294B,1301C,1308B,1350X"
+  },
+  "For a meend, slide slowly, so every pitch between the notes is heard, like a singer gliding from Ga to Ma. Combine it with gentle vibrato on the target note.": {
+   "f": "ef651ebb3411.mp3",
+   "d": 10.77,
+   "v": "0X,1G,8E,22A,32C,41B,90D,104B,132E,146F,153B,181X,201B,211E,218F,225C,232G,239B,246A,254B,279A,292B,320C,334B,362F,404B,418X,450B,515H,529C,536B,571A,579E,607B,614C,635A,645D,666C,673B,680X,725B,736A,746D,758E,765B,835C,842F,863B,870A,878E,898B,919E,926F,940B,959A,967B,981D,995B,1016C,1044A,1052B,1075X"
+  },
+  "On a fretless bass, there are no frets, only lines. Place the finger directly on the line, not behind it, and use your ears to stay in tune. Vibrato and slides become part of every note.": {
+   "f": "a0abe563a0e5.mp3",
+   "d": 12.63,
+   "v": "0B,6A,11G,32A,40F,64B,71C,85B,113X,131B,137F,149C,163E,170G,191B,246E,250F,257B,278H,285D,299B,341X,372B,378H,384B,405G,419F,433B,440C,454B,475A,486B,490C,501E,508A,516C,523H,529D,543E,550B,589D,594A,610D,630C,635B,681C,706E,713F,758B,800C,807B,884F,912B,919X,962B,970A,982B,987D,999B,1006E,1013F,1027B,1048H,1055D,1069C,1076B,1090A,1098B,1105E,1126A,1137D,1152B,1173C,1187B,1194G,1201B,1208C,1222B,1229A,1237B,1258X"
+  },
+  "Let the bass sing. It has a beautiful voice.": {
+   "f": "fad69f4eaf6c.mp3",
+   "d": 2.88,
+   "v": "0B,4A,8B,20A,28C,43B,71C,78B,113X,131B,138C,152B,159A,167F,190B,204G,211F,218A,226E,247B,282X"
+  }
+ }
+}

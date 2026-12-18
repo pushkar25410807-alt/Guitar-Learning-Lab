@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "In a band, the bass and the kick drum, or the tabla's bass strokes, act as one instrument. When they lock, the band sounds huge. When they don't, it sounds messy, however good the notes.": {
+   "f": "1402d002b2d9.mp3",
+   "d": 12.37,
+   "v": "0B,8A,16C,53B,74A,82C,95B,137C,158B,186D,196C,200A,220C,235F,242B,263C,277A,291D,303C,308A,316C,332B,353E,381C,388B,409X,424B,430C,442B,470F,484B,505F,526A,534B,606F,617B,631A,643E,662B,692A,699C,737B,751C,758E,765A,774B,801F,808A,824B,846X,887B,902C,930E,937F,944B,965X,979B,990G,1011C,1025B,1032A,1040C,1047B,1098C,1111F,1118C,1125G,1132F,1153A,1162B,1168C,1188B,1195A,1204B,1234X"
+  },
+  "First, learn the drummer's kick pattern: tap it with your foot or clap it. Then play your notes only where the kick plays. That's the simplest way to lock.": {
+   "f": "44e052bf9256.mp3",
+   "d": 9.56,
+   "v": "0X,1B,6G,11F,32B,46F,74B,95D,102A,110F,122B,150C,178G,185B,220X,232B,237C,242A,250B,260F,302G,323F,337B,363E,369C,390A,398C,410B,431X,444B,482A,490H,505C,512B,519C,526E,533C,540E,547B,575E,582F,589B,610F,617B,659A,667H,684C,698B,733X,766B,817A,825B,861F,875C,882B,889C,903A,911E,925C,932B,953X"
+  },
+  "With tabla, listen to the bayan, the bass drum, and its dha and ge strokes. Place your roots with them, and let the khali, the lighter part, breathe.": {
+   "f": "7dc750e05435.mp3",
+   "d": 10.26,
+   "v": "0X,1B,5F,16C,30A,38E,72B,107F,128A,136C,162B,215A,222C,239B,274D,284C,288A,306B,330C,337B,379C,386B,414C,421B,477E,505C,512B,533X,573B,578H,582C,589B,596F,673B,680E,687A,704B,733C,740H,753C,760B,774D,809E,816B,871C,876H,883C,890B,897C,904A,912D,934B,948A,968B,1024X"
+  },
+  "Lock with the drums, and you'll never be out of a band.": {
+   "f": "d9fe9dcae570.mp3",
+   "d": 3.41,
+   "v": "0X,1B,4X,6A,11E,20C,27B,34F,69B,76E,90F,118B,132X,156B,164F,192B,199G,206A,214B,235C,242E,249B,256G,263A,271C,313B,334X"
+  }
+ }
+}

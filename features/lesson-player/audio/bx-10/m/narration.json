@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Writing your own bass line is where everything you've learned comes together. A great line supports the song, has a memorable shape, and grooves with the drums.": {
+   "f": "1a0418274031.mp3",
+   "d": 10.2,
+   "v": "0X,1B,10C,17B,45C,52E,80F,87A,95C,106B,127H,134D,141C,148B,169X,189B,200F,214C,235G,242B,270F,291G,298F,326B,333D,347C,354A,363B,369C,396B,424X,476B,499C,506A,517H,524D,544C,551B,572A,580E,597B,639E,646F,674B,705C,709B,725A,727C,735A,743B,751A,763B,789C,796B,803A,815B,823X,846B,859F,943B,957D,967C,971A,979B,1015X"
+  },
+  "Step one: play just the roots, in time, through the whole song. That's your skeleton. Step two: choose a rhythm that fits the drums, and repeat it.": {
+   "f": "e194840acba2.mp3",
+   "d": 9.19,
+   "v": "0B,18A,28B,34E,53C,60A,68H,79C,86B,128C,135F,149B,184C,205B,219A,232F,262E,283F,290B,311E,318F,346B,367X,381B,404C,411F,425C,446A,454B,459C,491B,498X,534B,550A,558F,599B,631F,652B,659E,666F,680B,694A,706B,712C,718B,725G,739B,788D,795A,810B,850A,858B,916X"
+  },
+  "Step three: add chord tones, a fifth or octave, and an approach note before each change. Step four: give the chorus a different, bigger line than the verse.": {
+   "f": "6b2c9857195b.mp3",
+   "d": 10.33,
+   "v": "0B,9C,16A,27B,70C,84B,91E,126B,140E,161F,182B,196X,208B,212C,216G,230B,244G,258E,293F,321G,335C,370B,377C,384A,392E,414F,428C,435E,442A,450B,471G,478E,499B,534C,548B,583X,627B,642C,649A,661G,675E,703B,710X,735B,744G,751B,758E,793C,800B,835G,849B,863A,871C,894B,908H,915D,929C,936B,971G,978F,1006B,1027X"
+  },
+  "Write your line in bass clef in the notation builder, with chord symbols above. Then you can share it with the band, and you'll never forget it.": {
+   "f": "64e866d04e8f.mp3",
+   "d": 8.68,
+   "v": "0B,8C,15B,36E,43H,57D,71B,92A,100C,112B,133H,147C,154G,168B,196C,203E,210C,231B,252A,260F,300B,337F,342E,377B,405A,418B,436A,444D,469B,476G,497X,541B,551F,572B,607C,614B,628F,656A,664C,697B,718X,744B,751F,771A,780C,787G,808C,829G,836B,864X"
+  },
+  "Your line, your groove. That's the joy of writing music.": {
+   "f": "548edb5efa8a.mp3",
+   "d": 3.71,
+   "v": "0B,4C,8E,15H,29D,36C,50B,71C,85E,99F,127A,137G,146B,178F,213B,234E,241B,262G,269B,276C,283B,318F,325B,339E,346C,353B,367X"
+  }
+ }
+}

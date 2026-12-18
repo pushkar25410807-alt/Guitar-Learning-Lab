@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The bass can do much more than single low notes. Harmonics give bell-like tones, and small chords, played higher on the neck, add colour in quiet songs and solos.": {
+   "f": "c12140791750.mp3",
+   "d": 10.86,
+   "v": "0X,1B,5A,9C,22B,50F,71A,79F,97A,105E,123B,158E,179A,187B,192E,196F,210C,231A,241B,267X,307D,319C,324A,333E,338C,349B,391A,399C,418F,425H,432D,439B,460C,474E,481F,502B,564A,573E,624F,631B,652X,674B,681C,694B,701C,722F,736E,743A,751B,757C,784B,838C,844B,851C,872E,893B,900E,928B,956E,963F,984B,1019E,1026F,1033A,1041F,1049A,1062B,1080X"
+  },
+  "Touch the string lightly directly over the twelfth fret, pluck, and lift. Over the seventh fret, you get the fifth above; over the fifth fret, two octaves up. Plucking near the bridge makes them ring brighter.": {
+   "f": "5df24cbb9218.mp3",
+   "d": 12.59,
+   "v": "0D,13B,83H,90B,118C,132B,181E,188F,195B,209F,237G,258B,303D,314C,319A,330C,360H,374C,381B,388G,395B,496C,503G,510B,524G,538B,545C,552B,566X,587B,596C,617B,624G,638B,645G,652B,659A,667D,690B,697G,711B,718X,743B,750F,757B,771G,785B,792G,813B,863F,890E,904F,925B,939D,946A,963B,971X,1002B,1009D,1016B,1058F,1072A,1089B,1095C,1101B,1122A,1130C,1136B,1162A,1173B,1190A,1201B,1207D,1212B,1219E,1247B,1254X"
+  },
+  "Chords on bass work best as two or three notes, played higher up so they don't sound muddy. A root and a tenth, or a third and seventh shell, sound rich and clear.": {
+   "f": "0371fb4c289e.mp3",
+   "d": 10.47,
+   "v": "0E,19B,33E,40A,50C,63B,77F,98A,106C,127B,148F,183B,211C,225F,232A,239B,264C,290B,296H,302C,344B,351D,358A,370B,376E,382B,396C,417B,431C,438E,445A,462B,498X,541B,547E,553F,572E,577C,609B,616C,651G,665B,672X,694B,701E,715F,757B,785C,792G,799B,827C,834E,841F,855B,862X,882B,892C,906E,913A,923F,929B,969C,983B,1046X"
+  },
+  "Use these colours sparingly. They shine in the quiet moments.": {
+   "f": "bf63294cf465.mp3",
+   "d": 3.97,
+   "v": "0B,4F,15B,50E,71F,78E,85F,99A,110C,132B,146F,153C,167B,174X,202B,208C,214B,235D,249B,284E,312B,319C,326B,333A,341E,346F,350A,358F,371B,392X"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Rock and metal players use three-notes-per-string scales for fast, even runs. The regular pattern suits alternate picking and legato, and with a humbucker's sustain it sounds smooth and powerful.": {
+   "f": "d27941f3314e.mp3",
+   "d": 11.56,
+   "v": "0X,1B,5X,6A,11E,15C,61B,68A,76C,99B,127C,141B,176C,190B,218C,225B,232C,246B,260C,281B,309G,316B,323D,342C,347B,387C,401A,411D,427C,441B,455C,483B,504G,511B,525C,532A,540C,555B,625F,632B,639C,667A,675C,706B,734C,741D,762B,776C,839B,853D,863C,867A,873C,879A,887B,938C,952B,959C,966B,987C,994E,1001A,1009B,1027A,1035B,1070C,1077A,1085C,1101E,1115G,1129F,1150X"
+  },
+  "Each string has three notes, so the picking is always down, up, down, then up, down, up on the next string. The pattern repeats perfectly.": {
+   "f": "fd33e1e9aca4.mp3",
+   "d": 7.74,
+   "v": "0B,40C,68B,103C,117B,152A,160C,169B,211E,232F,239B,260C,274E,288C,302D,309A,318B,335C,349E,356A,364B,369C,380D,387A,404B,411C,431E,438C,452A,460F,473A,481B,486C,505B,533C,540B,561C,589B,596A,604C,620B,634C,641A,648F,654A,660B,688A,696C,720G,727C,748B,769X"
+  },
+  "For a smooth, flowing sound, pick only the first note on each string, and hammer on the other two. That's legato. Listen.": {
+   "f": "d16491bb3685.mp3",
+   "d": 7.21,
+   "v": "0X,1G,15B,36A,44C,49B,74G,81H,88B,123C,137E,144B,151A,159C,169A,177C,189B,210A,219B,225G,237B,265C,279B,286E,293B,328C,342B,349C,392A,394D,402A,410E,420A,428B,457C,464B,478C,485B,506C,520A,532D,547B,561H,575E,589B,610C,624F,631B,638C,652B,687C,708B,715X"
+  },
+  "Speed comes from relaxed, efficient motion. Keep it clean, and it will come.": {
+   "f": "92ed4fccb80d.mp3",
+   "d": 4.63,
+   "v": "0X,1B,6A,14B,37C,58A,66B,74G,81B,88A,101F,114D,128B,149C,163G,177B,205A,214C,221B,242C,256B,263C,277B,298A,306C,320A,332G,336H,340C,347B,361C,375B,382A,390F,398C,426E,433A,454X"
+  }
+ }
+}

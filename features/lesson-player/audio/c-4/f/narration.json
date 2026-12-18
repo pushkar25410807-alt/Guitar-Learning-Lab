@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Classical guitar music is full of small markings that tell you exactly how to play each note: which finger, which string, and which position. Once you can read them, the composer's intentions become clear.": {
+   "f": "c1fb5b6f66da.mp3",
+   "d": 11.9,
+   "v": "0C,19B,26F,40B,61C,75D,85C,89A,98B,119C,140B,147A,162B,175G,182B,196A,204E,212F,219A,230D,240C,261B,289C,331B,352A,359B,387C,401B,415A,427B,476C,497B,511C,546F,553B,574G,581B,595C,609B,623F,630B,665C,672B,679C,700F,714B,721A,729B,770C,784B,798C,833F,847C,861B,875C,903B,924C,931A,939B,968A,976C,994B,1008C,1015B,1106C,1120A,1128B,1165C,1179B,1186X"
+  },
+  "Numbers one to four next to a note are left-hand fingers. Zero means an open string. The letters p, i, m and a are right-hand fingers.": {
+   "f": "9156f74f9b5c.mp3",
+   "d": 8.81,
+   "v": "0X,3B,14A,22F,45B,66G,80F,101C,115F,141E,146C,164B,171C,206B,213C,241G,255B,269C,283B,297C,318B,339F,353B,360A,369B,403C,410A,418F,446B,467C,474B,495C,523B,537H,544C,551B,572A,580B,637D,658B,672C,707B,721E,735B,742D,749G,763C,770B,777C,812G,826B,875X"
+  },
+  "A number in a circle means play the note on that string. The same pitch can be played on different strings, each with a different colour. A circled three on a high note means play it on the G string, higher up the neck, for a warmer sound.": {
+   "f": "e0bc33821140.mp3",
+   "d": 12.95,
+   "v": "0B,7C,14D,21A,30E,41B,62C,76B,97A,107B,122A,130H,144C,151B,165C,186B,193E,207A,215C,221B,248C,255B,276C,297B,339A,347C,361B,368A,374B,379A,387B,395A,406B,412C,417B,424E,438B,459G,466B,501C,522B,566F,587B,615G,622B,629C,636D,657H,664B,692C,713B,727C,734B,748C,755F,790B,811D,818C,867B,909A,917C,937B,951E,972B,979C,986B,1035C,1042B,1063C,1077D,1098B,1105F,1112B,1133C,1161B,1175G,1182E,1196F,1210E,1217A,1225B,1247C,1261E,1268C,1275B,1289X"
+  },
+  "Roman numerals show the position: V means put your first finger at the fifth fret. A C with a Roman numeral means a barre at that fret, and a half C means a half barre across some of the strings.": {
+   "f": "2418109b70fb.mp3",
+   "d": 11.35,
+   "v": "0X,1B,4X,6A,10C,16B,21A,29B,52A,61B,88C,102B,109A,117B,180C,201B,229A,237B,255A,263F,292G,299B,313C,327B,341G,348B,376C,390B,404C,411G,418B,432G,439C,446B,474C,516B,551F,558B,565C,572F,579C,586B,628A,638E,654A,662B,683A,691D,718B,725C,732B,739C,746B,753G,767C,774B,795C,823B,830D,851H,858B,928D,949H,956A,964D,997C,1004B,1018C,1025B,1039C,1053B,1081C,1088B,1130X"
+  },
+  "Respecting the fingerings makes difficult passages suddenly feel easy. Composers and editors chose them for a reason.": {
+   "f": "36c6ed50b2bf.mp3",
+   "d": 7.42,
+   "v": "0X,2B,14A,22C,35B,84E,105B,133C,147B,182E,189F,196A,204C,220B,283D,290B,325G,332B,346F,353B,395C,402B,416C,444B,458A,466C,488B,502C,516B,523C,544B,565C,593B,614C,621B,649A,657G,668E,682F,689B,710C,731B,738X"
+  }
+ }
+}

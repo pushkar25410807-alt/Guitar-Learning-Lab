@@ -1,0 +1,75 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Greensleeves. Traditional England, 16th century. In this video we'll read the song on the bass clef staff, find every note on the bass, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "525b32c4430e.mp3",
+   "d": 15.68,
+   "v": "0B,59G,66B,80X,97B,132C,139E,146F,153B,160F,188B,258C,272B,286E,293B,314X,356B,383A,391B,418F,453B,460A,470B,495E,502F,509E,516A,523B,530A,537C,551B,565C,586G,593B,614C,621E,635G,649B,677G,690C,697B,711C,732G,746B,753C,760E,767B,774D,784C,789A,791B,797A,802C,827B,855X,876B,887A,896F,909B,916A,926G,942C,956B,963A,971C,986B,993G,1007B,1014C,1028B,1070X,1089B,1095C,1101E,1108A,1117C,1133B,1140C,1147E,1154B,1199C,1219B,1233E,1247F,1254B,1289C,1317B,1324C,1338A,1346E,1361F,1368B,1382X,1415B,1421G,1426E,1440F,1454B,1489C,1496B,1531C,1559B,1566X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in A minor.": {
+   "f": "630faceb636b.mp3",
+   "d": 8.75,
+   "v": "0X,1B,7G,19E,26F,36E,40H,54C,75B,103F,114B,156D,163E,170B,191C,198B,226D,233B,240C,254G,261B,282C,296E,303B,324X,365B,379C,393E,400A,408B,424D,434C,438A,457B,471E,492G,506C,513A,521B,559C,587B,615F,650B,692E,699F,706B,727E,734F,762B,815A,826D,835B,870X"
+  },
+  "The time signature is three-four: three beats in every bar, counted one, two, three. The first bar is a pickup, so the song starts before beat one. The tempo is about 84 beats per minute.": {
+   "f": "4df1f6276b53.mp3",
+   "d": 12.8,
+   "v": "0X,1B,8D,27C,32B,78F,92B,141G,155E,183C,207B,226A,234B,269C,290B,297A,305D,336H,343B,350X,364B,368C,379E,386B,407F,414E,421A,429F,483B,525X,537B,550C,566B,578G,585F,599A,607D,633C,638B,656A,664C,679B,686D,696C,700A,718B,752C,758B,786E,793F,807B,814A,822D,845B,852A,863G,877E,884A,892B,910A,920F,933E,947C,961B,968X,1006B,1016C,1030A,1038E,1056F,1070B,1077A,1085C,1101B,1122C,1129B,1150G,1164E,1171A,1179B,1201A,1209C,1225A,1236B,1276X"
+  },
+  "This song uses ten different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "d51144f48c72.mp3",
+   "d": 8.85,
+   "v": "0X,1B,26E,40F,61B,89A,98B,104C,117B,131G,145C,166E,173A,189B,209X,241B,275C,282B,289D,296G,303B,310A,325B,330E,341B,362D,397B,404C,411B,418X,448B,454F,460B,488F,495D,509C,516B,523X,535B,561F,568E,575B,624E,631A,639B,651A,659C,674E,681G,688B,702X,726B,737F,751B,758C,772E,779G,793B,800F,814E,842F,849A,861B,879X"
+  },
+  "The pickup and bars one to two. It starts with a pickup: a short first bar. Count the missing beats silently, then come in. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "9b1986bced00.mp3",
+   "d": 12.44,
+   "v": "0X,1C,7A,12C,22D,36C,43A,56B,60A,68E,100B,107F,121B,135C,142F,184B,191X,223B,243D,257C,264G,271F,285B,292A,300C,314B,321D,331C,335A,350B,358X,380B,387F,415E,422G,436F,457A,465D,488C,496A,504B,532A,540C,551E,558G,565B,572A,580B,606A,614B,655D,669B,683H,697C,718B,758E,772A,780C,787B,821X,856B,862F,889B,896E,910B,931C,938E,945B,973X,994B,1001E,1007B,1035G,1042F,1056B,1077E,1105B,1112C,1133B,1182G,1189C,1196F,1231B,1238X"
+  },
+  "Bars three to four. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "8fd3cab029d9.mp3",
+   "d": 5.65,
+   "v": "0X,1B,6D,28C,34B,66F,87G,101E,129B,136X,161B,168F,203E,224B,238C,266A,274B,295X,319B,323E,334F,355G,362E,369F,383A,391B,399D,427B,434C,462B,504G,511C,525B,560X"
+  },
+  "Bars five to six. Watch the dotted note: hold it for one and a half times its value. Notice the G sharp: an accidental, written in front of the note, lasting to the end of the bar.": {
+   "f": "c2468b94a65a.mp3",
+   "d": 12.14,
+   "v": "0X,1B,6D,25F,39G,53C,67B,144X,175B,181F,207B,214E,228B,249C,270F,284B,298X,317B,324E,331F,352G,366F,380B,401D,415C,422G,429B,436C,450E,457B,499G,506C,513E,520F,548B,555X,593B,600E,606B,697D,707C,711A,729B,737X,762B,767C,779B,800C,821B,828E,842F,856B,919G,926B,933C,940B,947G,954B,961C,982E,989B,1017X,1034B,1041C,1055B,1076F,1097B,1111C,1118B,1139G,1146A,1154D,1195E,1202B,1209X"
+  },
+  "Bars seven to eight. Notice the G sharp: an accidental, written in front of the note, lasting to the end of the bar.": {
+   "f": "5102887c6433.mp3",
+   "d": 7.87,
+   "v": "0B,5D,28C,33B,51C,58G,65B,86C,100B,121G,128B,135X,167B,173C,179B,249C,263B,277D,287C,291A,309B,342C,356B,384C,405E,419F,433B,493G,507B,521G,528B,535C,549E,556B,584X,606B,614C,621E,628B,649F,670B,684C,698B,712G,719A,727D,760C,767E,774B,781X"
+  },
+  "Bars nine to ten. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "b03a7e3b8847.mp3",
+   "d": 5.74,
+   "v": "0X,1B,7D,26B,40C,54F,61E,68B,96C,117B,145X,176B,181F,221E,235B,256C,277E,284A,292B,313X,334B,341E,348A,356F,367B,374G,381F,395B,416D,444B,451C,472B,521C,535F,563B,570X"
+  },
+  "Bars eleven to twelve. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "a221b82024c8.mp3",
+   "d": 6.27,
+   "v": "0B,6D,25E,32B,46C,53H,67C,74G,81B,109C,123B,130F,144E,158F,172G,186X,219B,226F,232C,239B,253F,260B,267E,281B,309A,319C,325F,330A,338B,380E,394B,415G,422E,429F,436E,443A,451B,462D,490B,497C,511E,518B,574C,588F,616B,623X"
+  },
+  "Bars thirteen to fourteen. Watch the dotted note: hold it for one and a half times its value. Notice the G sharp: an accidental, written in front of the note, lasting to the end of the bar.": {
+   "f": "5ce30acc4bf3.mp3",
+   "d": 12.5,
+   "v": "0X,1B,7D,24E,28F,54B,82F,103G,117E,124B,173X,205B,209F,241E,262B,276A,285C,297F,318B,325X,342B,349E,356F,377G,391F,405B,426D,440C,447G,454B,461C,475E,482B,531G,538C,545B,566F,580B,587X,600B,629C,634E,641B,732D,742C,746A,764B,772X,797B,802C,813B,841C,855B,862E,876F,890B,957G,964B,971A,979B,986G,992B,999C,1013E,1027F,1048B,1055X,1072B,1079C,1092B,1113F,1134B,1155C,1162B,1183A,1191D,1225C,1232B,1246X"
+  },
+  "Bars fifteen to sixteen. Watch the dotted note: hold it for one and a half times its value. There's a tie: play the note once, and hold it through both values.": {
+   "f": "79d7c26f2911.mp3",
+   "d": 10.37,
+   "v": "0B,7D,28B,35G,42B,49G,56B,84C,98B,189X,202B,207F,211B,239E,260B,281C,288E,295B,323X,344B,353E,360A,369F,382G,396F,403E,410A,418B,431D,445C,452G,459B,466C,487B,536C,550E,557F,578B,585X,599B,610X,622B,640C,647B,654C,668E,675C,682B,689C,696B,710X,728B,733H,737C,744B,758C,772E,779F,800D,814C,821B,842X,856B,862C,867E,881F,916B,923A,931E,946F,953G,960A,968C,983E,990F,1032X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the left hand.": {
+   "f": "4a9eb6e07c74.mp3",
+   "d": 5.53,
+   "v": "0X,1B,6C,24E,31F,38E,59F,73B,87E,94F,101B,122C,136A,146E,159F,180X,214B,220E,226A,234F,243B,250C,257F,278C,285B,299E,313A,321B,333A,341D,357C,365G,372B,386X,403B,409F,450B,457C,464H,471C,478G,485C,527B,548X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Greensleeves all the way through.": {
+   "f": "2502da3ab07d.mp3",
+   "d": 5.7,
+   "v": "0B,7C,14H,21B,28D,56C,70B,77X,100B,136F,150E,157A,166G,177B,184C,191B,205C,212B,226C,247B,261A,269B,277X,304B,308F,340C,347A,355H,371C,378B,441G,448B,462E,469F,476A,484C,493F,500C,507B,528E,542A,556B,565X"
+  }
+ }
+}

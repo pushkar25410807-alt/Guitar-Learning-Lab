@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Alone, a bass with lots of deep low end sounds great. In a band, that same tone can disappear or turn to mud. A good band tone has enough mids to be heard and controlled lows to support.": {
+   "f": "ca938b47e932.mp3",
+   "d": 13.33,
+   "v": "0B,7A,15E,24F,45A,54C,58A,66C,82B,103F,110G,117E,131A,143B,157G,164B,178A,186F,200E,207F,221C,228B,270C,277E,284C,291B,319C,326B,354X,367B,383X,396B,402C,407A,415C,452B,480X,496B,500C,504B,525C,532B,553E,574F,581B,630A,638B,660C,667B,697E,702F,737B,751A,762D,770C,774A,782B,799X,846B,850F,868A,876C,914B,921E,935F,956B,984D,994C,998G,1005A,1014C,1021B,1041A,1049B,1062F,1097B,1125X,1142B,1182E,1203C,1210A,1219E,1226F,1232A,1248B,1275A,1283E,1301B,1329X"
+  },
+  "The low end gives weight, but the low mids, around five hundred to eight hundred hertz, let people hear the notes on small speakers and in a busy mix. Cut a little extreme low end, and add some mids.": {
+   "f": "41d0ed5a4339.mp3",
+   "d": 13.25,
+   "v": "0B,7A,16E,27F,41C,48B,76G,83B,90F,104C,118B,139X,165B,173A,181C,193A,202E,214F,221A,232C,239B,297E,304B,311C,318E,325A,333G,353C,360B,367G,383E,401B,422C,436B,485F,506B,527C,556B,562A,568B,574A,582B,590A,598E,609F,616B,630F,644B,651C,658E,665B,686E,693A,701B,714A,722E,737B,744A,752B,820X,836B,859A,867B,895A,905C,921B,949X,986D,996C,1000G,1007B,1028G,1035F,1049B,1098A,1110E,1126F,1133C,1161B,1182X,1201B,1206C,1224B,1252A,1269C,1275B,1323X"
+  },
+  "For pop and film songs, clean and round with a compressor. For rock, a little drive. For funk, bright and punchy. For modern ballads, deep and smooth.": {
+   "f": "c7e771c17269.mp3",
+   "d": 10.07,
+   "v": "0X,1B,7A,12D,22C,26A,38B,51G,58F,72A,81B,95E,102F,130B,147A,155B,216C,223E,237F,265B,279A,293B,298C,302B,316E,323F,330B,337X,374B,379E,383F,390E,411C,446B,460F,474B,488E,502C,509B,523G,530B,537X,567B,578G,599D,606B,653D,660B,681A,689D,704C,711B,767A,781B,789A,798E,804B,817A,825C,839E,846F,860B,902A,920B,946A,955F,1003X"
+  },
+  "The right tone makes your part sit perfectly in the band.": {
+   "f": "83fbbe13af7e.mp3",
+   "d": 3.63,
+   "v": "0X,1C,14B,21D,28B,35E,63F,91B,98X,119B,125C,130F,151A,159D,178C,183B,215A,223F,244B,293A,301C,328A,336B,357X"
+  }
+ }
+}
