@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Modulation effects make the sound move: shimmering, swirling, sweeping or pulsing. They add life and space, especially to clean tones.": {
+   "f": "6c861a5b5bff.mp3",
+   "d": 9.32,
+   "v": "0B,5E,9F,19E,23H,30C,37B,65G,72B,86C,93B,107A,115C,123B,137C,144B,158C,165E,172A,188F,197A,211G,217B,223X,253B,274A,283B,339F,367B,409F,416A,424B,435E,463A,471D,484B,533X,547B,582C,586B,593C,600A,614H,624D,631C,638G,652C,666B,687C,701B,729X,750B,760A,768C,780F,794B,857E,885F,913B,927X"
+  },
+  "Chorus adds a slightly detuned, delayed copy of the sound, like several guitars playing together. It's lush and shimmering, a classic for clean ballads.": {
+   "f": "56a2f76e70b4.mp3",
+   "d": 10.2,
+   "v": "0E,30C,37B,51C,58A,71B,78C,85B,99H,113A,121B,166F,194B,232H,239C,246B,260D,270C,274A,282B,298F,305G,312B,333C,347E,354A,362B,394A,406C,419B,440C,447G,461F,468B,482E,510F,517A,525H,544C,551B,572C,591E,596F,614B,621X,666F,683E,691H,698D,708C,712G,733B,776C,783B,825X,846B,871C,878B,885C,892B,899G,913B,948A,956C,967E,974F,988B,1016X"
+  },
+  "A phaser creates a swirling, whooshing sweep, great for funk and spacey leads.": {
+   "f": "d54c930090af.mp3",
+   "d": 5.23,
+   "v": "0X,1B,8G,21C,28B,42C,49B,77C,84B,98C,105B,119F,133E,140F,147B,175F,189B,231F,238B,245A,257B,265X,296B,310C,324G,331B,338G,352E,366C,373B,414A,422C,441B,518X"
+  },
+  "A flanger is more dramatic: a jet-plane sweep, made by a very short moving echo.": {
+   "f": "6c11c0772e81.mp3",
+   "d": 5.89,
+   "v": "0X,1B,8G,21H,28C,35F,63B,91A,99E,110C,124B,131A,143C,149B,162C,169B,190X,220B,252A,260H,275C,282B,317F,324B,331A,346B,380C,385B,392A,400C,417B,424G,431C,438B,473E,480A,505F,514G,521B,528C,542E,570F,577B,584X"
+  },
+  "Tremolo pulses the volume up and down. Slow, it's dreamy and vintage; fast, it's choppy and rhythmic. It's the sound of surf and old film songs.": {
+   "f": "a09c7a1270d0.mp3",
+   "d": 10.35,
+   "v": "0B,11A,19B,27A,35E,41B,46A,54D,69B,104A,112E,123F,144A,154D,168B,196C,224E,245B,252X,289B,306E,327F,348B,390C,397B,432G,439B,488X,514B,519G,524D,543C,548B,573X,587B,623A,631B,682G,689A,698B,724X,759B,802C,816E,823B,837G,844F,872G,879B,886C,900E,907F,914B,921G,935F,949A,961B,978E,985F,1013B,1027X"
+  },
+  "A touch of movement can bring a simple part to life.": {
+   "f": "4dc5cc42b869.mp3",
+   "d": 3.33,
+   "v": "0B,11C,25F,46G,53A,67F,76G,83A,93B,115X,135B,144A,152B,202A,215B,219A,227D,239C,244A,258B,262C,273H,280D,294C,301B,308G,329X"
+  }
+ }
+}

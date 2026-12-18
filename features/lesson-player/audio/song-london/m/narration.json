@@ -1,0 +1,55 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "London Bridge Is Falling Down. Traditional England. In this video we'll read the song on the staff, find every note on the guitar, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "a9eebf0ceb0a.mp3",
+   "d": 15.3,
+   "v": "0C,7D,14A,23B,38A,52B,57C,62B,104G,111E,118B,139C,160E,167C,181B,212F,255E,269F,276B,332X,368B,397A,405B,429F,471B,478A,489B,513E,520F,527E,541A,549B,576C,583E,597G,611B,641G,645D,652E,659B,673C,687G,694B,708C,715E,722B,729E,743A,751B,767E,795A,812B,846A,854F,863B,884G,898B,905C,912B,926A,934C,944B,951G,965B,972C,986B,1056E,1063A,1071C,1093B,1100C,1107E,1114B,1142X,1158B,1192E,1213B,1248C,1276B,1283C,1297A,1306E,1326F,1333B,1340X,1375B,1380G,1385F,1406B,1454C,1461B,1496C,1503A,1511B,1528X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in C major.": {
+   "f": "872dd6ec1683.mp3",
+   "d": 8.9,
+   "v": "0X,1B,6G,18E,25B,32F,39H,60C,74B,88X,100B,106F,112B,154D,161E,168B,189C,196B,224D,231B,280C,294E,301B,322X,362F,382C,389E,396F,403B,417D,427C,431A,450B,461E,482G,496C,503A,511B,550C,578B,599A,607B,627E,634B,655C,678B,685E,692F,699B,720E,727F,755B,825A,835C,844B,851F,865B,886X"
+  },
+  "The time signature is four-four: four beats in every bar, counted one, two, three, four. The tempo is about 100 beats per minute.": {
+   "f": "5ac711b5d7e9.mp3",
+   "d": 8.98,
+   "v": "0X,1B,9C,30B,37A,46B,83F,97B,118G,132E,139F,146G,160E,195C,221B,226G,231E,238A,246B,286C,307B,314A,322D,355C,361B,383C,397E,404F,418B,425F,432E,439C,453F,502B,523G,537E,565B,572X,616B,622C,642A,650E,666F,673A,684B,698A,706C,725B,732F,746E,753C,760B,781A,789B,816A,824C,842A,853B,860C,866B,894X"
+  },
+  "This song uses six different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "6a76dab003f7.mp3",
+   "d": 8.83,
+   "v": "0X,1B,31E,38F,73B,136G,150B,157C,171E,178A,194B,213X,246B,283C,290B,297D,304G,311B,318A,337E,355F,362B,369D,404B,411C,418B,425X,456B,497F,504E,511A,523B,531X,543B,567F,574C,581B,630E,637A,647B,656A,664C,679E,686G,693B,707X,731B,746F,753C,760B,767C,774E,781G,795B,816E,844F,851A,859B,878X"
+  },
+  "Bars one to two. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "eda06dc355d9.mp3",
+   "d": 5.42,
+   "v": "0X,1B,7D,26B,33A,41E,54C,61B,68C,82F,124B,131X,156B,162F,196E,217B,231C,252A,260B,280X,302B,309F,315A,323F,335G,342E,349F,363B,377D,405B,412D,433C,440B,482G,489C,503F,531B,538X"
+  },
+  "Bars three to four.": {
+   "f": "b20fe2e254d6.mp3",
+   "d": 1.73,
+   "v": "0X,1B,8D,27C,32B,78F,106G,120E,155B,169X"
+  },
+  "Bars five to six. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "1cc14f432622.mp3",
+   "d": 5.76,
+   "v": "0X,1B,8D,22E,29F,43G,57D,64E,71B,106C,120B,148X,176B,182F,208B,222E,236B,257C,278F,292B,306X,329B,333E,344A,355F,367G,381F,388E,395A,403B,416D,430C,437G,444C,472B,514G,521C,535F,570X"
+  },
+  "Bars seven to eight. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "1b078fb8dd1b.mp3",
+   "d": 5.65,
+   "v": "0B,6D,24C,29B,54C,61G,68F,96C,103B,138X,166B,172F,205B,212E,226B,254C,268E,275A,283B,302X,324B,328E,339F,360G,367E,374F,381E,388A,396B,406D,434B,441C,462B,469F,490B,504G,511C,525F,560X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the fretting hand.": {
+   "f": "4ddd9561e044.mp3",
+   "d": 5.67,
+   "v": "0X,1B,7C,20E,27F,41E,62F,69B,83E,97B,118C,139A,149E,162F,176B,209A,217E,226A,234F,278C,285F,299E,313A,321B,333A,341D,357C,364G,371B,385X,406B,420F,434B,462G,476B,497C,532A,541B,561X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play London Bridge Is Falling Down all the way through.": {
+   "f": "b501cbe71345.mp3",
+   "d": 7.04,
+   "v": "0X,1B,8E,15B,22D,50C,64B,71X,95B,136F,143E,150C,164G,178C,185B,199C,206B,220C,234E,241C,248B,290X,304B,316F,351A,359H,376C,383B,390D,397A,405B,423A,436B,441C,446B,495G,502E,516B,530C,558E,565A,576B,585E,592F,606A,617B,622F,633C,640B,661F,682A,690B,698X"
+  }
+ }
+}

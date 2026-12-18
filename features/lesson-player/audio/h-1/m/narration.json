@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Power chords and palm muting are the backbone of rock and metal rhythm guitar. With a humbucker and some gain, these simple shapes sound huge.": {
+   "f": "0efdc49b0b5f.mp3",
+   "d": 9.47,
+   "v": "0A,4C,14E,56B,84A,92D,109C,117A,125B,201A,209C,228A,236F,253C,267G,281E,302C,331B,344A,352C,361G,368F,375B,396A,404B,417C,438D,459B,473X,516B,531D,541C,545A,553C,579G,586B,593X,609B,630E,637A,645C,678B,765A,773E,783F,790B,804C,811A,826B,847C,854E,861C,868B,896A,921B,943X"
+  },
+  "A power chord on the sixth string: first finger on the root, third and fourth fingers two frets higher on the next two strings. Here's A five at the fifth fret.": {
+   "f": "cf1e246af484.mp3",
+   "d": 9.94,
+   "v": "0B,13C,27E,83A,91B,153C,160B,215F,246B,260F,274B,281D,288A,296B,301C,305F,333B,347X,365B,370F,388B,416G,430E,451C,458A,470B,493F,528G,535B,556D,584C,591E,605B,630A,638B,643C,661B,668F,703B,766X,803B,837G,851D,872C,879G,886F,900B,907G,921B,942G,949B,956C,963B,991X"
+  },
+  "The same shape on the fifth string gives you D five at the fifth fret. The root is always under the first finger.": {
+   "f": "aa3f6ca32f4e.mp3",
+   "d": 7.27,
+   "v": "0X,1C,8B,21C,28B,35A,43B,60C,67B,74A,86B,109D,113A,121B,126G,138B,187C,240B,247G,254F,268B,296G,303D,317B,331G,338C,345B,359G,373B,380G,387B,394G,408B,443X,481C,494F,508B,536E,557F,571B,585D,599B,606A,616B,621G,632F,653B,667G,674B,681C,709E,716B,723X"
+  },
+  "Rest the edge of the picking hand on the strings at the bridge, and play steady down strokes on the low string. That chugging is the engine of a riff.": {
+   "f": "eb1b7cc5f8d4.mp3",
+   "d": 9.64,
+   "v": "0B,7C,14B,42C,49B,84A,92C,102B,116C,158B,172E,186A,194B,247C,254B,261A,276B,282C,287B,360A,368H,381C,388B,437C,451E,458C,465B,472E,507C,514B,554A,562C,570A,580E,594F,608B,629C,636B,664X,707B,747D,754C,782B,789X,806B,814A,822B,837C,851B,879A,889B,896G,902E,909B,937C,951B,958X"
+  },
+  "Use all down strokes for a heavier, more even sound, even at quite fast tempos.": {
+   "f": "4f270b61e977.mp3",
+   "d": 5.72,
+   "v": "0B,6F,18B,32E,39F,53C,74E,81A,89B,95E,121C,128B,135G,142B,170G,177B,205X,234B,238E,256B,270G,277B,305C,312E,319F,326A,334B,353X,377B,411E,439C,446G,460C,474B,495C,509A,518E,526F,533A,548B,569X"
+  },
+  "Here's a riff: chug on the open E, then power chords on G, A and back. Muted chugs, open chords, muted chugs.": {
+   "f": "69ea65dc71dc.mp3",
+   "d": 8.19,
+   "v": "0B,14F,21B,35E,42B,63G,84X,106B,116D,130C,137A,145B,163E,170A,178F,186B,264A,272C,295E,330B,344F,358B,407C,421E,428C,435A,443C,464B,564E,585C,592B,626E,632A,640F,658E,700B,714A,723B,731F,745B,766D,780B,815X"
+  },
+  "With high gain, mute everything you're not playing. The picking palm covers the low strings, and the fretting fingers lightly touch the high strings. Lift the fretting pressure between chords to stop them ringing.": {
+   "f": "aed5390120c4.mp3",
+   "d": 13.23,
+   "v": "0B,13C,34B,41C,69B,114A,121F,142B,149C,163G,170B,191E,212C,219D,229C,233A,241H,256C,270B,298X,314B,341A,348F,354B,374A,382D,399C,407A,415E,439G,446B,467A,476E,481F,485A,493B,590A,598B,608G,615B,622C,629B,650G,657B,722A,729C,734B,753F,781B,788A,796C,819B,861C,889B,910X,952B,970G,977B,984A,994B,1000G,1012B,1040A,1051B,1056C,1061B,1075E,1082C,1089B,1143E,1178B,1220E,1227F,1241B,1255A,1268B,1319X"
+  },
+  "Now you've got the foundation of rock rhythm. Turn it up, and keep it tight.": {
+   "f": "f49c65847d57.mp3",
+   "d": 4.74,
+   "v": "0X,1C,22E,29F,57A,69B,76G,82C,89E,96C,117B,138C,152G,166E,180C,187F,215B,222A,235B,270F,285B,306D,313A,330B,338X,356B,382A,390F,405B,412D,433E,447C,454B,468X"
+  }
+ }
+}

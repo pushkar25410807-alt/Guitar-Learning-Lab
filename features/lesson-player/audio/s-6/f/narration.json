@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Old film songs and surf music have a magical guitar sound: clean, bright single-coils, lots of spring reverb, tremolo and a touch of echo. Let's build that tone and play in its style.": {
+   "f": "ee95a6b544c2.mp3",
+   "d": 11.07,
+   "v": "0B,5E,9B,30G,37C,44A,54B,64E,92B,127C,134G,148B,169C,230E,235F,253B,274C,288D,302B,316C,323E,337F,344B,351C,372B,414A,432B,439C,446B,481E,509B,516F,530B,551E,558F,565B,579A,587B,602F,623G,630B,658A,670B,680C,687A,695C,716F,723B,737D,751B,772G,779C,786A,794C,828B,835C,863B,877C,884B,912A,920C,934A,944B,950C,970B,991A,999C,1014B,1028C,1035B,1063A,1071C,1082E,1089F,1096B,1103X"
+  },
+  "Start clean, with no distortion. Choose the bridge or middle pickup for sparkle. Add spring reverb generously, a slow tremolo for that wobble, and a short slapback echo.": {
+   "f": "cf7bf0f4c7ac.mp3",
+   "d": 10.26,
+   "v": "0B,13D,23C,27A,35B,72F,79B,86C,100B,142C,149F,156B,184C,198B,240A,248B,291E,298F,305A,314B,320E,325A,333C,366B,380G,387B,394A,402D,424E,452C,473A,485C,503B,524A,537B,546F,567G,574C,581B,588A,599B,608C,615F,629B,671C,685B,699C,713B,734C,741A,749B,755C,768B,775G,782F,789B,803F,817A,828H,843C,857B,885E,899F,906B,920C,927A,935C,948A,956C,1006B,1020X"
+  },
+  "Surf guitar uses fast tremolo picking on single notes: rapid down-up strokes on one note, gliding along the low strings like a wave.": {
+   "f": "6842ccfef716.mp3",
+   "d": 8.43,
+   "v": "0B,13C,27A,35B,46C,74B,116A,124D,132A,140B,169C,176A,184B,188C,199A,207C,223B,237C,244D,251B,293A,301C,317B,345C,380F,387B,394A,402B,425C,432E,439D,446A,457B,474C,488B,502D,516F,530C,558B,599C,610B,631C,652B,673A,681C,703B,745H,752C,773F,787C,801B,815G,836X"
+  },
+  "For the film-song style, play the melody on the higher strings with slides into notes, gentle vibrato, and let the reverb carry each note.": {
+   "f": "900b3a328eb6.mp3",
+   "d": 8.23,
+   "v": "0X,2B,7F,11B,25G,39C,46A,57B,102H,109C,116E,123F,130A,138C,157B,164C,192B,220D,227A,236C,258B,265C,272B,279C,293B,307F,356A,364C,370B,410C,431B,459C,480B,489C,496B,503C,510H,517G,524A,532E,561B,568C,589B,596C,645B,659F,666G,680C,687A,695C,723B,772C,793B,821X"
+  },
+  "That sound takes you straight back to the golden age. Enjoy it.": {
+   "f": "1d17b2e0846c.mp3",
+   "d": 3.93,
+   "v": "0X,3B,33C,47E,54B,61C,68B,124A,132C,146B,174E,195F,202B,209C,230B,272C,314B,328E,335B,349C,356B,384X"
+  }
+ }
+}

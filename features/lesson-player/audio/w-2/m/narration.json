@@ -1,0 +1,50 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "On a twelve-string, every fingertip has to press two strings at once. It takes a little more care, but with good technique the pairs ring together beautifully.": {
+   "f": "e885776bb686.mp3",
+   "d": 9.73,
+   "v": "0B,24F,31E,38F,52B,66C,73B,117C,124G,131B,145G,159F,173B,187A,195C,235A,246B,253C,259B,266F,301B,343C,357F,364E,385B,413X,454B,466C,480B,522A,531E,546C,567B,574C,581E,588B,637F,672B,679C,700B,707A,715C,730B,761C,769A,777C,810B,880A,888F,911B,925G,932B,967X"
+  },
+  "Place the fingertip so it covers both strings of the pair, landing a little flatter than on a six-string, right in the middle of the pair.": {
+   "f": "768f2688d14b.mp3",
+   "d": 8.34,
+   "v": "0B,5H,10C,17B,38G,52B,87A,103B,112E,119F,126B,133E,147F,154G,161F,168A,176E,191F,198G,205B,261G,268A,276C,297B,304C,318B,366C,379B,407A,415B,440G,454C,461F,489B,496X,517B,519A,526E,533A,540B,564C,571B,634X,662B,718A,728F,758G,765A,773C,802B,830X"
+  },
+  "Press right behind the fret. Close to the fret, you need much less force, and that matters more than ever with double the strings.": {
+   "f": "fffc79d01567.mp3",
+   "d": 8.15,
+   "v": "0B,14C,21F,42E,49B,56A,64B,110G,124B,131C,138B,201F,249G,270C,277B,305X,327B,362A,372C,377B,388H,402C,409B,416G,430E,451B,479X,502B,508C,521B,528A,539C,543B,575A,585E,603B,610C,631G,638E,645F,652B,659X,672B,677F,681G,688E,702A,713B,762C,790B,811X"
+  },
+  "Then check: pluck the pair slowly. You should hear both strings, the low note and its octave. If the high one is quiet or buzzing, roll the fingertip slightly to cover it.": {
+   "f": "2d98d09ae98f.mp3",
+   "d": 10.82,
+   "v": "0X,1B,36C,43B,50A,58D,74C,81B,95A,103B,151E,165F,172B,200X,236B,243F,256B,277A,285E,298F,305G,312B,389X,408B,413C,418A,426E,434F,441C,455E,462B,469C,497B,518E,532F,560G,581X,621B,640C,668B,675F,689B,717G,724E,738B,752E,766A,774E,795B,866E,873F,887B,901G,908B,964H,971C,978A,986B,1013C,1034G,1041E,1048B,1076X"
+  },
+  "The pairs sit close to their neighbours, so arched fingers are essential. A finger leaning over will mute the next pair.": {
+   "f": "fa1e61092084.mp3",
+   "d": 7.4,
+   "v": "0X,1C,7A,12C,26B,33C,47B,75E,103F,124B,131C,159A,167E,179F,200B,235E,242F,249E,270B,277A,289G,299B,341E,362B,376C,383F,425B,432X,470B,475C,480G,494B,543E,564F,571G,578F,585G,592X,606B,617A,627F,656C,670B,677A,685C,723E,730B,737X"
+  },
+  "Check every chord string by string, pair by pair, especially when you're learning it.": {
+   "f": "87c175a0af04.mp3",
+   "d": 5.38,
+   "v": "0B,10C,38G,45B,52E,80B,122A,130C,143B,178C,185B,233A,241C,248B,255A,263E,273B,280A,288C,310B,338X,362B,373A,381C,396E,400F,419B,426F,447E,461A,471F,484B,533X"
+  },
+  "Barre chords are hard work on a twelve-string. Most players favour open chords and partial shapes, and use a capo to change key.": {
+   "f": "24f185c56324.mp3",
+   "d": 8.53,
+   "v": "0B,7D,13F,41E,48B,69D,94E,101F,132B,146C,153A,161F,182C,189H,196B,252X,285B,293A,300E,306F,312A,320H,333C,340B,368G,375C,382B,389E,396A,404E,411F,418A,426F,445E,480B,501C,515A,523D,545B,559F,566B,580C,587B,594A,605B,650C,657F,678B,685C,692D,706C,713A,721E,737B,744C,758B,772C,779B,849X"
+  },
+  "And take breaks. Twelve strings ask more of your hand, especially in the first few weeks.": {
+   "f": "8e1459e9ca69.mp3",
+   "d": 5.7,
+   "v": "0X,1B,15C,36A,51B,57C,70B,98X,128B,135F,142E,149F,156B,177C,184B,212C,226B,240A,249E,264A,275C,281E,293C,328B,349X,370B,382A,390C,404F,418B,432F,446B,453G,467F,481B,488A,496B,510F,524B,566X"
+  },
+  "Clean pairs are the whole secret of a beautiful twelve-string sound. Well done.": {
+   "f": "581fb908067c.mp3",
+   "d": 5.38,
+   "v": "0B,26A,34C,50B,78C,85A,95C,101E,121F,128B,191X,211B,218G,224A,241B,269G,276F,283B,297F,304E,311F,318G,325B,367C,381E,388A,396B,411X,454B,459F,463C,470H,477B,491D,512C,526B,533X"
+  }
+ }
+}

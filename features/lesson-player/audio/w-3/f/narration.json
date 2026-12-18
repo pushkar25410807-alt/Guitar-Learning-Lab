@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The twelve-string loves space. Slow, open strumming and gentle picking let the doubled strings shimmer. Too many busy strokes, and the sound turns into a wash.": {
+   "f": "85bda28594ba.mp3",
+   "d": 9.24,
+   "v": "0X,4B,9C,14B,21F,28H,42B,49C,56B,91G,98B,119C,133B,161C,182B,189G,203H,210C,224F,231A,239C,252A,270B,294D,304C,308A,316C,321B,354C,375A,383C,400B,421C,435A,446B,460C,467A,477B,556A,564B,581C,602B,624A,630B,636A,644C,652B,694C,701B,708F,715B,729C,750B,764C,778E,785B,792C,813B,834F,876E,890B,918X"
+  },
+  "Strum with a lighter touch than on a six-string, and let each strum ring. Long, sweeping down strokes sound wonderful. Listen to one strum ringing out.": {
+   "f": "860e719f2939.mp3",
+   "d": 8.75,
+   "v": "0B,11D,25C,32A,44F,49B,54C,61H,68D,75B,82C,96D,115C,120B,145D,152B,173C,187B,201C,215B,222C,257B,313D,320A,332F,338C,343B,364C,385B,399C,406E,434B,455A,463B,484C,498E,505C,512B,533C,540B,561C,575E,582B,589F,603B,624G,631E,645C,673B,722C,729F,743B,778E,785A,794F,799B,824C,838B,873X"
+  },
+  "A slow pattern with lots of space: down, down, down, down up. Let it breathe.": {
+   "f": "966b69fd59ca.mp3",
+   "d": 4.65,
+   "v": "0X,4B,9C,14B,28C,35A,43C,60B,95F,123B,151C,165B,200C,207E,221B,228C,249E,256C,263B,270C,291E,305B,312C,326E,333C,347A,363C,378B,392A,400E,410B,459X"
+  },
+  "When you pick single notes, the pick must catch both strings of the pair in one smooth motion. Aim for the middle of the pair, and let the pick glide through both.": {
+   "f": "b2342e8424e0.mp3",
+   "d": 8.9,
+   "v": "0X,3B,8F,13B,20A,28B,91A,99C,106B,113F,120B,141A,149C,165B,172A,180C,186B,191C,212B,219A,227C,236B,313A,321C,354B,375F,389E,403B,417A,425B,448A,456C,463B,477C,491B,505C,533B,555C,562B,576G,583B,611E,618F,625B,639A,647C,701B,715C,722A,735C,754B,768H,789C,796B,824A,832C,850B,885X"
+  },
+  "Arpeggios are where the twelve-string truly sings. The octave strings create a sparkling counter-melody all by themselves.": {
+   "f": "3752a7553d31.mp3",
+   "d": 7.25,
+   "v": "0D,4A,12C,51B,65E,72F,86C,100B,114F,121C,128H,135B,149C,163B,240C,247B,282C,310B,331E,338B,366G,373B,380C,394B,457A,465D,482F,496B,503A,511C,528B,535C,563B,584A,597B,605A,613C,630B,665C,679E,693G,700B,721X"
+  },
+  "That shimmer is why players fall in love with the twelve-string. Enjoy it.": {
+   "f": "237fa460d8fc.mp3",
+   "d": 4.29,
+   "v": "0X,4B,9C,14B,42A,50F,61C,68B,82F,89A,97H,111C,118B,139A,147E,162B,169C,183D,197H,204G,211F,225B,239F,246C,253H,260B,309C,351B,365E,372B,386C,393B,421X"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Classical tremolo makes a single melody note sound like it's sustained, shimmering above a bass line. It's one of the most beautiful sounds the guitar can make, and one of the hardest to master.": {
+   "f": "84d0c435559c.mp3",
+   "d": 12.5,
+   "v": "0B,8C,15B,64C,71A,79C,83E,101F,108B,115X,134B,140C,146B,153C,160B,188E,202F,209A,218C,224F,229B,250C,264E,271B,299C,313E,320C,327B,355F,375B,389C,396B,417C,431B,466X,488B,512A,521B,548A,556F,573A,581C,604B,625E,639B,667X,716B,730F,744B,751G,758B,765A,774E,780F,785A,793B,810F,817B,831G,838F,852B,859C,873E,880F,894B,936D,950B,985A,993C,1012B,1054C,1075F,1082B,1103E,1138B,1180A,1192D,1199F,1227B,1248X"
+  },
+  "The pattern is p, a, m, i. The thumb plays a bass note, then the ring, middle and index fingers play the same treble note three times in a row.": {
+   "f": "ce301b028fc6.mp3",
+   "d": 10.05,
+   "v": "0X,1B,3X,4A,7C,25G,32B,53A,61B,110X,134B,140C,153B,160C,181A,195B,217D,237C,251B,258X,271B,306C,310G,324F,331A,339H,354C,361B,368A,376C,394B,415C,422E,429B,504C,511B,525C,532B,572A,581B,588E,609B,644C,658B,672G,679B,707A,715H,734B,762C,776B,804A,814B,824C,831E,838F,866B,887C,908B,936C,943E,985F,999X"
+  },
+  "Start very slowly, with all four notes evenly spaced and equally loud. Evenness matters far more than speed.": {
+   "f": "c72d8ba24100.mp3",
+   "d": 7.74,
+   "v": "0X,1B,10D,20C,24A,32C,52B,80E,94F,101B,129X,151B,158G,164E,178F,192G,206E,220C,227E,234B,276A,284B,312C,319B,354X,368B,392F,413B,427H,434C,462B,483X,526B,544C,565B,579A,592C,604G,611B,625G,646D,656C,660A,668E,685B,713A,721B,771X"
+  },
+  "Practise on open strings first. Then, with the metronome, raise the speed four beats at a time. Practise the fingers a, m, i alone too, as quick, light, relaxed movements close to the string.": {
+   "f": "59b4c0797752.mp3",
+   "d": 13.18,
+   "v": "0B,6C,11B,39F,46A,54E,66A,74F,95B,144G,151E,165F,172G,179B,200X,234B,241C,247B,268F,289A,297C,306B,320C,327E,341F,348A,360B,385C,392B,420A,428B,462G,476E,483A,491B,524C,538B,545C,559D,573B,601X,650C,657B,699G,713B,755C,776B,790C,811A,831B,839X,851B,856C,867B,881E,895F,951B,972C,986F,1007B,1049E,1063B,1098F,1105C,1112H,1119C,1126B,1147A,1156F,1170A,1179B,1198E,1226F,1254B,1317X"
+  },
+  "Tremolo takes months, but every week it gets smoother. Be patient with it.": {
+   "f": "70e3cb948d4b.mp3",
+   "d": 4.76,
+   "v": "0B,11C,18A,26E,44B,51C,72B,86A,99D,115C,122B,143X,159B,175C,182G,189B,196F,210B,231C,252B,273A,282F,292B,306C,320B,327X,355B,360A,368C,387B,422F,429B,471X"
+  }
+ }
+}

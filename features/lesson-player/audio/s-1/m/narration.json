@@ -1,0 +1,50 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "An electric guitar has its own built-in tone controls. Before you touch the amp, learn what the pickups and knobs on the guitar can do. Many great players shape almost all their sound right here.": {
+   "f": "2d52107c0bad.mp3",
+   "d": 12.84,
+   "v": "0X,1B,15H,29C,36B,78C,92D,106C,113G,120B,170E,177F,191A,199E,216B,244E,265F,279B,300E,321F,342B,409G,421B,428F,456B,491C,505A,520B,556F,604B,611A,619B,631D,645C,652A,664B,672C,707E,714F,721B,756X,772B,780A,788B,801D,827C,832B,850F,892B,899X,932B,939A,946B,973C,980A,988H,1004C,1011B,1053C,1060A,1068E,1084F,1091A,1099E,1103F,1107A,1115E,1125F,1132H,1146C,1153B,1167C,1181E,1188C,1195B,1223C,1265B,1279X"
+  },
+  "Pickups are magnets wrapped in fine wire. They sense the vibrating strings. Where a pickup sits changes the sound.": {
+   "f": "724f6cd330cf.mp3",
+   "d": 7.64,
+   "v": "0B,7D,21C,28A,40B,52F,59A,75C,84B,91A,99B,121F,128C,135F,170G,184D,191E,198B,212F,219E,233B,240C,247B,261X,292B,298C,303B,317C,331B,338A,346C,355G,362C,369A,377B,443C,450B,485X,517B,524E,530A,538C,561A,569B,637C,644B,651F,686B,707C,714E,728F,735A,743B,759X"
+  },
+  "The neck pickup, near the fretboard, sounds warm and round. Listen.": {
+   "f": "d5eb76bb1c38.mp3",
+   "d": 4.63,
+   "v": "0X,1B,5C,23A,31C,46E,67A,83C,100B,114F,128B,135G,142B,149A,157E,179B,214C,221E,228C,235B,242F,256E,277A,290C,307B,314C,328E,335A,343B,362X,399B,424C,459X"
+  },
+  "The bridge pickup, near the bridge, is brighter and thinner, with more bite. Great for cutting through a band.": {
+   "f": "023574129dab.mp3",
+   "d": 6.61,
+   "v": "0X,1B,5A,9B,32A,40C,53E,74A,91B,105A,114B,122F,136A,153B,163C,170B,227A,240B,246D,251C,258F,279B,321C,328F,335B,362F,373A,382E,390A,398D,415E,422B,436G,450X,486B,496C,510B,517G,524C,545B,566F,594A,608B,630A,638B,657X"
+  },
+  "And the middle pickup sits in between. On many single-coil guitars, the in-between switch positions combine two pickups for a glassy, slightly hollow sound.": {
+   "f": "5bc6b77eebeb.mp3",
+   "d": 11.01,
+   "v": "0B,17A,25B,32E,39A,47C,60D,74C,81A,96B,144A,152B,164F,178B,213X,258B,262E,266F,273A,281B,328E,363B,370E,377C,384B,391C,405E,412D,426F,447B,454C,479B,500A,508F,518B,525F,532B,560F,567B,581A,596B,683A,696D,711F,739A,747B,761C,768D,778C,782A,794B,823A,831E,837F,846E,850H,871C,878B,920X,937B,951H,965B,1014F,1021E,1028F,1035B,1042C,1063E,1077B,1098X"
+  },
+  "The volume knob does more than change loudness. With a driven amp, rolling the volume down cleans up the sound, and rolling it back up brings the grit back. You can switch between rhythm and lead without touching a pedal.": {
+   "f": "c4e32fc9056c.mp3",
+   "d": 13.87,
+   "v": "0X,1B,11G,18E,25F,46C,60E,74B,125A,135E,147F,168B,182C,189B,196F,210E,217H,224C,231A,245B,286X,327B,333F,339B,367G,374B,388C,409A,423B,431X,457B,464E,478F,492B,506G,513E,520F,534A,542B,559C,573B,622C,629B,657C,678E,685C,692B,734C,741A,749E,762F,776B,790A,798C,815D,840C,847B,888F,916A,924C,954B,1053F,1060B,1074A,1087B,1118F,1132B,1146A,1154C,1170H,1184C,1198B,1226X,1251B,1262C,1269B,1276F,1304B,1325A,1333C,1349G,1356E,1363F,1370B,1384X"
+  },
+  "The tone knob rolls off the treble. Fully up is bright and clear. Turned down, the sound becomes darker and smoother, lovely for slow melodies.": {
+   "f": "80d7b4bb3160.mp3",
+   "d": 9.71,
+   "v": "0X,1B,13E,27F,41B,62A,84E,101F,115B,122E,136G,143B,171A,182B,202X,232B,238G,243F,250B,264A,272B,292A,307B,313D,319B,326C,354B,389C,396B,445F,473B,480C,501E,508C,522B,529X,546B,551C,556B,563C,591A,599B,606E,626A,635B,650E,664B,685C,713B,727A,735F,764B,785X,801B,810E,817G,824B,845G,852B,873E,887F,895A,899C,907A,915B,965X"
+  },
+  "In this app, set the pickup position in My guitar, and build a whole sound in My rig. Every example in the app will then sound through your setup.": {
+   "f": "90a8db0c4c32.mp3",
+   "d": 9.28,
+   "v": "0B,39C,46A,66B,95C,102B,109A,117B,125C,153B,216A,224E,234C,241B,248E,262F,269E,290B,297C,326B,330A,338F,370E,384F,398B,412C,426E,433B,468A,476C,482B,488F,502C,509B,537X,582B,586C,590G,597B,611C,618B,632E,639A,647E,659B,694C,701A,720B,728X,747B,753G,765B,793C,800E,807A,816F,857E,864B,878C,885G,892D,899A,915B,923X"
+  },
+  "Knowing your controls means you can find the right sound for every song in seconds. See you next time.": {
+   "f": "91307a9125ca.mp3",
+   "d": 6.42,
+   "v": "0B,5E,24B,38C,45E,52F,73E,101F,115B,122A,133B,183F,202G,216E,223B,237C,244B,251C,258B,279C,293E,300A,308B,314G,319F,326B,347G,354B,375E,389F,403B,480X,517B,550F,557C,571B,585C,613B,620A,629B,640X"
+  }
+ }
+}

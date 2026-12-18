@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "On a twelve-string, single picked notes bloom into a shimmering chorus, because each note sounds with its octave or unison partner. Arpeggios are where this guitar truly shines.": {
+   "f": "35c65721e273.mp3",
+   "d": 10.6,
+   "v": "0X,1B,6D,10C,17B,24F,31C,38H,45B,52C,66B,108C,122A,130C,148B,155C,176B,204C,230E,235F,253B,281A,290B,304E,332F,339C,353B,367C,381A,401B,462C,469B,497C,504E,511A,519F,538B,559D,566A,574B,600G,607E,628B,663C,670A,678D,697B,704C,725B,739C,760B,767D,774A,782C,822B,836E,843F,857C,864B,899C,920D,927A,943B,1000F,1007C,1014B,1056X"
+  },
+  "Hold the full chord shape and keep every finger down. Pick one string at a time and let each one sustain into the next. Don't lift fingers until the chord changes.": {
+   "f": "3395cad75dab.mp3",
+   "d": 9.66,
+   "v": "0B,5E,24C,31B,38G,45F,94B,108C,122B,171C,192G,199B,241C,262E,269C,276B,283C,297A,308B,333F,340C,354B,403C,417E,424C,431B,438C,473B,515F,522B,564C,578B,613C,641B,669C,697B,760G,767B,781C,795B,809C,823B,830E,837F,844B,851E,879B,900C,907B,963X"
+  },
+  "Try a pattern of bass, three, two, one, two, three. Then vary it: bass, three, two, three, one, three. Each gives a different shimmer.": {
+   "f": "dbd57f482aee.mp3",
+   "d": 7.25,
+   "v": "0X,4B,19C,26A,34E,53B,67C,74B,81C,95B,151C,158F,179B,200C,207F,228B,263C,284B,291C,305G,312C,333B,368C,382B,424C,445B,487F,494D,501A,509B,555C,576B,653G,660B,688A,696B,720X"
+  },
+  "Use a light pick with a relaxed grip. Hit each course, the pair of strings, as one; pick through both strings evenly.": {
+   "f": "32d84b9738d3.mp3",
+   "d": 6.53,
+   "v": "0X,1B,27C,34F,41C,48B,55A,65C,74F,102B,109F,123C,144B,179C,186A,198B,207C,228B,277F,312B,319A,327C,347B,354C,361B,382C,389B,410C,417B,424F,431E,438A,446B,454A,462C,478B,499A,507C,520B,597G,604C,625B,646X"
+  },
+  "Close your eyes and listen. That's the twelve-string magic.": {
+   "f": "354c8cf17ff3.mp3",
+   "d": 3.61,
+   "v": "0X,1A,8C,26E,31F,49E,56B,63D,70A,78C,91B,112C,133B,147C,196B,224F,238B,287A,296B,303D,309B,323C,337B,351X"
+  }
+ }
+}

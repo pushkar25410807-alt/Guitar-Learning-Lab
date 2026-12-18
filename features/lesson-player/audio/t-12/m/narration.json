@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The bass needs a rig that handles deep low frequencies cleanly, with punch and clarity. Bass amps, cabinets and pedals are built for that job.": {
+   "f": "8a090058d49b.mp3",
+   "d": 9.71,
+   "v": "0X,1B,6A,10C,31B,45C,59B,73C,87F,94C,101B,139C,152E,166C,180E,187F,194B,215A,223E,244F,251G,272B,279F,293B,349C,356H,363C,384B,417F,422A,430E,439F,453B,467C,495H,509C,516B,565X,613B,620C,627B,641C,655E,662A,670B,717C,730A,738B,757G,764B,778A,786C,799G,806E,813F,820B,834C,841A,849B,861E,875G,882F,889B,896C,903B,931E,945A,957B,967X"
+  },
+  "Many bassists send a clean DI signal straight to the PA, and use the amp on stage for their own monitoring and character. A compressor keeps the notes even, which is vital for a steady foundation.": {
+   "f": "c65aefebf74d.mp3",
+   "d": 13.59,
+   "v": "0X,1B,16A,24C,40B,96C,103B,166D,180C,187B,222C,229E,236F,243B,271C,278B,285F,299B,306A,314D,337C,345A,364B,395C,409F,423B,451C,458E,465A,474E,496C,503B,524C,531B,607C,614E,635F,657A,661E,669A,677F,683B,695E,702C,709B,730C,751B,758C,765B,772F,793G,807B,814X,864B,883A,894B,899C,903F,924B,945A,955B,971C,985E,992B,1048G,1055C,1076B,1083X,1109B,1143G,1157C,1164E,1185F,1199G,1206B,1241A,1249B,1264G,1278C,1285A,1292B,1299C,1313B,1334A,1344B,1356X"
+  },
+  "Clean and round for pop and film songs.": {
+   "f": "cdb366dae4e0.mp3",
+   "d": 3.01,
+   "v": "0B,33C,54B,61C,75E,82A,90B,105X,124B,128C,132A,140D,150C,155A,180B,189G,203F,217A,228B,240E,254F,275B,296X"
+  },
+  "Driven and growling for rock.": {
+   "f": "9368194eea06.mp3",
+   "d": 2.26,
+   "v": "0B,16G,30B,94C,108E,115B,143G,157C,164E,192A,204G,219X"
+  },
+  "And deep, dark and warm for dub and reggae.": {
+   "f": "cc19b970ef99.mp3",
+   "d": 2.88,
+   "v": "0X,1B,6C,11B,25C,32B,39A,55B,79D,92C,106B,134F,141E,155A,164G,171B,177E,198A,212B,283X"
+  },
+  "A great bass tone is felt as much as heard.": {
+   "f": "d4e446c66c47.mp3",
+   "d": 3.2,
+   "v": "0X,1B,6C,11B,25C,32A,40C,61B,75E,96F,117B,124X,140B,159G,166C,173H,180B,194A,204B,215A,224C,230B,257E,285F,299B,313X"
+  }
+ }
+}

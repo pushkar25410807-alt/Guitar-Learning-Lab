@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The two, five, one is the most important progression in jazz. It's tension and release in three chords. In C major: D minor seven, G seven, C major seven. Listen.": {
+   "f": "1613714f9b17.mp3",
+   "d": 12.31,
+   "v": "0X,1B,6C,10F,45G,59D,73B,80G,87F,101E,115B,157A,165E,173F,180B,194A,202E,214B,235A,246B,264C,271B,327C,341E,348B,427C,441B,483C,504B,581E,623B,672X,685B,723A,733C,744B,765E,779B,786X,810B,824A,834C,838B,842A,850C,855B,873C,880G,887B,966C,973G,980B,1036A,1046C,1052B,1092C,1099G,1106C,1113A,1122B,1133X,1167B,1192C,1220B,1227X"
+  },
+  "Two minor prepares, five dominant creates tension, and one resolves home. The roots move down in fifths, the strongest movement in music. And the seventh of each chord falls by a half step into the third of the next. That's beautiful voice leading.": {
+   "f": "8c947eabf8fc.mp3",
+   "d": 16.11,
+   "v": "0F,18A,26C,33B,39C,51A,53B,59A,65C,84B,135G,140D,161B,175E,182A,189B,196A,203B,239C,246B,267C,281B,351C,358A,368E,376C,390F,397B,411E,418F,432B,439E,467F,488B,495X,531B,537C,543F,564B,578A,588F,605B,612C,633E,640B,661G,675B,689G,703B,746C,753B,759E,787B,815A,823F,839A,847B,885F,899B,934X,974B,1004C,1011G,1018B,1032A,1040B,1062E,1097A,1106G,1120E,1134F,1148A,1156C,1169B,1176D,1196C,1204G,1211B,1225C,1239B,1260F,1330B,1337C,1365B,1443A,1451F,1473B,1487G,1494F,1501A,1509E,1531B,1566A,1574B,1605X"
+  },
+  "Here's a compact way to play it: D minor seven with the root on the fifth string, G seven with the root on the sixth string, and C major seven back on the fifth string. The hand barely moves.": {
+   "f": "2549eb21c318.mp3",
+   "d": 12.29,
+   "v": "0B,28C,35B,42A,50C,64B,78F,92C,99B,106A,114H,130C,137B,165X,201B,216A,224C,229B,234C,248B,262C,269G,276F,304B,311C,318F,332B,339D,349C,353A,361B,366G,378B,413C,420B,448X,473B,517C,524G,531B,552F,566B,573C,580F,601B,608E,622A,630B,694C,701B,791A,800C,806B,846C,853G,860B,898C,911D,921C,925A,934F,940G,952B,994C,1001B,1029X,1071B,1076C,1101B,1108A,1116C,1141B,1162A,1171F,1182A,1204B,1224X"
+  },
+  "Because these shapes are movable, slide them up two frets for the two, five, one in D: E minor seven, A seven, D major seven. Jazz standards move through many keys, so practise in several.": {
+   "f": "410cbb8295e3.mp3",
+   "d": 12.63,
+   "v": "0X,1C,21B,28G,35B,63C,77B,91A,100F,110G,117A,127B,175H,182C,189B,203A,211C,219F,254G,261B,282G,289F,296B,303F,352B,370G,384D,398C,412G,426F,440B,503X,538B,549A,559C,565B,591C,598G,605B,665C,672G,679B,735A,743C,753B,788C,795G,802B,883C,897B,904A,912C,927F,941B,955A,966F,1004A,1012B,1027C,1076B,1125E,1132A,1146B,1218C,1225G,1232E,1246F,1253B,1260X"
+  },
+  "Master the two, five, one, and you hold the key to hundreds of jazz standards.": {
+   "f": "fdae2ae965e3.mp3",
+   "d": 5.18,
+   "v": "0X,1B,5A,9C,21B,49F,91B,113G,119D,140B,147G,161F,168E,182C,203X,234B,240F,259E,266F,280B,329C,336D,355C,360B,399G,406B,420C,441B,455C,462A,470F,485B,513X"
+  }
+ }
+}

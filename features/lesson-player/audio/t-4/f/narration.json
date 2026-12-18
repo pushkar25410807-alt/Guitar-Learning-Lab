@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The speaker cabinet is often forgotten, but it shapes the sound as much as the amp. A small single speaker sounds tight and boxy, a big four-by-twelve sounds huge and deep.": {
+   "f": "33dbce9beaee.mp3",
+   "d": 10.56,
+   "v": "0X,2B,13A,21B,29C,43A,51C,60A,68C,91B,119E,133G,140B,161E,182B,196C,224B,232C,239B,260C,267B,309C,323E,330B,337C,351B,358A,366D,373B,407C,428A,455C,476B,490C,497B,511A,519E,526B,574A,582B,623C,630E,637A,645B,657D,676C,681B,699A,707E,721B,742C,756B,763C,791B,798C,812B,819G,826E,833A,841C,857B,871F,878C,885H,892B,906C,913E,920A,928B,935C,969B,1025A,1043B,1051X"
+  },
+  "Open-back cabinets sound airy and spread out. Closed-back cabinets have punchier bass. More speakers move more air. Listen to a small open-back, then a closed four-by-twelve.": {
+   "f": "91c819760ae5.mp3",
+   "d": 10.62,
+   "v": "0X,1C,6A,14F,29A,37C,43B,56C,70A,78B,114C,121E,128B,135C,163F,170B,198A,206C,216B,223C,237E,244B,265C,292B,302C,316B,323A,331C,367A,375B,407C,414G,421A,429D,444C,448B,467A,475C,493B,514C,535A,546E,552F,558B,565A,573B,632G,639A,647E,658B,665C,728B,756F,777B,798A,806F,820C,834A,842F,858A,866C,880B,915A,928G,934H,940C,947B,968G,975B,982A,990E,997B,1010F,1024C,1031H,1045G,1052B,1059X"
+  },
+  "On stage and in the studio, a microphone picks up the speaker. Pointed at the centre of the cone, it's bright. Towards the edge, it's darker. Further away, you hear more room.": {
+   "f": "97e9710667fd.mp3",
+   "d": 9.75,
+   "v": "0B,7F,14B,21A,29C,45B,73C,87B,129C,143E,150F,157C,164A,179C,186B,206G,213C,220B,227A,235B,260C,267B,281A,289B,301C,329B,336C,357B,364A,372E,385B,413C,420B,441C,455B,462C,469B,476A,484C,510F,517B,545A,559B,566C,572B,593C,600F,635B,663C,670B,719C,726E,733C,754A,766C,775A,790B,799C,806F,820E,827F,841C,855B,869F,890B,904A,913E,924G,931B,938C,945B,952A,968X"
+  },
+  "The speaker is the final voice of your amp. Choose it with your ears.": {
+   "f": "5f1cdebf22b5.mp3",
+   "d": 4.27,
+   "v": "0X,6B,21A,29B,38C,73B,94G,115A,124B,129C,134E,141A,153C,158E,163B,184G,191C,198E,205B,212C,226E,233A,250B,306C,313B,334C,341E,348B,376C,390B,418X"
+  }
+ }
+}

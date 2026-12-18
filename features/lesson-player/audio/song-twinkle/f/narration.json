@@ -1,0 +1,65 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Twinkle, Twinkle, Little Star. Traditional French melody, 1761. In this video we'll read the song on the staff, find every note on the guitar, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "a1e86d8cc464.mp3",
+   "d": 15.77,
+   "v": "0F,15E,36B,64F,85B,148D,162C,169B,181F,188B,195C,209B,237G,244B,279C,286B,307F,321A,329C,336B,343C,350E,357B,385C,392G,399C,406D,413F,427B,490F,497E,511C,518B,532C,553B,574C,588B,595A,603B,610F,665B,700E,728A,736B,762C,769E,776G,783C,790A,798B,827C,848G,855B,862C,883B,890D,897A,904B,911A,917B,925C,946D,960C,1009B,1016G,1030C,1037B,1051A,1059C,1067B,1081G,1088B,1095D,1102C,1109B,1137C,1158F,1165C,1179A,1189C,1225B,1253C,1267B,1288C,1295A,1303B,1323C,1351B,1358C,1372A,1382C,1402A,1416C,1442B,1498C,1505B,1526C,1533B,1547C,1568B,1575X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in C major.": {
+   "f": "02f1014c9152.mp3",
+   "d": 7.91,
+   "v": "0X,6B,15G,22E,29B,36A,44H,60C,74B,81F,88B,130A,138C,144B,164A,173B,194C,201B,208C,222B,250D,264B,271G,292C,313B,334C,362B,376D,386C,390A,407B,416E,423F,430G,444B,451C,458B,479C,486A,494B,531C,545B,566C,594B,608C,615B,636E,650B,685C,699B,727A,736C,744B,765C,779B,786X"
+  },
+  "The time signature is four-four: four beats in every bar, counted one, two, three, four. The tempo is about 96 beats per minute.": {
+   "f": "3a0c7d40e035.mp3",
+   "d": 8.0,
+   "v": "0X,5B,14D,33C,38B,77F,98B,119G,126B,140G,154E,168F,182B,196G,203F,210A,218B,255C,269G,276B,283A,291D,304C,310A,321C,343B,357A,365C,377B,447G,461F,482B,496C,517B,531C,552A,560C,579H,586B,593A,601C,612A,624C,636E,643B,671C,685B,720A,728C,766B,794X"
+  },
+  "This song uses six different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "d7d9726ec0c2.mp3",
+   "d": 7.85,
+   "v": "0X,5B,30D,44C,65B,107C,114B,135G,142B,156C,177B,205C,219B,240A,248C,257B,271E,278G,285B,292A,300B,310C,324B,338D,366C,373B,394C,401A,409B,450F,464B,499F,506C,513B,520A,529G,545B,559D,566A,574B,587A,607D,619C,624G,631C,645F,652C,659B,666F,687G,694C,701B,729C,743B,750F,778X"
+  },
+  "Bars one to two.": {
+   "f": "038fe60ec5d4.mp3",
+   "d": 1.64,
+   "v": "0A,3E,18D,39B,46F,67B,102C,116B,123F,130B,144C,151X"
+  },
+  "Bars three to four.": {
+   "f": "d965364388c4.mp3",
+   "d": 1.73,
+   "v": "0A,3C,30B,58A,66B,96G,110E,145B,159X"
+  },
+  "Bars five to six.": {
+   "f": "184587d6545a.mp3",
+   "d": 1.71,
+   "v": "0A,3D,34B,41A,49H,65C,72B,107C,121B,156X"
+  },
+  "Bars seven to eight.": {
+   "f": "b76277a81463.mp3",
+   "d": 1.69,
+   "v": "0A,3E,21D,35B,56C,63G,70F,77B,84C,105B,133G,140B,154X"
+  },
+  "Bars nine to ten.": {
+   "f": "ae12fb5bb72d.mp3",
+   "d": 1.69,
+   "v": "0A,4E,16H,23D,37B,44C,65B,93C,135B,156X"
+  },
+  "Bars eleven to twelve.": {
+   "f": "eb1b383964b2.mp3",
+   "d": 1.98,
+   "v": "0A,4E,16A,24D,34B,48C,69G,76C,90B,125F,132C,146E,153F,160G,167B,188X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the fretting hand.": {
+   "f": "fe38aaa70201.mp3",
+   "d": 4.97,
+   "v": "0X,1B,6C,25E,32F,39C,46E,60F,74B,109C,130A,138C,156A,172C,182A,191E,212B,226C,252E,257F,275E,282A,290B,309C,323E,330G,337C,351A,360F,365C,369B,390G,404B,425C,474B,488X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Twinkle, Twinkle, Little Star all the way through.": {
+   "f": "5ccd93b08a16.mp3",
+   "d": 6.25,
+   "v": "0X,2B,8F,13C,34D,48C,62B,69A,82B,119F,126B,140G,154C,161B,189C,210B,217C,224A,234C,253B,288A,296C,316B,337F,372B,393E,421A,429B,441F,462B,476C,483D,502C,507B,532A,540C,549F,556C,563B,584C,605B,619X"
+  }
+ }
+}

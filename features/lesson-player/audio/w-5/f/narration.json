@@ -1,0 +1,55 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Twelve strings put almost twice the tension on the neck of a six-string. A twelve-string is built for it, but a little care keeps it playing well for years.": {
+   "f": "59178e895ee9.mp3",
+   "d": 8.85,
+   "v": "0X,2B,8F,14D,21H,28B,42C,56B,70A,78F,84B,89E,103F,110A,118B,128A,136E,160B,188C,209B,230C,237E,244A,253C,298B,326C,333B,368C,375B,389C,424B,431C,438B,452F,459C,466H,480B,487C,501B,557G,564E,571C,578B,592C,599A,607B,627A,635F,651E,655C,688A,696B,712A,724B,730C,735A,743C,770B,784F,791C,798H,805G,812B,840C,854B,882X"
+  },
+  "Many twelve-string players tune the whole guitar down by a half step, or even a whole step. That reduces the tension on the neck and makes the strings easier to press.": {
+   "f": "ebaebb817fda.mp3",
+   "d": 9.83,
+   "v": "0X,2B,9C,15B,36H,43C,50H,57B,64C,71B,78A,86C,105B,161C,168E,182B,203C,217D,231C,252E,259A,267C,286D,307H,314B,335C,342A,363C,375F,389E,396B,424C,438E,459F,473B,487C,508B,515A,524C,561B,565C,569F,590B,646C,660B,688D,698C,702A,711C,773A,781C,793B,835C,849B,905C,919A,931B,938C,952B,980X"
+  },
+  "Then, to play in the usual keys, they put a capo on the first fret. The capo brings everything back up to normal pitch, while the neck enjoys less pull.": {
+   "f": "f3248468a119.mp3",
+   "d": 8.73,
+   "v": "0X,1B,6C,24B,31A,39H,55B,97F,111B,167A,175F,189C,196D,210C,217A,225F,257A,265C,271G,283B,311G,318B,325C,332B,353C,388B,395D,409C,416A,424F,432A,440B,477C,484G,491B,523A,525B,533A,541C,552B,580C,587E,594A,601E,608A,615C,637B,665C,679F,686C,693B,700C,742B,763E,777B,798C,805B,812A,829H,858B,865X"
+  },
+  "Tuning down also gives a darker, deeper shimmer that many players love.": {
+   "f": "43f671315e96.mp3",
+   "d": 4.42,
+   "v": "0X,4B,39C,60E,67B,74E,88F,95B,109C,116B,137F,151B,165F,172C,222B,227A,235B,273A,281C,287B,306C,320B,327A,335C,354B,375H,389D,403B,410G,431X"
+  },
+  "If you won't play the guitar for a few weeks, loosen all the strings a little, about a half step. Tune it back up when you start again.": {
+   "f": "cb4479fa4f1d.mp3",
+   "d": 7.19,
+   "v": "0X,1B,25C,32A,40C,56B,84C,105E,112G,126E,133G,147B,154F,161B,196C,224B,238E,259F,280B,329C,336B,357E,364F,371C,385B,392C,399E,413D,441H,448B,462C,469B,490C,511B,546A,554C,566A,575C,589A,597F,614B,642C,649D,656C,705B,712X"
+  },
+  "Keep it in its case, away from sun, heaters and damp, just like any wooden guitar.": {
+   "f": "8bddaf8d6a18.mp3",
+   "d": 5.21,
+   "v": "0X,4B,17A,25B,69C,97B,118E,132F,146B,167A,175B,188D,202C,216B,237C,258B,293C,300E,307A,322C,328B,369H,376C,397B,411F,425B,460C,481E,488D,509B,516X"
+  },
+  "Look along the neck from the headstock now and then. If the strings get higher and higher above the frets, especially in the middle of the neck, the neck may be bending forward under the tension.": {
+   "f": "77d778d22fbe.mp3",
+   "d": 10.39,
+   "v": "0B,6F,32E,53B,60C,81B,95G,102C,130B,151E,165F,172C,207E,221B,228A,236C,269B,276C,312B,316C,320G,327B,376C,390B,397D,425B,432C,460D,481B,488C,495E,502C,509A,518B,524G,530B,544G,558C,565A,580B,637C,644B,707E,714F,721B,735C,763B,777C,791B,805C,819A,837B,848A,856C,874B,895G,909E,916F,930B,937C,951B,972C,993B,1035X"
+  },
+  "Other signs: the bridge lifting at its back edge, or the top of the guitar bulging behind the bridge. If you see any of these, loosen the strings and take the guitar to a technician.": {
+   "f": "a6596c0a7d7b.mp3",
+   "d": 10.2,
+   "v": "0B,6A,11C,18B,38H,45C,59B,94A,106B,112C,118B,139C,146B,202A,210C,257B,278F,292A,300C,308B,315D,322A,330C,344B,365C,386D,393A,401E,421F,428B,449A,457C,485B,492C,499A,509B,516C,523B,544C,579B,600G,607B,642C,656B,663G,670B,719C,733B,747C,761B,824C,859B,866C,880B,887D,906E,911F,929B,936C,957B,964C,978B,992C,1013X"
+  },
+  "A yearly setup, where a technician checks the neck and adjusts the action, keeps a twelve-string comfortable and safe.": {
+   "f": "d04e6d2732e1.mp3",
+   "d": 6.72,
+   "v": "0X,1B,64C,71A,79B,86C,93A,109F,116C,122B,129C,143B,206C,213B,234C,276F,290B,318G,325B,339C,346B,395C,409B,444A,452B,460F,474E,481B,516C,523D,537C,544A,553B,557A,565E,581F,588C,609B,623C,630B,644G,665X"
+  },
+  "Look after the neck, and your twelve-string will reward you with that wonderful sound for a long time. See you in the next lesson.": {
+   "f": "81338e5a29f5.mp3",
+   "d": 7.19,
+   "v": "0X,2B,6F,10A,18C,31E,38B,59C,122F,136B,143F,150C,157H,164B,178C,192B,206F,227A,235E,248B,311A,319D,331C,336A,344B,361G,368F,375B,389C,403E,410B,424G,431E,445C,459E,473B,480C,494E,501C,508B,515A,523B,534C,562B,590F,611B,618C,646B,667C,674B,688C,709B,716X"
+  }
+ }
+}

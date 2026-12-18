@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The amplifier is the heart of an electric guitar's sound. It's not just about volume; the amp's character and its gain setting define the whole style, from sparkling clean to roaring metal.": {
+   "f": "f82d77ea7cdb.mp3",
+   "d": 11.5,
+   "v": "0X,2B,15C,22A,30B,45G,59C,66B,73C,80B,108D,136B,143C,157B,185A,194C,200B,241C,255E,262D,276B,297C,311E,318F,325B,339C,360B,388D,402B,416C,423B,451C,458A,482B,532C,546B,567C,581A,591B,598C,619B,633C,668B,682C,703B,731C,738B,773G,787C,794B,801C,815E,836F,843B,864A,872C,877B,881E,888C,907E,912F,930B,937A,945D,962C,976B,1032F,1053G,1067E,1081B,1109C,1116B,1123E,1130F,1144X"
+  },
+  "A clean amp keeps the sound clear, with every note of a chord distinct. Perfect for ballads, funk, jazz and arpeggios.": {
+   "f": "a6dad4b4446b.mp3",
+   "d": 7.19,
+   "v": "0C,7B,41C,55A,63B,123C,137E,144B,179C,186F,200C,221G,228B,242C,256B,270G,277F,305B,347C,354B,382C,410A,418C,442G,449C,456B,463G,470C,477A,487B,494D,501B,529G,543E,557B,564A,578B,586C,600B,621C,628D,635A,643C,687B,715X"
+  },
+  "Turn the gain up, and the amp begins to break up: crunch. Play softly and it cleans up; dig in and it growls. That's the classic blues and rock sound.": {
+   "f": "52c0219892ff.mp3",
+   "d": 8.36,
+   "v": "0X,3B,11C,25A,33B,37C,55B,62C,69A,77C,89B,110C,124A,134B,174C,181A,190B,195C,221A,237B,254D,275C,282B,310G,317C,324B,352A,360B,381C,388B,430C,437D,444A,458B,484C,491B,498C,526B,547C,554E,575B,589C,631B,645C,666B,680A,688C,705B,754D,761B,782C,796E,810C,817B,831X"
+  },
+  "High-gain amps saturate heavily, with long sustain and compression. Ideal for metal riffs and singing leads, but chords get muddy, so use power chords.": {
+   "f": "22881404ff6b.mp3",
+   "d": 9.3,
+   "v": "0X,1C,15A,23C,38B,45C,66A,74B,103F,131C,138B,145C,166G,173B,201F,222C,229E,257B,292C,299B,313C,327B,341A,356B,360C,364B,378C,392B,406C,434B,441C,455B,497G,504B,511A,519C,524B,535E,542F,549C,556B,612C,619B,633C,640B,689E,710F,724B,731C,745B,752A,761B,825A,833C,855E,862F,897B,925X"
+  },
+  "Find the amp sound that suits the song. That's half your tone.": {
+   "f": "235ec6e1b8f1.mp3",
+   "d": 3.71,
+   "v": "0X,1B,6G,17C,24B,45C,52A,60B,80C,94B,129C,136B,178E,213C,227B,234C,248B,255D,269H,276G,283F,297C,332B,360X"
+  }
+ }
+}

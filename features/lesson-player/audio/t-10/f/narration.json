@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "On stage, an acoustic guitar needs amplifying without losing its natural sound, and without feedback. The usual path is a pickup, a DI box, and the PA system.": {
+   "f": "b635e3ddefc1.mp3",
+   "d": 10.09,
+   "v": "0E,13B,27C,41B,69C,76B,139C,153D,172C,177B,202C,209A,217C,234G,248C,255B,276F,283B,290C,297B,367C,374F,402B,416C,430E,444F,451B,458C,493F,500B,507C,514A,525G,539B,546A,554C,581B,595C,623B,644F,658B,665E,672A,680D,711C,718B,742A,750C,786A,794C,821B,849A,857E,866F,873B,894C,908A,916D,944C,951B,989A,998B,1006X"
+  },
+  "Under-saddle piezo pickups are common and feedback-resistant, but can sound a bit quacky. Soundhole magnetic pickups are warmer. A microphone sounds most natural but feeds back easily on loud stages. Many players blend a pickup with a mic.": {
+   "f": "1b34819fdbd8.mp3",
+   "d": 14.85,
+   "v": "0C,7B,34C,43A,45B,53A,60B,92A,100C,127B,162D,176C,183A,191C,222G,236B,243A,251C,259B,336A,344F,353B,388C,395E,402B,423C,430E,451B,486C,507B,528C,535E,542B,549C,563H,573A,575C,582A,589C,609B,616C,623A,631C,659B,680E,687F,708E,715F,722A,730B,744C,765E,772C,779A,789C,796B,817G,824C,831B,852C,859A,867B,877C,884B,898C,912B,933E,940F,961B,1003A,1011C,1022B,1099D,1113C,1120B,1127C,1141E,1148B,1169C,1183B,1197C,1204B,1225C,1253B,1267C,1274B,1281A,1289H,1301C,1308B,1343C,1350B,1357A,1365C,1395A,1403F,1421B,1428A,1439D,1446B,1480X"
+  },
+  "A DI box converts the guitar's signal for the mixing desk, over a long cable without noise. Use EQ to cut the boomy low end and any frequency that starts to feed back, and a little compression and reverb to smooth it out.": {
+   "f": "98b06b192b0b.mp3",
+   "d": 13.87,
+   "v": "0X,1C,8B,21D,28B,35A,43E,63F,91G,98C,105B,147D,182B,196C,203B,210E,217F,224G,231B,245C,259B,287C,315B,336C,364B,371G,378C,413E,427C,434B,455A,467B,475F,482B,496C,503A,517C,524E,538B,545C,552B,587C,618B,643C,657B,699A,707D,721B,728A,736B,753A,761B,778C,792F,799C,834B,841C,862B,876G,890B,897F,911B,967C,974D,981A,989B,1011G,1018B,1032A,1040C,1067B,1081C,1109B,1123G,1130F,1151B,1165A,1179B,1205C,1226A,1234F,1243G,1250B,1341C,1355B,1383X"
+  },
+  "A good stage sound lets the audience hear the real you.": {
+   "f": "6900cb207457.mp3",
+   "d": 3.48,
+   "v": "0X,4C,11F,31B,52C,59B,87C,94E,108B,129C,136B,143A,151B,167F,181B,237C,251B,258C,265F,272B,286E,293F,300C,321B,335X"
+  }
+ }
+}

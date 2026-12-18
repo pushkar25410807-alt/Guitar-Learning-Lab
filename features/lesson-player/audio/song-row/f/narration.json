@@ -1,0 +1,55 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Row, Row, Row Your Boat. Traditional USA, 1852. In this video we'll read the song on the staff, find every note on the guitar, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "07bc0debc27b.mp3",
+   "d": 15.0,
+   "v": "0B,7C,28F,35G,49C,63F,84C,91B,98F,112A,120C,142B,221C,249B,256C,277F,291E,298A,306C,324E,331B,338C,359B,366C,387B,415G,422B,443C,464B,471F,478B,485C,506B,527C,541B,548A,558B,564F,598B,605F,619B,654D,661E,675A,684B,705C,712E,726G,747B,761C,782G,789B,796C,817B,824D,834C,838A,846B,867C,881E,888D,909C,944B,951G,965C,972B,986A,994C,1002B,1016G,1023B,1030C,1037B,1072C,1093F,1100C,1107B,1114A,1122C,1194B,1215C,1229B,1257C,1271B,1278C,1299A,1308C,1330B,1337C,1358B,1421C,1428G,1435C,1456B,1470C,1491B,1498X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in C major.": {
+   "f": "02f1014c9152.mp3",
+   "d": 7.91,
+   "v": "0X,6B,15G,22E,29B,36A,44H,60C,74B,81F,88B,130A,138C,144B,164A,173B,194C,201B,208C,222B,250D,264B,271G,292C,313B,334C,362B,376D,386C,390A,407B,416E,423F,430G,444B,451C,458B,479C,486A,494B,531C,545B,566C,594B,608C,615B,636E,650B,685C,699B,727A,736C,744B,765C,779B,786X"
+  },
+  "The time signature is six-eight: six eighth notes in every bar, felt as two beats of three. The tempo is about 100 beats per minute.": {
+   "f": "60fd468dc196.mp3",
+   "d": 8.41,
+   "v": "0X,5B,13D,32C,37B,83F,97B,132C,139B,153C,160B,181C,195B,230C,237B,244A,252C,277B,305C,326B,333A,341E,374G,381C,395B,437A,445B,533C,554B,575C,589A,598E,610F,617B,631A,639C,653E,660F,674B,681A,689D,706B,720A,728B,758A,766C,813B,834X"
+  },
+  "This song uses six different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "d7d9726ec0c2.mp3",
+   "d": 7.85,
+   "v": "0X,5B,30D,44C,65B,107C,114B,135G,142B,156C,177B,205C,219B,240A,248C,257B,271E,278G,285B,292A,300B,310C,324B,338D,366C,373B,394C,401A,409B,450F,464B,499F,506C,513B,520A,529G,545B,559D,566A,574B,587A,607D,619C,624G,631C,645F,652C,659B,666F,687G,694C,701B,729C,743B,750F,778X"
+  },
+  "Bars one to two. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "46be87257d14.mp3",
+   "d": 5.06,
+   "v": "0X,6B,11E,15D,36B,43F,57B,85C,92B,120F,141C,148B,211C,232B,246C,274B,302G,309F,323B,337C,344D,365H,372D,393C,400B,435A,443C,463B,498X"
+  },
+  "Bars three to four. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "dff7ad8f7e59.mp3",
+   "d": 5.16,
+   "v": "0X,9B,14D,31C,35B,82G,96F,103H,124E,131F,145C,152B,173E,187B,215C,236B,257C,285E,292F,299C,306B,313E,320F,334B,348C,355D,376H,383B,390D,409C,414B,446A,454C,475B,510X"
+  },
+  "Bars five to six.": {
+   "f": "184587d6545a.mp3",
+   "d": 1.71,
+   "v": "0A,3D,34B,41A,49H,65C,72B,107C,121B,156X"
+  },
+  "Bars seven to eight. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "e6704910e300.mp3",
+   "d": 5.27,
+   "v": "0X,6B,12D,30C,35B,53C,60G,67B,88C,102B,137C,144F,165C,172B,235C,256B,277C,298B,326G,333F,347C,368D,389H,396B,403D,422C,427B,459A,467C,485B,520X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the fretting hand.": {
+   "f": "fe38aaa70201.mp3",
+   "d": 4.97,
+   "v": "0X,1B,6C,25E,32F,39C,46E,60F,74B,109C,130A,138C,156A,172C,182A,191E,212B,226C,252E,257F,275E,282A,290B,309C,323E,330G,337C,351A,360F,365C,369B,390G,404B,425C,474B,488X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Row, Row, Row Your Boat all the way through.": {
+   "f": "486e955c4213.mp3",
+   "d": 5.74,
+   "v": "0B,6F,11C,18B,25D,53C,67A,75C,91B,119F,126B,140G,154B,189D,210B,217C,224A,232C,242B,263C,277A,285C,302B,309G,323C,330B,344F,365C,379B,386F,393G,400C,407B,428A,436C,447B,468E,475F,489B,503F,510B,545C,552B,566X"
+  }
+ }
+}

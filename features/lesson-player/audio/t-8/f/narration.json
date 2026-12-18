@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Delay and reverb put your guitar in a space. Without them, a guitar can sound dry and close. With them, it can sound like a hall, a cave, or an endless ambient wash.": {
+   "f": "f15956de3c84.mp3",
+   "d": 10.2,
+   "v": "0X,5B,17C,38B,52A,60F,66G,72B,86A,94F,118B,139C,153E,160D,167B,188A,196C,209B,244C,265B,286C,293E,300F,307B,314C,335B,349D,374C,381B,412C,419E,426B,433E,447A,455C,460B,478C,513B,541C,569F,583B,597C,611B,618C,632B,667C,674E,681C,709G,723E,744F,765B,772C,800B,814G,821B,828E,842F,849B,870C,877B,912C,919A,927B,958F,972E,986B,1014X"
+  },
+  "Delay repeats what you play. A short single repeat, called slapback, sounds vintage. A longer delay, timed to the song, adds rhythmic echoes. More feedback means more repeats.": {
+   "f": "479094edcd2b.mp3",
+   "d": 10.65,
+   "v": "0X,1B,12C,26B,33A,35F,41A,46B,86F,93B,107C,135B,170C,177B,198E,205F,212B,233E,247A,254F,260A,266B,289F,317B,345A,353C,372B,393C,400E,407B,442C,449B,477C,505B,512C,519A,527B,564H,571C,585B,599C,613B,662E,676B,683C,697B,704D,711C,718B,725F,732B,739G,746C,753B,760C,774A,782C,808B,829C,850A,863E,869F,875G,889B,896A,904C,920A,940B,963A,971E,989A,997B,1023A,1039B,1061X"
+  },
+  "Reverb is the sound of a room: thousands of tiny reflections blending together. Small rooms are subtle; halls and plates are big and lush; spring reverb is the drippy vintage sound.": {
+   "f": "3c56a6e4b07a.mp3",
+   "d": 11.05,
+   "v": "0X,1B,4A,7B,14G,20C,34B,48C,55B,90C,104E,111B,125G,132C,139F,146C,160B,203C,216E,223B,251A,259B,264C,282B,296A,304F,309G,321C,328B,384C,391B,412C,454B,461C,475B,503A,511E,518F,539B,560C,567B,581F,609E,637F,658B,665A,673C,690B,711A,719C,743B,750C,785D,799B,820C,841B,848A,856B,876F,897G,904B,953A,961B,972A,980B,1057C,1071E,1078C,1085B,1099X"
+  },
+  "Space is part of the music. Use it with care.": {
+   "f": "f73e35d1ab27.mp3",
+   "d": 2.9,
+   "v": "0X,1B,6A,14C,29B,50A,58D,80C,85B,103F,124B,131C,159B,194F,213E,218C,264B,278X"
+  }
+ }
+}

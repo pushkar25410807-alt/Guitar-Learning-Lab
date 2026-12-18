@@ -1,0 +1,60 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The twelve-string guitar doubles every string, which gives it that shimmering, chorus-like sound you hear in folk-rock and many classic film songs. Listen.": {
+   "f": "d7182196da19.mp3",
+   "d": 9.81,
+   "v": "0X,1B,12F,19C,26H,33B,82D,103B,117E,131A,142B,166C,180G,187B,222C,229B,264X,284B,346C,353B,381A,389B,437E,466B,480H,487C,494B,515C,529E,536A,544F,558B,579E,586B,600G,614E,656C,663B,705A,713B,746C,753B,774G,781E,788F,795A,806B,817E,831F,852B,873X,920B,944C,951A,959B,978X"
+  },
+  "It's tuned and played just like a six-string. In this lesson we'll see how the pairs are arranged, and how to tune them.": {
+   "f": "25a4c22d519d.mp3",
+   "d": 7.59,
+   "v": "0B,19F,59E,64C,82A,90H,108C,115A,135B,143E,150F,157B,199C,206B,276X,315B,351H,358C,365B,400F,414E,421B,449C,456E,463A,469C,475A,483C,499B,506C,520B,527E,548B,562C,569B,636C,663B,670C,684B,705F,719B,726C,733A,741B,756X"
+  },
+  "The twelve strings sit in six pairs, called courses. Each pair is played together, as if it were one string.": {
+   "f": "66d05d7f4048.mp3",
+   "d": 6.87,
+   "v": "0X,1B,18F,25E,32F,46B,102C,109B,151A,159C,190E,197F,211B,229E,248A,256E,285F,327B,334X,376B,393A,401C,424B,438A,446H,460C,467B,481C,502B,575F,603D,610A,621B,683X"
+  },
+  "The four lower pairs, E, A, D and G, have a thick string and a thin string tuned one octave higher. Listen to the low E pair: the deep note, and the bright octave above it.": {
+   "f": "875d62179414.mp3",
+   "d": 11.52,
+   "v": "0X,1B,6G,25E,39A,49E,55F,60A,68C,83B,184C,191B,205C,240B,296A,315B,384C,426B,503F,531B,545F,552E,559A,567B,571E,582F,610D,631C,638B,645C,652B,666X,713B,735F,763B,770A,778E,792F,806B,813A,823C,857B,871X,898B,936C,943E,950B,978X,999B,1013A,1026B,1032C,1037B,1044E,1058F,1079G,1086A,1094D,1107C,1113G,1120B,1148X"
+  },
+  "The top two pairs, B and high E, are unison pairs: both strings are tuned to exactly the same note. That doubling makes the sound rich and wide.": {
+   "f": "52e51617cfa8.mp3",
+   "d": 9.71,
+   "v": "0X,1B,10D,17A,25F,44A,52C,71B,106X,120B,151C,158D,179E,186A,194B,233X,248B,258F,272B,293A,301C,316B,323E,330F,351B,365C,387B,391E,395F,402G,409B,451F,479B,493F,521B,542C,549B,598C,605B,612C,626E,633B,661X,701B,720E,727A,735B,759A,767C,774B,815C,822E,829A,837F,850B,878C,913F,927D,934C,941B,969X"
+  },
+  "On most twelve-strings, the thin octave string sits above the thick string in each pair. So on a down stroke, your pick hits the high octave first, and that's why the sparkle is so clear.": {
+   "f": "d6122868d082.mp3",
+   "d": 12.01,
+   "v": "0B,5C,9A,22E,29F,35A,48F,55E,62F,76B,90C,97B,132X,159B,165C,170B,191C,205E,212F,240G,247B,275C,296B,331A,339E,353G,367B,430C,444B,479A,487C,523B,537X,580B,587E,593F,607B,614C,628E,635C,642B,656E,691B,705X,728B,736A,744C,764B,792A,800D,830C,837B,844E,858F,886G,900F,921B,970C,998B,1005F,1019C,1026B,1047A,1055D,1070F,1105B,1119E,1126F,1140B,1196X"
+  },
+  "Twelve strings means twelve pegs, six on each side. Tune the main string of each pair first, with the tuner, exactly as you would on a six-string.": {
+   "f": "c763abb9617b.mp3",
+   "d": 9.64,
+   "v": "0B,7F,13H,27B,76A,86B,106A,120F,128E,135G,142A,150C,179B,207X,220B,256E,263A,271B,305D,324C,329B,347X,388B,393F,426B,433A,443C,452B,515G,522B,536C,571G,585F,613B,627C,655B,696F,710C,731B,738X,757B,780C,787B,822F,843B,850E,857A,865C,872B,962X"
+  },
+  "Then tune its partner. For the lower four pairs, tune the thin string to the same note, one octave higher. For B and E, tune it to exactly the same note.": {
+   "f": "757ab0482a97.mp3",
+   "d": 10.41,
+   "v": "0X,1B,19F,47B,61A,69D,90C,111G,118B,125X,161B,166C,171B,185A,193E,200F,214G,228E,235A,243C,260B,302X,318B,333F,347B,375C,396B,431F,459B,473C,480B,487C,501E,515B,536X,556B,563E,576A,584B,591E,604B,625G,632D,653C,667B,716F,723A,731B,822X,838B,844F,857B,864F,892B,906C,920B,969C,976B,983C,997E,1004A,1012B,1036X"
+  },
+  "Then play the pair together and listen. A well-tuned pair sounds like a single shimmer. If you hear a wobble, a slow wah-wah-wah, the partner is slightly off. Turn it gently until the wobble stops.": {
+   "f": "c421b9f8101a.mp3",
+   "d": 12.95,
+   "v": "0B,11A,19H,30C,37B,44A,52B,85C,106B,173C,180A,188B,204X,244E,251F,265E,272B,307A,315C,341B,348G,355B,369C,376E,383A,391B,397H,402B,444E,458F,465B,486A,494C,498B,558G,565F,600E,607F,628A,640B,665X,682B,709A,717F,754D,768F,775D,789F,803D,824B,831X,851B,855A,863D,875C,880A,894C,899E,910B,938E,945B,973E,987G,1008X,1041F,1061C,1068B,1096C,1103B,1161F,1209A,1220B,1235A,1243D,1253A,1268B,1292X"
+  },
+  "The tuner in this app knows about the twelve-string. It goes through each main string and then its partner, one after the other.": {
+   "f": "de71de8ae46e.mp3",
+   "d": 8.19,
+   "v": "0X,1B,6C,10B,31F,45B,87C,94A,114B,120C,133E,147F,161A,169C,180A,188C,200B,207F,221E,228F,242B,256C,263B,291X,331B,338E,359F,408B,436A,444C,455B,497C,504B,532X,544B,578A,586D,600C,607A,621B,629C,636G,643B,650X,676B,683E,696C,738B,773E,780F,794B,815X"
+  },
+  "Tuning a twelve-string takes a little longer, but that shimmer is worth it. Next, we'll talk about caring for the neck, because twelve strings pull hard.": {
+   "f": "156cd1576574.mp3",
+   "d": 9.37,
+   "v": "0X,1B,7F,20B,34C,48B,62F,69E,76F,90B,125C,132B,160G,167F,174A,182E,188C,221B,228X,247B,253C,259B,301A,309E,331B,345F,366C,373B,408X,448B,456A,463C,473B,508X,525B,530F,555B,562A,570C,579A,587C,616B,637G,644B,651C,679B,700X,727B,734F,755B,769F,783E,790F,797G,804B,839A,847E,871F,878D,897C,902B,934X"
+  }
+ }
+}

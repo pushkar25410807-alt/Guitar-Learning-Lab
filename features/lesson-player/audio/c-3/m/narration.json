@@ -1,0 +1,40 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Arpeggios are chords played one note at a time. On the classical guitar, a handful of right-hand patterns covers a huge amount of music, from studies to film songs.": {
+   "f": "ed4eeeb6f4f4.mp3",
+   "d": 11.78,
+   "v": "0B,4A,8C,20F,55B,62C,76E,104B,111A,119H,136C,143B,150F,164C,192B,199C,213B,220C,262B,290X,340B,345A,353F,363B,377C,384B,391F,419B,426E,447F,468B,475X,502B,508C,535A,543G,553E,560F,567B,574G,588B,595C,602B,609C,630B,637A,645C,666G,673B,729E,740F,747G,754F,761B,768C,775B,796F,824A,836C,841F,860G,867B,937A,950B,958A,966B,984C,991B,1040F,1048G,1069F,1097B,1111E,1125F,1153B,1174X"
+  },
+  "The first pattern goes up: thumb, index, middle, ring. On A minor, the thumb plays the fifth string.": {
+   "f": "cd83f38af479.mp3",
+   "d": 6.46,
+   "v": "0X,1B,8G,21F,35A,43C,60G,67B,74F,102B,109D,116A,130B,138X,158B,163G,168D,178C,182A,192B,227C,241B,262A,275B,280E,291F,312B,319C,326B,354X,391B,396C,400B,407A,416D,422E,427B,434C,441E,448G,455B,476E,483F,490A,506H,517C,524B,545G,559B,608C,615B,643X"
+  },
+  "The second pattern comes down: thumb, ring, middle, index.": {
+   "f": "92113f1af3c1.mp3",
+   "d": 4.05,
+   "v": "0X,1B,6C,10B,38A,46C,61G,68B,75E,96A,105B,110C,129E,136F,157X,182B,188G,193D,203C,207A,217F,239B,246C,253B,281A,296B,303E,323F,330B,351C,372B,400X"
+  },
+  "Combine them: p, i, m, a, m, i. Six notes that flow up and back, like a wave. This one fits beautifully in three-four and six-eight time.": {
+   "f": "339334cfa214.mp3",
+   "d": 9.49,
+   "v": "0B,5C,9A,17D,30B,56A,58B,65A,72B,101E,108C,143A,160B,168X,182B,187C,191B,205C,219A,229B,240D,268C,275B,345C,352E,359B,394G,401E,408F,426A,429B,437A,445C,466B,487A,496F,500B,518F,532C,539B,553G,567B,574X,613B,633F,640B,654G,661B,675A,683F,708B,715G,722B,750F,757B,785G,799E,827C,834B,869C,883B,897D,918C,925B,946X"
+  },
+  "And p, m, i, m: a lovely rocking pattern on the inner strings.": {
+   "f": "84224de69bc4.mp3",
+   "d": 5.03,
+   "v": "0X,1B,5A,13B,51C,79A,95B,106X,121B,127D,147C,161B,175C,196A,214B,222X,252B,258C,263E,277G,284B,298F,305E,312B,333A,341C,358B,372C,379E,386A,394B,414C,428B,498X"
+  },
+  "Now through A minor, E and C. The thumb follows each chord's root: fifth string for A minor and C, sixth string for E.": {
+   "f": "658687409c93.mp3",
+   "d": 7.98,
+   "v": "0B,6C,12E,19G,26F,54A,68C,75B,81C,95B,177C,184B,205X,244B,249C,253G,267D,274A,289G,297E,304F,311E,318B,353E,381F,423B,437X,463B,479G,486B,528G,535B,542A,555C,560B,571E,585C,592B,641X,658B,733G,740E,754B,796X"
+  },
+  "These four patterns will carry you through a great deal of the classical repertoire. Well done.": {
+   "f": "1e8391347796.mp3",
+   "d": 5.95,
+   "v": "0B,27G,41E,48A,56C,82B,134E,138C,166B,173C,180F,236B,250C,257B,333G,339C,346B,360C,367F,402B,409A,419B,431E,452G,459B,466X,509B,515F,521E,528B,549D,570C,584B,591X"
+  }
+ }
+}

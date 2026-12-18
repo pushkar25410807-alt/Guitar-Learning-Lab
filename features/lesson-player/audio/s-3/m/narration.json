@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "On electric guitar, small chord shapes on the top strings cut through a band beautifully. Triads and double-stops, two notes at once, are the language of soul, funk and rock rhythm guitar.": {
+   "f": "9dad23a6f56f.mp3",
+   "d": 12.31,
+   "v": "0B,6C,19H,26C,33B,68C,89D,103B,117X,133B,142A,150E,190B,218C,232B,246E,253A,261B,269D,283C,290A,305B,343C,364A,379F,393A,401C,436A,454F,475G,482B,517X,563B,581D,588B,602C,609B,644E,651A,663B,679E,693A,708B,743F,760C,774F,816E,823C,830B,851C,893B,907C,914F,956G,963B,977E,998F,1026G,1040E,1054C,1061B,1092A,1106E,1124C,1138F,1145B,1180C,1208E,1222B,1229X"
+  },
+  "On strings three, two and one, a D major triad sits at the seventh fret. Move it to the fifth fret area for C. Switch between them with a light, choppy strum.": {
+   "f": "a5fb667b277c.mp3",
+   "d": 10.73,
+   "v": "0B,5A,13B,102F,137C,151E,165C,186B,236A,246C,251B,256F,277B,291D,305B,354C,361B,389C,396G,403B,417G,431B,438C,445B,466X,479B,507A,514F,521G,528B,556G,577B,591C,598A,612B,622C,650B,664G,678B,734X,769B,780F,787B,801A,813B,827F,834B,855C,862A,876B,910A,924D,929C,933B,981A,989B,1031D,1041C,1045A,1063B,1071X"
+  },
+  "A double-stop is two notes together. On the second and third strings, slide sixths or thirds along the scale. This is the classic soul sound.": {
+   "f": "c6be0d7c572f.mp3",
+   "d": 9.64,
+   "v": "0B,7C,20A,30B,52D,59A,67B,84F,112C,119E,126B,147C,166E,171F,189B,196X,235D,241A,249B,306F,341B,369C,376B,411X,428B,434F,447D,461B,496C,503B,565G,579F,600B,614E,621A,629E,635F,641B,655C,676B,690F,704B,731X,749B,807C,814B,828C,835G,849B,870E,884F,898B,912C,926E,933A,941B,959X"
+  },
+  "Hammer onto a double-stop, or slide into it from a fret below, and you'll hear that sweet soul style immediately.": {
+   "f": "877c50641974.mp3",
+   "d": 7.04,
+   "v": "0B,7C,14A,23E,44F,65E,86A,97B,118E,125F,132A,145B,153X,177B,202H,216C,223B,237F,265B,279G,286A,294B,298G,309B,344F,379B,409X,422B,428F,447B,503F,510B,538E,552F,559B,566A,574D,590B,597E,611F,625A,637B,674H,681C,688B,702X"
+  },
+  "Small shapes, big groove. Less is often more on the electric.": {
+   "f": "d1ecb8003331.mp3",
+   "d": 4.25,
+   "v": "0X,1G,8B,14A,22E,26F,30E,37B,51C,58B,114C,118B,132F,160A,170G,181B,188X,217B,224C,231B,252E,266G,273F,287A,295E,326C,333B,354A,363C,371B,378E,399C,413B,420X"
+  }
+ }
+}

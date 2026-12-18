@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Classical guitar music is full of small markings that tell you exactly how to play each note: which finger, which string, and which position. Once you can read them, the composer's intentions become clear.": {
+   "f": "e9f91578cbe3.mp3",
+   "d": 13.42,
+   "v": "0B,14C,21B,28E,49C,56B,63D,83C,91A,99F,115B,164G,171E,178F,185G,192B,206A,215E,223F,230A,241D,248B,324C,328E,349F,377B,391C,398B,426C,440B,447A,455H,464C,471B,506C,520E,527B,602F,621G,628B,649C,656F,663B,677X,698B,705F,718B,746C,753B,795F,821A,829B,877A,885B,901X,943B,947F,958B,965F,979C,1007F,1014B,1035C,1042A,1059B,1075X,1087B,1105A,1115E,1130F,1137B,1172C,1191E,1196F,1228B,1249E,1270A,1278B,1340X"
+  },
+  "Numbers one to four next to a note are left-hand fingers. Zero means an open string. The letters p, i, m and a are right-hand fingers.": {
+   "f": "090c80d97e11.mp3",
+   "d": 9.92,
+   "v": "0B,5C,10A,19B,28F,42B,63G,77E,91B,98C,112B,119F,147C,161E,168B,182D,196C,203A,215C,260G,274B,281F,316B,344X,356B,382F,389E,396F,403A,413C,420B,434C,448E,455A,465F,484B,512C,519B,547X,584B,589C,593H,600C,607B,621A,629B,686X,707B,712D,730C,744B,766C,786A,806B,814X,826B,831F,842B,849D,856B,877C,919G,933B,940F,982B,989X"
+  },
+  "A number in a circle means play the note on that string. The same pitch can be played on different strings, each with a different colour. A circled three on a high note means play it on the G string, higher up the neck, for a warmer sound.": {
+   "f": "afade6c08cea.mp3",
+   "d": 14.61,
+   "v": "0B,8C,15D,22A,31E,46B,53F,81B,109A,118B,133A,141H,155C,162B,183C,190E,197B,204E,218A,229C,237B,265C,272B,325C,338B,362C,369B,376A,384B,420A,427B,434A,441H,453C,460E,481B,502G,516B,586X,611B,625F,653B,674G,688B,695C,716E,723H,730D,744B,751X,801B,810F,831B,845A,853B,886E,893A,901C,925B,939E,953B,974X,988B,995A,1001B,1017A,1025H,1042C,1049B,1063E,1077A,1085F,1092B,1154C,1161B,1182X,1204B,1209C,1221B,1228F,1235B,1242C,1249B,1263C,1291B,1312X,1331B,1335G,1339F,1346E,1353F,1367E,1374A,1383C,1390B,1403C,1424E,1438B,1459X"
+  },
+  "Roman numerals show the position: V means put your first finger at the fifth fret. A C with a Roman numeral means a barre at that fret, and a half C means a half barre across some of the strings.": {
+   "f": "2f040f2cf6f7.mp3",
+   "d": 12.8,
+   "v": "0B,5A,9E,16F,43B,50A,59B,99E,106F,113B,120A,131B,190X,222B,243A,253B,273A,281F,312G,326F,347B,361G,368B,375F,389B,403C,410B,417G,431B,438G,445B,452G,466B,501X,548B,593F,600B,607C,614E,635A,643F,674C,681E,695F,709X,732B,755A,763D,793C,801A,809C,818B,825G,839B,846C,853B,874X,909B,922D,947C,954B,1006X,1018B,1043D,1063C,1071G,1078A,1086D,1115B,1122A,1133E,1162B,1176A,1184B,1189G,1194B,1229C,1257B,1278X"
+  },
+  "Respecting the fingerings makes difficult passages suddenly feel easy. Composers and editors chose them for a reason.": {
+   "f": "83411d4a7be5.mp3",
+   "d": 8.6,
+   "v": "0B,11A,19C,32B,74G,88F,109B,137A,156C,163B,198E,219A,227C,243B,334D,341F,355B,376G,390B,404E,411F,418B,481X,521B,532A,540E,559F,566B,580E,587B,601C,629B,643F,685X,709B,719E,733F,747B,754A,764G,771B,792F,799B,827C,855X"
+  }
+ }
+}

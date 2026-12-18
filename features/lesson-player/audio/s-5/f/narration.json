@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Country guitar on a bright single-coil electric has a snappy, sparkling sound. The secret is hybrid picking: the pick and the fingers together, so you can play bass notes and treble notes at the same time.": {
+   "f": "fe75df6567bd.mp3",
+   "d": 11.86,
+   "v": "0X,3D,17C,21B,54C,75E,89D,96A,104D,118C,125B,167E,188B,195H,202C,209A,217C,223B,228C,277B,298D,305A,313B,339A,347E,358B,407C,421E,428C,435B,449C,477B,540C,547B,561C,575B,582A,591F,596B,600A,613C,641B,655C,683B,690A,698C,717B,745G,759B,787C,829B,850C,857B,864F,878A,886H,899B,906A,914C,934B,948C,962B,1011A,1019E,1033F,1040C,1054B,1075C,1082B,1103C,1117B,1131C,1145H,1152C,1166A,1180X"
+  },
+  "Hold the pick normally between thumb and index finger. The middle and ring fingers, m and a, hang free above the high strings. The pick takes the bass strings, and the fingers pluck the top strings.": {
+   "f": "529dab16a1c7.mp3",
+   "d": 10.84,
+   "v": "0D,22C,29A,37C,51B,58F,65C,72F,79A,87B,96A,104B,151D,161C,165A,173B,208C,222B,257C,278B,285C,306B,327E,341F,355B,362A,370B,385G,392C,399B,406C,427B,441C,483B,490C,511B,518C,546G,560B,581A,594B,603C,610H,631B,694C,722B,729A,737C,757B,764C,785B,799A,807C,822B,836C,850B,878C,899B,941A,949D,968C,973B,991D,1001C,1005A,1018B,1039C,1046B,1081X"
+  },
+  "The classic pattern: the pick alternates bass notes, root then another string, like a steady bass player. In between, the fingers pluck the higher strings. Start with the bass alone, then add the fingers.": {
+   "f": "36100f7298c7.mp3",
+   "d": 11.26,
+   "v": "0X,4B,11D,31B,38C,45A,53C,68B,117A,125C,136E,157F,176E,181C,199B,220C,227B,241C,255B,276F,290B,318C,339D,346A,354C,368B,389C,396B,410H,417C,424B,473A,481C,495B,502A,510H,524C,545B,552C,580B,622F,629B,685C,699A,707D,723B,730A,738C,767B,795C,802B,830C,858B,872D,893F,907B,914A,922C,933B,954H,968C,982B,1003C,1045B,1059G,1066B,1122X"
+  },
+  "Country leads use snappy fingered notes, and muted clucks. Pull a string with the middle finger so it snaps against the frets, and you get that bright, popping chicken-pickin' sound.": {
+   "f": "c589211cf9ae.mp3",
+   "d": 9.92,
+   "v": "0X,3C,7D,18B,74C,88B,109D,116A,124B,182C,203B,217C,224B,273D,292C,297B,329C,357A,368B,402C,409F,437B,444A,452C,456G,460B,474G,481B,495C,509B,523H,530C,537B,551C,558D,565B,586C,607B,628G,642C,649A,662B,673C,708B,722C,736B,750A,758D,786B,800A,815D,819A,827C,839B,853F,874B,937C,951E,965C,972B,986X"
+  },
+  "Keep that bass steady, and the rest will start to bounce.": {
+   "f": "fbaf71e091da.mp3",
+   "d": 3.35,
+   "v": "0X,4B,20A,33B,37C,41A,49C,67B,95C,102B,130C,158A,167C,176B,218C,232H,239B,246C,253A,261C,279E,286A,294B,322X"
+  }
+ }
+}

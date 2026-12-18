@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Now you know every link in the chain, it's time to build your own sound. Start simple, listen carefully, and change one thing at a time.": {
+   "f": "73b85e5f645e.mp3",
+   "d": 8.87,
+   "v": "0B,8C,15E,22F,36C,43E,57F,64C,71G,85B,155C,169B,197X,219B,236C,257B,271A,279F,319E,333F,347B,368C,382E,389A,397B,413X,453B,457A,465D,473C,477A,485B,511A,520E,538F,545B,552X,572B,596C,631G,638B,720C,727B,748F,762D,769A,779B,807F,821D,856B,863A,874B,883X"
+  },
+  "Start with the amp: get a good clean sound first, with no pedals. Then add drive if the music needs it. Then a little reverb or delay for space. Then, only if it helps, modulation. Play a real song as you adjust, not just single notes.": {
+   "f": "6cc62485cdf5.mp3",
+   "d": 15.74,
+   "v": "0X,1B,18D,25A,33F,49B,70C,84A,94B,104X,133B,139F,165B,221C,228E,235A,243G,259F,266E,273F,315C,329B,336A,344C,362E,376F,397B,447C,468A,481B,503D,510B,517G,524B,531G,538B,545A,554B,614C,621B,682C,701B,715G,722F,736B,743G,757F,764A,777B,782E,794B,815A,824C,838B,845G,852B,859A,867C,884B,919X,956B,962C,967B,981A,991E,1002F,1009B,1030G,1037B,1044E,1065A,1078B,1086A,1109F,1122E,1128H,1135C,1142B,1198C,1219B,1225C,1231B,1238F,1259B,1266F,1273B,1287E,1301C,1320E,1325F,1350B,1371D,1378B,1406X,1424B,1428D,1432A,1440B,1488F,1523B,1572X"
+  },
+  "Most players need only two or three sounds: a clean one, a crunchy rhythm, and a lead with a bit more gain and delay. Here's an example of each.": {
+   "f": "255bf4684f68.mp3",
+   "d": 9.81,
+   "v": "0B,4A,7E,13F,18A,26H,42C,49B,56F,63B,91E,105F,112A,120B,125F,165B,207C,228E,249B,293C,300B,335E,356A,366B,374X,392B,451F,458B,472A,487B,511C,518B,525C,532H,546C,560B,574F,595A,603B,624A,632E,645C,673B,694C,715B,722C,729H,736C,757B,771X,813B,883C,890A,898E,908F,922G,929B,978X"
+  },
+  "Your sound is part of your identity as a musician. Enjoy shaping it.": {
+   "f": "c232f9d3e7e4.mp3",
+   "d": 5.14,
+   "v": "0B,6F,11B,32C,39E,53F,60B,81A,89D,115B,122G,129C,136B,185C,192B,227X,240B,259A,267F,280B,308C,315A,324B,338X,372B,403E,410B,452A,460B,469C,497B,511X"
+  }
+ }
+}

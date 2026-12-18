@@ -1,0 +1,75 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Jingle Bells (chorus). James Lord Pierpont 1857. In this video we'll read the song on the staff, find every note on the guitar, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "d1e0403c724f.mp3",
+   "d": 17.41,
+   "v": "0B,13E,27A,35C,54E,61F,68E,117G,124B,145X,176B,188C,195B,202A,210F,232E,239B,246A,254B,270A,278D,295E,299F,318A,327B,334C,340E,347B,354C,375B,382C,396B,438G,445B,480C,487G,494B,553C,560B,616F,651B,693E,707F,714D,721A,729B,742A,750C,768E,775G,789B,827G,832C,846B,860C,874G,888B,895C,902E,909B,916C,930A,939B,956C,970D,980C,984A,1000B,1011X,1024B,1035A,1043F,1054B,1068G,1082B,1089C,1096B,1110A,1118C,1130B,1137G,1151B,1158C,1172B,1221X,1234B,1239C,1243E,1250A,1258C,1278E,1299F,1320B,1327X,1346B,1379E,1400B,1448C,1469B,1476C,1490A,1498E,1513F,1527B,1534X,1575G,1588F,1602G,1609B,1660C,1667B,1709C,1730B,1737X"
+  },
+  "Before you play, read the signs at the start of the staff. The key signature has one sharp: F sharp. So every F is played sharp. The song is in G major.": {
+   "f": "2e53f995287f.mp3",
+   "d": 10.3,
+   "v": "0X,1B,7G,19E,26F,33A,41H,55C,62B,83F,90B,125D,139E,146B,181A,189D,203B,217G,224B,238A,246C,266E,273B,294X,334B,369F,383B,404F,418E,432B,446F,460B,481D,491C,495A,513B,521X,546B,576E,590A,610B,618X,636B,647E,654F,661C,668G,675B,689C,710G,717B,724A,732H,746C,753B,774E,788A,808B,823C,843B,864E,878F,885B,920C,934B,962A,973C,978B,1003E,1024X"
+  },
+  "The time signature is four-four: four beats in every bar, counted one, two, three, four. The tempo is about 116 beats per minute.": {
+   "f": "96cccc0a4e01.mp3",
+   "d": 9.64,
+   "v": "0X,1B,6D,24C,31B,73F,87B,108G,122E,136G,150E,185C,212B,217G,221E,228A,236B,276A,284C,297B,304A,312D,348B,355X,373B,379C,385E,392F,406B,413F,420E,434C,441F,490B,511G,532E,560B,567X,611B,617C,637A,645E,664F,685B,692A,700C,710B,724F,738E,745A,757F,769B,811C,818B,853A,861B,881A,889F,909A,921B,961X"
+  },
+  "This song uses five different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "824bb9396f93.mp3",
+   "d": 9.0,
+   "v": "0X,1B,30E,37F,72B,93G,107D,121E,128B,149A,160B,168C,182E,189A,197B,227X,261B,304C,311G,318B,325A,345E,356B,377C,398D,412B,419C,426B,433X,463B,470F,476B,504F,511D,518C,532B,573F,580C,587B,636E,643A,651B,664A,672C,687E,694G,708B,715X,741B,758F,765C,779E,793G,807B,828E,856F,863A,876B,895X"
+  },
+  "Bars one to two.": {
+   "f": "a15fe41c7eb3.mp3",
+   "d": 1.64,
+   "v": "0A,3D,30E,37F,75E,82C,124B,131F,152B,159X"
+  },
+  "Bars three to four. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "8fd3cab029d9.mp3",
+   "d": 5.65,
+   "v": "0X,1B,6D,28C,34B,66F,87G,101E,129B,136X,161B,168F,203E,224B,238C,266A,274B,295X,319B,323E,334F,355G,362E,369F,383A,391B,399D,427B,434C,462B,504G,511C,525B,560X"
+  },
+  "Bars five to six. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "1cc14f432622.mp3",
+   "d": 5.76,
+   "v": "0X,1B,8D,22E,29F,43G,57D,64E,71B,106C,120B,148X,176B,182F,208B,222E,236B,257C,278F,292B,306X,329B,333E,344A,355F,367G,381F,388E,395A,403B,416D,430C,437G,444C,472B,514G,521C,535F,570X"
+  },
+  "Bars seven to eight.": {
+   "f": "0d8da11cc1fc.mp3",
+   "d": 1.62,
+   "v": "0B,7D,26C,31B,56C,63G,70F,105C,112B,154X"
+  },
+  "Bars nine to ten.": {
+   "f": "4e0ed47049ed.mp3",
+   "d": 1.81,
+   "v": "0A,3D,35B,42C,56E,70B,103F,112B,119C,168B,175X"
+  },
+  "Bars eleven to twelve. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "a221b82024c8.mp3",
+   "d": 6.27,
+   "v": "0B,6D,25E,32B,46C,53H,67C,74G,81B,109C,123B,130F,144E,158F,172G,186X,219B,226F,232C,239B,253F,260B,267E,281B,309A,319C,325F,330A,338B,380E,394B,415G,422E,429F,436E,443A,451B,462D,490B,497C,511E,518B,574C,588F,616B,623X"
+  },
+  "Bars thirteen to fourteen. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "96e2ed0f4b15.mp3",
+   "d": 6.23,
+   "v": "0X,1B,8D,28B,42F,63B,126G,147E,154B,203X,234B,241F,276E,290B,311C,332F,346B,360X,382B,389F,395A,403F,410B,417G,424E,431F,438A,445B,451A,457C,462D,487B,494C,515B,522A,531B,561G,568C,582F,610B,617X"
+  },
+  "Bars fifteen to sixteen.": {
+   "f": "b37e1e365d32.mp3",
+   "d": 2.22,
+   "v": "0X,1A,5D,38B,45G,52B,59G,66B,128C,132B,216X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the fretting hand.": {
+   "f": "4ddd9561e044.mp3",
+   "d": 5.67,
+   "v": "0X,1B,7C,20E,27F,41E,62F,69B,83E,97B,118C,139A,149E,162F,176B,209A,217E,226A,234F,278C,285F,299E,313A,321B,333A,341D,357C,364G,371B,385X,406B,420F,434B,462G,476B,497C,532A,541B,561X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Jingle Bells (chorus) all the way through.": {
+   "f": "cb451968a758.mp3",
+   "d": 6.46,
+   "v": "0B,6F,11E,18D,46C,60B,67X,90B,130F,137E,144C,151G,165C,172B,186C,193B,207C,235B,287F,327A,335H,352B,380E,394A,402C,419E,426F,447E,482B,489C,496B,536E,543F,550A,558C,569F,576C,583B,604F,625A,636B,644X"
+  }
+ }
+}

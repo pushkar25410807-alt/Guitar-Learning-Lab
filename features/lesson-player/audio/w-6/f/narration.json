@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The twelve-string has a sound like no other: big, bright and chiming, almost like a harpsichord and a guitar together. Knowing where it shines helps you use it best.": {
+   "f": "dc65be815dd4.mp3",
+   "d": 9.22,
+   "v": "0X,4B,15E,36F,43B,50C,57B,64C,85B,113C,120E,127B,134H,141C,148B,155C,176F,183C,190B,197C,242B,342C,349B,356A,364C,371E,398F,405A,413C,423H,437A,447D,461C,467A,480B,494F,520E,525C,543B,599C,634B,641C,669B,676C,690H,697B,711F,718C,725B,753A,761B,788C,802A,810B,877C,891B,919X"
+  },
+  "Open chord strumming is where it really fills a room. Folk-rock and many classic film songs use a twelve-string to make the rhythm part sparkle. Keep strums light; the guitar does the work.": {
+   "f": "6d74dafbf374.mp3",
+   "d": 11.05,
+   "v": "0X,2C,7A,15B,31F,66B,80C,94A,102C,123B,137F,144C,158B,165A,175B,186G,193B,242C,249G,256F,263C,270B,298C,319B,333A,341B,362D,369C,411B,418C,439B,460G,474B,481A,492B,504E,511F,525B,574F,581C,588H,595B,637C,651B,679F,686B,700A,708D,728B,742A,750D,763E,798C,826B,875C,882E,889A,897B,912H,926C,933B,989C,1003D,1010B,1017C,1031B,1045C,1052F,1066C,1073B,1101X"
+  },
+  "Arpeggios, especially with sus chords and ringing open strings, create a glittering wash of sound. It's perfect for intros.": {
+   "f": "64558cd10840.mp3",
+   "d": 7.66,
+   "v": "0B,4D,8A,24C,57B,99F,120B,127F,141B,155E,162F,204B,232A,240B,255C,276A,284F,309B,330C,351B,400C,414B,442F,456E,477B,498G,505B,519C,533E,547F,554B,568C,582A,594B,614A,622D,648B,655C,662B,676G,683B,725C,732F,760X"
+  },
+  "Big string bends and fast single-note solos don't suit the twelve-string as well, because each pair has to move together. Barre chords high up can also sound thick. Keep it open, ringing and rhythmic.": {
+   "f": "190f49ecf67a.mp3",
+   "d": 11.69,
+   "v": "0X,2B,47A,55C,91B,98C,112G,126E,133B,161E,182F,189C,203B,224E,231F,238C,252B,273C,280B,336F,357B,364C,399B,406F,413C,427E,434C,441A,453B,499A,507C,548B,569A,578B,597C,625B,646C,674B,694E,728B,742D,756C,770A,778F,794C,801E,808F,815B,829C,843B,857C,864E,871C,878B,892C,906B,920C,941B,955A,963B,976C,990F,997A,1005F,1034A,1048B,1072C,1093B,1128C,1149B,1163X"
+  },
+  "Use the twelve-string where it shines, and it'll be the star of any song.": {
+   "f": "f499a1b38c5f.mp3",
+   "d": 4.03,
+   "v": "0X,3B,51F,58C,65H,79B,86C,100B,114F,121C,135B,156A,164C,168B,172C,179B,207C,221B,235C,242A,250B,286D,307B,314G,321C,328B,356E,363F,391X"
+  }
+ }
+}

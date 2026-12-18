@@ -1,0 +1,40 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "With an electric guitar and a little overdrive, the pentatonic scale becomes a soloing machine. In this lesson, you'll connect the first two boxes and play your first licks.": {
+   "f": "6ac1dde5ec1f.mp3",
+   "d": 11.48,
+   "v": "0B,4F,8B,15C,29H,36C,43B,85C,99E,127H,141C,162B,169G,176E,183F,190E,197F,204G,211B,232D,239C,246G,260B,296A,303C,320F,327B,334D,344C,348A,356B,372C,400E,407F,421A,437E,457A,466B,471C,475B,496E,503F,510A,518E,522F,533B,540A,548B,608X,656B,695H,702C,709B,716C,744B,758X,773B,779F,784B,798C,812B,840G,854F,868A,876F,895A,903E,920F,969X,992B,996A,1004H,1019C,1026B,1033C,1040E,1047G,1061F,1082B,1089H,1103C,1110B,1145X"
+  },
+  "Box one of A minor pentatonic sits at the fifth fret. You know it already. Play it with some gain, and let the notes sustain.": {
+   "f": "03fae704c3b7.mp3",
+   "d": 8.0,
+   "v": "0B,7E,14C,21B,35F,42B,63A,78C,84B,89C,96A,104C,117F,138B,145D,155C,159A,167B,202F,223B,237G,251B,258G,286B,293C,300B,346X,358B,365C,372E,386F,393E,428B,463X,492B,496H,507C,514B,521F,535B,549A,557C,586B,621X,635B,643A,651H,657C,662A,676B,681C,692E,699B,720C,727B,748C,762B,797X"
+  },
+  "Box two starts where box one ends, around the eighth fret. Its top notes on the first and second strings are perfect for bends.": {
+   "f": "11e40523e1d6.mp3",
+   "d": 8.66,
+   "v": "0A,4D,14B,21F,56B,70D,77A,92B,99F,113A,121E,137C,144B,151F,172C,186B,235X,249B,267E,274A,283B,294C,301B,329G,336B,343C,350B,378X,423B,446D,453A,461C,488F,495B,539A,551G,555A,563E,583F,590B,632C,653B,721C,727A,735F,758B,765C,772B,786A,794C,840B,861X"
+  },
+  "Moving between the two boxes lets your phrases climb higher, and gives you more places to bend.": {
+   "f": "4165d64930e0.mp3",
+   "d": 6.14,
+   "v": "0X,1B,5X,6A,10F,17G,24B,38A,49B,62F,69B,83F,104A,112E,134B,183X,206B,217F,238G,259C,273B,294E,322B,329A,337D,356E,363B,370C,377B,391X,421B,449G,456F,472A,478E,484A,492H,505C,512B,540C,547A,555C,589B,610X"
+  },
+  "A lick is a short phrase you can reuse. Here's a classic one: down the top strings of box one, with a bend on the G string that reaches up one whole step.": {
+   "f": "df6d538002c6.mp3",
+   "d": 10.37,
+   "v": "0B,6H,18A,26B,69E,83C,97G,104B,111C,125B,132F,153B,174F,181B,209A,227B,245X,283B,313C,320B,334C,341B,369F,376E,383A,393B,401X,429B,433C,437E,444A,452B,462D,472C,476A,489B,535A,543E,568C,575B,582F,589E,603C,617B,631C,651B,656F,660A,668C,702B,709E,723A,731F,737B,757C,771B,844C,851F,864B,899D,906F,927D,934C,941E,962F,969B,997C,1004A,1025B,1033X"
+  },
+  "And one that slides from box one into box two, ending on the root.": {
+   "f": "2507c90345ef.mp3",
+   "d": 4.46,
+   "v": "0B,12F,26E,33C,47B,75H,82D,96B,124A,135D,152B,166F,180E,187B,208A,216D,234B,241F,283A,291B,299X,324B,359E,373A,381B,387C,393F,421B,442X"
+  },
+  "Soloing is a conversation. Say something short, listen, then answer. Have fun.": {
+   "f": "02d1d6a2a1c3.mp3",
+   "d": 5.31,
+   "v": "0B,13E,20F,27A,35E,46B,74D,88C,95A,104C,111B,124C,131B,173X,199B,209C,216B,230E,237A,245B,263F,284E,291B,298H,319B,368D,387E,392F,424B,431X,454B,460C,465G,486D,496C,500A,515B,527X"
+  }
+ }
+}

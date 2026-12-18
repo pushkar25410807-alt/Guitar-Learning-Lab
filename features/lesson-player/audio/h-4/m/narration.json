@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Great guitarists can be recognised by their vibrato alone. It's the voice of the instrument. A good vibrato is even, in tune, and matched to the music.": {
+   "f": "3c47fd255501.mp3",
+   "d": 10.62,
+   "v": "0X,1B,7H,12C,19B,40D,65C,72B,96C,110A,118B,158C,165D,172E,179B,193A,201C,214B,235G,242A,250E,278B,285E,299F,306C,313E,334F,373B,389X,401B,418A,426B,433G,446E,453B,474A,486B,493A,500B,548A,556B,581X,621B,628F,649G,663A,674B,679D,698B,705E,712F,719B,761C,768B,824F,866B,880X,894B,905A,922C,933B,977F,1024B,1031E,1038C,1059X"
+  },
+  "On electric, vibrato is a series of small bends: push the string up a little and let it back to pitch, again and again, rotating the wrist. The note should always return to the true pitch.": {
+   "f": "06d6dda58b22.mp3",
+   "d": 12.54,
+   "v": "0X,1E,6A,14C,19H,30B,51C,58B,92A,105B,113D,123C,127G,134F,148B,197F,204B,246A,255E,261F,266A,274C,321B,359X,371B,375F,393B,435C,442D,449A,457B,478G,485B,529H,542B,549A,557C,577B,584C,591A,599B,645X,669B,675C,708B,736C,778B,785X,805B,811E,823B,830C,844B,879C,886B,900C,907G,914B,942X,981B,987C,1000E,1007F,1035E,1056F,1077B,1098F,1119B,1133F,1189A,1197B,1250X"
+  },
+  "Slow and wide sounds bluesy and emotional. Fast and narrow sounds intense. Practise with a metronome: two wobbles per beat, then three, then four, so the vibrato sits in time.": {
+   "f": "cc6b792be082.mp3",
+   "d": 12.5,
+   "v": "0B,17E,31F,59D,78C,83B,108C,115E,122A,124B,131A,138F,163B,205A,218E,224F,230B,244C,251E,258F,272B,315G,319D,329C,333G,340B,354C,375E,396F,403B,417C,424E,431B,466C,501B,522X,565B,603F,631A,640C,648B,662C,669E,683F,690A,700B,730F,763A,777B,781A,789F,799A,807B,855X,878B,953X,966B,973C,987G,1001E,1029B,1060C,1067B,1074G,1081A,1095B,1102D,1115F,1136B,1185C,1220B,1248X"
+  },
+  "The hardest vibrato is on top of a bend: hold the bent note, and wobble by releasing slightly and pushing back, without going sharp.": {
+   "f": "b821ebf7af7a.mp3",
+   "d": 8.73,
+   "v": "0X,1C,8D,33C,40B,64A,72E,98F,133B,147E,154F,161B,168D,178C,182A,195B,199G,203A,211C,231B,266X,304B,311E,317F,331A,339C,352B,366C,387F,401B,415X,438B,450F,464A,473B,481A,489C,502B,572E,586B,628A,636F,649B,670A,678C,698B,719X,746B,761C,775E,796B,824D,834C,838A,861B,869X"
+  },
+  "Develop your own vibrato. It's your signature on the guitar.": {
+   "f": "8899538bc742.mp3",
+   "d": 4.61,
+   "v": "0F,8G,22C,29H,36A,44F,62E,69A,77E,87F,108B,122G,129A,142B,150D,164F,199X,228B,248C,255E,262B,297F,332G,339B,346X,359B,364C,368A,377B,402D,437E,444B,458X"
+  }
+ }
+}

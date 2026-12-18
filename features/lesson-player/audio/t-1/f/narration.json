@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Your sound travels a path: from the strings, through the pickups, cable, pedals, amplifier, speaker, and finally the air or a microphone. That path is the signal chain. Understanding it is the key to great tone.": {
+   "f": "ce2f9d16eb0f.mp3",
+   "d": 12.57,
+   "v": "0X,1B,28C,35E,42C,49B,63C,70G,77B,91A,99C,121G,128B,164F,169B,204C,211B,267A,273C,279A,287C,300B,321C,342A,353B,361A,369C,390B,397E,404F,411B,418C,425A,432B,447G,461H,468C,475B,489A,497B,508A,516C,553G,567A,575B,581C,593B,621C,649B,656E,677C,684A,697C,704B,732C,739B,767C,802A,823E,840B,896A,906C,913F,919B,933C,954B,968C,989A,997D,1009B,1044C,1051B,1107A,1115B,1149C,1163B,1205C,1226B,1254X"
+  },
+  "Here's the chain. Strings vibrate. Pickups turn the vibration into an electrical signal. Pedals shape it. The amp makes it loud and adds character. The speaker cabinet turns it back into sound, and a microphone or the room carries it to the listener.": {
+   "f": "945b211bac4d.mp3",
+   "d": 14.29,
+   "v": "0B,14C,21B,35C,42B,56C,63B,133G,140C,147A,161B,166C,171B,192C,199A,207C,231B,245C,280G,287C,294A,307B,313C,318B,339C,346F,365E,370C,416B,444C,451B,458C,465E,472F,479B,496A,502C,508A,516E,530F,544B,565A,573C,588B,602C,616A,628B,647D,654A,662B,668C,688B,709H,723C,737E,751B,765C,835B,849C,870B,877C,905B,919A,927B,939C,967A,975C,992B,999C,1027B,1048A,1056B,1101C,1115E,1122C,1129B,1136C,1150B,1164A,1174C,1181F,1201G,1208B,1215C,1222B,1264F,1271B,1285C,1313F,1320B,1369C,1383B,1397C,1418B,1425X"
+  },
+  "Change one link, and the sound changes. Here's the same phrase with no gear, then through a clean amp, then with a drive pedal added, then with reverb.": {
+   "f": "d5d786a0eea6.mp3",
+   "d": 8.75,
+   "v": "0B,12C,19B,40F,54C,110B,131C,152B,166C,173B,194C,201B,229C,250B,278C,285B,320C,327B,341G,355C,362B,376F,397B,404C,418B,446C,453B,474C,481F,516A,524B,557C,578A,586B,612C,619F,633B,640E,661C,668B,675A,683C,704B,711E,718C,725A,733B,740C,747B,775C,782F,817G,824B,852A,864B,872X"
+  },
+  "Tone starts in your hands, and the chain shapes the rest. Let's explore each link in the next lessons.": {
+   "f": "ecab1597eae8.mp3",
+   "d": 6.08,
+   "v": "0B,7C,35B,42C,56D,70B,84F,105B,126C,147B,154C,161B,168C,175B,189C,203B,231C,238B,273F,280C,294B,322C,343B,357C,371B,392A,400E,420B,455C,469B,490C,518B,539C,553B,560C,581B,602X"
+  }
+ }
+}

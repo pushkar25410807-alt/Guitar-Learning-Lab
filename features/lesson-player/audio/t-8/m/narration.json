@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Delay and reverb put your guitar in a space. Without them, a guitar can sound dry and close. With them, it can sound like a hall, a cave, or an endless ambient wash.": {
+   "f": "96d991e31d03.mp3",
+   "d": 11.54,
+   "v": "0X,1B,5F,9H,16C,23B,58G,72F,79A,88F,118B,132D,165C,170B,188A,196C,212B,247X,264B,299C,306E,313B,327C,334A,348B,356X,369B,391C,405D,412F,440B,454E,461A,469B,484E,498C,505B,526A,534E,555F,562A,571B,594X,636B,656C,670A,686B,709F,737B,751C,758E,765A,778C,783B,794E,857B,871C,899B,920G,934B,941C,955F,962E,976B,1039C,1053A,1065B,1083A,1093F,1109E,1123B,1144G,1151X"
+  },
+  "Delay repeats what you play. A short single repeat, called slapback, sounds vintage. A longer delay, timed to the song, adds rhythmic echoes. More feedback means more repeats.": {
+   "f": "b8621a8750c8.mp3",
+   "d": 11.84,
+   "v": "0B,10H,17C,24B,38A,46B,79F,100A,108H,123C,137B,151X,181B,187F,214E,221B,242F,270A,278B,322F,343B,371H,378A,386D,412B,419C,426B,440C,447E,454C,461B,531X,573B,579F,585G,592F,613C,627B,634C,648B,669C,683B,690A,698F,719B,740E,775B,782X,795B,800C,804B,832F,839B,846G,853A,861C,882E,887F,912A,922B,942X,969B,976A,983E,999G,1013B,1020A,1028C,1046B,1053A,1061B,1086A,1094E,1113A,1121B,1180X"
+  },
+  "Reverb is the sound of a room: thousands of tiny reflections blending together. Small rooms are subtle; halls and plates are big and lush; spring reverb is the drippy vintage sound.": {
+   "f": "4f516365b2d2.mp3",
+   "d": 12.5,
+   "v": "0X,1B,10G,17F,31A,43B,93C,100E,107A,115B,125G,132E,146F,188X,215B,227C,234E,248B,283D,297E,304B,332G,346H,353B,388A,396H,409B,444C,465B,493X,536B,548A,556E,568F,610B,631D,641C,645G,652F,666B,673X,695B,702E,716F,730B,744A,752H,763C,770B,791D,798A,806B,840C,875H,882D,896B,924X,957B,961A,969B,994F,1001B,1008G,1015F,1029A,1050B,1109A,1117B,1131G,1145F,1166B,1194C,1215E,1222A,1230B,1248X"
+  },
+  "Space is part of the music. Use it with care.": {
+   "f": "8846627032ec.mp3",
+   "d": 3.22,
+   "v": "0B,6A,11C,32B,53A,61D,78C,86G,100B,107A,117F,141B,192F,212B,226F,245E,250C,303E,310B,317X"
+  }
+ }
+}

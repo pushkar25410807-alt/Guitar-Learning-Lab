@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Many single-coil guitars have a vibrato arm, sometimes called a whammy bar or tremolo. With a clean tone, gentle dips of the arm add a shimmering, vocal expression to chords and melodies.": {
+   "f": "e12a7938431f.mp3",
+   "d": 11.56,
+   "v": "0B,6C,12B,47F,61E,82B,89A,97B,109C,123E,130D,144B,151C,165B,172G,179B,186A,197B,201D,205B,212C,226B,233D,247C,254A,262B,269C,282B,296A,304B,310C,322B,336F,364E,378A,392F,397B,416A,424D,440B,454E,468F,475B,489C,496A,504B,510C,523B,530A,539C,575B,638C,666B,708C,715B,722C,729B,764C,771B,785D,799C,806A,814B,874A,884B,904A,920B,927C,933F,947B,954C,961B,975A,986B,1026F,1061B,1075C,1103B,1152X"
+  },
+  "Hold the arm with your picking hand, resting the tip between your fingers so you can still pick. After playing a note or chord, press gently down and release, in time. A small movement is plenty.": {
+   "f": "224b1d2bdb60.mp3",
+   "d": 11.29,
+   "v": "0X,1B,5C,16E,23B,44D,58C,65A,73F,88A,96C,106B,127C,169B,190F,197C,204B,232C,260B,316G,323B,365C,379B,428A,436C,468B,482C,510B,524D,531H,538C,545A,553C,569B,583C,639E,667F,681A,698B,732C,739B,760C,781E,795B,809A,817B,876C,890E,897C,904B,911A,919B,929C,964B,978A,986E,993F,1000A,1009B,1022A,1030B,1054A,1062C,1095B,1102C,1109B,1123X"
+  },
+  "On a ringing chord, a slow, gentle wobble creates the shimmering sound of old ballads and surf music.": {
+   "f": "76313e702f04.mp3",
+   "d": 6.17,
+   "v": "0X,5B,10D,15C,22A,30B,47E,75F,89C,117B,138C,173B,194C,201B,222F,229A,241B,276C,283B,332A,341B,370C,384E,391B,405A,413E,426F,433A,441C,461B,468C,475B,496C,517B,531C,545G,552B,580C,594B,608X"
+  },
+  "Big dives can knock the guitar out of tune. Keep movements gentle, stretch new strings well, and check the tuning often. A floating bridge needs regular care.": {
+   "f": "c11034f1dca3.mp3",
+   "d": 9.39,
+   "v": "0X,6B,30C,37H,44C,51G,58B,65C,86D,100B,128C,149D,156B,163C,170F,184G,191B,240C,261B,289A,297C,304G,311B,353C,374E,381F,395B,409C,423B,465C,472B,500F,507C,521H,528B,556C,563B,612E,640G,647C,661B,668C,696B,703C,717G,724B,759A,767H,773C,779B,821F,842B,849F,863E,870H,877C,919B,933X"
+  },
+  "Subtle is beautiful. Let the arm breathe with the music.": {
+   "f": "586189f3c73e.mp3",
+   "d": 3.48,
+   "v": "0X,1B,15D,22B,36F,43H,50B,57A,65B,101G,115B,129C,150A,158B,172D,192C,200A,212B,246F,253C,260B,302C,316B,337X"
+  }
+ }
+}

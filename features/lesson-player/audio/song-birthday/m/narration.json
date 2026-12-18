@@ -1,0 +1,55 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Happy Birthday to You. Mildred and Patty Hill tune, 1893. In this video we'll read the song on the staff, find every note on the guitar, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "e326210bc615.mp3",
+   "d": 17.43,
+   "v": "0C,4A,12B,21A,29F,59C,66B,87F,115B,122X,144B,152A,159B,164E,168B,203A,211C,222B,243F,257B,336D,342A,351B,357C,369E,376B,383C,404B,411C,418F,432B,453C,460D,467B,530X,548B,559X,575B,640F,675B,717E,731F,738D,745A,753B,766A,774C,789E,796G,817X,843G,857E,864B,878C,892B,899G,906B,913C,927E,934B,941D,951C,955A,963F,969B,982C,996E,1010A,1025B,1054F,1074B,1095G,1109C,1123B,1130A,1138C,1150B,1157G,1171B,1178C,1192B,1258E,1265A,1273C,1290B,1304C,1311E,1318F,1346X,1366B,1400E,1414F,1421B,1463C,1484B,1491C,1505A,1513E,1527F,1541B,1548X,1587B,1593G,1599F,1620B,1669C,1676B,1711C,1718A,1727B,1741X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in C major.": {
+   "f": "872dd6ec1683.mp3",
+   "d": 8.9,
+   "v": "0X,1B,6G,18E,25B,32F,39H,60C,74B,88X,100B,106F,112B,154D,161E,168B,189C,196B,224D,231B,280C,294E,301B,322X,362F,382C,389E,396F,403B,417D,427C,431A,450B,461E,482G,496C,503A,511B,550C,578B,599A,607B,627E,634B,655C,678B,685E,692F,699B,720E,727F,755B,825A,835C,844B,851F,865B,886X"
+  },
+  "The time signature is three-four: three beats in every bar, counted one, two, three. The first bar is a pickup, so the song starts before beat one. The tempo is about 100 beats per minute.": {
+   "f": "67cd9ac2ccc1.mp3",
+   "d": 12.84,
+   "v": "0X,1B,8C,29B,78F,92B,141G,155E,183C,204B,224A,232B,267C,288B,295A,303D,336B,350X,364B,369C,381F,416E,423C,430F,465A,474B,583G,590F,604A,612D,637C,642B,660A,668C,681D,695C,702A,720B,754C,760B,788E,795F,809B,816A,824D,841B,855A,866G,879E,886A,894B,913A,923F,933E,961B,968X,1006B,1018C,1032A,1040E,1054F,1068B,1082A,1090C,1106B,1113F,1134B,1176A,1184B,1206A,1214C,1231A,1241B,1281X"
+  },
+  "This song uses eight different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "04b2fd90fc3c.mp3",
+   "d": 8.85,
+   "v": "0B,30E,37F,72B,93A,101C,110B,138G,152B,159C,173E,180A,196B,217X,251B,286C,293B,300F,307G,314B,321A,339E,351B,365C,372D,407C,421B,428X,458B,465E,471B,499F,506E,513C,527B,570F,577C,584B,633E,640A,649B,659A,667C,681E,695G,709X,734B,746F,753C,760B,767C,774E,781G,795B,816E,844F,851A,861B,881X"
+  },
+  "The pickup and bars one to two. It starts with a pickup: a short first bar. Count the missing beats silently, then come in. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "9b1986bced00.mp3",
+   "d": 12.44,
+   "v": "0X,1C,7A,12C,22D,36C,43A,56B,60A,68E,100B,107F,121B,135C,142F,184B,191X,223B,243D,257C,264G,271F,285B,292A,300C,314B,321D,331C,335A,350B,358X,380B,387F,415E,422G,436F,457A,465D,488C,496A,504B,532A,540C,551E,558G,565B,572A,580B,606A,614B,655D,669B,683H,697C,718B,758E,772A,780C,787B,821X,856B,862F,889B,896E,910B,931C,938E,945B,973X,994B,1001E,1007B,1035G,1042F,1056B,1077E,1105B,1112C,1133B,1182G,1189C,1196F,1231B,1238X"
+  },
+  "Bars three to four. Watch the dotted note: hold it for one and a half times its value. There are sixteenth notes here: four to a beat, so keep them even.": {
+   "f": "76553e9031cc.mp3",
+   "d": 9.6,
+   "v": "0B,6D,24C,29B,61F,75G,89E,117B,147F,154B,182E,203G,210B,224C,231E,238B,279A,287E,298A,306B,324G,331C,338F,345A,352B,359A,365D,395B,402C,423B,430A,438B,471C,490E,495F,513B,520X,539B,566C,572E,586B,642C,649E,656B,691C,712B,732G,746E,753F,774A,782B,848C,855B,897A,905B,921G,928F,935A,945B,957X"
+  },
+  "Bars five to six. Watch the dotted note: hold it for one and a half times its value. There are sixteenth notes here: four to a beat, so keep them even.": {
+   "f": "194e27657294.mp3",
+   "d": 9.9,
+   "v": "0B,4D,29B,36G,50C,64B,141X,169B,174F,179B,186F,200B,207E,221B,242C,256E,270B,291X,309B,316E,323A,332F,341B,348G,355C,362F,376B,383A,391D,420B,427C,441E,448B,490G,497C,511F,539B,546X,582B,588C,594B,601C,608B,664C,671E,678B,720E,727C,734B,763G,767E,781F,802A,810B,876C,883B,925A,933B,948G,955F,962A,977B,987X"
+  },
+  "Bars seven to eight.": {
+   "f": "0d8da11cc1fc.mp3",
+   "d": 1.62,
+   "v": "0B,7D,26C,31B,56C,63G,70F,105C,112B,154X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the fretting hand.": {
+   "f": "4ddd9561e044.mp3",
+   "d": 5.67,
+   "v": "0X,1B,7C,20E,27F,41E,62F,69B,83E,97B,118C,139A,149E,162F,176B,209A,217E,226A,234F,278C,285F,299E,313A,321B,333A,341D,357C,364G,371B,385X,406B,420F,434B,462G,476B,497C,532A,541B,561X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Happy Birthday to You all the way through.": {
+   "f": "5ba3c857d243.mp3",
+   "d": 6.12,
+   "v": "0X,1B,7C,13B,20D,48C,62B,87A,95C,101B,128F,142E,149A,159G,168B,175C,182B,196C,203B,217D,243C,248B,266X,296B,308F,343A,351H,368C,375B,382C,389B,403A,411F,440B,447C,454B,468F,489E,510F,517A,527B,534F,541C,548B,569F,590A,606X"
+  }
+ }
+}

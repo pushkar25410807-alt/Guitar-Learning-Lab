@@ -1,0 +1,75 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Amazing Grace. Traditional tune “New Britain” 1829. In this video we'll read the song on the staff, find every note on the guitar, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "66aee53e7ae2.mp3",
+   "d": 15.04,
+   "v": "0X,1B,6C,25B,67C,81B,95A,104F,118C,132B,202A,210E,225B,260F,274A,282C,305B,326C,340B,347C,361F,375B,431C,452B,480C,501B,522C,536B,543A,551B,556F,596B,603F,610B,652D,659F,673A,681B,696C,717E,724G,752B,766C,787G,794B,808C,822B,829D,839C,843A,851B,869C,883D,904C,911B,925H,932C,939B,953G,967C,974B,988A,996C,1006B,1013G,1027B,1034D,1041C,1048B,1076C,1097F,1104C,1118A,1126C,1164B,1185C,1199B,1220C,1234F,1241B,1262C,1276B,1283C,1304A,1313C,1328A,1343C,1370G,1377B,1447C,1454B,1475C,1496B,1503X"
+  },
+  "Before you play, read the signs at the start of the staff. The key signature has one sharp: F sharp. So every F is played sharp. The song is in G major.": {
+   "f": "efb77ecd090a.mp3",
+   "d": 9.24,
+   "v": "0X,6B,16G,23E,30B,37A,45C,67B,81F,88B,123C,137B,158A,166B,200C,214B,242C,256B,263G,277B,284C,305B,319C,354B,396C,417B,424F,438B,459D,469C,473A,484C,513G,520B,534D,544C,548A,562B,570C,577F,584C,598G,605B,619C,633G,640B,647A,655C,683B,697D,707C,711A,735C,749B,777E,791C,812B,861A,869C,876B,896C,917X"
+  },
+  "The time signature is three-four: three beats in every bar, counted one, two, three. The first bar is a pickup, so the song starts before beat one. The tempo is about 80 beats per minute.": {
+   "f": "db2d8e6a4fb7.mp3",
+   "d": 11.26,
+   "v": "0X,5B,18D,32C,39B,60C,74B,88E,102B,137G,151E,165F,179B,200A,208B,242C,256G,263B,270A,278D,290C,296A,308C,329E,336B,357F,364C,413B,462C,483B,511C,518B,525A,533D,562B,576A,584C,620B,627A,638B,680E,701B,708C,715D,734C,739B,757G,764F,771A,779B,809F,816D,830C,837B,851C,872B,886C,907A,915C,929F,936B,950C,964B,971C,992B,1013A,1021B,1045A,1053C,1094B,1122X"
+  },
+  "This song uses six different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "d7d9726ec0c2.mp3",
+   "d": 7.85,
+   "v": "0X,5B,30D,44C,65B,107C,114B,135G,142B,156C,177B,205C,219B,240A,248C,257B,271E,278G,285B,292A,300B,310C,324B,338D,366C,373B,394C,401A,409B,450F,464B,499F,506C,513B,520A,529G,545B,559D,566A,574B,587A,607D,619C,624G,631C,645F,652C,659B,666F,687G,694C,701B,729C,743B,750F,778X"
+  },
+  "The pickup and bars one to two. It starts with a pickup: a short first bar. Count the missing beats silently, then come in.": {
+   "f": "d645214ce1bd.mp3",
+   "d": 7.17,
+   "v": "0X,1B,8A,15C,24A,32C,55B,62A,70D,101B,108F,122B,143C,164B,178F,185C,213B,241D,262F,276A,284C,293A,301C,318A,326C,347B,368E,375F,382B,396C,403B,410A,418D,437C,444B,451C,458A,466C,489E,496B,531A,539B,580C,587B,636C,671A,679C,684B,710X"
+  },
+  "Bars three to four.": {
+   "f": "d965364388c4.mp3",
+   "d": 1.73,
+   "v": "0A,3C,30B,58A,66B,96G,110E,145B,159X"
+  },
+  "Bars five to six.": {
+   "f": "184587d6545a.mp3",
+   "d": 1.71,
+   "v": "0A,3D,34B,41A,49H,65C,72B,107C,121B,156X"
+  },
+  "Bars seven to eight. Watch the dotted note: hold it for one and a half times its value. There's a tie: play the note once, and hold it through both values.": {
+   "f": "2c6c34f15b5c.mp3",
+   "d": 8.85,
+   "v": "0X,7B,13D,30C,34B,53C,60G,67B,88C,109B,137C,151F,179B,228C,249B,263E,291B,312G,319F,333B,354D,375H,382B,389D,403C,410B,445A,456B,498C,526B,547C,554E,582C,589B,610C,624A,632C,655B,662F,676D,683B,704C,718E,732B,774A,782C,802B,809A,817C,838B,880X"
+  },
+  "Bars nine to ten.": {
+   "f": "ae12fb5bb72d.mp3",
+   "d": 1.69,
+   "v": "0A,4E,16H,23D,37B,44C,65B,93C,135B,156X"
+  },
+  "Bars eleven to twelve.": {
+   "f": "eb1b383964b2.mp3",
+   "d": 1.98,
+   "v": "0A,4E,16A,24D,34B,48C,69G,76C,90B,125F,132C,146E,153F,160G,167B,188X"
+  },
+  "Bars thirteen to fourteen.": {
+   "f": "386b03c8b0f1.mp3",
+   "d": 2.15,
+   "v": "0A,4D,31C,36B,54C,61B,103C,110G,131E,138B,145C,159B,201X"
+  },
+  "Bars fifteen to sixteen. Watch the dotted note: hold it for one and a half times its value. There's a tie: play the note once, and hold it through both values.": {
+   "f": "3db87319e73d.mp3",
+   "d": 9.3,
+   "v": "0X,7B,12E,23D,37B,44G,51B,114C,121B,170C,191F,205C,212B,275C,296B,310E,331F,338B,352G,359E,366F,380C,401D,422H,429D,450C,457B,492A,500C,524B,545C,587B,594C,601B,608D,633C,640B,671C,678A,686C,709B,723F,730D,744B,821A,829C,850B,857A,865C,883B,925X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the fretting hand.": {
+   "f": "fe38aaa70201.mp3",
+   "d": 4.97,
+   "v": "0X,1B,6C,25E,32F,39C,46E,60F,74B,109C,130A,138C,156A,172C,182A,191E,212B,226C,252E,257F,275E,282A,290B,309C,323E,330G,337C,351A,360F,365C,369B,390G,404B,425C,474B,488X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Amazing Grace all the way through.": {
+   "f": "905ab6340c52.mp3",
+   "d": 5.46,
+   "v": "0X,2F,9C,16B,23D,51C,65A,73C,87B,122F,129B,143G,150B,157C,164B,192C,206E,213B,220C,227A,235C,250B,278C,285A,293C,312B,319C,347B,389C,396B,424E,438F,445A,453E,461F,475C,482B,510C,524B,538X"
+  }
+ }
+}

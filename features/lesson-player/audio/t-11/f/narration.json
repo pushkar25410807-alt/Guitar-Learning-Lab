@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "You don't need a studio to record, or a loud amp to practise. A small audio interface, headphones and a computer or phone are enough to sound great and stay quiet.": {
+   "f": "053059dab234.mp3",
+   "d": 10.03,
+   "v": "0X,1B,11C,25B,74C,88F,165B,179E,200C,207A,223B,228C,240B,247C,268A,276B,281C,292A,304B,360C,395B,402C,409B,423A,431E,441F,455B,504G,518C,525B,546C,560B,581C,602B,637A,645B,674E,709G,716C,730B,751C,758D,772B,779C,786D,793H,800B,828C,835B,849H,863C,870B,919C,933B,947F,954C,961B,968C,975B,996X"
+  },
+  "An audio interface converts your guitar's signal into digital audio. Plug the guitar into its instrument input, set the gain so the loudest notes don't clip into the red, and use amp-simulation software or this app's rig for the tone.": {
+   "f": "939965d1b12d.mp3",
+   "d": 14.14,
+   "v": "0B,11E,25B,32C,53F,60B,81G,88C,95B,130G,137C,151F,165B,186C,193D,212C,217B,235C,242B,249C,256B,305F,340E,354C,375B,382F,389B,396C,417B,424A,432D,444C,449A,457C,475B,482C,496D,510B,524E,538B,552G,559B,587A,595B,621A,629F,649B,663C,684B,698A,706C,739B,767C,802B,830C,844B,879C,914A,922B,958C,965F,972C,986B,1007C,1042B,1070C,1084A,1092B,1111C,1132B,1188A,1197F,1202C,1214B,1235E,1242F,1249C,1256B,1270C,1284F,1312B,1319C,1326B,1333G,1340B,1354C,1382B,1410X"
+  },
+  "For quiet practice, use headphones with the interface or a headphone amp. Keep the volume moderate to protect your hearing: if you can't hear someone speaking next to you, it's too loud. Take breaks every hour.": {
+   "f": "fe151c85cd7e.mp3",
+   "d": 11.65,
+   "v": "0X,2G,9E,36B,43A,58B,128C,142F,163C,170B,184F,198A,206B,252C,259B,287E,301B,308C,329B,350C,357B,364C,392A,415C,426A,436B,468G,475D,482B,503A,520E,525B,544C,558A,567B,572C,591B,605E,612F,640B,661C,682B,689G,696B,703D,722C,727B,766A,774C,781B,787A,795B,826C,840B,861F,882B,910C,924B,931C,959E,966B,987C,1008B,1015C,1036A,1051B,1057C,1063B,1084C,1098G,1105C,1126E,1133H,1140C,1154B,1161X"
+  },
+  "For an acoustic, a phone placed about thirty centimetres away, pointed where the neck meets the body, records surprisingly well. Use a quiet room, and record regularly to hear your progress.": {
+   "f": "117e57223937.mp3",
+   "d": 11.43,
+   "v": "0X,1B,6G,11C,46B,67C,74B,81C,102G,116C,123B,137A,145C,163B,191C,198A,211B,229C,236B,271C,285B,292C,299B,320E,327F,341C,362B,369C,376A,391E,398B,433F,440C,454B,461C,482A,507B,534A,548B,577F,619B,640A,656B,705F,719C,726E,740B,747C,782B,810C,817E,831B,852A,860B,868C,875B,882A,892C,907A,916C,922F,955A,963B,1036C,1043B,1050C,1057A,1073B,1078C,1090B,1104C,1111B,1139X"
+  },
+  "Recording yourself is the best teacher you'll ever have.": {
+   "f": "c915ea669e5d.mp3",
+   "d": 3.35,
+   "v": "0X,2B,7F,74B,81C,95H,102B,109C,123B,137A,145C,170B,219C,240H,247C,296B,303G,324X"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The classical guitar is like a small orchestra. Where you pluck the string changes its colour, and slurs, called ligados, connect notes smoothly, like a singer.": {
+   "f": "cee54fcd3fa0.mp3",
+   "d": 10.77,
+   "v": "0B,4C,8B,22C,29B,71D,106E,120B,169A,178E,196F,210E,217F,224B,266D,273B,287X,335B,341C,347F,354A,362D,372C,377A,385C,401B,457C,464B,513C,534E,541F,555B,576X,589B,620A,628E,634F,639E,660B,692E,706F,713A,722B,727C,731D,756E,763F,794B,828C,841B,862C,869E,876B,913A,918F,926A,934B,972X,984B,991A,998B,1033C,1054B,1075X"
+  },
+  "Pluck near the bridge, and the sound is bright and metallic: ponticello. Pluck over the soundhole, and it's round and normal. Pluck near the neck, and it's warm and soft: tasto, or dolce.": {
+   "f": "aedea41ebea5.mp3",
+   "d": 12.33,
+   "v": "0B,5D,10C,17B,52A,69B,75C,81B,116X,137B,168C,182E,189B,210A,224B,230D,235C,263A,271C,296E,303H,310C,317B,367E,372B,379D,400B,414C,421A,429F,452B,459X,480B,487F,508G,515B,543C,550E,557A,565B,571E,591A,603B,628F,642B,649C,663E,670B,677C,705E,712F,726B,747X,759B,792D,803B,831F,845C,873B,901C,908B,929F,943E,964A,972F,981B,995E,1009G,1016B,1037X,1065B,1069G,1073C,1080B,1087F,1129B,1148E,1174F,1202C,1216B,1230X"
+  },
+  "Use colour to contrast phrases. Repeat a phrase dolce, and it sounds like an echo.": {
+   "f": "a9d3978b3285.mp3",
+   "d": 5.85,
+   "v": "0B,10F,24C,45F,59C,73F,94B,108D,122B,136G,143B,157C,164B,213X,240B,248A,256B,283G,304B,311C,318B,332E,346F,360B,374C,388B,402X,421B,454C,461E,468F,482B,489H,496B,517C,531E,559F,573B,580X"
+  },
+  "An ascending ligado is a hammer-on. Pluck the first note, then bring the finger down firmly and quickly on the higher fret, right behind it. The second note sounds without plucking.": {
+   "f": "a827563cbea3.mp3",
+   "d": 11.5,
+   "v": "0X,1B,28C,35B,63E,98F,126B,140C,161A,170E,196A,204B,250F,265A,275B,286G,300F,321C,328E,335B,363C,386B,400A,408B,434G,448B,469C,490E,497C,504G,518F,532A,545B,586F,607B,649E,656F,663A,673D,693E,700B,707F,714G,728B,735C,742B,763X,784B,804A,812B,825E,846B,888X,926B,943C,950B,964C,978E,985B,1013C,1020E,1027F,1055B,1062C,1069A,1090F,1098B,1147X"
+  },
+  "A descending ligado is a pull-off. With both fingers down, pull the upper finger slightly sideways off the string, almost plucking it, so the lower note sounds.": {
+   "f": "3ff6e3b40efc.mp3",
+   "d": 10.41,
+   "v": "0B,33C,40B,75D,100E,107F,131B,145A,153F,175A,183E,201G,222X,264B,272A,280E,293F,314G,321B,349C,377E,384C,398B,422F,437B,458D,465A,478G,492B,541C,548A,556B,584D,598C,605B,612F,619B,640E,654G,661B,696C,703B,738X,753B,758F,762A,770F,776B,782A,790D,804C,808B,855X,880B,887C,893B,907A,916E,922F,927E,934C,962B,983C,997E,1018B,1039X"
+  },
+  "Colour and slurs make your playing speak. Use them with taste.": {
+   "f": "47082e529326.mp3",
+   "d": 4.05,
+   "v": "0C,10E,24B,31C,45B,66E,87F,101B,115A,123C,130B,137A,145H,160C,167B,237X,268B,274F,293B,307A,318F,325G,331B,338C,359B,401X"
+  }
+ }
+}

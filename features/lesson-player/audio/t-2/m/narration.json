@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Pickups are magnets wrapped in wire, sitting under the strings. Their type and position have a huge effect on the sound, before any pedal or amp.": {
+   "f": "269f332d21bc.mp3",
+   "d": 9.34,
+   "v": "0B,7E,27A,40B,45C,49D,59C,63A,80C,89B,96A,104B,127F,134B,141F,190C,197B,211F,218B,225X,245B,276C,290B,339C,374B,388X,432B,442E,463C,470A,483B,515C,522B,564G,571B,599F,606B,620G,634C,641B,648E,662A,671C,678B,691C,698E,705F,712A,720B,769G,782E,789B,803A,811C,824B,831E,845F,852A,860E,876A,884C,898E,905A,923B,931X"
+  },
+  "Single-coil pickups are bright, clear and glassy, with a little hum. Humbuckers use two coils to cancel the hum, and sound thicker, warmer and louder, great for distortion. Piezo pickups on acoustics read the vibration of the bridge directly.": {
+   "f": "10ba133cb049.mp3",
+   "d": 16.32,
+   "v": "0B,16E,58A,66B,76C,83D,93C,97A,108B,115C,121A,138B,146D,153B,183A,191B,213E,234H,255C,269B,304X,323B,356H,370D,384C,391A,400B,417X,455A,463D,474A,484F,489B,507F,556E,584B,591E,598B,612C,647B,654E,661F,668B,675D,689C,696A,716B,745C,759B,766C,780E,787C,794B,808C,836B,850X,865B,889A,899E,910C,924B,931C,938F,959B,980X,995B,1012C,1026B,1033G,1040B,1075E,1089B,1131X,1168A,1176B,1196E,1203A,1211F,1221D,1235C,1242A,1253B,1258E,1263A,1271C,1278F,1298B,1347C,1368F,1382B,1410G,1417C,1424A,1439B,1444C,1448B,1483G,1490B,1497A,1513B,1519C,1525B,1560D,1567B,1581C,1588H,1609C,1616B,1630X"
+  },
+  "The neck pickup sits where the string swings widely: warm and round. The bridge pickup sits where it moves less: bright and biting. Listen to neck, middle, then bridge.": {
+   "f": "b2a5dbf12310.mp3",
+   "d": 10.82,
+   "v": "0X,1B,7C,20A,28C,42D,52C,56A,64B,108F,115B,185F,192B,213F,227C,234B,276X,293B,326A,334B,364C,385E,392A,400B,416X,455B,462A,469B,491A,499B,508D,518C,522A,530B,570F,584E,598A,609F,623B,637H,644C,651B,686X,709B,722D,729B,750A,758D,773C,777B,824C,851B,889C,917B,938A,948B,960E,967F,981B,995C,1009A,1023B,1030C,1037B,1079X"
+  },
+  "Neck for warmth, bridge for bite. Choose your pickup like choosing a voice.": {
+   "f": "afffd73dd811.mp3",
+   "d": 4.59,
+   "v": "0X,1B,7C,13B,27G,34F,55E,69A,79G,89B,107A,117B,140G,147A,155D,172E,179B,228F,263E,270A,278C,293D,303C,307A,315H,329C,336F,371B,378E,392G,406E,420B,455X"
+  }
+ }
+}

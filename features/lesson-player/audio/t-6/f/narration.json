@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Some pedals don't add distortion; they shape dynamics and tone. Compressor, EQ, wah and volume pedals are the tools that make a sound polished and expressive.": {
+   "f": "c51abf814045.mp3",
+   "d": 9.62,
+   "v": "0B,14F,21A,31C,46B,53F,67B,74C,81B,88C,109B,144E,151F,158B,193C,200A,208C,224B,238C,245B,280C,294A,302C,308B,342C,370B,391C,432B,437C,442A,455B,460C,465B,479C,513B,534F,555D,576B,583C,590G,604B,618A,626C,637B,644E,651F,658B,665C,672B,679F,721B,777C,784F,791B,798A,806E,827H,834C,841B,855C,876B,890A,902B,921C,928B,935G,949B,956X"
+  },
+  "A compressor evens out loud and soft notes, and adds sustain. It makes funk rhythms snappy and clean leads smooth. Listen without, then with.": {
+   "f": "453db132e68a.mp3",
+   "d": 8.55,
+   "v": "0X,1B,20A,31B,37C,42B,56E,63B,77G,84C,91B,105C,112B,133C,147E,161B,196F,203B,217C,231B,238A,249B,254C,280A,288B,336C,350B,364A,373C,397B,411A,419C,428B,435A,443E,456F,484B,491A,499B,516D,523A,531B,584C,605B,682C,703B,745F,752B,766C,773E,780B,794C,808F,822C,829B,850X"
+  },
+  "An EQ boosts or cuts frequency bands. Cut the low mud, boost the mids to cut through a band, or scoop the mids for a heavy metal sound.": {
+   "f": "c9ff40342e0d.mp3",
+   "d": 8.38,
+   "v": "0X,3B,56A,64C,75B,117F,131D,145B,166G,173B,180F,194B,208A,216C,249B,263C,284B,291A,299D,311B,332C,360A,369D,380B,436C,457B,485D,499B,506F,534A,542C,575B,582E,596F,610B,659C,673B,708C,729G,736B,743A,751C,760F,774B,788C,802E,809C,816B,830X"
+  },
+  "A wah pedal sweeps a filter as you rock it, making the guitar say wah. Auto-wah does it automatically, following your playing. A volume pedal lets you fade notes in, like a violin.": {
+   "f": "949b071ff7f6.mp3",
+   "d": 10.94,
+   "v": "0B,6F,18D,25A,33C,56B,140E,154C,161F,182G,196C,217B,231C,252B,287D,315B,329C,343B,350F,357D,378C,385B,392C,420E,434B,441C,455F,469D,476B,483C,497B,511E,525F,532B,553A,561B,612G,626B,654C,661A,669H,685C,706B,727C,769G,783E,790B,804A,812C,829E,843B,850C,857B,885G,899C,906B,927C,934B,955C,962B,997C,1018G,1025C,1039B,1046H,1053C,1060B,1088X"
+  },
+  "Subtle tools, big difference. They're the polish on your sound.": {
+   "f": "c6d5e585b45f.mp3",
+   "d": 3.67,
+   "v": "0X,1G,14C,21B,28E,35F,77B,98A,106B,130G,144B,200C,207A,215D,242H,249B,305C,319E,333B,354X"
+  }
+ }
+}

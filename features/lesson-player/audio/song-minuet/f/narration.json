@@ -1,0 +1,75 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Minuet in G. Christian Petzold 1725. In this video we'll read the song on the staff, find every note on the guitar, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "d758baa95476.mp3",
+   "d": 14.85,
+   "v": "0X,1B,33C,40B,68F,89B,110X,130B,165A,173C,188B,223F,230E,237A,245C,265E,272B,300C,307G,314C,321D,335B,370F,377B,398G,405H,419C,426B,447C,468B,482C,496B,503A,511B,538F,552B,566F,573B,608E,615F,636A,644B,653A,661D,681C,689G,717B,731C,752G,759B,773C,787B,794E,808A,816B,832C,853D,867C,874B,881C,916B,923G,937C,944B,958A,966C,975B,989G,996B,1003C,1017B,1045C,1066F,1073C,1087A,1100C,1137B,1158C,1172B,1193C,1200F,1214B,1235C,1256B,1263C,1277A,1285C,1300B,1307A,1316C,1343B,1406C,1413G,1420B,1427C,1441B,1455C,1476B,1483X"
+  },
+  "Before you play, read the signs at the start of the staff. The key signature has one sharp: F sharp. So every F is played sharp. The song is in G major.": {
+   "f": "efb77ecd090a.mp3",
+   "d": 9.24,
+   "v": "0X,6B,16G,23E,30B,37A,45C,67B,81F,88B,123C,137B,158A,166B,200C,214B,242C,256B,263G,277B,284C,305B,319C,354B,396C,417B,424F,438B,459D,469C,473A,484C,513G,520B,534D,544C,548A,562B,570C,577F,584C,598G,605B,619C,633G,640B,647A,655C,683B,697D,707C,711A,735C,749B,777E,791C,812B,861A,869C,876B,896C,917X"
+  },
+  "The time signature is three-four: three beats in every bar, counted one, two, three. The tempo is about 96 beats per minute.": {
+   "f": "09cceb594304.mp3",
+   "d": 7.79,
+   "v": "0X,5B,15D,34C,39B,78F,99C,106B,141G,148B,155H,183B,204A,212B,246C,267B,274A,282D,298C,306A,314C,335B,356F,363D,370B,384C,405B,461C,489B,510C,524A,533F,545B,566A,574C,586A,599B,651C,665B,700A,708C,751B,772X"
+  },
+  "This song uses nine different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "efa3bff78ae4.mp3",
+   "d": 8.04,
+   "v": "0X,5B,36D,43C,57B,106A,114B,142G,156C,184B,212C,226B,247A,255C,269B,276E,283F,297A,305F,318C,332B,346D,367H,374C,381B,402C,416F,437B,465F,472B,514F,521C,528B,577D,584A,594B,616C,630E,637G,651C,665F,672C,679B,707G,721B,742C,763B,770F,798X"
+  },
+  "Bars one to two.": {
+   "f": "038fe60ec5d4.mp3",
+   "d": 1.64,
+   "v": "0A,3E,18D,39B,46F,67B,102C,116B,123F,130B,144C,151X"
+  },
+  "Bars three to four.": {
+   "f": "d965364388c4.mp3",
+   "d": 1.73,
+   "v": "0A,3C,30B,58A,66B,96G,110E,145B,159X"
+  },
+  "Bars five to six.": {
+   "f": "184587d6545a.mp3",
+   "d": 1.71,
+   "v": "0A,3D,34B,41A,49H,65C,72B,107C,121B,156X"
+  },
+  "Bars seven to eight. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "e6704910e300.mp3",
+   "d": 5.27,
+   "v": "0X,6B,12D,30C,35B,53C,60G,67B,88C,102B,137C,144F,165C,172B,235C,256B,277C,298B,326G,333F,347C,368D,389H,396B,403D,422C,427B,459A,467C,485B,520X"
+  },
+  "Bars nine to ten.": {
+   "f": "ae12fb5bb72d.mp3",
+   "d": 1.69,
+   "v": "0A,4E,16H,23D,37B,44C,65B,93C,135B,156X"
+  },
+  "Bars eleven to twelve.": {
+   "f": "eb1b383964b2.mp3",
+   "d": 1.98,
+   "v": "0A,4E,16A,24D,34B,48C,69G,76C,90B,125F,132C,146E,153F,160G,167B,188X"
+  },
+  "Bars thirteen to fourteen.": {
+   "f": "386b03c8b0f1.mp3",
+   "d": 2.15,
+   "v": "0A,4D,31C,36B,54C,61B,103C,110G,131E,138B,145C,159B,201X"
+  },
+  "Bars fifteen to sixteen. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "2f3f90a456aa.mp3",
+   "d": 5.8,
+   "v": "0X,6B,11D,34C,40B,72C,86B,121C,128B,177C,198F,212C,219B,282C,303B,331C,345B,373G,380F,394C,415D,436H,443B,450D,464C,471B,478A,486B,509A,517C,539B,574X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the fretting hand.": {
+   "f": "fe38aaa70201.mp3",
+   "d": 4.97,
+   "v": "0X,1B,6C,25E,32F,39C,46E,60F,74B,109C,130A,138C,156A,172C,182A,191E,212B,226C,252E,257F,275E,282A,290B,309C,323E,330G,337C,351A,360F,365C,369B,390G,404B,425C,474B,488X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Minuet in G all the way through.": {
+   "f": "bb9173968873.mp3",
+   "d": 5.4,
+   "v": "0X,3B,7F,11C,18B,25D,53C,60B,67A,75C,87B,115F,129B,136G,150C,157B,185C,213B,220C,248B,262C,269B,283A,291C,312B,319A,327C,332F,351C,358B,428E,442F,456E,463F,470C,477B,498C,519B,533X"
+  }
+ }
+}

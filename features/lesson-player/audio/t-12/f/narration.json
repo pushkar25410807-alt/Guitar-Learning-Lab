@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The bass needs a rig that handles deep low frequencies cleanly, with punch and clarity. Bass amps, cabinets and pedals are built for that job.": {
+   "f": "53c16a748013.mp3",
+   "d": 8.3,
+   "v": "0X,1B,8A,15C,22B,71C,78F,92C,106B,120C,148B,190A,198C,216B,230G,244F,265B,286C,307B,314C,328B,342C,356B,363A,371D,393C,400B,421C,442E,449C,456B,470C,477B,491C,526B,531C,536B,557C,571A,581B,587C,606A,614B,645C,652A,660C,678B,685F,699B,706C,713B,741G,748F,755B,762C,776B,790E,797F,804A,815B,823X"
+  },
+  "Many bassists send a clean DI signal straight to the PA, and use the amp on stage for their own monitoring and character. A compressor keeps the notes even, which is vital for a steady foundation.": {
+   "f": "a411c1631526.mp3",
+   "d": 12.14,
+   "v": "0X,2B,6C,17B,24A,32C,48B,76G,90C,111A,119B,158E,165F,172H,179B,200C,207B,214C,221E,228F,235B,284A,292D,308C,316A,335C,368B,410C,424A,432E,446A,454B,470C,484B,526C,533B,540A,550B,556C,561B,575A,585D,591B,597F,618B,646A,654C,681B,688C,709B,723C,751B,765C,772B,786A,797B,802C,807B,863C,884B,933G,940C,954B,961C,975F,989B,1010A,1018B,1037F,1065G,1072B,1128G,1135C,1142E,1149B,1156C,1163B,1212X"
+  },
+  "Clean and round for pop and film songs.": {
+   "f": "2e85f377119b.mp3",
+   "d": 2.58,
+   "v": "0X,4B,28C,49A,57C,84B,91G,98A,106D,117C,122A,137B,150G,157B,171A,180B,193E,228B,249X"
+  },
+  "Driven and growling for rock.": {
+   "f": "19c153a90186.mp3",
+   "d": 2.07,
+   "v": "0X,5B,29G,36C,43B,92E,99H,106B,120G,127C,134G,141E,169B,197X"
+  },
+  "And deep, dark and warm for dub and reggae.": {
+   "f": "06f155414136.mp3",
+   "d": 2.75,
+   "v": "0X,1B,8C,35B,70F,77D,84F,119B,133A,141G,146F,157B,164D,171A,179F,198A,206C,211B,264X"
+  },
+  "A great bass tone is felt as much as heard.": {
+   "f": "3b2ef200cc4f.mp3",
+   "d": 2.9,
+   "v": "0X,2B,6C,17B,38A,46C,64B,78C,99B,106C,113B,127A,135C,149B,177A,186C,192B,246C,253B,267G,274X"
+  }
+ }
+}

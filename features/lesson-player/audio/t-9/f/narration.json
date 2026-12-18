@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The same pedals in a different order can sound completely different. There's a standard order that works for most players, and knowing why helps you break the rules on purpose.": {
+   "f": "4d9dfdeecac7.mp3",
+   "d": 9.64,
+   "v": "0X,2B,23C,30B,37A,45C,56B,63E,77F,84B,119G,126C,133E,140F,154C,168B,203C,217E,224F,245A,253B,320G,334B,362C,383B,390A,398C,411B,432A,445B,469E,497B,532F,539C,546B,574A,583C,590B,596A,604H,617C,624B,631C,645B,659C,722B,736F,743C,750H,757C,771B,792A,800C,821B,828C,835F,870B,877D,884A,892C,906A,914C,933B,961X"
+  },
+  "Tuner first. Then filters and dynamics, like wah and compressor. Then drive pedals. Then modulation. Then delay and reverb last, because they recreate a space, which should come after the sound is shaped.": {
+   "f": "8ee56a33fb38.mp3",
+   "d": 12.03,
+   "v": "0X,1B,24G,38B,101C,119G,126B,140C,161B,182C,217A,226C,232B,245H,252C,259B,273F,280D,299C,304B,329A,344B,365C,372B,386A,394C,415B,429D,436B,443A,451C,469A,478B,508C,529B,543C,557A,566C,573F,587B,594C,601B,643C,664A,672C,682B,703H,710C,724B,738C,745F,759G,766B,794H,801D,815B,822A,830B,867C,874F,888B,916C,923B,965C,972B,993F,1000B,1007F,1021A,1029D,1039C,1043A,1051B,1064G,1071B,1099C,1113E,1120B,1162C,1169A,1180B,1198X"
+  },
+  "Listen to delay after distortion: clean, separate repeats.": {
+   "f": "01cb95071f11.mp3",
+   "d": 3.93,
+   "v": "0X,1B,13F,34B,48C,55H,62C,69B,83C,97B,146E,160F,167B,174C,188B,202C,209A,217H,235C,242B,284A,292F,317A,325B,386X"
+  },
+  "Now delay before distortion: the repeats get distorted too, and turn into a messy wash.": {
+   "f": "22561206b82c.mp3",
+   "d": 5.67,
+   "v": "0X,1B,8C,28B,49C,63B,84G,91B,140E,147F,154B,161C,182B,189C,210B,217A,223F,229A,234B,266C,287B,357C,371B,378F,385C,399B,406C,439E,444F,462C,469A,479C,485B,505F,519E,533B,561X"
+  },
+  "Learn the rules, then break them when it sounds good.": {
+   "f": "da448666a975.mp3",
+   "d": 2.94,
+   "v": "0X,3B,15C,29A,37C,44G,50E,57H,78B,92C,99F,106A,114C,125B,146C,153A,161F,171C,178B,199C,206E,213A,221B,227C,254B,282X"
+  }
+ }
+}

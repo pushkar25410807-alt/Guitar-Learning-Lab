@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "You don't need a studio to record, or a loud amp to practise. A small audio interface, headphones and a computer or phone are enough to sound great and stay quiet.": {
+   "f": "7ff9fecd707d.mp3",
+   "d": 11.39,
+   "v": "0B,7E,21B,77C,91E,98F,119B,126E,168B,182X,205B,212E,218B,225C,232F,239C,260E,267B,274C,295A,303B,308C,320A,331B,335C,339B,395X,444B,464A,473E,488F,502E,516B,530F,551B,565G,579C,586B,637C,644B,657G,664E,678F,699B,706C,713B,734A,742F,767B,774E,802G,816E,823F,830A,838B,850C,877B,888C,902D,909G,916B,944C,951E,958F,965B,986C,993B,1060C,1067B,1088F,1095C,1102B,1109C,1116B,1137X"
+  },
+  "An audio interface converts your guitar's signal into digital audio. Plug the guitar into its instrument input, set the gain so the loudest notes don't clip into the red, and use amp-simulation software or this app's rig for the tone.": {
+   "f": "21c32ff9ac16.mp3",
+   "d": 16.02,
+   "v": "0X,1B,6C,10E,24B,31C,45E,52F,59B,80G,87C,94B,122X,140B,146C,159G,166F,201B,208C,222D,241C,246B,278C,285E,292F,306B,320F,362E,369F,376E,390B,411E,418F,432X,485D,494B,529C,543E,550D,564C,571B,578F,599B,641A,649B,671A,679F,699B,760C,767G,774B,781C,809B,865G,872B,879A,889C,898A,906B,930C,944A,952B,996E,1000F,1007A,1015F,1029A,1037B,1048F,1062B,1069C,1076B,1090C,1097B,1153C,1160F,1188C,1202A,1210B,1225A,1233C,1242H,1249C,1256B,1298E,1312B,1326F,1333C,1347B,1368X,1389B,1396F,1402B,1430C,1437A,1445F,1465E,1473H,1480C,1487B,1536E,1564F,1592B,1599X"
+  },
+  "For quiet practice, use headphones with the interface or a headphone amp. Keep the volume moderate to protect your hearing: if you can't hear someone speaking next to you, it's too loud. Take breaks every hour.": {
+   "f": "4e5218fde91c.mp3",
+   "d": 12.99,
+   "v": "0B,7E,27B,41A,54B,109X,130B,135F,140B,147C,161B,175G,182E,189F,217A,225B,264G,278C,285B,331E,337B,344C,358B,372G,379E,393F,400A,408C,421E,428A,443B,451X,464B,520G,527E,534F,541B,548F,555A,573E,577B,609A,620B,626C,638B,659E,666B,687F,694B,757G,764B,771D,790C,795B,834A,842E,849B,855A,863B,889C,910B,945F,966B,973X,992B,1005F,1033A,1048C,1062E,1076B,1097X,1131B,1138C,1152A,1167B,1172C,1184B,1212C,1226G,1233B,1247C,1261E,1275B,1296X"
+  },
+  "For an acoustic, a phone placed about thirty centimetres away, pointed where the neck meets the body, records surprisingly well. Use a quiet room, and record regularly to hear your progress.": {
+   "f": "663b75d40a75.mp3",
+   "d": 12.84,
+   "v": "0B,5F,10C,24F,45B,87X,107B,112C,116G,130E,144F,158A,166H,177C,184B,198A,206C,219A,230F,253B,288C,295B,309A,317B,334F,360E,365C,383B,423A,431E,440B,475F,489C,496B,503C,524A,553B,578A,586E,598B,640X,655B,664E,699B,727A,743B,749C,755B,797F,818E,825F,839B,846X,897B,919E,947B,961F,989A,1006B,1053E,1081B,1102F,1123C,1130B,1186C,1193E,1200A,1208E,1232C,1239B,1281X"
+  },
+  "Recording yourself is the best teacher you'll ever have.": {
+   "f": "db4df4f2d90a.mp3",
+   "d": 3.69,
+   "v": "0X,1B,5A,8E,40B,61C,68E,75B,89C,96H,110G,124X,148B,165A,173C,196B,238F,259B,273F,287C,294G,301C,336E,343G,357B,364X"
+  }
+ }
+}

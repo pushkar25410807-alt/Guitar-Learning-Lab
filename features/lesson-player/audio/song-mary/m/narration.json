@@ -1,0 +1,55 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Mary Had a Little Lamb. Traditional USA, 1830s. In this video we'll read the song on the staff, find every note on the guitar, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "ede7be6734c5.mp3",
+   "d": 17.28,
+   "v": "0B,9C,23B,37C,51B,58G,65B,72G,79F,89E,93H,100C,121B,142X,172B,205A,213E,219F,246C,253B,267C,274B,318D,325A,335B,342C,349E,356B,377C,391B,398C,412F,426B,440F,468B,547X,561B,623F,658B,700E,714F,721E,728A,736B,749A,757C,774E,781G,802X,826B,832G,838D,845E,852B,859C,880B,887G,894B,901C,915E,922B,929D,939C,943A,951B,967C,981E,1009B,1038A,1046F,1067B,1088G,1095B,1102C,1109B,1123A,1131C,1144B,1151G,1165B,1172C,1179B,1228X,1247B,1254E,1260B,1267A,1275C,1288B,1295C,1302E,1309B,1337X,1356B,1392E,1406F,1413B,1441C,1448A,1456C,1463B,1476C,1490A,1499E,1513F,1520B,1534X,1570B,1575G,1580F,1608B,1652C,1659B,1694C,1701A,1711B,1726X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in C major.": {
+   "f": "872dd6ec1683.mp3",
+   "d": 8.9,
+   "v": "0X,1B,6G,18E,25B,32F,39H,60C,74B,88X,100B,106F,112B,154D,161E,168B,189C,196B,224D,231B,280C,294E,301B,322X,362F,382C,389E,396F,403B,417D,427C,431A,450B,461E,482G,496C,503A,511B,550C,578B,599A,607B,627E,634B,655C,678B,685E,692F,699B,720E,727F,755B,825A,835C,844B,851F,865B,886X"
+  },
+  "The time signature is four-four: four beats in every bar, counted one, two, three, four. The tempo is about 100 beats per minute.": {
+   "f": "5ac711b5d7e9.mp3",
+   "d": 8.98,
+   "v": "0X,1B,9C,30B,37A,46B,83F,97B,118G,132E,139F,146G,160E,195C,221B,226G,231E,238A,246B,286C,307B,314A,322D,355C,361B,383C,397E,404F,418B,425F,432E,439C,453F,502B,523G,537E,565B,572X,616B,622C,642A,650E,666F,673A,684B,698A,706C,725B,732F,746E,753C,760B,781A,789B,816A,824C,842A,853B,860C,866B,894X"
+  },
+  "This song uses four different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "35403f06261b.mp3",
+   "d": 8.83,
+   "v": "0X,1B,27E,34F,69B,97A,105E,123B,144G,151B,158C,172E,179A,187B,216X,249B,294D,301G,308B,315A,335E,344B,365D,393C,400B,407C,414B,421X,451B,458E,464B,492F,499E,506A,518B,526X,538B,560F,567E,574B,623E,630A,638B,651A,659C,673E,680G,701X,726B,742F,749C,763E,777G,791B,798F,812E,840F,847A,858B,878X"
+  },
+  "Bars one to two.": {
+   "f": "a15fe41c7eb3.mp3",
+   "d": 1.64,
+   "v": "0A,3D,30E,37F,75E,82C,124B,131F,152B,159X"
+  },
+  "Bars three to four.": {
+   "f": "b20fe2e254d6.mp3",
+   "d": 1.73,
+   "v": "0X,1B,8D,27C,32B,78F,106G,120E,155B,169X"
+  },
+  "Bars five to six.": {
+   "f": "a8119bbaa4bd.mp3",
+   "d": 1.64,
+   "v": "0X,1A,5D,31C,38B,62D,69E,76C,83B,111C,125B,160X"
+  },
+  "Bars seven to eight.": {
+   "f": "0d8da11cc1fc.mp3",
+   "d": 1.62,
+   "v": "0B,7D,26C,31B,56C,63G,70F,105C,112B,154X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the fretting hand.": {
+   "f": "4ddd9561e044.mp3",
+   "d": 5.67,
+   "v": "0X,1B,7C,20E,27F,41E,62F,69B,83E,97B,118C,139A,149E,162F,176B,209A,217E,226A,234F,278C,285F,299E,313A,321B,333A,341D,357C,364G,371B,385X,406B,420F,434B,462G,476B,497C,532A,541B,561X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Mary Had a Little Lamb all the way through.": {
+   "f": "338faab42525.mp3",
+   "d": 6.57,
+   "v": "0X,1F,8C,15B,36D,50C,71X,95B,101C,106B,134F,141E,155C,162G,176C,183B,197C,204B,218E,232F,239C,246B,288X,301B,339F,346A,354H,366C,373B,380A,391C,405B,444C,457B,485F,492A,503C,522A,537B,543E,555F,562A,572B,578F,591C,598B,619F,633A,641B,653X"
+  }
+ }
+}

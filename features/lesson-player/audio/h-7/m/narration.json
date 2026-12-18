@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "High gain makes everything louder, including mistakes and noise. Great rock and metal players sound tight because they control every string that isn't meant to ring. Listen to a sloppy riff, then a tight one.": {
+   "f": "4d6b6ac00793.mp3",
+   "d": 13.42,
+   "v": "0B,6D,19C,47B,61A,69C,76B,90C,104G,111B,132C,146H,153C,167E,174F,188B,195X,214B,218F,243B,264A,273C,277B,302C,316B,337C,358E,365F,372E,386B,440X,455B,462H,468C,475F,489E,510C,538A,546C,551G,555E,562A,570H,584C,591B,598F,626B,640C,647E,654C,675E,682B,763C,770B,791E,819F,833C,847G,854B,889C,910B,945A,953B,960F,981B,1042A,1066B,1092F,1120B,1141A,1149B,1165F,1179B,1193G,1207B,1214X,1239B,1248C,1262D,1290B,1297F,1311E,1332B,1339X"
+  },
+  "Use less gain than you think. Too much turns chords to mush and adds hiss. Set it so chords are still clear, then add a noise gate if needed.": {
+   "f": "22814432be8f.mp3",
+   "d": 9.15,
+   "v": "0B,5F,17B,24H,31C,66B,94F,108B,122C,129B,185F,197A,205C,210B,222E,243F,257E,292B,320A,335D,342B,355A,366C,417B,473X,509B,518C,525G,532B,553E,595B,609F,637B,672F,679C,686B,700X,713B,720C,747B,761C,775E,782B,796C,817B,852G,859A,867B,912X"
+  },
+  "The fretting hand mutes strings below and above the notes you play. The tip of the finger touches the next string down, and the underside of the fingers rests lightly on the higher strings. Lift slightly off a note to stop it instantly.": {
+   "f": "512e719fcc69.mp3",
+   "d": 14.7,
+   "v": "0B,10G,17B,38C,80B,94A,103F,112B,168A,178C,184E,211F,225X,243B,247A,255E,267G,281B,288C,302B,316F,330A,338H,352C,366B,380X,424B,448A,461B,466G,471B,478G,492B,513A,521F,541B,583C,597B,653C,681E,688C,702B,716C,739B,760D,767A,775B,799D,813C,820F,827G,834B,841G,855B,904X,933B,938C,950B,957G,964F,971E,985B,1020E,1027A,1038E,1056B,1098C,1105B,1147X,1189B,1229H,1243B,1271E,1278G,1285F,1292C,1299E,1306A,1314B,1343E,1350F,1357A,1365B,1426H,1447C,1454B,1468X"
+  },
+  "The picking hand palm rests on the low strings you aren't playing, and moves with you as you cross strings. Together, both hands cover every string.": {
+   "f": "09e60e3322cc.mp3",
+   "d": 9.41,
+   "v": "0X,1B,6A,10C,62B,69A,77D,103C,111A,121F,127B,133C,140G,147B,168D,175A,181C,189A,200E,210F,224B,259F,280D,287A,295H,308C,322B,378C,392A,400F,473B,494F,508E,536B,613X,655B,663C,684B,712X,739B,745E,750F,757G,764C,799E,820F,827G,834F,841B,855G,869B,904C,911B,939X"
+  },
+  "Silence between notes is as important as the notes. That's what makes it tight.": {
+   "f": "020c2ffa431c.mp3",
+   "d": 5.42,
+   "v": "0X,1B,14D,21C,28B,77F,84B,91C,112E,119B,154X,170B,179F,193B,207A,219E,243F,257B,264A,272C,286B,300C,314E,321F,328A,337B,396C,409G,416F,430A,446C,453B,488D,507C,512B,537X"
+  }
+ }
+}

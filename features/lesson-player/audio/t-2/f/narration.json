@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Pickups are magnets wrapped in wire, sitting under the strings. Their type and position have a huge effect on the sound, before any pedal or amp.": {
+   "f": "51abbeb24d3b.mp3",
+   "d": 8.47,
+   "v": "0X,1A,7C,13A,19C,37B,51E,58F,65A,81C,111E,116F,134B,176F,183C,190B,197C,211B,246C,260B,302C,309B,344C,379B,391D,412B,423A,425B,433A,441B,485C,506B,520G,534B,562G,576B,583E,604A,613B,632C,639E,653B,674A,685B,691G,697E,704B,718A,726C,742E,756F,770E,784B,791C,812A,833B,843X"
+  },
+  "Single-coil pickups are bright, clear and glassy, with a little hum. Humbuckers use two coils to cancel the hum, and sound thicker, warmer and louder, great for distortion. Piezo pickups on acoustics read the vibration of the bridge directly.": {
+   "f": "37875c7b43df.mp3",
+   "d": 14.21,
+   "v": "0B,17F,38E,59A,67C,100B,121A,140B,145D,150B,199C,206B,213C,241A,249B,273F,280B,315H,322D,336C,343A,351B,361C,389B,396D,406C,410A,418F,424B,493E,514B,521E,528F,535B,549C,577B,584E,591F,598D,612C,619A,627C,661B,675C,682E,689C,696B,710C,738H,745E,752F,766E,773A,782C,817B,831C,845B,895G,902B,937C,944F,951B,986C,1014A,1022B,1050A,1058C,1066A,1074C,1090B,1118A,1130G,1135C,1140B,1161C,1168F,1189B,1210C,1217G,1224C,1231A,1244B,1248C,1252B,1287G,1294B,1301A,1316B,1357C,1364A,1372C,1378B,1418X"
+  },
+  "The neck pickup sits where the string swings widely: warm and round. The bridge pickup sits where it moves less: bright and biting. Listen to neck, middle, then bridge.": {
+   "f": "2f6e875603ea.mp3",
+   "d": 9.77,
+   "v": "0X,4B,11C,18B,25A,33C,42A,50C,64A,76B,86C,93B,114F,121B,142C,156B,184F,191B,212F,226B,268F,289E,303A,314C,328A,338C,352E,366C,373B,387C,415B,422A,430B,454A,460C,466A,474C,489B,538F,545B,559C,573B,580G,587B,601C,615B,647D,658B,679A,687D,695B,744C,772B,814C,842B,856A,864B,869E,880F,887B,894C,908A,916E,930C,937B,972X"
+  },
+  "Neck for warmth, bridge for bite. Choose your pickup like choosing a voice.": {
+   "f": "dc3fd4856f92.mp3",
+   "d": 4.12,
+   "v": "0X,2B,7C,25B,32G,39B,46F,53E,74F,81A,89B,129A,137D,149B,212F,226A,234C,260A,268H,278C,285B,341G,348E,369B,404X"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Drive pedals add grit and sustain before the amp. There are three families: overdrive, distortion and fuzz. They sound very different, and choosing the right one is part of every style.": {
+   "f": "174fe2491abc.mp3",
+   "d": 10.56,
+   "v": "0B,13D,20B,27A,35C,56E,63F,70B,77C,91B,126C,140B,182C,189B,196A,204C,219G,226F,233B,247C,268A,291C,303A,314C,326B,340C,347B,382G,389A,396B,403A,410C,414B,446C,460B,467G,474C,481B,488D,495C,502B,544E,551F,558B,572C,600G,614D,628C,635B,649C,663A,675C,687B,701C,715A,723C,737B,751C,765G,779B,793C,814B,856A,864C,880B,887F,894C,908B,915A,923D,943B,957C,978G,985B,1013A,1021C,1027B,1053X"
+  },
+  "Overdrive is gentle and warm, like a pushed amp. It responds to your touch: soft playing stays cleaner. Great for blues and classic rock.": {
+   "f": "0c4650a94ba6.mp3",
+   "d": 8.43,
+   "v": "0B,6C,11G,18F,25B,32D,42C,46A,54C,60B,87C,101B,108E,115H,129B,143F,150E,171A,179B,183H,187C,201A,209F,236B,243C,271A,284B,293C,321B,328A,336B,345A,353E,364A,372B,379F,400B,407D,421B,477F,484A,492H,509C,516B,544C,551B,600C,614B,621C,635H,656C,670B,677G,684C,691B,740C,768B,775E,817C,824B,838X"
+  },
+  "Distortion clips harder: thicker, more compressed and aggressive. Rock and metal riffs live here.": {
+   "f": "169ded4bcc11.mp3",
+   "d": 5.57,
+   "v": "0B,27E,34F,41B,55C,76B,97D,118B,125C,139B,153A,161C,180A,190B,212A,229B,235C,247B,261C,268B,296A,304B,314C,321B,328G,342C,363F,377D,391C,412A,420C,427B,433E,440F,454C,461F,481E,489H,496C,503G,517B,531C,538B,552X"
+  },
+  "Fuzz is the oldest and wildest: a buzzy, woolly, almost square-wave sound. Psychedelic, vintage and stoner rock.": {
+   "f": "1c880da64217.mp3",
+   "d": 7.27,
+   "v": "0X,1B,5G,16D,35C,40B,72E,79F,86B,114C,135F,142C,149B,156E,163B,213A,219D,235C,239B,258A,278B,305E,312F,319A,328B,368F,375C,382B,389F,396C,403B,424C,438E,445C,452B,466C,487B,508C,515B,529C,557B,592C,599B,648C,655B,662C,676B,683D,690A,701B,720X"
+  },
+  "Each drive has a personality. Pick the one that fits the song.": {
+   "f": "2aa96b962283.mp3",
+   "d": 3.82,
+   "v": "0X,1B,31D,45C,52B,59G,66C,80B,87A,95C,114B,128C,142E,149B,191A,199B,236F,243C,250A,259B,272G,286A,296B,330E,365B,372X"
+  }
+ }
+}

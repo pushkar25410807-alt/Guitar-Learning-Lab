@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The classic jazz sound is warm, round and clean, with the neck pickup, tone rolled down a little, and a clean amp. A hollow archtop guitar adds air, but it can also feed back. Let's shape the tone.": {
+   "f": "3b7c7d31c011.mp3",
+   "d": 13.31,
+   "v": "0X,1B,59C,80B,101C,115E,122A,130B,151F,165E,186A,208F,219B,226C,233E,247A,256B,374C,388A,399C,411E,432A,444B,454X,475B,482E,495F,516E,530B,537C,558A,566B,612X,626B,672C,700E,707A,726B,734X,775B,780F,785E,799A,807F,825D,839F,846B,853E,860A,868F,886E,907F,914E,921C,935B,963C,970B,1049C,1056E,1063F,1070B,1084C,1091G,1105B,1112A,1120C,1151B,1158G,1172X,1201B,1238C,1245B,1273E,1294F,1322B,1329X"
+  },
+  "Neck pickup. Tone knob around half. Amp clean, with bass and middle up and treble a little down. A touch of reverb at most. Pick with the side of the pick, or the thumb, for a softer attack.": {
+   "f": "ed65a1e58f2f.mp3",
+   "d": 12.01,
+   "v": "0X,1B,8C,15A,23C,43B,50D,57A,72B,95F,141A,149E,161B,168C,175E,182C,189E,224G,245X,279B,284C,288A,296B,352F,359B,366A,374C,397B,425A,433B,447H,454D,461A,477B,502A,510F,523B,530G,537F,551B,558C,586E,593C,607B,649F,689G,710F,717A,726F,739B,746A,757E,764F,778B,799X,832B,838C,844F,872B,893D,900F,914B,921A,929C,952B,973X,987B,992E,996B,1024E,1031F,1038A,1057B,1107E,1114F,1121E,1142B,1149C,1177B,1198X"
+  },
+  "Feedback is a loud howl when the guitar picks up its own sound from the amp. Hollow bodies are prone to it. Stand to the side of the amp, not in front of it, keep the volume moderate, and cut the bass frequency that rings. Your hand on the strings stops it instantly.": {
+   "f": "4ccc08b31cab.mp3",
+   "d": 16.79,
+   "v": "0X,2G,9B,15A,23C,42B,70C,77H,84C,98E,105B,112C,133E,140H,161E,165F,175B,196C,210E,217A,225B,251C,258A,268B,283C,290E,297F,311B,325C,339E,346A,355G,362B,368A,376B,385C,406E,413A,422B,473E,478A,485E,492A,498F,510B,538A,546E,567F,602B,674C,688F,709B,730E,737C,744F,758B,772C,786E,793A,809B,817X,836B,841E,846F,853B,867G,881B,902G,909B,930C,956B,984G,991E,998F,1019A,1038E,1043B,1083X,1109B,1113A,1121F,1152A,1160C,1178B,1192G,1206B,1213F,1227B,1269C,1276F,1283B,1346X,1389B,1396F,1402C,1444E,1451A,1459B,1555E,1562A,1570B,1635H,1656C,1663B,1677X"
+  },
+  "Warm, round and clear: that's the voice of jazz guitar.": {
+   "f": "6a4531a0e138.mp3",
+   "d": 3.82,
+   "v": "0B,4C,8E,29A,52B,58C,71E,78A,86B,158X,183B,217G,231E,238B,266C,273G,280B,294C,315B,336D,371B,378X"
+  }
+ }
+}

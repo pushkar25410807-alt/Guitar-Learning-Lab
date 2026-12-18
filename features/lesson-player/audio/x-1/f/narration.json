@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Slide guitar glides between notes with a smooth, singing, voice-like sound. In Indian film music, the Hawaiian guitar style gave so many old songs their dreamy, floating feel. Listen.": {
+   "f": "0efbcd981ab9.mp3",
+   "d": 11.58,
+   "v": "0B,19D,33B,54C,68D,75A,90H,95D,106B,120A,128B,151C,172B,193F,200B,228C,242B,249F,263B,305A,313E,335B,356H,363D,370B,391C,412E,419B,433C,461B,524G,531B,545A,553B,568C,582B,609C,613E,627F,641C,648B,669C,690E,697B,711C,725B,732C,753B,788C,802B,823E,830B,865E,886B,900C,907B,935A,943B,956G,970B,1012G,1026B,1040E,1047A,1060C,1080B,1100C,1112B,1126C,1147B,1154X"
+  },
+  "Wear a glass or metal slide on the ring or little finger. Touch the strings lightly, directly over the fret wire, not behind it like normal fretting. Don't press down to the fretboard.": {
+   "f": "68b6b9e95300.mp3",
+   "d": 10.86,
+   "v": "0X,1B,7F,12C,19E,26C,33B,47C,68B,89E,96F,103A,115C,122B,129E,136F,143B,157C,164H,171C,178B,185E,192A,200B,206C,211F,225B,239E,253B,288G,302B,316C,337B,344C,370B,376D,382B,431C,445B,466D,473B,529A,538C,543B,582G,589B,603G,617C,624F,645C,652B,659C,666B,673C,680D,687A,703C,722B,736C,771B,778C,785E,792F,806B,813G,827B,848C,855B,876C,904B,918C,925A,944B,974C,981E,988B,1009G,1016C,1023A,1031E,1053F,1067B,1081X"
+  },
+  "Rest the other fingers lightly on the strings behind the slide, to stop unwanted ringing.": {
+   "f": "6d2b3cb5a222.mp3",
+   "d": 5.4,
+   "v": "0X,1B,6X,7A,12C,20B,48E,55B,76C,83B,104F,125C,139B,160D,167A,175B,223A,231C,252B,287E,294C,308B,329C,343B,385E,392A,406D,427C,441F,448E,455B,462C,469F,483B,497C,511B,532X"
+  },
+  "Glide into notes from below, and add a slow, wide vibrato by moving the slide back and forth across the fret. It should sound like a voice, so think of the melody as sung.": {
+   "f": "42d6dcb6ef12.mp3",
+   "d": 10.01,
+   "v": "0X,1B,7C,13A,21B,57C,71B,92F,99A,107C,142B,156C,170A,178C,187B,229C,243B,250A,258F,280C,287B,294F,308A,322B,330D,337B,351C,358A,366C,379B,386A,395C,401B,441C,448H,455C,462A,470C,488A,501B,509G,523E,544B,551C,558B,572D,579B,600G,607B,614C,621B,642C,663B,726C,733E,740C,761B,768A,776F,785E,792B,799C,806B,883G,890C,918B,939C,946B,960C,967E,988B,995X"
+  },
+  "Many slide players use open tunings so a straight slide makes a full chord, and the Hawaiian lap steel is played flat on the lap with a steel bar. In this course we keep standard tuning, so play slide mostly on single notes and two-string shapes.": {
+   "f": "a016e981d7ed.mp3",
+   "d": 14.51,
+   "v": "0X,1C,14B,35D,42B,49A,57C,79B,86C,93B,121C,135A,153B,183C,190B,288F,295H,302C,309B,316A,324C,332B,346G,360F,374E,402B,430C,472B,479E,493F,507B,514C,535D,542B,584H,591B,598A,606C,625B,639G,646C,653A,661B,668D,677C,681A,689B,696C,716A,733F,739B,779A,787D,828B,835C,872B,879C,897E,902F,920B,990C,997F,1011B,1046C,1053B,1074C,1081B,1102C,1109A,1117H,1126C,1133B,1154D,1168B,1182C,1203B,1224D,1231A,1239B,1258E,1279C,1300B,1335C,1356B,1405C,1412B,1419A,1430B,1449X"
+  },
+  "Let the guitar sing. That's the soul of slide.": {
+   "f": "88d1ffe4169e.mp3",
+   "d": 2.73,
+   "v": "0X,1B,6A,11C,16A,20C,57D,71B,85C,92B,106A,114C,124B,166E,173F,208D,215H,222C,236B,257X"
+  }
+ }
+}

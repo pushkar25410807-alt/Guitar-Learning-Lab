@@ -1,0 +1,40 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Funk guitar is a rhythm instrument first. It's a constant stream of sixteenth notes, most of them muted, with a few chords that pop out. Listen.": {
+   "f": "cddb9948fed0.mp3",
+   "d": 9.75,
+   "v": "0X,1B,6G,11D,18A,26F,39D,74E,88B,102C,116F,137A,145B,176A,184B,200G,207F,228G,235B,256X,291B,306C,313D,334C,341B,411A,421C,429G,436B,492C,499E,513B,548X,560B,568A,576E,582F,587B,601G,608B,678X,700B,705F,709B,716G,730F,737E,772B,800A,808D,818A,826C,850E,864B,878X,912B,918C,923B,937C,965B,972X"
+  },
+  "Sixteenth notes are four per beat: one e and a, two e and a. The picking hand moves down and up twice as fast as eighth notes, all the time, from the wrist.": {
+   "f": "776eb3221dfa.mp3",
+   "d": 10.43,
+   "v": "0B,52C,59E,66B,94E,101G,122E,129A,137F,147A,155B,201X,230B,237E,243A,251B,283C,304B,318F,353B,381C,416B,423X,458B,465A,471C,481B,495C,537A,548F,575B,582C,596E,603A,611C,620D,627A,649F,656E,663B,677A,691B,704G,711D,721C,725G,732B,760C,774B,781G,795C,802E,809F,823B,875E,882F,903D,938B,945A,960G,966B,972A,980B,999C,1006B,1041X"
+  },
+  "Keep the hand loose, and the motion small. Funk is about relaxation, not effort.": {
+   "f": "eecab8aa46b9.mp3",
+   "d": 5.74,
+   "v": "0B,36C,71A,83F,133B,141A,149B,157A,166E,171F,203B,224A,235E,243F,271B,278X,315B,321G,326D,333B,361A,369C,379B,407H,414B,435C,442B,491C,498E,505C,533G,540F,547B,568X"
+  },
+  "The muted strokes come from the fretting hand. Lay the fingers lightly across the strings, touching but not pressing. You hear a scratchy chk instead of notes.": {
+   "f": "a636e8a88a68.mp3",
+   "d": 10.52,
+   "v": "0B,7A,14B,21F,35B,49E,77C,84B,91E,112A,122G,126B,130A,138B,143G,162C,169G,176B,218A,226B,288C,295F,302G,323B,365H,379B,407E,428B,435A,443C,451B,479C,486B,546F,566B,587A,595F,619A,639B,646C,653B,688X,732B,738F,765E,779B,807C,814B,877A,885C,912B,965C,972B,979G,986C,1000F,1007A,1015B,1048X"
+  },
+  "To let a chord sound, squeeze the fingers down for just that stroke, then relax them again. Press, release. That's the whole trick.": {
+   "f": "556b57ee6cd9.mp3",
+   "d": 8.38,
+   "v": "0B,5C,10H,17C,24G,31E,59B,87C,94E,101A,109B,154F,161B,189G,203B,238C,259E,266C,273G,280F,287B,301F,308A,316C,330G,337B,344E,379C,393B,443F,450C,457H,464C,471B,499A,507F,511C,557B,564X,596B,609C,616G,623B,637F,658B,707X,728B,747A,756C,761E,773F,787B,801C,829B,836X"
+  },
+  "Here's a classic funk pattern on a small chord shape high on the neck. Muted strokes everywhere, and the chord pops on the and of one and the e of three.": {
+   "f": "93a46e42db5b.mp3",
+   "d": 9.79,
+   "v": "0B,41C,48B,69G,83D,90A,98C,121G,128B,135C,149E,156A,164B,181A,190E,195F,200E,235F,242B,263A,271D,305B,319E,326C,333B,340C,368B,389X,433B,481E,502C,509B,516C,530G,537F,556E,561C,579B,586X,609B,617A,625B,630F,649E,656B,663A,671D,679C,683A,695B,710E,717A,728F,745B,759X,771B,786G,800F,807E,821C,842B,849X,861B,913G,920B,976X"
+  },
+  "Funk is a lifelong groove. Keep the hand loose and the time tight.": {
+   "f": "0f93d203db06.mp3",
+   "d": 4.63,
+   "v": "0X,2G,9D,23B,58E,65F,72H,79D,86C,93B,100G,107F,114E,121F,156A,165G,177X,204B,238C,266B,280A,290F,303B,346A,354B,375E,389B,410C,424E,431B,459X"
+  }
+ }
+}

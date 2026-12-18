@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Rasgueado is the fiery, rolling strum of flamenco. Instead of a pick, the fingers flick out one after another across the strings, creating a burst of rhythm.": {
+   "f": "7dbe9eaf64e2.mp3",
+   "d": 10.69,
+   "v": "0X,1B,7C,13B,34F,69B,97G,118C,125B,132E,146B,167F,181E,195F,202B,251D,258A,267G,288F,295A,304C,308B,312E,340F,347B,354X,401B,429C,436B,450A,458C,476A,490G,500X,531B,537C,542G,549B,584G,598C,626E,633F,647E,654C,675D,689B,710C,724F,731B,738E,780B,822C,829B,909C,916B,937A,945F,978B,992A,1005B,1010G,1014B,1042A,1058B,1066X"
+  },
+  "Curl the fingers into the palm, with the thumb resting on the sixth string for support. Then flick the little finger out, then ring, middle and index, one after another, striking the strings with the backs of the nails.": {
+   "f": "97a0645be6ba.mp3",
+   "d": 13.63,
+   "v": "0F,18E,25F,39G,53B,95F,109A,117D,153H,160A,169B,179X,203B,207F,218B,239D,249C,253A,270B,276C,281B,302C,309D,316A,324B,344C,351B,414G,421C,428B,435A,443E,461B,489X,540B,560G,574B,616E,623G,644F,658B,665C,679B,700X,731B,736C,755B,815A,824B,829F,854C,868B,882C,903B,924C,943E,948F,966C,973D,987B,1008C,1015D,1029F,1050B,1057X,1080B,1090D,1104B,1139C,1146B,1195F,1223A,1231C,1253B,1288C,1309B,1316E,1330F,1351B,1358X"
+  },
+  "Start slowly, with four separate flicks. Then bring them closer together, until they make one rolling sound.": {
+   "f": "3328960552ca.mp3",
+   "d": 6.95,
+   "v": "0X,1B,10D,20C,24A,38B,55E,69F,76B,119F,132G,139E,160B,167C,174A,188B,202G,209H,216C,230B,258X,294B,309A,317B,343A,351H,371C,378B,399C,420B,448X,473B,494E,501B,515A,525C,540F,559E,564C,582E,596F,617B,638D,659E,666A,674B,689X"
+  },
+  "A classic rhythm: a four-finger roll, then a single index strum down and up. Try it on E and F, the flamenco sound.": {
+   "f": "cddd70bd5b00.mp3",
+   "d": 8.09,
+   "v": "0B,22C,29B,50F,57B,71C,78A,90B,98X,120B,127G,140E,154G,168B,175F,196E,217F,231B,255A,263B,289F,310B,324C,345B,366E,380A,388B,394C,413E,420A,428B,435C,442D,449A,468B,476X,512B,524D,531E,538B,552E,559A,567B,610C,638B,659X,672B,678C,684G,691B,698A,708B,714C,733A,741B,750C,771E,785B,806X"
+  },
+  "Olé! Keep it relaxed, and the fire will come.": {
+   "f": "4e24312704d4.mp3",
+   "d": 3.01,
+   "v": "0E,7F,14H,21C,28B,63A,72B,94H,101C,115B,150X,169B,190G,204E,211B,218F,239D,259C,267A,281B,297X"
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Minuet in G. Christian Petzold 1725. In this video we'll read the song on the staff, find every note on the guitar, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "b89e237e2d65.mp3",
+   "d": 17.15,
+   "v": "0B,3A,6B,11F,29C,36B,113X,145B,181A,189C,199B,220E,227A,239F,250D,257A,268B,275C,282E,289B,324C,331G,338B,352A,359F,375B,389F,410B,424G,438E,445C,452B,459C,466G,490B,547A,555B,581F,623B,658E,665F,672E,686A,694B,723C,730E,737G,758B,783G,796D,810B,824C,845G,852B,859C,866E,880B,887C,901A,909B,927C,941E,962B,1000F,1027B,1041G,1055B,1062C,1076B,1083A,1091C,1106B,1113G,1127B,1134C,1141B,1211C,1215E,1222B,1229A,1237C,1244B,1251C,1272E,1279F,1293B,1300X,1319B,1351E,1372F,1379B,1420C,1433B,1454C,1461A,1469E,1488F,1502B,1509X,1550G,1563F,1577G,1584B,1636E,1643F,1650B,1678C,1685A,1693B,1712X"
+  },
+  "Before you play, read the signs at the start of the staff. The key signature has one sharp: F sharp. So every F is played sharp. The song is in G major.": {
+   "f": "2e53f995287f.mp3",
+   "d": 10.3,
+   "v": "0X,1B,7G,19E,26F,33A,41H,55C,62B,83F,90B,125D,139E,146B,181A,189D,203B,217G,224B,238A,246C,266E,273B,294X,334B,369F,383B,404F,418E,432B,446F,460B,481D,491C,495A,513B,521X,546B,576E,590A,610B,618X,636B,647E,654F,661C,668G,675B,689C,710G,717B,724A,732H,746C,753B,774E,788A,808B,823C,843B,864E,878F,885B,920C,934B,962A,973C,978B,1003E,1024X"
+  },
+  "The time signature is three-four: three beats in every bar, counted one, two, three. The tempo is about 96 beats per minute.": {
+   "f": "4f13716b9060.mp3",
+   "d": 8.83,
+   "v": "0X,1B,8C,28B,77F,98B,147G,154E,189C,214B,233A,241B,286C,307B,314A,322E,358B,365X,383B,389C,402F,416B,423F,437E,444A,452F,486A,494B,550X,593B,600C,620A,629E,644F,658B,672A,680C,693A,701C,724B,773A,781B,803A,811C,830A,841B,847C,860B,881X"
+  },
+  "This song uses nine different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "d2f1cd232cc0.mp3",
+   "d": 8.92,
+   "v": "0X,1B,34E,41F,69B,97C,104D,111E,118B,146G,153B,167C,174E,181A,189B,219X,251B,299C,306G,313B,320A,334B,339E,357B,371D,406B,413C,420B,445X,458B,499F,506E,513A,525B,533X,545B,570F,577C,584B,633E,640A,649B,659A,667C,681E,688G,695B,709X,734B,746F,753C,760B,767C,774E,788G,795B,823E,851F,858A,868B,887X"
+  },
+  "Bars one to two.": {
+   "f": "a15fe41c7eb3.mp3",
+   "d": 1.64,
+   "v": "0A,3D,30E,37F,75E,82C,124B,131F,152B,159X"
+  },
+  "Bars three to four.": {
+   "f": "b20fe2e254d6.mp3",
+   "d": 1.73,
+   "v": "0X,1B,8D,27C,32B,78F,106G,120E,155B,169X"
+  },
+  "Bars five to six.": {
+   "f": "a8119bbaa4bd.mp3",
+   "d": 1.64,
+   "v": "0X,1A,5D,31C,38B,62D,69E,76C,83B,111C,125B,160X"
+  },
+  "Bars seven to eight. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "1b078fb8dd1b.mp3",
+   "d": 5.65,
+   "v": "0B,6D,24C,29B,54C,61G,68F,96C,103B,138X,166B,172F,205B,212E,226B,254C,268E,275A,283B,302X,324B,328E,339F,360G,367E,374F,381E,388A,396B,406D,434B,441C,462B,469F,490B,504G,511C,525F,560X"
+  },
+  "Bars nine to ten.": {
+   "f": "4e0ed47049ed.mp3",
+   "d": 1.81,
+   "v": "0A,3D,35B,42C,56E,70B,103F,112B,119C,168B,175X"
+  },
+  "Bars eleven to twelve.": {
+   "f": "0431f227d547.mp3",
+   "d": 2.2,
+   "v": "0A,3D,28E,35B,63H,70C,77G,84B,130F,144B,158F,165E,179F,193G,214X"
+  },
+  "Bars thirteen to fourteen.": {
+   "f": "7e53e0fb2c3e.mp3",
+   "d": 2.39,
+   "v": "0A,3D,32B,46F,67B,123X,136B,143E,149G,170E,177B,233X"
+  },
+  "Bars fifteen to sixteen. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "58d62fba24d5.mp3",
+   "d": 6.14,
+   "v": "0X,1B,7D,27F,41G,69B,97C,104B,146C,174B,195X,211B,215F,240B,254E,268B,296C,310F,317A,325B,345X,367B,374E,380F,401B,408G,415C,422F,429A,436B,442A,448D,478B,485C,506B,513A,523B,559C,566E,573F,608X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the fretting hand.": {
+   "f": "4ddd9561e044.mp3",
+   "d": 5.67,
+   "v": "0X,1B,7C,20E,27F,41E,62F,69B,83E,97B,118C,139A,149E,162F,176B,209A,217E,226A,234F,278C,285F,299E,313A,321B,333A,341D,357C,364G,371B,385X,406B,420F,434B,462G,476B,497C,532A,541B,561X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Minuet in G all the way through.": {
+   "f": "48fa56170685.mp3",
+   "d": 6.1,
+   "v": "0X,1B,8C,14B,21D,35C,42A,50B,66X,90B,126F,140B,154G,161B,168C,175B,189C,196B,210E,231C,238B,245A,259B,277X,289B,296F,331C,338A,346H,363B,370A,380B,384F,409B,497E,504F,510A,518C,531F,538C,545B,566F,587A,596B,606X"
+  }
+ }
+}

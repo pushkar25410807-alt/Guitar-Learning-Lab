@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "On a twelve-string, single picked notes bloom into a shimmering chorus, because each note sounds with its octave or unison partner. Arpeggios are where this guitar truly shines.": {
+   "f": "c5bfeaf374bb.mp3",
+   "d": 11.58,
+   "v": "0B,6A,11B,22F,29C,36H,43G,50B,64C,71B,99X,117B,134E,148A,156B,184C,198E,205B,212A,220F,251A,261B,265F,290B,311A,319B,335E,377F,396E,401C,437B,495C,502E,509B,537C,544E,558C,565F,593B,607E,621B,649G,663X,684B,689E,693B,742A,750D,765C,769B,809X,852D,856A,864C,880E,884F,931B,938E,945F,959B,1001D,1015C,1022A,1036F,1062B,1097D,1111B,1153X"
+  },
+  "Hold the full chord shape and keep every finger down. Pick one string at a time and let each one sustain into the next. Don't lift fingers until the chord changes.": {
+   "f": "81116d3f4d10.mp3",
+   "d": 11.16,
+   "v": "0B,7E,14A,31B,37G,49E,84F,98B,112C,119A,134B,143X,164B,192A,200B,205C,223G,230B,237G,251B,272C,300E,328C,342B,382F,396B,438C,452F,459D,494B,501A,514B,545C,550H,564B,599F,613B,634C,641B,655C,669B,690F,711B,718C,739B,781X,818B,826E,833A,841B,868G,875B,931X,948B,960E,974A,982F,988E,1022B,1050C,1057F,1106B,1113X"
+  },
+  "Try a pattern of bass, three, two, one, two, three. Then vary it: bass, three, two, three, one, three. Each gives a different shimmer.": {
+   "f": "9fd73a7bd7b7.mp3",
+   "d": 8.17,
+   "v": "0E,13B,20A,28D,39C,44G,52A,55B,63A,71C,86B,142F,184D,191F,240B,247C,261B,275X,289B,300G,316B,325C,339G,346C,360B,402X,425B,430C,441B,490F,539B,560F,574D,581A,591B,640X,672B,691F,719B,740G,747B,782A,790D,796B,815X"
+  },
+  "Use a light pick with a relaxed grip. Hit each course, the pair of strings, as one; pick through both strings evenly.": {
+   "f": "d5c6907837e3.mp3",
+   "d": 7.49,
+   "v": "0B,7F,14B,21E,28H,42C,49B,56A,64C,88B,95F,109B,116C,123B,137H,144C,158B,172C,193B,200A,211B,221X,258B,299E,334B,370A,378C,392B,399C,406E,413G,420B,441C,448B,476C,483B,490F,497E,511A,525B,535C,549A,557C,564B,571F,592A,600E,614F,621G,628B,649C,670B,705A,718C,732B,746X"
+  },
+  "Close your eyes and listen. That's the twelve-string magic.": {
+   "f": "142682af0e44.mp3",
+   "d": 3.99,
+   "v": "0F,12E,19F,47E,54B,61D,82C,89B,110C,131A,139B,159C,180B,187X,214B,219C,224G,231B,259F,269E,273H,287G,294B,329A,337C,344B,358C,372B,379C,386B,393X"
+  }
+ }
+}

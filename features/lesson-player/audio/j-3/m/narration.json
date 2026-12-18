@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Comping means accompanying, and complementing, a soloist or singer. Jazz comping is rhythmic, short and conversational. And it all sits on the swing feel.": {
+   "f": "21042f4c6893.mp3",
+   "d": 10.43,
+   "v": "0D,9C,13A,21B,72E,86A,94C,124B,172D,193F,207A,215F,221B,261X,276B,297E,304F,311A,319F,335B,349E,363F,370B,398E,426X,472B,485C,492E,499C,506D,520C,527A,535B,574F,588B,595G,602A,611C,617B,663E,670B,677C,705D,715C,719A,727B,746C,753B,774C,781E,788F,795B,809C,837B,856E,863F,877B,926E,933A,941B,964F,971B,985G,999B,1006F,1034B,1041X"
+  },
+  "In swing, eighth notes aren't even. The first of each pair is longer, and the second shorter, like a triplet with the middle note missing: daa-ba, daa-ba. Listen to straight, then swung.": {
+   "f": "22fe87562982.mp3",
+   "d": 11.99,
+   "v": "0B,25F,39C,46B,74C,81B,102C,109E,116B,137D,144A,152B,181G,188C,195A,206B,215X,254C,261G,275E,282F,296A,304B,326C,354B,375A,383E,388F,393C,421B,498F,519E,526F,554B,584F,603B,617A,625F,668A,679B,685E,691F,698C,712E,719A,746B,764C,771B,806X,822B,827D,835C,839A,849C,873B,894E,901F,908A,916C,947B,961X,990B,1058C,1065B,1093X,1105B,1147F,1154D,1168C,1189B,1196X"
+  },
+  "The classic big-band style plays four short, even strums per bar, with the accent on two and four. Lift the fretting fingers slightly after each strum, so the chord is short.": {
+   "f": "1e8d38d18fe5.mp3",
+   "d": 11.43,
+   "v": "0B,21C,28B,35A,43B,55A,63C,94B,101A,109D,126E,133A,141H,155C,162B,176G,183E,197B,218E,225B,253X,272B,309E,332A,334B,341A,347F,359A,367D,404C,409B,427X,443B,447F,451B,472C,486B,514D,528F,577G,591E,605H,626B,633X,685B,729G,736B,743C,750B,771G,778B,827H,834C,841A,849B,867C,874E,881B,951D,958A,976B,992X,1005B,1015C,1022B,1029E,1057B,1085F,1113B,1141X"
+  },
+  "The Charleston rhythm: a stab on beat one, and another on the and of two. It's the most common comping rhythm in jazz. Short, crisp, and leaving space.": {
+   "f": "c63db47a4385.mp3",
+   "d": 10.09,
+   "v": "0X,1B,5C,9B,23D,37H,44B,72F,86B,100A,111B,142C,149B,170C,177A,185E,197F,204A,212B,236F,250E,257C,278B,309C,330B,337E,358A,369B,374C,392B,399G,406F,448B,455X,496B,523A,532E,539F,545B,552D,566C,573A,581B,591D,605C,612A,620B,646F,653B,667A,676B,704C,732B,777F,804E,811B,863A,871C,895B,916A,927B,956C,970B,1005X"
+  },
+  "Listen to the band, and leave space. That's the heart of comping.": {
+   "f": "3cdae05ce129.mp3",
+   "d": 3.99,
+   "v": "0B,47A,55C,93B,158G,165B,186C,193B,256C,263G,270B,284C,291E,305B,326E,347A,355C,367B,395X"
+  }
+ }
+}

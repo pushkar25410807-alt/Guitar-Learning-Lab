@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Drive pedals add grit and sustain before the amp. There are three families: overdrive, distortion and fuzz. They sound very different, and choosing the right one is part of every style.": {
+   "f": "d9cc690e685e.mp3",
+   "d": 12.33,
+   "v": "0B,15D,22B,29A,37C,47B,54E,68F,75B,82C,89B,187C,201B,215A,223B,234G,241E,248A,256B,268C,282E,289A,305B,313X,355B,376D,383B,418G,425C,439A,447B,489X,513B,520F,527G,534F,548B,555D,562B,576G,583B,625E,639F,660A,668C,685G,699F,713E,720F,727B,748X,785B,791C,796B,810C,817E,824F,838G,845C,852B,887G,894B,901A,909B,926X,951B,958F,986B,1028C,1035B,1042F,1049E,1056B,1084A,1092D,1115F,1129G,1136C,1143B,1150G,1157B,1171A,1179D,1196B,1203E,1210F,1217B,1231X"
+  },
+  "Overdrive is gentle and warm, like a pushed amp. It responds to your touch: soft playing stays cleaner. Great for blues and classic rock.": {
+   "f": "caf63e1f56be.mp3",
+   "d": 9.28,
+   "v": "0B,7E,13G,20B,41D,48C,55B,62G,69B,97C,111E,125F,139B,153F,160E,181A,207B,212H,216C,230A,238F,261E,267C,292A,306B,313C,351B,377A,385D,395C,400A,410B,432F,446D,460C,467A,480B,504X,530B,546E,553A,561H,581C,588B,623C,630B,700X,722B,730A,738C,748B,755G,762A,770F,802A,812B,847C,854B,868E,903B,924X"
+  },
+  "Distortion clips harder: thicker, more compressed and aggressive. Rock and metal riffs live here.": {
+   "f": "b10a164a95c3.mp3",
+   "d": 6.36,
+   "v": "0F,14B,21E,35B,84A,94B,99D,122E,127F,145B,152X,172B,181F,202B,234A,240E,250B,264A,281B,287C,299B,313C,327B,355C,362F,383G,404X,440B,445E,457B,485A,493B,499E,512B,554H,561D,568C,575G,582B,610E,624B,631X"
+  },
+  "Fuzz is the oldest and wildest: a buzzy, woolly, almost square-wave sound. Psychedelic, vintage and stoner rock.": {
+   "f": "624afbd76d80.mp3",
+   "d": 8.11,
+   "v": "0X,2G,9D,22F,29B,71E,78F,85A,93B,140F,154B,161E,168F,182G,189B,210X,230B,237A,244E,258F,265B,300F,321B,349E,356F,363A,371E,378F,392B,413F,420C,427F,441C,455B,462G,469B,476C,490E,497C,504B,518X,557B,570C,577F,591B,598C,612H,619C,626B,703C,717B,738E,745F,752C,759E,766B,773D,780H,787B,808X"
+  },
+  "Each drive has a personality. Pick the one that fits the song.": {
+   "f": "2f2de7eb8a59.mp3",
+   "d": 4.1,
+   "v": "0X,1B,45D,59B,66G,73C,87B,94A,102E,119F,133C,154E,161B,203X,232B,238C,244A,252F,270D,277A,286B,302G,316F,323B,358E,372F,400B,407X"
+  }
+ }
+}
