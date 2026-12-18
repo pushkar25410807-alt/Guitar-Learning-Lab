@@ -582,6 +582,7 @@ details.qgroup .chipset{padding:0 0 10px}
 /* ---------- header band (K1): every screen header is an edge-to-edge band in the dock colour, always on.
    Self-contained: delete this block to return to the plain header that only gets a line once you scroll. ---------- */
 html{overflow-x:clip}   /* the band's shadow reaches past the page edges; never let it widen the page */
+:root{--theme-meta:var(--cock-bg)}   /* phones tint the status bar to match the band (core.js reads this), so iOS draws no light fade over it */
 .screen > .shead{--hb:var(--cock-bg); background:var(--hb); color:#fff;
   /* the band reaches the screen edges and the top of the screen (status bar), but never below the header */
   box-shadow:-50vw -40px 0 40px var(--hb), 50vw -40px 0 40px var(--hb), 0 -40px 0 40px var(--hb);

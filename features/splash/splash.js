@@ -84,6 +84,7 @@ function zoomT(x,t){ const h=eio(seg(t,FADE0,DUR)); if(h>0){ const s=1+h*h*7; x.
 /* ---------------- the overlay ---------------- */
 const el=document.createElement("div"); el.id="splash"; el.setAttribute("aria-hidden","true");
 const cv=document.createElement("canvas"); el.appendChild(cv);
+const credit=document.createElement("div"); credit.className="splash-credit"; credit.innerHTML="<span>Created &amp; Designed by</span> <b>Pushkar P Gijare</b>"; el.appendChild(credit);
 document.body.appendChild(el);
 const glowCv=document.createElement("canvas");
 const x=cv.getContext("2d"), gx=glowCv.getContext("2d");
@@ -131,7 +132,7 @@ function prompt(x,r,a){ x.save(); x.globalAlpha=a;
   pickAt(x,HX,HY-bounce,-0.4+Math.sin(r*2.2)*0.18,0.7+0.3*Math.sin(r*3),a);
   x.strokeStyle='#F2B24D'; x.globalAlpha=a*(0.3+0.25*Math.sin(r*3)); x.lineWidth=1.5; x.beginPath(); x.arc(HX,HY,46+5*Math.sin(r*3)+hop*10,0,7); x.stroke();
   // two lines above the soundhole: the instruction, then the promise, which shimmers slowly through the string colours
-  x.globalAlpha=a; x.textAlign='center'; x.shadowColor='rgba(0,0,0,0.75)'; x.shadowBlur=10;
+  x.globalAlpha=a; x.textAlign='center'; x.shadowBlur=0;     // no shadow: it darkened the string dots behind the words into a band
   x.font=`700 19px ${FONT}`; x.fillStyle='#C3CAD6'; x.fillText('Tap the pick to',200,HY-200);
   x.font=`800 25px ${FONT}`; const L2='Enter the world of guitar', tw=x.measureText(L2).width, g=x.createLinearGradient(200-tw/2,0,200+tw/2,0), off=(r*0.2)%1;
   for(let k=0;k<=10;k++){ const q=k/10; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,(q+off)%1)), 0.6)); }

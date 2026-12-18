@@ -73,7 +73,9 @@ const Look = {
     const dark = v.mode==="dark" || (v.mode==="auto" && (v.th==="warm" || matchMedia("(prefers-color-scheme: dark)").matches));
     r.dataset.th=v.th; r.dataset.mode= dark?"dark":"light"; r.dataset.motion= v.motion==="reduce"?"reduce":"auto";
     r.classList.toggle("lefty", !!v.lefty);
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(r).getPropertyValue("--bg").trim()||"#FBFCFE");
+    // the colour iOS/Android tint the status bar with: the header's own colour when a stylesheet sets --theme-meta (the header band), else the page
+    { const cs=getComputedStyle(r), c=(cs.getPropertyValue("--theme-meta").trim() || cs.getPropertyValue("--bg").trim() || "#FBFCFE");
+      document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content", c)); }
     drawBg();
   }
 };

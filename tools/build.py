@@ -69,7 +69,7 @@ html = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guitar Learning Lab</title>
 <meta name="description" content="Guitar Learning Lab for Pushkar P Gijare: a guided guitar course with sheet music, sargam, practice tools and microphone feedback.">
-<meta name="theme-color" content="#FBFCFE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181D" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F131A" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
