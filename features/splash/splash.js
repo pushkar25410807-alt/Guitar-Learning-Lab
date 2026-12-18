@@ -1,8 +1,10 @@
 /* Startup animation (optional feature, see feature.json).
    A soundhole of fine particles draws itself and is strummed, then melts and re-forms as an electric guitar,
    which is strummed again; the view flies into the guitar while the app fades in underneath. 6 seconds, every cold start.
-   Soundtrack: startup.mp3 (original, made for this app). Phones only allow sound after a tap, so a "Tap for sound" pill
-   appears when sound is blocked; a tap anywhere else skips. Settings has switches for the animation and its sound.
+   Soundtrack: startup.mp3 (original, made for this app). It plays by default and follows the phone's silent mode (iPhone:
+   "ambient" audio session). Where the phone only allows sound after a touch (iPhone), the soundhole waits after drawing itself
+   with "Strum to begin": the user's swipe or tap is the first strum, and the music starts with it. Once playing, a tap skips.
+   Settings has switches for the animation and its music.
    Removing this folder (and its name from features/enabled.json) removes the feature completely. */
 (function(){
 "use strict";
@@ -18,7 +20,7 @@ try{ const st=App.screens.settings, sb=st.build;
   st.build=function(b,p,el){ sb.call(this,b,p,el);
     const sw=(key,label)=>{ const i=h("input",{type:"checkbox", class:"sw", "aria-label":label}); i.checked=S.get(key,true); i.onchange=()=>S.set(key,i.checked); return i; };
     const row=(text,inp)=>h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text}), inp);
-    b.appendChild(card(h2row("Startup"), row("Play the startup animation when the app opens.", sw("splashOn","Startup animation")), row("Play its music (needs Phone sound on).", sw("splashSound","Startup music")))); };
+    b.appendChild(card(h2row("Startup"), row("Play the startup animation when the app opens.", sw("splashOn","Startup animation")), row("Play its music (silent while the phone is on silent).", sw("splashSound","Startup music")))); };
 }catch(e){}
 
 // automated test browsers skip it (unless a test asks for it), so other tests are not covered for 6 s
@@ -80,7 +82,6 @@ function zoomT(x,t){ const h=eio(seg(t,FADE0,DUR)); if(h>0){ const s=1+h*h*7; x.
 /* ---------------- the overlay ---------------- */
 const el=document.createElement("div"); el.id="splash"; el.setAttribute("aria-hidden","true");
 const cv=document.createElement("canvas"); el.appendChild(cv);
-const pill=document.createElement("button"); pill.type="button"; pill.className="splash-snd"; pill.textContent="Tap for sound"; pill.hidden=true; el.appendChild(pill);
 document.body.appendChild(el);
 const glowCv=document.createElement("canvas");
 const x=cv.getContext("2d"), gx=glowCv.getContext("2d");
@@ -111,35 +112,70 @@ function frame(t){
   design(x); x.save(); zoomT(x,t); notes(x,t,1.35,HX,HY-40); x.restore(); STRUMS.forEach(s0=>notes(x,t,s0+0.05,200,450)); title(x,t-TITLE);
 }
 
+/* ---------------- "Strum to begin" (only where sound needs a touch first) ---------------- */
+const WAIT_T=1.24, PER=2.4, GL=0.5;                     // the soundhole is complete at 1.24 s; the fingertip glides 1.2 s, then rests
+const STRX=i=>HX-62+i*24.8, X0=STRX(0)-34, X1=STRX(5)+34;
+const colAt=fx=>{ const f=cl((fx-STRX(0))/(STRX(5)-STRX(0)))*5; const i=Math.min(4,Math.floor(f)); return mix(SC[5-i],SC[4-i],f-i); };
+const prog=r=>{ const ph=(r%PER)/PER; return ph<GL? eio(ph/GL) : 1; };
+const restFade=r=>{ const ph=(r%PER)/PER; return ph<GL? 1 : 1-cl((ph-GL)/(1-GL)/0.6); };
+function finger(x,r){ const ph=(r%PER)/PER; if(ph>=GL+0.06) return; const u=prog(r), fx=lerp(X0,X1,u), al=ph<GL? Math.min(1,Math.sin(Math.min(1,ph/GL)*Math.PI)*1.4) : 1-(ph-GL)/0.06;
+  for(let i=0;i<6;i++){ const sx=STRX(i), su=(sx-X0)/(X1-X0); if(u<su) continue; let pp=ph; for(let q=0;q<40;q++){ if(eio(pp/GL)<=su) break; pp-=0.005; } const d=(ph-pp)*PER, k=Math.exp(-d*5); if(k<0.03) continue;
+    x.save(); x.strokeStyle=SC[5-i]; x.globalAlpha=0.9*k; x.lineWidth=1.6; x.shadowColor=SC[5-i]; x.shadowBlur=12; x.beginPath();
+    for(let q=0;q<=40;q++){ const uu=q/40, yy=HY-240+uu*480, xx=sx+3*k*Math.sin(Math.PI*uu)*Math.sin(2*Math.PI*(9+i)*d); q?x.lineTo(xx,yy):x.moveTo(xx,yy); } x.stroke(); x.restore(); }
+  for(let k=14;k>=0;k--){ const pp=ph-k*0.008; if(pp<0||pp>GL) continue; const tx=lerp(X0,X1,eio(pp/GL)); x.save(); x.globalAlpha=al*(1-k/15)*0.7; x.fillStyle=colAt(tx); x.beginPath(); x.arc(tx,HY,9*(1-k/18),0,7); x.fill(); x.restore(); }
+  const c=colAt(fx); x.save(); x.globalAlpha=Math.max(0,al); x.shadowColor=c; x.shadowBlur=22; x.fillStyle=c; x.beginPath(); x.arc(fx,HY,10,0,7); x.fill(); x.shadowBlur=0; x.fillStyle='rgba(255,255,255,0.85)'; x.beginPath(); x.arc(fx,HY,4.5,0,7); x.fill(); x.restore(); }
+function sweepFill(x,r,x0,x1){ const u=prog(r), rf=restFade(r), g=x.createLinearGradient(x0,0,x1,0);   // letters take each string's colour as the fingertip passes
+  for(let k=0;k<=20;k++){ const q=k/20, w= q<=u? rf : Math.max(0,1-(q-u)/0.06)*rf; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,q)), cl(w))); } return g; }
+function prompt(x,r,a){ x.save(); x.globalAlpha=a; finger(x,r);
+  // heading in a pill above the soundhole
+  x.font=`800 20px ${FONT}`; const tw=x.measureText('Strum to begin').width, w=tw+36, y=HY-160;
+  x.fillStyle='rgba(8,11,16,0.78)'; x.strokeStyle=`rgba(242,178,77,${0.35+0.25*Math.sin(r*2.6)})`; x.lineWidth=1.5; x.beginPath(); x.roundRect? x.roundRect(200-w/2,y-20,w,40,20) : x.rect(200-w/2,y-20,w,40); x.fill(); x.stroke();
+  x.fillStyle=sweepFill(x,r,200-tw/2,200+tw/2); x.textAlign='center'; x.fillText('Strum to begin',200,y+7);
+  // the gesture hint below it, with one arrow pointing the way
+  const txt='Swipe across the strings', hy=HY+153; x.font=`600 14px ${FONT}`; const sw=x.measureText(txt).width, aw=26, pw=sw+aw+34, left=200-pw/2;
+  x.fillStyle='rgba(8,11,16,0.7)'; x.beginPath(); x.roundRect? x.roundRect(left,hy-15,pw,30,15) : x.rect(left,hy-15,pw,30); x.fill();
+  const tx0=left+16, f=sweepFill(x,r,tx0,tx0+sw+8+aw); x.fillStyle=f; x.strokeStyle=f; x.textAlign='left'; x.fillText(txt,tx0,hy+5);
+  const nud=(r%PER)/PER<GL? prog(r)*6 : 6*(1-restFade(r)), ax0=tx0+sw+8, ax1=ax0+aw-6+nud*0.6;
+  x.lineWidth=2; x.lineCap='round'; x.lineJoin='round'; x.beginPath(); x.moveTo(ax0,hy); x.lineTo(ax1,hy); x.moveTo(ax1-6,hy-5.5); x.lineTo(ax1,hy); x.lineTo(ax1-6,hy+5.5); x.stroke(); x.restore(); }
+
 /* ---------------- sound ---------------- */
-let ac=null, src=null, gain=null, buf=null, t0=0, wantSound=false;
+let ac=null, src=null, gain=null, buf=null, wantSound=false;
 const SRC=(document.currentScript&&document.currentScript.src? document.currentScript.src.replace(/splash\.js.*$/,"") : "features/splash/")+"startup.mp3";
-function elapsed(){ return (performance.now()-t0)/1000; }
-function playFrom(){ if(!ac||!buf||src) return; const at=elapsed(); if(at>DUR-0.3) return;
-  src=ac.createBufferSource(); src.buffer=buf; gain=ac.createGain(); src.connect(gain).connect(ac.destination); src.start(0, Math.min(at, buf.duration-0.05)); }
-function initSound(){ if(!SND() || window.APP_MUTED) return; const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+function playAt(off){ if(!ac||!buf||src||off>DUR-0.3) return; src=ac.createBufferSource(); src.buffer=buf; gain=ac.createGain(); src.connect(gain).connect(ac.destination);
+  try{ gain.gain.setValueAtTime(0, ac.currentTime); gain.gain.linearRampToValueAtTime(1, ac.currentTime+0.06); }catch(e){} src.start(0, Math.min(off, buf.duration-0.05)); }
+function initSound(){ if(!SND()) return; const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  try{ if(navigator.audioSession) navigator.audioSession.type="ambient"; }catch(e){}       // iPhone: stay quiet when the phone is on silent
   try{ ac=new AC(); }catch(e){ return; } wantSound=true;
-  fetch(SRC).then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>{ buf=b; if(ac.state==="running") playFrom(); else if(!done) pill.hidden=false; }).catch(()=>{});
-  try{ ac.resume().then(()=>{ if(buf) playFrom(); }).catch(()=>{}); }catch(e){} }
-pill.addEventListener("pointerdown", e=>{ e.stopPropagation(); }, true);
-pill.addEventListener("click", e=>{ e.stopPropagation(); pill.hidden=true; if(ac) ac.resume().then(()=>playFrom()).catch(()=>{}); });
+  fetch(SRC).then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>{ buf=b; if(ac.state==="running" && !waiting) playAt(animT()); }).catch(()=>{ wantSound=false; });
+  try{ const p=ac.resume(); if(p&&p.then) p.catch(()=>{}); }catch(e){} }
+const canHear=()=> wantSound && ac && ac.state==="running";
 
 /* ---------------- run ---------------- */
-let done=false, skipAt=null, last=0;
+let done=false, skipAt=null, t0=0, waiting=false, waitStart=0, begunAt=-1, shift=0;
+const now=()=>performance.now()/1000;
+function animT(){ return waiting? WAIT_T : now()-t0-shift; }
 function finish(){ if(done) return; done=true; el.remove(); off(); try{ if(src) src.stop(); }catch(e){} setTimeout(()=>{ try{ ac&&ac.close(); }catch(e){} }, 200); removeEventListener("resize", size); }
-function skip(){ if(skipAt!=null||done) return; skipAt=performance.now(); pill.hidden=true; el.style.transition="opacity .35s ease"; el.style.opacity="0";
+function skip(){ if(skipAt!=null||done) return; skipAt=now(); el.style.transition="opacity .35s ease"; el.style.opacity="0";
   if(gain&&ac){ try{ gain.gain.setTargetAtTime(0, ac.currentTime, 0.08); }catch(e){} } setTimeout(finish, 380); }
-el.addEventListener("pointerdown", skip);
-function loop(now){ if(done) return; const t=(now-t0)/1000;
+function begin(){ if(!waiting) return; waiting=false; shift+=now()-waitStart; begunAt=now();       // the touch is the strum: time runs on from the soundhole
+  try{ const p=ac.resume(); (p&&p.then? p : Promise.resolve()).then(()=>playAt(WAIT_T)).catch(()=>{}); }catch(e){} }
+function touch(e){ if(waiting){ begin(); return; } if(begunAt>0 && now()-begunAt<1.0) return; skip(); }
+el.addEventListener("pointerdown", touch);
+el.addEventListener("click", ()=>{ if(ac && ac.state!=="running" && src) try{ ac.resume(); }catch(e){} });     // some phones unlock sound only on the release
+function loop(){ if(done) return; let t=animT();
+  if(!waiting && begunAt<0 && t>=WAIT_T && wantSound && !canHear()){ waiting=true; waitStart=now(); t=WAIT_T; }
   if(t>=DUR){ finish(); return; }
-  const fs=performance.now(); frame(t); const cost=performance.now()-fs;
+  const r=waiting? now()-waitStart : 0, tt=waiting? WAIT_T+0.02*Math.sin(r*1.7) : t;
+  const fs=performance.now(); frame(tt);
+  if(waiting){ design(x); prompt(x, r, ease(cl(r/0.35))); }
+  else if(begunAt>0 && now()-begunAt<0.3){ const d=now()-begunAt, fx=lerp(X0,X1,eio(d/0.3)); design(x); x.save(); x.globalAlpha=1-d/0.3; x.fillStyle=colAt(fx); x.shadowColor=x.fillStyle; x.shadowBlur=22; x.beginPath(); x.arc(fx,HY,10,0,7); x.fill(); x.restore(); }
+  const cost=performance.now()-fs;
   // keep it smooth on slower phones: drop the glow, then every other particle
   if(++frames>8){ if(cost>30) slow++; else slow=Math.max(0,slow-1); if(slow>6){ if(glow) glow=false; else if(sparse===1) sparse=2; slow=0; } }
   // the app fades in underneath during the fly-through
   const h=eio(seg(t,FADE0+0.3,DUR)); if(skipAt==null) el.style.opacity=String(1-h);
-  if(t>FADE0) pill.hidden=true;
   requestAnimationFrame(loop); }
 root.classList.add("splash-on"); off();      // the overlay now covers the screen, so the plain cover can go
-t0=performance.now(); initSound(); requestAnimationFrame(loop);
-window.__splash={ skip, frame, P, state:()=>({ac:ac&&ac.state, playing:!!src, buf:!!buf, pill:!pill.hidden, glow, sparse}) };          // test hook
+t0=now(); initSound(); requestAnimationFrame(loop);
+window.__splash={ skip, frame, P, state:()=>({ac:ac&&ac.state, playing:!!src, buf:!!buf, waiting, t:animT(), glow, sparse}) };          // test hook
 })();
