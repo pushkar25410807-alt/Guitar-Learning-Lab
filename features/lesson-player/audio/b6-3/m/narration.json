@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Funk bass is built on sixteenth notes: four per beat. Not all of them are played, but the hand feels every one. Real notes, ghost notes and rests make a tight, syncopated groove.": {
+   "f": "f45ba813d838.mp3",
+   "d": 11.88,
+   "v": "0X,1B,7D,16C,20A,28C,46B,53F,67A,75F,91B,98E,112C,119B,175C,182E,189B,224X,249B,254G,258E,265A,273F,285A,293B,384E,412B,419A,425F,431A,437H,455C,462B,497X,512B,528C,563G,577B,584F,598B,605C,619G,626B,633F,640E,654A,662B,678X,719B,724F,728B,742E,749F,756C,763E,777B,822E,838F,859C,866E,880B,922C,936B,999C,1020E,1034C,1041B,1062C,1076A,1084C,1102B,1109F,1116B,1137F,1158A,1166G,1177B,1184X"
+  },
+  "Count one e and a, two e and a, three e and a, four e and a. Tap your foot on the numbers. Funk lines often land on the e or the a, the off-beats within each beat.": {
+   "f": "960c4524fec2.mp3",
+   "d": 10.58,
+   "v": "0B,5C,17A,26E,40A,48B,72C,100B,124F,151B,165C,193B,263A,271C,276B,287G,301E,329B,343C,378B,430C,434A,442F,453G,474B,481E,488A,496B,516A,530B,561X,595B,600G,605D,612B,626H,633D,647B,668E,675G,682B,689H,703C,724B,731E,738A,746B,795E,802A,810B,824C,845B,859X,887B,897E,918G,925B,953F,967B,1002A,1010B,1054X"
+  },
+  "Fill the gaps between real notes with muted ghost notes. Listen slowly: root, ghost, root, octave, ghost.": {
+   "f": "3b6a5cb8828e.mp3",
+   "d": 7.55,
+   "v": "0X,1B,7E,13F,27C,55B,62A,73B,81F,88B,102F,116B,123E,130C,144E,151A,159F,181G,188A,199B,207F,214B,221E,242F,256C,270E,277A,290B,312X,353B,401E,415F,422B,464X,479B,485F,504B,531E,550F,564B,578F,613B,641E,648B,683G,690E,718F,732B,753X"
+  },
+  "On the one! That's where funk lives.": {
+   "f": "2c76d96103f1.mp3",
+   "d": 2.33,
+   "v": "0B,5C,9A,19B,24E,28F,42E,49C,78B,100F,114B,121G,142B,156H,170C,184B,226X"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The one-finger-per-fret warm-up is the bass player's daily stretch. It builds strength, independence and coordination between both hands.": {
+   "f": "2f578beaa8a1.mp3",
+   "d": 9.13,
+   "v": "0X,1E,8F,21D,28A,36G,51B,65F,86G,100B,114F,128E,136A,141D,149A,162B,177X,191B,208A,216C,239B,246A,254H,270C,277B,284F,298B,305C,319B,368C,375A,388B,408X,446B,454A,462F,485B,541G,562X,587B,598C,605A,613C,636B,678C,685E,720F,734C,748B,755F,776A,788B,798F,805B,812A,820E,829F,836G,843C,871A,890B,907X"
+  },
+  "Start at the fifth fret, where the frets are closer. Fingers one, two, three, four, one per fret, on each string from E to G. Keep each finger down until you need it.": {
+   "f": "125d111918b4.mp3",
+   "d": 10.58,
+   "v": "0B,8D,29B,43G,57B,120X,143B,149F,161B,168G,175B,196C,203E,224F,231B,238E,245F,252B,266X,313B,351F,365E,372A,380F,418B,446G,460E,488F,495D,502A,518B,524G,537B,544C,551B,579C,586B,603E,605A,612B,678G,685B,692A,700B,719F,740B,796X,818B,833A,841B,879G,886B,907C,928E,935A,943B,962F,997B,1053X"
+  },
+  "Then come back down from the G string to the E string, four, three, two, one.": {
+   "f": "4fac33de5cd5.mp3",
+   "d": 4.91,
+   "v": "0B,9C,16E,37A,45D,57B,78C,85E,92C,106G,113A,121F,132B,188F,209B,223C,244B,293X,322B,326G,330E,351B,400F,449E,463A,474B,486X"
+  },
+  "Shift down one fret each time, towards the nut, as the stretch gets wider. If the first position is too wide, use the ring and little fingers together on low frets.": {
+   "f": "f36b620dfca8.mp3",
+   "d": 11.22,
+   "v": "0B,20G,27B,41C,48E,55A,69E,78C,92G,99B,155C,183B,190A,201B,220F,234E,241B,269C,276D,290C,297B,311X,340B,388C,395B,437F,451C,479B,493X,541B,548G,555B,562G,576F,590A,598B,660F,702D,721C,726B,777F,802B,809C,816F,823C,830B,858C,865B,900G,914B,949C,970B,977E,1012A,1032E,1045F,1052G,1066B,1073C,1080A,1092B,1119X"
+  },
+  "Do this every day for a few minutes. Your hands will thank you.": {
+   "f": "95510ddfb45f.mp3",
+   "d": 3.86,
+   "v": "0B,5F,10B,38C,52G,66B,73C,94B,101G,115B,122G,136B,143F,150A,158B,162C,173B,226C,233E,240B,247C,282B,289F,303B,324C,331B,345F,366A,374B,382X"
+  }
+ }
+}

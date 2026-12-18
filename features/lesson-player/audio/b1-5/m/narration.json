@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The bass player's first duty is time. A rock-steady quarter-note pulse, every note even in volume and length, is the foundation of every groove.": {
+   "f": "2abf993645c2.mp3",
+   "d": 9.77,
+   "v": "0X,1B,5A,9C,22B,29A,37H,53C,60F,81G,88E,95F,130B,172D,200C,207B,228X,268B,272C,283B,290D,297B,339E,367B,374C,388E,395A,418E,426F,440B,475X,487B,492C,497G,504B,511C,525E,532B,567G,574B,602G,609E,616F,639A,642B,650A,658H,669B,683G,704X,736B,763G,777C,791B,798C,812B,861F,868G,875C,889G,903B,910F,945A,953G,967B,974X"
+  },
+  "Set the metronome to sixty. Play one note per click, so exactly on the click that the click seems to disappear. That's called burying the click.": {
+   "f": "424a21edbaf9.mp3",
+   "d": 9.26,
+   "v": "0B,9C,16A,26B,34A,43B,62C,76F,83A,91B,118C,125B,174X,204B,208H,212C,219B,226F,233D,240A,248C,257E,264A,272F,288E,296H,317C,331B,345X,365B,379F,386E,393C,407B,414C,428B,442C,449E,456A,466C,473H,493C,500B,529C,542B,549C,556B,598C,619B,661A,669B,697C,704B,751C,765G,772E,793F,800A,808C,825B,860C,867H,888C,895A,908C,912B,923X"
+  },
+  "Alternate index and middle fingers, and make both equally loud. Let each note ring for the full beat, right up to the next one. That's called legato, and it makes the bass sound full.": {
+   "f": "72b5ada08bd8.mp3",
+   "d": 11.95,
+   "v": "0B,17C,31A,39B,65C,86B,114A,122B,127E,139G,153B,202X,229B,237A,245C,250B,254A,262E,283F,310B,315F,334B,355H,362C,383B,411X,454B,503E,517C,524B,559G,566B,580G,594E,601A,610B,655X,674B,686C,693B,700C,707F,728B,735C,756B,770G,777F,784E,791A,801B,851C,856G,863F,891A,901B,908D,932E,938F,970B,977X,999B,1016A,1025C,1030B,1048A,1056C,1074B,1109C,1116E,1123C,1130G,1151E,1158F,1179B,1193X"
+  },
+  "A great exercise: set the metronome to half speed and hear the clicks as beats two and four, like a snare drum. You supply one and three yourself. It builds a strong inner pulse.": {
+   "f": "b5ff68089b23.mp3",
+   "d": 11.8,
+   "v": "0B,13A,21C,27B,33C,47B,68C,75B,82D,96B,124X,151B,161C,168B,182A,190C,196B,208C,222F,229A,237B,244C,251D,265C,272G,279B,286A,294C,318B,400C,407H,428B,456A,464B,488F,537G,551E,579B,586X,602B,654C,661B,689D,699C,703A,719B,727X,768B,786D,807C,814B,821F,828E,842A,850B,883C,890E,897F,904B,918C,925H,939C,953X,988B,992A,1000F,1015B,1057E,1078B,1099C,1106A,1114D,1134H,1148B,1176X"
+  },
+  "Steady time is the most valuable skill a bass player can have.": {
+   "f": "f3ea7867073e.mp3",
+   "d": 4.54,
+   "v": "0B,20G,27B,41C,62B,76A,86B,94X,108B,131A,141E,148F,155B,162G,176C,183E,190F,197A,209B,246F,267B,274X,291B,299A,307C,323B,330A,338H,355C,362B,369C,390B,432G,446X"
+  }
+ }
+}

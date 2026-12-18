@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The pocket is that magical feeling when the bass and drums lock together so tightly that the music feels effortless and irresistible. It's less about notes and more about time and feel.": {
+   "f": "d330a304b932.mp3",
+   "d": 10.92,
+   "v": "0X,1C,9A,16E,30C,44B,51C,65B,79C,93B,128F,149G,163B,184F,205C,212B,219C,233B,254C,268B,275C,282E,289A,299B,311E,325B,332C,353B,360C,367B,402D,421C,426B,458C,479B,486C,493B,528C,535B,542G,556B,577C,591A,599G,606B,612C,633B,647C,654B,717A,725E,738F,745B,759C,780B,814C,828B,835A,843C,858A,866C,890B,897A,907B,920C,934A,942E,951B,958A,966C,980B,987D,1015B,1022A,1030B,1038G,1052B,1087X"
+  },
+  "Listen to the kick drum, and play your notes exactly with it. When the kick plays, you play. When it rests, you leave space. The kick and bass should sound like one instrument.": {
+   "f": "d15ef2318f9f.mp3",
+   "d": 9.54,
+   "v": "0X,2B,15F,36B,50C,71B,78D,98C,106A,120C,124A,132C,166E,173C,187B,229A,237B,266F,273B,287C,294B,308C,336F,350B,371A,379H,398C,405B,426A,434H,447C,461B,475F,489B,510A,518C,529B,543G,557B,571G,578B,585G,592B,599A,607C,619B,626C,633B,654C,682B,696C,717A,731B,735A,743C,760B,809C,823E,830H,844C,851B,858F,872C,886B,914A,922C,929B,949X"
+  },
+  "In the pocket, the length of notes matters as much as their start. Short notes feel punchy and tight; long notes feel smooth and full. Listen to the same line, short then long.": {
+   "f": "4c44cf97f5b2.mp3",
+   "d": 10.11,
+   "v": "0X,1B,8C,14A,22E,33C,54B,75H,82C,96B,110G,117C,131B,145C,166B,194C,201B,208A,216B,247C,261B,282D,289B,317C,338B,352E,359A,367C,384B,398A,406B,421A,430D,447C,451B,491D,510C,515B,533C,554D,568C,589B,603A,611B,645C,673B,694G,708F,729B,743C,764B,841C,848B,855C,862D,881C,886B,918E,925F,932B,946C,974E,1002B,1009X"
+  },
+  "You can play slightly ahead of the beat for urgency, right on it for precision, or slightly behind it for a laid-back, heavy feel. Great bassists choose deliberately.": {
+   "f": "c02a38abc8b7.mp3",
+   "d": 9.54,
+   "v": "0X,1B,8F,21A,29C,50B,71H,78C,85B,106C,120B,141A,149B,177G,184B,191C,205B,240C,254B,261C,268B,275A,287C,294B,301D,315C,322A,333G,341A,353B,389C,403B,410E,417F,431B,445D,452C,459B,480C,508B,522C,529A,539G,549B,570C,577B,584A,592C,642G,649B,656G,677B,691E,705C,746E,760B,767A,775C,792B,848C,862B,885A,887C,893A,898E,915H,929C,936B,950X"
+  },
+  "When the room starts nodding, you've found the pocket.": {
+   "f": "244369fbb1aa.mp3",
+   "d": 2.86,
+   "v": "0X,5B,10F,22B,29A,38C,44B,70C,77D,91B,105C,112E,119C,126B,161G,175C,182A,188B,194A,200D,220C,248B,276X"
+  }
+ }
+}

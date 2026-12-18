@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Let's find the first notes on the bass, in first position: the open strings, plus the notes on the first three frets. With these, you can play hundreds of bass lines.": {
+   "f": "ec07d7c4ad8f.mp3",
+   "d": 9.54,
+   "v": "0B,6C,18B,25G,32C,39B,67C,81B,88C,102B,123E,130A,132C,139A,145C,162B,211C,218B,288C,302A,312B,332C,339A,347C,370B,391C,398B,419A,427D,442H,449B,463C,484B,505E,512A,521F,528G,535B,598G,612C,619A,633B,648C,676B,683F,690B,753F,767A,775H,786C,793B,800D,819C,824B,849A,857C,872B,893E,900F,907B,949X"
+  },
+  "On the E string: open E, F at the first fret with the first finger, G at the third fret with the ring and little fingers together.": {
+   "f": "f0c6ef9baffa.mp3",
+   "d": 7.74,
+   "v": "0B,6D,11A,22B,72C,79B,122C,126F,147B,196C,224G,231F,245G,259B,287G,294B,315F,322B,336G,350D,364B,378G,385B,399C,434A,445B,483A,492B,530G,544B,551C,558B,565F,572B,586C,593F,607B,614C,635B,649F,670G,684B,712C,740B,768X"
+  },
+  "On the A string: open A, B at the second fret with the second finger, and C at the third fret.": {
+   "f": "5c6362bfbb82.mp3",
+   "d": 5.72,
+   "v": "0X,6B,12F,18A,28B,71C,78B,118C,122F,141E,146C,171B,178A,186B,236A,244B,261G,268B,275F,296B,324C,331B,352G,359B,373C,380A,388C,422B,457A,466B,506G,520B,527C,534B,562X"
+  },
+  "On the D string: open D, E at the second fret, F at the third. On the G string: open G, and A at the second fret.": {
+   "f": "7e53ffd02127.mp3",
+   "d": 7.21,
+   "v": "0X,4B,9F,14A,23B,63C,70B,84C,98A,116B,154A,166B,211F,239G,246B,260C,281G,288F,302B,358C,386D,396C,400A,408B,465C,472B,493C,500B,507C,535B,577C,584B,591A,599B,629A,637B,658G,672B,679C,686B,714X"
+  },
+  "Those are your first notes. Everything else builds on them.": {
+   "f": "357d9196ccc3.mp3",
+   "d": 3.46,
+   "v": "0X,5C,19B,40F,61G,75C,89B,110C,131A,144B,162C,176G,183B,204C,218H,225B,232A,240B,277E,284F,291A,305C,314A,332X"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "An approach note is a note just before a chord change that leads smoothly into the new root. It's what makes a bass line sound like it's going somewhere.": {
+   "f": "7e0094aaaa8b.mp3",
+   "d": 10.05,
+   "v": "0B,6C,12A,20E,44F,58C,65E,72B,126C,140E,147B,175X,193B,201E,208F,215A,228B,233G,244E,286B,314C,321B,398H,412C,426B,455A,461F,469A,477B,540F,596B,617X,666B,685F,692A,706C,710B,721A,729C,748B,769H,776D,783E,790B,832C,846E,853A,864H,871B,898E,912F,919B,947E,954A,963F,973B,1001X"
+  },
+  "The simplest: one fret below or above the next root, on the last beat. To get to A, play G sharp, or B flat, just before.": {
+   "f": "6bda2061c096.mp3",
+   "d": 8.81,
+   "v": "0X,1B,27X,30A,32B,40A,48B,82X,102B,106F,110B,124G,138B,173E,187F,201E,222A,235B,245G,252C,273B,280F,315B,348A,356B,361C,365H,372C,386B,393A,404B,448X,462B,475C,488B,507F,526E,531C,549B,570A,579H,600B,656D,666C,670A,690B,695F,707A,715B,732G,746H,753C,760B,802F,809A,821B,828G,842E,849F,870B,877X"
+  },
+  "Or approach from a scale note: a step above or below the target. To get from C to F, walk C, D, E, F.": {
+   "f": "544235127acb.mp3",
+   "d": 7.57,
+   "v": "0B,4E,8B,15A,23E,40B,68A,76B,82C,101E,108F,115C,122E,129A,137B,154X,179B,200C,211A,213B,219A,224E,242F,249G,263E,270A,278B,297E,304G,311B,325D,344C,349B,381X,397B,424C,443G,450B,457A,465B,501C,529G,558B,562F,566E,580C,587B,629A,637B,706C,727G,748B,755X"
+  },
+  "And the dominant approach: the fifth of the next chord, leading strongly into its root. It's the sound of a perfect cadence in miniature.": {
+   "f": "cbb3e7ccee50.mp3",
+   "d": 8.53,
+   "v": "0B,20E,41A,49B,70C,77A,85E,109F,116A,124B,148X,176B,182C,188G,195B,209G,216B,223G,230B,237C,251B,265E,300B,321X,339B,377E,398F,405E,412B,433F,503B,517X,554B,578C,585B,599C,606E,613A,620B,627C,633G,640A,648F,677B,698A,706C,726B,782A,790B,822C,836B,850X"
+  },
+  "Approach notes give your lines direction. Use them on purpose.": {
+   "f": "8ec5ffa514fe.mp3",
+   "d": 4.48,
+   "v": "0B,6A,11E,31F,45C,59E,66B,115G,122C,129E,136H,150D,157E,164B,185C,199B,213C,220B,262X,293B,297F,322B,336A,351E,364A,374F,390A,398F,416G,423B,444X"
+  }
+ }
+}

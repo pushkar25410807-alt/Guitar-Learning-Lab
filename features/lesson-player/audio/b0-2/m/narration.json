@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Every practice starts with tuning. An out-of-tune bass makes the whole band sound wrong, because everyone builds on your notes. Standard tuning is E, A, D, G, from the thickest string to the thinnest.": {
+   "f": "f78215caddc9.mp3",
+   "d": 13.46,
+   "v": "0X,1C,8G,15B,22A,37B,74A,82D,96C,103G,110F,124G,131B,152F,159B,187X,226B,234A,242C,249B,255C,269G,276F,297A,305C,320B,341A,350C,355B,367A,376C,381E,400A,411C,447B,461C,468E,475A,483B,489E,537B,595C,609G,616B,623F,630B,637A,645F,668B,682F,696C,703E,710C,724E,731A,745B,768X,809B,828C,835F,856B,863F,884B,898C,919B,975X,989B,995C,1008B,1057F,1099B,1135A,1143B,1150G,1156B,1198G,1205B,1240F,1275B,1303C,1317B,1345X"
+  },
+  "Use the app's tuner. Pluck one string and let it ring. The needle shows if you're flat, too low, or sharp, too high. Turn the tuning key slowly until the needle is in the centre and the string turns green.": {
+   "f": "c967451de771.mp3",
+   "d": 13.06,
+   "v": "0X,1F,22B,43C,50A,65B,87F,101B,122X,151B,157D,163A,178F,187B,229C,250A,261F,274B,281F,288B,295C,302B,330X,374B,405E,412B,426E,440F,447B,461G,468C,475E,482G,496H,503C,510B,531X,548B,553F,579E,600F,614E,635B,649D,659C,663A,683B,689F,712E,718C,743B,750C,757B,805E,811F,825B,860C,888B,909E,923F,930B,965F,986B,1007E,1014F,1021B,1070C,1105B,1142A,1150B,1191F,1240B,1261C,1275B,1303X"
+  },
+  "Always tune up to the note: if you're sharp, go below the note first, then come up. The string holds its tuning better that way.": {
+   "f": "89d2722d0310.mp3",
+   "d": 8.15,
+   "v": "0B,4E,8F,29B,57F,64C,71F,97E,102C,120E,127A,135B,157X,182B,194G,201F,215B,229D,239C,243A,263B,287E,300A,308B,337C,365G,379F,400G,407B,428X,448B,463E,484A,493D,502A,525B,533X,568B,609E,644C,651B,707A,715C,739B,767F,774C,795B,809X"
+  },
+  "Low bass notes can be hard for a tuner to read. Pluck firmly with the finger, not the nail, and let it ring. Or use the harmonic at the twelfth fret: it sounds an octave higher and reads more easily.": {
+   "f": "08480848ef2b.mp3",
+   "d": 12.89,
+   "v": "0X,1B,9E,16A,24C,35B,56C,63E,70B,98A,106B,111D,123C,129A,141G,154E,168F,189C,203F,231B,311D,323B,330G,344F,358A,372B,381F,402B,409G,423B,465X,484B,489D,494A,506B,511C,537B,551F,558H,572C,586H,600C,607F,614B,621A,629B,636C,642B,670X,713B,717E,721B,728F,749B,756D,770C,777A,786E,793C,807A,819B,847F,861B,882G,896B,931X,961B,981C,988E,995C,1002B,1009C,1023E,1030A,1038F,1052G,1059D,1080B,1094C,1101G,1108B,1184A,1192E,1206B,1234F,1248E,1255H,1262C,1276B,1283X"
+  },
+  "In tune, and ready to play. Well done.": {
+   "f": "9ab0590454de.mp3",
+   "d": 2.97,
+   "v": "0X,1B,28F,53E,60C,91B,98C,105B,119C,126A,134F,161C,175B,189X,213B,218F,223C,230H,237D,257C,265A,291X"
+  }
+ }
+}

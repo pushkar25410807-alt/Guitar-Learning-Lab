@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Many rock and punk bassists play with a pick. It gives a brighter, punchier attack, and makes fast eighth-note lines easy to keep even.": {
+   "f": "5c94f8154652.mp3",
+   "d": 8.87,
+   "v": "0X,1B,4X,5A,9C,29F,36E,50F,71A,79D,92C,98A,106C,121B,156A,164H,179C,186B,193F,200B,207A,215C,236A,248B,262X,303B,337A,353B,358D,370F,391B,425D,438F,466B,480C,508B,557C,564A,572C,580B,594G,601C,615E,622B,629C,650B,671C,678E,685A,695H,703D,717B,738A,746B,816A,824B,847G,854F,861A,874B,885X"
+  },
+  "Use a medium or heavy pick. Hold it between the thumb and the side of the index finger, with just the tip showing. Pick from the wrist, not the whole arm.": {
+   "f": "097f6c982b94.mp3",
+   "d": 9.83,
+   "v": "0B,5F,24B,31A,42B,74A,88E,107C,128B,135A,143C,164A,179G,190X,222B,229E,236F,257A,268B,319D,329C,333A,352C,362B,383D,397B,411G,425B,446C,460B,474G,481B,488C,509B,523X,546B,553G,560B,574F,588B,616A,629B,646E,653F,660E,667B,729A,737B,756G,763B,777C,784B,798C,805B,840X,858B,864E,869A,884C,891E,911F,925D,960C,974B,981X"
+  },
+  "All downstrokes give a driving, aggressive sound, great for rock at medium tempos. Alternate picking, down up down up, is better for faster lines.": {
+   "f": "9bffbedb18fb.mp3",
+   "d": 10.45,
+   "v": "0B,5E,9B,16C,37E,44C,51F,79B,107G,114F,121B,135E,142C,149B,184C,198B,212C,219B,233G,240B,254C,268E,282C,289B,331F,340C,354B,361G,368E,403C,417B,424C,431B,473A,481B,488C,502A,511E,521F,528A,545B,566X,611B,621F,649B,656A,664C,675B,724X,740B,745C,756A,764C,771A,782B,788C,800F,807C,814D,821A,838B,846X,869B,873A,881C,901G,908F,915G,943D,957B,971C,978A,986D,993E,1000B,1042X"
+  },
+  "Rest the side of your picking hand lightly on the strings near the bridge for a short, thumpy, muted sound. It's a classic for pop and rock.": {
+   "f": "fa3fb2b942ae.mp3",
+   "d": 9.07,
+   "v": "0B,7C,14B,49F,56C,63B,77C,84A,92C,104B,118C,160B,185H,197B,225D,232A,240B,272C,279B,321F,342A,359B,365C,371B,406A,414E,437B,458E,465B,513E,520A,528B,561F,575B,603C,624E,631A,639B,656X,704B,721C,728B,742C,749B,763C,770B,777C,784A,792D,803C,808A,826B,838C,852E,880B,901X"
+  },
+  "Fingers or pick: both are valid. Use whichever suits the song.": {
+   "f": "e2f7f3140faf.mp3",
+   "d": 4.31,
+   "v": "0B,6G,11B,18F,46B,53E,67A,75C,96B,117X,134B,140E,145F,152B,166E,173G,180C,194A,202F,207B,225X,251B,255F,280B,294C,313E,318F,343B,378E,420B,427X"
+  }
+ }
+}

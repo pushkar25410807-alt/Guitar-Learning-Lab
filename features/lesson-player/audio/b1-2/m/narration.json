@@ -1,0 +1,60 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "For a bass player, rhythm is everything. The length of each note, and exactly when it stops, is the groove. On the staff, the shape of a note tells you its length. Let's read every value in bass clef, and play it.": {
+   "f": "36ceab391285.mp3",
+   "d": 13.44,
+   "v": "0G,7E,13A,21C,37B,44A,52H,64C,71B,78E,85F,113B,127A,137B,154C,168G,175B,196C,224B,299C,306B,341C,348E,362B,383X,403B,438D,445B,466F,473B,501D,511C,515A,530B,551X,566B,595F,637G,651B,658X,697B,701D,705A,713B,743D,757C,764G,778B,813C,820A,833B,839G,844C,858E,865A,878B,882E,900F,935B,949H,956C,963B,1040C,1047B,1061F,1068B,1082C,1096G,1103B,1117G,1124C,1138E,1145F,1159B,1166A,1174C,1191B,1205H,1219C,1233G,1254X,1268B,1277A,1285H,1300C,1307B,1342X"
+  },
+  "A whole note, an open oval with no stem, lasts four beats. Hold it the whole bar.": {
+   "f": "d077ee4146aa.mp3",
+   "d": 5.95,
+   "v": "0X,1B,6E,32F,46C,53B,60F,67B,88X,104B,109C,120E,127F,134A,147B,151C,162E,169F,183G,190E,197F,211B,218C,232A,240B,252C,273A,288B,305A,311C,322G,329B,343G,357E,364A,372B,431X,458B,463E,475A,483B,507E,528A,538D,569C,574B,592X"
+  },
+  "Half notes last two beats. Two fill a bar. Notice the stems: on low notes they point up, on high notes down.": {
+   "f": "5374e10445df.mp3",
+   "d": 7.74,
+   "v": "0X,1B,5D,17C,23G,30C,37E,44B,65H,72C,79B,86F,107A,115B,197F,224G,231F,245A,253D,296B,310X,336B,340C,344E,351F,358B,407C,421A,438B,451C,480B,485C,490A,505E,510F,514C,535F,542B,563A,571E,586B,600D,607A,615E,646C,653E,667B,716C,744E,751A,759B,771X"
+  },
+  "Quarter notes last one beat. They're the steady pulse of most bass lines.": {
+   "f": "67a513ad62c0.mp3",
+   "d": 4.95,
+   "v": "0E,17B,24C,45E,52B,66H,80C,87B,101F,115E,123A,125B,132A,138B,179X,212B,219C,225B,260A,268B,278A,286E,302F,316B,352G,357A,369E,376F,382A,390C,414B,428H,442D,449B,491X"
+  },
+  "Eighth notes split the beat in two: one and, two and. Driving eighths on the root are the sound of rock bass.": {
+   "f": "f02389357f40.mp3",
+   "d": 6.95,
+   "v": "0C,7B,27C,34E,41B,62A,70H,84C,91A,99B,129F,178B,185X,207B,214E,220A,228C,256E,263F,292E,297C,315B,336X,353B,364X,376B,393D,400B,414C,435B,463E,470A,478C,487F,508B,536C,543B,570C,577E,584A,592B,601G,615B,629A,637C,659B,694X"
+  },
+  "Sixteenths split it in four: one e and a. Funk bass lives here.": {
+   "f": "c09ae987a1e7.mp3",
+   "d": 4.69,
+   "v": "0B,61A,69F,80G,87B,115G,129E,157B,164X,180B,186E,199A,207B,252C,280B,317G,330E,337A,345C,368B,382H,389D,403B,410G,417B,466X"
+  },
+  "Rests are silences, and on bass they matter as much as notes. At a rest, stop the string: lift the fretting finger, or touch the open string with your plucking hand. Listen to how the rests make this line punchy.": {
+   "f": "30e19949363f.mp3",
+   "d": 13.97,
+   "v": "0B,9C,16G,23B,30C,37G,51D,61C,65A,73B,79F,113B,120X,147B,153C,159E,166A,174C,187B,215C,222A,231C,240B,247E,261C,268B,275A,286C,293B,314C,328E,335F,342A,350B,375X,410B,417F,431B,438C,452B,480X,493B,504E,511A,520B,528C,535B,605X,617B,632G,639B,660G,674B,702G,716B,730C,744B,765X,778B,785F,834B,848E,855A,863F,886B,921F,956A,964D,978C,982B,1001C,1036A,1044B,1063X,1075B,1093X,1105B,1149C,1177E,1184B,1191C,1198F,1205B,1212C,1219B,1240A,1249C,1253B,1292H,1299D,1313B,1320A,1328D,1345C,1352B,1394X"
+  },
+  "Compare the same notes held for their full length. Note length changes the whole feel.": {
+   "f": "747adf4deaf9.mp3",
+   "d": 5.82,
+   "v": "0B,5C,9A,19C,41B,69C,76B,83C,104E,111B,157E,178A,192G,197F,208B,215C,222G,243E,250F,257A,269C,275B,295G,309X,347B,354E,361A,369H,384C,391B,435C,442B,449F,477A,486C,490E,508F,522G,536B,543C,550E,564F,571B,578X"
+  },
+  "Your turn. The counts are hidden. Count the bar in your head, then listen.": {
+   "f": "1ca3b71ca1a7.mp3",
+   "d": 4.5,
+   "v": "0B,7F,69B,76X,88B,102C,116E,123F,130B,144F,151B,207X,223B,228C,240A,249B,255A,260D,283C,288B,306C,313B,320C,341B,376H,397C,404B,446X"
+  },
+  "And one with rests.": {
+   "f": "c315d0c1176a.mp3",
+   "d": 1.62,
+   "v": "0B,5C,24F,31E,45C,59B,66F,87B,101C,115B,157X"
+  },
+  "Count, always. It's the bass player's secret weapon.": {
+   "f": "fc508285b5dc.mp3",
+   "d": 3.46,
+   "v": "0B,6C,18E,25B,32E,53F,74C,81B,109X,133B,155A,163C,179B,186A,194H,208C,215B,278F,292A,300C,334B,341X"
+  }
+ }
+}

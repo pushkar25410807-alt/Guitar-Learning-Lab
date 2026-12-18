@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The major scale is Sa Re Ga Ma Pa Dha Ni Sa. On bass, it fits into one compact, movable box shape. Learn it once, and you can play it in any key.": {
+   "f": "4437af0ef888.mp3",
+   "d": 9.58,
+   "v": "0X,5B,11C,30B,58C,86H,93B,114D,124C,128G,135B,142D,164C,172A,176D,184A,192D,208C,212B,231D,250C,255B,280C,287D,301C,308B,315C,343E,350F,357A,365C,380B,422G,436B,471F,485A,493B,508A,516C,542B,584G,593A,595B,603A,610D,629C,634B,659C,666B,673A,691C,713B,727C,748B,755F,769D,776C,783B,797C,804B,818F,832A,840C,857B,885C,892B,955X"
+  },
+  "Start on C, the A string, third fret, with the second finger. Then fifth fret with the fourth. On the D string: frets two, three and five. On the G string: two, four and five.": {
+   "f": "cb1350707712.mp3",
+   "d": 9.83,
+   "v": "0B,15D,29E,36B,99C,113B,148C,155B,169G,176B,197F,204B,232C,239B,260G,267B,281C,288A,300C,312A,323C,349G,370B,384G,391C,398F,412A,420B,427G,441E,448F,462G,483B,505D,509A,517B,558C,572B,586G,593B,621C,635B,684G,691E,698C,712B,733C,747D,768B,775C,782B,838C,859B,866F,873G,887E,908C,915G,929E,936H,943B,978X"
+  },
+  "And back down. Keep one finger per fret, and the hand still.": {
+   "f": "599817814694.mp3",
+   "d": 3.48,
+   "v": "0X,5B,13A,21C,29B,57C,71E,78B,85A,93B,107A,118F,127B,141G,148B,155C,162A,170C,183G,204B,211C,218B,246C,281B,337X"
+  },
+  "Slide the whole box: starting on the A string, fifth fret, it's D major. On the E string, third fret, with the same shape one string lower, it's G major.": {
+   "f": "175e2f57b6aa.mp3",
+   "d": 8.9,
+   "v": "0B,14E,21C,28A,40C,45E,56F,63A,71E,98B,147E,154B,175D,182A,190B,251G,258C,265B,300C,314B,349A,357B,382C,396B,403C,438E,452B,473C,487B,543C,550B,564G,571C,578A,586F,605B,626C,640B,661C,668B,675A,685F,694B,729C,750H,757C,764A,772B,790A,798B,825A,834C,843B,864C,878B,885X"
+  },
+  "This box is your map of every major key.": {
+   "f": "98e5d7df5ecf.mp3",
+   "d": 2.86,
+   "v": "0X,1B,8C,14B,21A,29E,48B,83C,90F,97A,110C,118A,126C,141G,148C,169G,176B,183A,192C,199B,276X"
+  }
+ }
+}

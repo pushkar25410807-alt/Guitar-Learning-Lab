@@ -1,0 +1,420 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "A flat. Second space. Third string, G, fret 1, finger 1.": {
+   "f": "8665f2bbc51f.mp3",
+   "d": 4.69,
+   "v": "0X,1B,6G,18H,25C,32B,74C,81B,116C,130B,158X,189B,193F,211B,316G,323B,344F,351E,365A,379G,394E,415F,429E,443A,454B,465X"
+  },
+  "A. First space. A string, open.": {
+   "f": "293ea246af37.mp3",
+   "d": 2.62,
+   "v": "0B,4C,8B,15G,29E,36F,50A,58C,75B,110X,127B,133C,138B,187C,194E,201F,250B,257X"
+  },
+  "A. Second space. Fourth string, D, fret 7, finger 3.": {
+   "f": "e30d7aa11413.mp3",
+   "d": 4.33,
+   "v": "0X,1B,6C,10B,31C,38B,73C,87B,101A,142B,149E,170B,198C,212B,276A,282B,290A,301B,311C,325B,332A,345B,399C,427X"
+  },
+  "A. Second space. Third string, G, fret 2, finger 1.": {
+   "f": "d2f150e44e58.mp3",
+   "d": 4.29,
+   "v": "0X,1B,28C,35F,49B,56A,64C,87B,115X,144B,150F,162B,197C,232B,274G,288B,295C,302F,344G,351B,358E,372F,386E,400A,413B,425X"
+  },
+  "A. Second space. Third string, G, fret 2, finger 2.": {
+   "f": "b7d0fb7662a1.mp3",
+   "d": 4.18,
+   "v": "0X,1B,6C,11B,25C,32B,53A,61C,75B,110X,139B,144F,162B,197C,232B,274G,288B,295F,337B,351C,365F,407B,414X"
+  },
+  "A. The first ledger line above. First string, high E, fret 5, finger 1.": {
+   "f": "78fffe68632f.mp3",
+   "d": 5.23,
+   "v": "0B,24G,38F,94A,104D,110E,116B,123A,131D,151B,158G,172X,206B,211E,223F,230B,251C,258B,293D,314C,321B,356G,377C,384B,391G,405D,426B,433G,454F,482E,496A,507B,518X"
+  },
+  "A. The first ledger line above. First string, high E, fret 5, finger 4.": {
+   "f": "f275035b953a.mp3",
+   "d": 5.29,
+   "v": "0X,1B,6C,10B,24G,38E,45F,87B,94H,101D,115B,122A,130D,155B,162G,169B,205F,230B,251C,258B,292D,315C,322B,357G,371B,378C,385B,392G,406D,420C,427B,434G,455B,469G,490E,518B,525X"
+  },
+  "A. The second ledger line below. Fifth string, A, open.": {
+   "f": "f4d223e86987.mp3",
+   "d": 4.2,
+   "v": "0X,1B,7C,19B,75A,83F,103B,110A,118D,130B,137A,145C,158E,186F,200X,232B,238G,250B,339C,344B,351E,365A,375F,410B,417X"
+  },
+  "A. The second ledger line below. Sixth string, low E, fret 5, finger 1.": {
+   "f": "2546c75b2b63.mp3",
+   "d": 5.65,
+   "v": "0B,7C,14B,70A,78F,95B,102G,109D,116E,123B,130A,138C,148E,176F,190X,230B,287C,294B,342E,356F,370B,398G,412B,426G,440D,461B,468G,475C,489G,496C,517F,524E,538A,549B,561X"
+  },
+  "A. Top line. G string, fret 2, finger 2.": {
+   "f": "94ac04284222.mp3",
+   "d": 3.43,
+   "v": "0X,1B,5C,9B,16D,26C,30A,45H,52D,65C,72B,93X,115B,168C,175B,196G,210B,217F,259G,266B,280C,287F,322A,338X"
+  },
+  "And now at tempo.": {
+   "f": "7a209433f844.mp3",
+   "d": 1.6,
+   "v": "0C,27E,41F,55C,69B,97A,110F,141B,155X"
+  },
+  "B flat. Below the first ledger line. Fifth string, A, fret 1, finger 1.": {
+   "f": "10fac1d14055.mp3",
+   "d": 5.33,
+   "v": "0B,14G,28H,35C,42B,81E,88F,95B,102G,109F,165B,172H,179D,193B,221X,253B,269G,276B,311C,318B,357C,368B,375G,396C,403B,410F,424E,431A,443G,457B,464F,492E,506A,519B,530X"
+  },
+  "B flat. Middle line. Third string, G, fret 3, finger 3.": {
+   "f": "038128d7c6ab.mp3",
+   "d": 4.59,
+   "v": "0X,1B,15G,29H,36C,43B,64A,74B,81E,122B,143X,172B,177F,195B,223C,230B,307G,321B,335G,349B,370G,384B,426C,440B,454X"
+  },
+  "B. Above the first ledger line. First string, high E, fret 7, finger 3.": {
+   "f": "7e042f6f62bf.mp3",
+   "d": 5.42,
+   "v": "0A,4B,28A,36E,52B,59G,73F,128E,136H,143D,157C,164B,214F,241B,262C,269B,303D,316E,323C,330B,379G,386B,393A,402B,419C,426G,433B,454G,468B,538X"
+  },
+  "B. Below the first ledger line. Fifth string, A, fret 2, finger 2.": {
+   "f": "fc1840ba7650.mp3",
+   "d": 4.89,
+   "v": "0A,3B,19A,30B,41E,55G,76F,118B,132C,139H,146D,160B,181X,214B,272C,316B,322C,335B,342G,356C,363F,405G,419B,433F,468A,477B,485X"
+  },
+  "B. Below the first ledger line. Sixth string, low E, fret 7, finger 3.": {
+   "f": "5fbf4d91cf79.mp3",
+   "d": 5.57,
+   "v": "0X,1B,18A,39E,53F,60G,74F,116B,130C,137H,144D,163C,168B,186X,217B,275C,282B,323E,341F,355B,390A,400B,408A,418B,434C,441G,448B,469G,483B,553X"
+  },
+  "B. Middle line. Fourth string, D, fret 9, finger 4.": {
+   "f": "141d24d02a9c.mp3",
+   "d": 4.2,
+   "v": "0X,1B,28A,38B,45E,52F,59H,66D,85C,90B,108X,131B,137E,149G,156B,184C,191B,261G,275B,289C,296D,310C,317B,331G,345B,366G,380E,387F,408B,415X"
+  },
+  "B. Middle line. Second string, B, open.": {
+   "f": "6a427916ae94.mp3",
+   "d": 3.16,
+   "v": "0A,3B,28A,38B,45E,59H,66D,80C,87B,108X,128B,142C,163B,205A,215B,255E,262A,271F,295B,309X"
+  },
+  "B. Middle line. Third string, G, fret 4, finger 1.": {
+   "f": "2e38b561496d.mp3",
+   "d": 4.12,
+   "v": "0X,1B,26A,36B,43E,56H,70D,77C,84B,105X,132B,137F,155B,183C,190B,260G,274B,281C,288B,295G,309E,330G,344E,358F,372E,386A,397B,408X"
+  },
+  "B. Middle line. Third string, G, fret 4, finger 3.": {
+   "f": "7d03e6c75912.mp3",
+   "d": 4.16,
+   "v": "0X,1B,25A,36B,42E,55F,62H,69D,83B,132F,152B,187C,194B,264G,278B,285A,297G,306E,334G,341B,411X"
+  },
+  "B. Second line. A string, fret 2, finger 2.": {
+   "f": "974cc27429eb.mp3",
+   "d": 3.48,
+   "v": "0B,38C,45B,59C,66E,87B,108X,130B,198G,212B,219F,261G,275F,324A,332B,343X"
+  },
+  "B. The space above the staff. G string, fret 4, finger 4.": {
+   "f": "a7e2e6f18fe6.mp3",
+   "d": 4.67,
+   "v": "0A,3B,65C,72B,86A,94E,111G,118B,132A,140C,158E,165C,179B,186X,216B,309G,323C,330B,344G,351E,372G,393B,407G,428E,435F,456B,463X"
+  },
+  "C sharp. The first ledger line below. Fifth string, A, fret 4, finger 4.": {
+   "f": "db73ecd825e6.mp3",
+   "d": 5.76,
+   "v": "0B,36D,46C,50A,68B,76X,96B,100C,104G,118F,132B,139H,146C,153B,174A,182D,191C,198B,207A,211B,219A,228E,244F,265X,301B,313G,320B,355C,362B,404C,411B,418G,432B,446G,460E,481G,495B,516G,537E,565B,572X"
+  },
+  "C sharp. Third space. Second string, B, fret 2, finger 2.": {
+   "f": "920ccb41c368.mp3",
+   "d": 4.63,
+   "v": "0X,1B,35D,45C,49A,69B,88F,108B,115A,123C,145B,173X,199B,255C,262B,276A,288B,313G,327B,341F,383G,390B,404C,411F,453B,460X"
+  },
+  "C. Second space. A string, fret 3, finger 4.": {
+   "f": "fc77841ef394.mp3",
+   "d": 3.84,
+   "v": "0B,45C,52B,73A,81C,94B,129X,155B,161C,166B,222G,236B,243A,265B,287G,301B,322G,336E,350F,371B,378X"
+  },
+  "C. The first ledger line above. G string, fret 5, finger 1.": {
+   "f": "becbf1b4776b.mp3",
+   "d": 4.84,
+   "v": "0B,45G,52F,108B,115H,122D,129E,136B,143A,151D,171H,178G,192X,227B,279C,286B,327G,332B,346G,360E,367C,374B,388G,409B,416F,444E,458A,467B,480X"
+  },
+  "C. The first ledger line below. Fifth string, A, fret 3, finger 3.": {
+   "f": "806197141037.mp3",
+   "d": 5.27,
+   "v": "0X,1B,39G,53F,109B,116A,125D,133E,140B,147A,157C,161E,193F,207X,245B,260G,267B,302C,309B,337X,351B,357C,362B,369G,383B,390A,405B,438G,445B,487C,522X"
+  },
+  "C. The first ledger line below. Sixth string, low E, fret 8, finger 4.": {
+   "f": "58b6bf2f46f5.mp3",
+   "d": 5.65,
+   "v": "0B,39G,53F,109B,116G,123D,130E,137B,144A,156C,162E,188F,202X,242B,300C,328B,357E,371F,378B,413G,427B,434C,462B,476G,490B,504G,525H,560X"
+  },
+  "C. Third space. Fourth string, D, fret 10, finger 4.": {
+   "f": "519aa8544cee.mp3",
+   "d": 4.42,
+   "v": "0B,21A,30F,56B,63A,71C,87B,122X,152B,158E,171G,178B,213C,248B,276G,290B,297C,304B,318C,353G,360B,381G,395E,402F,409H,430B,437X"
+  },
+  "C. Third space. Second string, B, fret 1, finger 1.": {
+   "f": "4eabdd0243ba.mp3",
+   "d": 4.39,
+   "v": "0B,28F,56B,63A,71C,87B,122X,152B,159C,165B,207C,214B,228A,240B,274G,288B,295C,302B,309F,316E,330A,343G,362E,383F,397E,411A,423B,434X"
+  },
+  "C. Third space. Third string, G, fret 5, finger 1.": {
+   "f": "ab62e432f6e2.mp3",
+   "d": 4.37,
+   "v": "0B,30F,51B,58A,66C,80B,115X,145B,149F,174B,202C,237B,279G,293B,300A,312G,320D,334C,341F,348G,355C,362B,369E,383F,397E,411A,425B,433X"
+  },
+  "C. Third space. Third string, G, fret 5, finger 2.": {
+   "f": "4fa24cebbfaf.mp3",
+   "d": 4.35,
+   "v": "0B,21A,31F,52B,80C,87B,122X,152B,156F,174B,279G,293B,300A,311G,318D,339B,346G,360B,381F,423B,430X"
+  },
+  "D natural. Above the first ledger line. G string, fret 7, finger 3.": {
+   "f": "1f801046d3d4.mp3",
+   "d": 5.65,
+   "v": "0X,1B,22C,43B,57E,64F,96B,103A,110E,126G,133B,140G,161F,203B,217C,224H,231D,238C,245B,266X,299B,355C,383B,390G,404B,411A,420B,435C,442G,449C,470G,484B,533C,561X"
+  },
+  "D natural. Fourth line. Second string, B, fret 3, finger 3.": {
+   "f": "058e1999a32d.mp3",
+   "d": 4.95,
+   "v": "0B,19C,40B,54E,68F,75B,94G,108F,122G,129H,136D,150E,157B,178X,206B,216C,223B,265C,272B,286A,297B,337G,351B,365G,379B,407G,414B,421C,435B,456C,470B,491X"
+  },
+  "D sharp. Above the first ledger line. G string, fret 8, finger 4.": {
+   "f": "e705058480c7.mp3",
+   "d": 5.25,
+   "v": "0X,1B,34D,44C,48A,67B,85A,93E,111G,118B,125G,139F,195B,202H,209D,223B,251X,281B,297C,311B,367G,381B,395C,409B,437G,444B,465G,479E,514B,521X"
+  },
+  "D sharp. Fourth line. Second string, B, fret 4, finger 4.": {
+   "f": "b9981e701d4d.mp3",
+   "d": 4.63,
+   "v": "0X,1B,33D,40A,60B,72G,86F,100G,107H,114D,128B,156X,181B,190C,197B,239C,246B,260A,271B,304G,318B,325C,332B,339G,353E,374G,388B,402G,423E,430H,451B,458X"
+  },
+  "D. Above the first ledger line. G string, fret 7, finger 3.": {
+   "f": "fde7ba25caee.mp3",
+   "d": 4.93,
+   "v": "0X,1B,36A,44E,58G,65B,72G,86F,142B,149H,156D,175C,180B,198X,227B,279C,286B,329G,334B,362C,376F,397G,411B,460C,488X"
+  },
+  "D. Fourth line. Second string, B, fret 3, finger 3.": {
+   "f": "62916410b6f8.mp3",
+   "d": 4.18,
+   "v": "0B,32G,46E,60G,67H,81D,88E,95B,116X,142B,149C,156B,198C,205B,219A,231B,267G,281B,295G,309B,330G,344B,386C,393B,414X"
+  },
+  "D. Fourth line. Third string, G, fret 7, finger 1.": {
+   "f": "bf3b5f3eecbb.mp3",
+   "d": 4.25,
+   "v": "0X,1B,32G,46E,60G,67H,81D,95B,116X,145B,149F,167B,188C,195B,265G,272B,300C,314G,321B,335G,349B,356E,370F,384E,398A,409B,419X"
+  },
+  "D. Fourth line. Third string, G, fret 7, finger 3.": {
+   "f": "66097b9a144a.mp3",
+   "d": 4.29,
+   "v": "0X,1B,34G,48E,62G,69H,76D,90C,97B,118X,145B,152F,166B,264G,278B,285A,296B,311C,318G,325B,339G,353B,423X"
+  },
+  "D. Middle line. D string, open.": {
+   "f": "53170d708378.mp3",
+   "d": 2.79,
+   "v": "0X,1B,35A,45B,54E,61F,68H,75D,89C,96B,117X,136B,181C,188B,209E,223A,232F,266B,273X"
+  },
+  "D. The space below the staff. Fifth string, A, fret 5, finger 1.": {
+   "f": "79cfb2afbea8.mp3",
+   "d": 5.03,
+   "v": "0B,68C,75B,103E,117F,131B,138A,146C,164E,171G,185B,192X,224B,236G,243B,278C,285B,325C,336B,343G,357B,371G,385E,392C,399B,406F,413G,434F,462E,476A,490B,499X"
+  },
+  "D. The space below the staff. Fourth string, D, open.": {
+   "f": "b15e3ae0c8fc.mp3",
+   "d": 4.12,
+   "v": "0B,69C,76B,97C,104E,118F,125B,139A,147C,167E,174G,188B,195X,223B,229G,234E,255B,283C,290B,353E,360A,369F,406X"
+  },
+  "E flat. Bottom line. Fourth string, D, fret 1, finger 1.": {
+   "f": "ac57983ae4d5.mp3",
+   "d": 4.52,
+   "v": "0B,18G,32H,39C,46B,75E,88B,95A,105H,122C,129B,150X,178B,183G,188E,202B,300G,321C,328B,335F,349E,356A,366G,377B,384E,398F,412E,426A,437B,448X"
+  },
+  "E flat. Top space. Second string, B, fret 4, finger 4.": {
+   "f": "0bb3a1cf6f30.mp3",
+   "d": 4.61,
+   "v": "0B,20G,27H,34C,41B,73D,84A,86B,94A,102C,123B,151X,180B,187C,194B,236C,243B,257A,269B,308G,315B,322C,329B,336G,350E,371G,385B,406G,420E,427H,448B,455X"
+  },
+  "E. Below the third ledger line. Sixth string, low E, open.": {
+   "f": "82bd7a087312.mp3",
+   "d": 4.57,
+   "v": "0B,15A,27B,37A,45E,52G,58B,65F,135B,142H,149D,163B,191X,219B,284C,312B,335E,347B,389E,403A,411F,438B,452X"
+  },
+  "E. Bottom line. Fifth string, A, fret 7, finger 3.": {
+   "f": "8f6ae516b910.mp3",
+   "d": 4.16,
+   "v": "0B,13A,22E,41B,48A,57H,67D,74C,81B,102X,131B,144G,151B,186C,193B,234C,245B,252G,259B,266A,275B,286C,300G,307B,328G,335B,377C,405B,412X"
+  },
+  "E. Bottom line. Fourth string, D, fret 2, finger 2.": {
+   "f": "799c8560f14b.mp3",
+   "d": 3.93,
+   "v": "0B,9A,17E,36B,43A,51H,61D,68C,75B,96X,123B,129E,148B,176C,183B,246G,267B,274F,309G,323F,372A,381B,389X"
+  },
+  "E. The first ledger line below. E string, open.": {
+   "f": "2d31a34ec0d6.mp3",
+   "d": 3.69,
+   "v": "0B,37G,51F,100B,107H,114D,121E,128B,135A,143C,156E,184F,198X,227B,268C,275B,303E,317F,338A,354B,363X"
+  },
+  "E. The second ledger line above. G string, fret 9, finger 1.": {
+   "f": "f0e820b6063e.mp3",
+   "d": 4.78,
+   "v": "0B,40C,47B,68A,76F,96B,103H,110D,117E,124B,131A,139D,159H,166G,180X,217B,272C,279B,319G,325B,353E,374B,388G,402B,409E,423F,437E,451A,462B,474X"
+  },
+  "E. Third space. D string, fret 2, finger 2.": {
+   "f": "239df4fdc16f.mp3",
+   "d": 3.54,
+   "v": "0B,22F,36X,40A,43B,51A,59C,80B,108X,131B,182C,210G,224B,231F,273B,294C,301F,336B,350X"
+  },
+  "E. Top space. First string, high E, open.": {
+   "f": "008af25b613f.mp3",
+   "d": 3.37,
+   "v": "0X,1B,22D,34C,39A,41B,49A,57C,71B,106X,128B,135F,156B,205D,233C,240B,275E,282A,292F,330X"
+  },
+  "E. Top space. Second string, B, fret 5, finger 1.": {
+   "f": "9497cfcaa1cf.mp3",
+   "d": 4.22,
+   "v": "0B,20D,34X,39A,41B,49A,57C,71B,106X,135B,142C,149B,191C,198B,212A,224B,260G,274B,281A,292G,302E,309C,316B,323F,330G,344B,351E,365F,379E,393A,406B,416X"
+  },
+  "E. Top space. Third string, G, fret 9, finger 3.": {
+   "f": "c40029cbe3f8.mp3",
+   "d": 4.33,
+   "v": "0B,19D,33X,37A,39B,47A,54C,68B,103X,134B,139F,158B,193C,221B,277G,284B,291A,303C,309D,329B,343G,357B,427X"
+  },
+  "F natural. First space. Fourth string, D, fret 3, finger 3.": {
+   "f": "501aff899222.mp3",
+   "d": 4.99,
+   "v": "0B,4C,15G,22C,43B,50E,64F,78B,95A,103F,117G,131A,139C,156B,216A,224E,248B,276C,283B,346G,360B,374G,388B,409G,423B,465C,479B,493X"
+  },
+  "F sharp. Above the second ledger line. G string, fret 11, finger 3.": {
+   "f": "18f114324e18.mp3",
+   "d": 5.29,
+   "v": "0B,4C,8G,15B,29E,43A,62B,79A,84E,95G,102B,151A,159F,177B,184H,191D,210C,215B,233X,264B,316C,323B,358G,372C,379B,386C,393H,400C,407G,414B,435G,449B,498C,526X"
+  },
+  "F sharp. First space. Fourth string, D, fret 4, finger 4.": {
+   "f": "e90261e65492.mp3",
+   "d": 4.71,
+   "v": "0B,6C,11G,18B,32D,39A,56B,75F,93G,100A,108C,131B,159X,187B,192G,196E,210G,217B,315G,329B,336A,347G,360E,374F,381G,395B,416G,430H,458B,465X"
+  },
+  "F sharp. Fourth line. D string, fret 4, finger 4.": {
+   "f": "0c44c0833c97.mp3",
+   "d": 4.12,
+   "v": "0C,14B,35D,42A,59B,67G,81F,95G,102H,109D,123E,130B,151X,178B,253G,267C,274B,281G,295E,316G,330B,351G,365E,379H,400B,407X"
+  },
+  "F sharp. The space below the staff. E string, fret 2, finger 2.": {
+   "f": "fee49401d4ed.mp3",
+   "d": 4.84,
+   "v": "0B,28E,42A,62B,70X,83B,111C,118B,139C,146E,160F,174B,181A,189D,222C,229B,236X,264B,305C,312B,340G,354B,361F,403G,410B,424C,431F,473B,480X"
+  },
+  "F sharp. Top line. First string, high E, fret 2, finger 2.": {
+   "f": "834aa563c33a.mp3",
+   "d": 4.57,
+   "v": "0C,14B,35E,42A,59B,70D,77A,85F,101E,108F,115B,143X,171B,176E,188F,195B,216C,223B,251D,270C,275B,307G,321B,335A,343F,371G,385C,399F,434A,444B,452X"
+  },
+  "F. Above the second ledger line. G string, fret 10, finger 2.": {
+   "f": "a1c3874034cc.mp3",
+   "d": 4.84,
+   "v": "0B,6C,18G,25C,32A,40E,52G,59B,80C,87B,108A,116F,121B,140H,154D,161E,168B,189X,219B,272C,279B,314G,321B,349C,391G,405B,412F,468A,481X"
+  },
+  "F. First space. Fifth string, A, fret 8, finger 4.": {
+   "f": "705917c6c3b2.mp3",
+   "d": 4.01,
+   "v": "0C,13G,34F,62B,76C,90B,118X,144B,159G,166B,229C,243B,250G,264B,271C,292B,313G,320B,341G,355E,369F,390B,397X"
+  },
+  "F. First space. Fourth string, D, fret 3, finger 3.": {
+   "f": "0bdd0c24e1a8.mp3",
+   "d": 4.25,
+   "v": "0C,13G,20C,34G,41F,62A,71C,92B,147G,154E,174B,202C,209B,272G,286B,293A,310B,337G,351B,393C,400B,421X"
+  },
+  "F. First space. Fourth string, D, fret 3, finger 4.": {
+   "f": "ae0972271b27.mp3",
+   "d": 4.22,
+   "v": "0C,13G,20C,34G,41F,62A,71C,92B,147G,154E,168G,175B,203C,210B,273G,287B,294A,311B,342G,349B,370G,384H,412B,419X"
+  },
+  "F. Fourth line. D string, fret 3, finger 4.": {
+   "f": "eaf2f7dae917.mp3",
+   "d": 3.73,
+   "v": "0X,1C,14G,42E,63G,70H,77D,96C,101B,119X,143B,186C,193B,214G,228B,284G,291B,312G,326E,333F,340H,361B,368X"
+  },
+  "F. The space below the staff. E string, fret 1, finger 1.": {
+   "f": "cefb84841f72.mp3",
+   "d": 4.5,
+   "v": "0B,4C,15G,22C,29B,64C,71B,92C,99E,113G,120B,134A,142D,161C,169G,183B,190X,221B,270C,298G,312B,326F,340E,347A,355B,368G,375B,382E,396F,410E,424A,434B,447X"
+  },
+  "F. Top line. First string, high E, fret 1, finger 1.": {
+   "f": "7d8780b7b615.mp3",
+   "d": 4.22,
+   "v": "0C,14G,21B,28D,38C,42A,57B,103X,128B,133F,151B,200D,228C,235B,270G,284B,291C,298B,305F,312E,326C,340G,354F,382E,396A,407B,418X"
+  },
+  "F. Top line. Second string, B, fret 6, finger 2.": {
+   "f": "3579b5765451.mp3",
+   "d": 4.18,
+   "v": "0C,13G,20B,27D,37C,41A,55B,68H,82B,103X,127B,134C,162B,204A,216B,252G,266B,294C,308B,343F,406B,413X"
+  },
+  "G sharp. Bottom line. E string, fret 4, finger 4.": {
+   "f": "99b5c731ff7f.mp3",
+   "d": 4.33,
+   "v": "0B,39D,49C,53A,71B,96E,110B,117A,128H,134D,147C,154B,175X,201B,246C,253B,274G,288B,295C,302B,309G,316E,337G,351B,372G,386E,393F,421B,428X"
+  },
+  "G sharp. Second line. Third string, G, fret 1, finger 1.": {
+   "f": "9ea16288e2ce.mp3",
+   "d": 4.74,
+   "v": "0B,43D,50A,69B,77X,91B,121A,129F,133E,144C,151B,172X,202B,207F,219B,317G,331B,338C,345B,352F,359E,373A,386G,404E,418F,432E,446A,459B,469X"
+  },
+  "G sharp. The space above the staff. First string, high E, fret 4, finger 4.": {
+   "f": "3daff708af33.mp3",
+   "d": 5.8,
+   "v": "0B,36D,46C,50A,68B,76X,96B,122C,129B,143A,151E,167G,174B,188A,196C,214E,221G,235B,274F,302B,323C,330B,358D,377C,382B,428G,435B,442C,449B,456G,470E,484G,505B,526G,540E,568B,575X"
+  },
+  "G sharp. Top space. G string, fret 1, finger 1.": {
+   "f": "72b83787988a.mp3",
+   "d": 4.2,
+   "v": "0X,1B,38D,48C,52A,67B,75A,84B,90D,99A,101B,109A,117C,136B,164X,192B,248C,255B,276G,283B,297F,311E,325A,337B,352E,366F,380E,394A,405B,416X"
+  },
+  "G. Below the second ledger line. Sixth string, low E, fret 3, finger 3.": {
+   "f": "8118156bb0ea.mp3",
+   "d": 5.46,
+   "v": "0B,25A,43C,48E,59F,66B,80C,87B,101A,116F,121B,140H,154D,168B,189X,222B,280C,287B,326A,334E,347B,403G,410B,424G,431B,459G,473B,515C,529B,543X"
+  },
+  "G. Bottom line. E string, fret 3, finger 4.": {
+   "f": "d097eddd3663.mp3",
+   "d": 3.69,
+   "v": "0B,24A,34E,55B,62A,71H,81D,88C,95B,102E,116C,140B,181C,188B,209G,230B,244G,251B,279G,293B,307G,328H,356B,363X"
+  },
+  "G. Second line. Fourth string, D, fret 5, finger 1.": {
+   "f": "b48ef2750318.mp3",
+   "d": 4.29,
+   "v": "0B,45C,52B,66A,74H,81D,95B,116X,144B,149E,167B,202C,216B,272G,286B,293A,303G,312D,326C,333B,340G,361E,375F,389E,403A,415B,425X"
+  },
+  "G. Second line. Third string, G, open.": {
+   "f": "79ad06cf76db.mp3",
+   "d": 3.24,
+   "v": "0X,1B,49C,56B,70A,78H,88D,95E,102B,143F,170B,198C,226B,268E,275A,285F,306B,320X"
+  },
+  "G. The space above the staff. First string, high E, fret 3, finger 3.": {
+   "f": "fee2abf0b5c4.mp3",
+   "d": 5.27,
+   "v": "0B,67C,74B,88A,96E,112F,126B,133A,141C,159E,166B,187X,219B,226E,232F,246B,267C,274B,315D,328C,335B,377G,391B,447G,454B,524X"
+  },
+  "G. The space above the staff. Second string, B, fret 8, finger 2.": {
+   "f": "ebe655b5c49b.mp3",
+   "d": 5.21,
+   "v": "0X,1B,33F,47B,68C,82B,96A,104E,119F,133B,140A,148D,171C,176B,194X,226B,235C,242B,291C,298B,312A,324B,363G,384C,391B,398C,405B,461C,468F,510B,517X"
+  },
+  "G. The space above the staff. Second string, B, fret 8, finger 4.": {
+   "f": "8dd524ef1273.mp3",
+   "d": 5.18,
+   "v": "0B,33F,47B,54A,62C,82B,96A,104E,120G,127B,141A,149D,165C,173G,187B,194X,226B,289C,296B,310A,322B,366G,380B,387C,408B,429G,443B,457G,478E,485H,513X"
+  },
+  "G. The third ledger line above. G string, fret 12, finger 4.": {
+   "f": "0e6afebf552f.mp3",
+   "d": 4.95,
+   "v": "0B,54F,74E,82H,96B,124A,133D,140E,146B,153A,161D,182H,189G,203X,239B,292C,299B,339G,344B,351C,358B,372F,379E,393F,400G,421B,442G,456E,484B,491X"
+  },
+  "G. Top space. G string, open.": {
+   "f": "f81cc45a2bc6.mp3",
+   "d": 2.84,
+   "v": "0B,44D,51X,54A,56B,64A,71C,93B,121X,139B,207E,228A,239F,266B,280X"
+  },
+  "Let's read it note by note.": {
+   "f": "385c7ce74c7f.mp3",
+   "d": 2.05,
+   "v": "0X,1B,8H,14B,35F,42B,70C,84E,91B,112X,124B,144C,151E,158F,165A,173B,199X"
+  },
+  "Now slowly, the whole example.": {
+   "f": "3310119a1ad6.mp3",
+   "d": 2.41,
+   "v": "0B,5C,17E,31B,45E,59F,66B,101X,117B,123C,128E,142F,149B,184C,191A,199E,214F,228B,235X"
+  }
+ }
+}

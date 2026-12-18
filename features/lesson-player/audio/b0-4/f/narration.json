@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Basses come with four strings, five, or even six. The four-string is the classic, and is perfect to learn on. The five-string adds a low B below the E, for deeper notes.": {
+   "f": "f0bff3e52ac9.mp3",
+   "d": 10.11,
+   "v": "0X,6B,10C,14B,42C,63A,71F,77B,83A,91E,103F,110B,124C,131B,159G,173H,180C,187B,194G,201E,222B,236G,243B,271C,278B,306C,327B,341G,355B,369C,383B,418C,425D,435C,439A,447B,456C,491B,505A,513C,539B,546C,553B,567C,574H,581C,595D,609C,616A,624B,636C,657B,671G,685H,692C,699B,713C,748B,762C,769A,781C,787F,792A,800B,834C,848B,904G,911B,932A,944C,972B,1007X"
+  },
+  "E, A, D, G. Most bass lines in pop, rock and film songs sit comfortably on a four-string. The narrower neck is easier for small hands, and it's lighter.": {
+   "f": "3d7a05251420.mp3",
+   "d": 9.24,
+   "v": "0B,24C,38B,101A,111C,115B,126A,134C,150B,164C,178B,206A,214D,225C,230A,249F,258B,293G,307B,321A,329B,340E,368B,382C,389A,397D,407C,411A,419G,424B,428A,436B,453D,460C,467G,481B,509C,523B,544C,579B,593C,607E,614C,621F,628C,649B,684C,705B,754A,762E,772H,779C,814B,835C,842B,849C,856B,870F,877B,884C,912B,919X"
+  },
+  "The low B string gives you notes down to a low B, useful in modern pop, metal, gospel and songs in low keys like D or E flat. It also lets you play more notes in one position without shifting. The trade-off is a wider neck and more strings to mute.": {
+   "f": "d80656e688d2.mp3",
+   "d": 15.13,
+   "v": "0X,5B,11C,30A,38B,76C,97B,125C,139B,160C,174F,193E,198C,216A,224B,263C,277B,319E,326B,340A,350D,355B,367A,375D,387C,392A,404B,409C,427A,437B,442E,460C,467B,481A,492B,532E,553B,574C,588A,596B,642H,649B,698E,712B,740G,754C,761B,782C,817B,831E,845F,859C,880B,901A,916B,921C,926B,933A,943E,952B,959C,973B,1008D,1015A,1023B,1065A,1073F,1083B,1090C,1097E,1104B,1118C,1132B,1139C,1146B,1174C,1202B,1230C,1237B,1244E,1251F,1265G,1272C,1279B,1286E,1293A,1305F,1309C,1313B,1320C,1348A,1356C,1381A,1389E,1404B,1418C,1425B,1509X"
+  },
+  "Whichever you choose, the skills are the same. Let's keep going.": {
+   "f": "3adc9b13de40.mp3",
+   "d": 3.54,
+   "v": "0X,3B,29C,36G,43B,78C,99B,148F,169B,190C,197B,211A,221E,230B,237C,244B,286C,307E,321B,342X"
+  }
+ }
+}

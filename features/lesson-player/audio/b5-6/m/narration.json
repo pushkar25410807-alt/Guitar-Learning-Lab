@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Every key has seven chords. As a bassist, knowing them means you can predict the roots of a song and play along by ear. In G major: G, A minor, B minor, C, D, E minor, and F sharp diminished.": {
+   "f": "fb8ae0695ad8.mp3",
+   "d": 13.93,
+   "v": "0X,1B,7C,12G,19B,61C,75B,89C,96G,103B,110E,138B,180X,217B,228A,236C,250B,299X,318B,322C,326E,340B,361A,378B,388F,409B,423A,435B,477C,484F,498B,540E,575B,582H,596C,603B,610E,617A,625E,631F,637A,645C,666B,694C,701B,715X,760B,797A,805C,812B,819F,847B,854X,878B,930A,941D,950B,1006A,1014D,1025B,1032C,1039B,1088A,1100B,1168A,1179D,1188B,1244C,1251B,1258C,1272B,1293D,1300A,1319B,1327A,1337B,1390X"
+  },
+  "We number them one to seven. One, four and five are major. Two, three and six are minor. The bass plays the roots, so the root line of a progression is simply the scale numbers.": {
+   "f": "a913de6f4ea6.mp3",
+   "d": 11.11,
+   "v": "0B,8C,15D,22A,30F,45B,52A,62F,76B,104C,118G,125B,146X,176B,183E,196A,206G,220E,241C,248G,262C,269B,276G,283C,290A,301C,312B,333C,340G,347B,380F,437B,493E,500A,512D,518E,523B,551X,567B,592A,599C,614B,621A,629H,645C,652B,673C,680F,708B,771C,778F,799B,806H,813D,820C,827B,834G,841A,849F,867B,881C,888B,923X,936B,944G,958B,965A,973B,999C,1006B,1013C,1027B,1034E,1041F,1048C,1055D,1062A,1070E,1086B,1107X"
+  },
+  "One, five, six, four: G, D, E minor, C.": {
+   "f": "dfe23d0658fa.mp3",
+   "d": 3.35,
+   "v": "0B,5E,17A,26G,35C,49B,56G,63B,91G,105E,119F,133B,140X,165B,196C,217B,245A,256D,262C,281B,330X"
+  },
+  "And one, six, four, five: G, E minor, C, D.": {
+   "f": "870dc17eb889.mp3",
+   "d": 3.69,
+   "v": "0B,6A,19E,32A,43B,60C,67B,81G,88E,102G,116D,137F,144G,158X,188B,246A,256D,265B,272C,286B,321C,349B,363X"
+  },
+  "Think in numbers, and every key becomes easy.": {
+   "f": "b03111fc1fa4.mp3",
+   "d": 3.29,
+   "v": "0X,2B,33C,47D,54A,62F,68E,74F,95B,126C,129A,137F,144C,150G,164B,199A,210F,218D,232C,239A,247B,296C,310B,324X"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Sight-reading is playing music you've never seen before, at the first attempt, without stopping. For a bassist, it's a huge asset: you can walk into any session and play the part. It's a skill that grows with a few minutes of easy reading every day. Let's learn the method, and read six short bass lines.": {
+   "f": "6318eff3746e.mp3",
+   "d": 18.84,
+   "v": "0B,14C,21B,42A,50B,73A,81H,100C,107B,149F,170G,177C,191G,198C,205B,233A,243B,249G,261E,289B,296X,313B,329G,343F,364B,378C,392A,400B,419X,436B,448C,455B,483D,490A,498B,537X,575A,577B,585A,593C,611B,667X,689B,733F,740B,754D,761B,775C,782B,803X,833B,859A,867E,874B,895F,909B,937C,944B,979A,987H,1001C,1008B,1015A,1023D,1044C,1050B,1126C,1133B,1161E,1168F,1189B,1203E,1224F,1252B,1259G,1266F,1280A,1288B,1299G,1306B,1362F,1376B,1397C,1418G,1432B,1439C,1467B,1488X,1525B,1530C,1535B,1556H,1563C,1577B,1584A,1592C,1601F,1622B,1636X,1658B,1675F,1682B,1759E,1780A,1788C,1804B,1818H,1825D,1839B,1881X"
+  },
+  "Scan for thirty seconds: key and time signature, highest and lowest notes, tricky rhythms, and the road map. Choose a tempo you can keep. Then play, eyes slightly ahead, and never stop. Skip a note rather than fix it.": {
+   "f": "cdadb67f2fc0.mp3",
+   "d": 14.34,
+   "v": "0X,1B,7C,34A,45G,49A,57F,68B,103C,110B,152X,177B,212D,233B,240A,249B,272A,280B,299E,306G,313B,328C,348B,397A,405E,416F,423B,437C,444E,451A,459B,487X,501B,534F,541B,562A,577B,594C,608B,615C,622E,636B,650A,658C,666A,686B,701C,723B,729F,742B,756C,777A,785F,814B,856A,875B,924A,932H,947C,954B,975D,989E,996B,1024H,1031A,1039B,1056C,1084B,1118C,1137G,1144C,1151B,1165E,1179A,1198B,1206X,1233B,1238C,1250A,1258F,1267C,1288E,1302C,1316F,1323B,1330D,1337B,1372G,1379B,1428X"
+  },
+  "Exercise one: roots in quarter notes. Scan, then play along.": {
+   "f": "57432eea0a50.mp3",
+   "d": 4.63,
+   "v": "0B,19C,26B,40F,47C,61B,68F,82E,89C,103B,124F,135B,156C,163E,191F,205C,212E,219A,227B,256X,287B,293C,347B,368A,376H,389C,403E,410A,418E,457X"
+  },
+  "Exercise two adds half notes and a rest.": {
+   "f": "86308f266d53.mp3",
+   "d": 3.07,
+   "v": "0B,5C,9B,37F,44B,58A,66F,107C,114B,128D,148C,156G,163C,177E,184A,192B,215X,228B,233C,238E,252B,259C,266G,273B,301X"
+  },
+  "Exercise three uses eighth notes and moves across the strings.": {
+   "f": "bf5349d2a16d.mp3",
+   "d": 4.39,
+   "v": "0X,1C,8B,21C,28B,35D,56B,70A,78B,111F,125B,153C,160B,167A,180C,189E,203A,218B,235X,261B,277A,285F,315E,343A,351C,363B,433X"
+  },
+  "Exercise four is in G major: check the key signature. Every F is sharp.": {
+   "f": "3e42eb6b4051.mp3",
+   "d": 5.48,
+   "v": "0B,4C,8B,22C,29B,36D,50E,57B,71G,85E,113B,162A,170C,177B,183F,204B,218X,245B,254C,261A,269C,279B,321F,342B,356E,370F,377B,384X,409B,421G,428B,442C,456G,470B,498E,512A,532B,544X"
+  },
+  "Exercise five has a dotted rhythm and a tie. Find them before it plays.": {
+   "f": "b932da5d2b24.mp3",
+   "d": 5.21,
+   "v": "0B,25C,32B,39F,46C,60B,74G,81D,102C,109B,116G,123B,130C,137F,151B,165E,172F,186B,193F,200B,221A,234B,257F,262B,269C,304B,311C,318B,355G,368C,375B,396A,412B,416G,427E,441A,449H,466C,480B,515X"
+  },
+  "The last one has a repeat and low notes below the staff. Count the ledger lines.": {
+   "f": "7932f7cb317c.mp3",
+   "d": 5.44,
+   "v": "0X,1B,6C,11H,18D,32B,39E,60C,81B,88C,95B,102A,110B,179A,187E,201F,208A,217B,234A,244B,280E,287G,294B,308A,316C,354B,361X,393B,397C,408E,415A,423B,433C,440H,447C,454F,468E,475H,489D,496E,503B,538X"
+  },
+  "Five minutes a day. In a few months, you'll be amazed.": {
+   "f": "0712f9b8bc09.mp3",
+   "d": 3.54,
+   "v": "0X,1B,5G,16E,23C,30G,37A,47B,55F,74E,79C,111B,125X,146B,161G,168F,182A,191D,201A,210B,247F,252A,260B,281A,291C,300B,349X"
+  }
+ }
+}

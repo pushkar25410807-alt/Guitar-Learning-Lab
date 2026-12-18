@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Dead notes are percussive thuds with no pitch, made by plucking a string that's muted by the fretting hand. They add rhythm and groove between real notes, like a drummer's ghost notes.": {
+   "f": "cc983c8c74a2.mp3",
+   "d": 10.75,
+   "v": "0X,1B,5C,9A,17C,42B,63A,71C,105B,119G,133B,154F,175B,182C,196A,204C,229B,257C,278B,292C,299A,307C,318A,326D,341C,345B,399C,420B,476A,484C,500B,514G,521B,542C,591B,605C,626B,633A,641C,652B,659C,666A,674C,682F,689B,696A,704C,718A,730C,738F,759C,766B,773A,781B,807F,828B,835E,842C,863B,898H,905C,912B,926D,940C,947A,955B,971C,992B,1013C,1041A,1052B,1072X"
+  },
+  "Lay the fretting fingers lightly across the string, without pressing it down to the frets. Then pluck. You'll hear a short click or thud. Too much pressure, and you'll hear a pitch.": {
+   "f": "7197989b7b0e.mp3",
+   "d": 9.49,
+   "v": "0X,2B,10C,17B,31G,38B,73G,80B,115H,129C,136B,157D,176C,181B,241F,248B,255C,262A,281B,307C,321B,328C,335E,342B,363G,377B,384C,391A,405B,418C,446B,460C,467A,475D,495C,500B,518C,525F,581B,609E,616F,623C,644B,651E,679B,728C,735B,756A,764C,770B,775A,789B,793C,797B,811C,818A,832F,880A,888C,911B,946X"
+  },
+  "Add dead notes between the real notes of a line, and it suddenly grooves. Listen to a line without, then with.": {
+   "f": "bc870c5bad66.mp3",
+   "d": 6.21,
+   "v": "0X,3C,16B,37C,44B,51C,72B,128F,142B,149E,156F,163C,177B,198G,205H,226C,233B,240C,261B,289A,297B,357F,364B,385C,406B,441F,461E,469H,483D,490H,497B,511F,518B,525C,539E,546B,560C,574F,581C,588B,616X"
+  },
+  "Those little thuds are where the groove lives.": {
+   "f": "e2cd056eef2b.mp3",
+   "d": 2.79,
+   "v": "0X,6B,12C,17B,31C,38B,80D,87B,108E,122F,136C,150B,192G,206F,213D,220C,234B,269X"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "In a band, you'll often get a chart, not a full part. Counting bars and following the road map, the repeats, endings, signs and codas, keeps you in the right place, even when the singer improvises.": {
+   "f": "350be72b1e89.mp3",
+   "d": 11.07,
+   "v": "0X,1B,9A,17C,39E,45F,77E,84G,98B,140D,154C,161B,189G,203F,210A,218D,240C,246B,271C,320B,341A,349D,386B,400G,414E,421B,463C,491A,499B,520F,527A,535B,557A,572B,582C,603B,610C,624B,659F,666B,708C,729B,764C,778B,841G,848C,855B,862A,870C,891B,933G,940C,947F,954B,989C,1017A,1029B,1035G,1041C,1048B,1104X"
+  },
+  "Count bars as you play: one two three four, two two three four, three two three four. Sections are usually four, eight or sixteen bars. Count rests too, so you come back in exactly at the right moment.": {
+   "f": "22c516fe2032.mp3",
+   "d": 11.75,
+   "v": "0X,3B,7C,18A,26D,63C,68B,86A,94C,118B,125F,139B,202G,209F,216E,223B,258C,279B,307G,321E,328F,335B,370C,384B,419G,433E,440F,454B,468C,482B,503C,510B,566F,580B,594G,608E,622F,636B,643C,650B,671E,678F,685B,699C,706B,734A,742D,778B,792C,848B,855A,863C,868B,894C,908B,950C,964A,972B,976C,1022B,1036A,1043B,1071C,1078B,1085G,1092B,1120C,1127B,1141C,1148B,1169X"
+  },
+  "Repeat signs send you back. First and second endings change the last bars. D.S. means from the sign, D.C. from the beginning, and To Coda jumps to the ending. Mark them in pencil before you play.": {
+   "f": "c27538b7316f.mp3",
+   "d": 11.69,
+   "v": "0B,5A,9B,57C,64B,92C,99B,113A,121C,147B,168C,182G,196C,210B,217C,231B,259C,273B,280C,287B,322C,329B,357H,371D,378B,385A,393D,424C,432B,477C,498B,519C,540B,589A,597C,603B,679C,686G,700B,707A,715C,746B,781A,789C,806E,810F,829B,843A,851B,894C,922B,929A,938C,966A,980D,989B,1010A,1016B,1022A,1030C,1051B,1065A,1073C,1086G,1100E,1107B,1114A,1122H,1136C,1143B,1150C,1157B,1164X"
+  },
+  "Counting is your safety net. Never stop counting.": {
+   "f": "c2959fb2a4ee.mp3",
+   "d": 3.16,
+   "v": "0X,1A,5C,19E,26C,33B,61F,82B,131C,145B,166C,187G,194C,201B,208E,215A,223C,247E,254B,268C,275B,303X"
+  }
+ }
+}

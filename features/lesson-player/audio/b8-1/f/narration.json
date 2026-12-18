@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Now let's take slap further: octave patterns, thumb ghost notes, hammer-ons and the double thumb. These turn simple slaps into real funk grooves.": {
+   "f": "2c87d8119d53.mp3",
+   "d": 8.41,
+   "v": "0X,2B,6C,24H,31C,38B,52C,73B,94A,107B,116C,130B,173F,177B,184C,198A,206C,228B,298C,312B,326C,347B,368C,382A,391E,407C,421B,428C,435B,442D,452C,456A,467B,489D,499C,503A,511B,523C,537A,549B,575C,603B,624A,635B,661D,668B,696F,724B,745G,759B,766C,794B,801F,808G,815B,836X"
+  },
+  "The basic slap groove: slap the root on E, pop the octave on D. Add muted thumb ghosts in between: slap, ghost, pop.": {
+   "f": "2d00bcc356cb.mp3",
+   "d": 7.27,
+   "v": "0X,1C,8A,15C,21B,41C,48B,69C,76B,97C,104B,111F,132B,146D,153A,165B,177A,185B,198E,205F,212B,233A,245D,254A,262B,280D,287B,315G,322E,329B,378C,413A,439B,474C,481A,489C,506B,541F,569B,611C,618A,626C,652F,666A,674D,687C,693A,713B,721X"
+  },
+  "Slap a note, then hammer onto a higher fret with the fretting hand. It adds notes without more slaps, and sounds slinky.": {
+   "f": "98609879d45c.mp3",
+   "d": 7.1,
+   "v": "0B,15C,22A,30C,63B,91C,119A,127E,140F,168D,189C,203G,224C,231A,242F,247B,265G,279B,307C,342B,363C,397B,409C,430B,451C,470E,475F,493B,500C,507A,524E,539B,553H,560D,567A,584B,616C,623E,630A,638B,705X"
+  },
+  "The double thumb: the thumb slaps down through the string, then plucks it upwards on the way back, like a pick. Two notes for one motion. It's advanced, so practise it very slowly.": {
+   "f": "dc1fea0ffb33.mp3",
+   "d": 10.05,
+   "v": "0X,5B,13D,27B,48G,62B,69D,76A,94B,127E,134A,145B,186C,200E,214B,263C,270B,277A,285C,297A,305D,320B,348C,362A,370F,384B,398E,405A,413E,418F,429C,436B,450C,464H,478C,492A,500C,527B,548C,569B,597C,611B,632G,639F,653C,674B,723C,730A,740B,775G,782D,803C,810B,831C,838A,856B,910C,917B,945C,959F,973C,980B,1001X"
+  },
+  "Keep it loose, keep it in time, and keep it funky.": {
+   "f": "b1b2b1cf1c48.mp3",
+   "d": 2.92,
+   "v": "0X,4B,12A,20C,33B,47C,54B,82A,93G,100B,113D,141B,148A,156C,161B,180A,188B,196A,204G,219D,226C,247B,275X"
+  }
+ }
+}

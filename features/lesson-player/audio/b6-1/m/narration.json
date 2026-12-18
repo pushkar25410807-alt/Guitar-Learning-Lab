@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The pocket is that magical feeling when the bass and drums lock together so tightly that the music feels effortless and irresistible. It's less about notes and more about time and feel.": {
+   "f": "f7be37c9df49.mp3",
+   "d": 12.14,
+   "v": "0B,4A,8D,22B,92A,105C,118B,146G,160B,202F,216A,224C,247B,303D,310A,326F,340D,347H,354B,361C,382B,389E,396B,417E,424A,432B,438D,458H,472C,486B,549A,559B,572F,586B,593G,600B,607F,614E,621B,635C,649G,656F,663E,677F,698B,705X,721B,743F,750B,792A,803B,825X,874B,894H,901C,908B,915A,923C,938A,950C,965E,972A,980B,1012X,1034B,1047A,1055E,1071A,1079C,1091E,1098F,1105B,1112C,1133B,1140A,1148B,1161G,1175B,1182F,1203B,1210X"
+  },
+  "Listen to the kick drum, and play your notes exactly with it. When the kick plays, you play. When it rests, you leave space. The kick and bass should sound like one instrument.": {
+   "f": "08269822b356.mp3",
+   "d": 10.86,
+   "v": "0X,1B,43F,50C,71B,99D,109C,113A,128B,136X,150B,154A,162H,177C,198E,205C,212E,219B,261C,268B,289F,303B,338X,380B,385A,393C,416A,424H,439C,446B,460F,481A,489H,506C,527B,534C,569B,574F,578B,592A,600B,607C,620G,627B,673F,684B,698G,705B,726C,747B,775X,808B,813C,832B,853A,861C,879B,935C,949E,956A,964H,972C,979B,986F,1000E,1007A,1015B,1048A,1056B,1080X"
+  },
+  "In the pocket, the length of notes matters as much as their start. Short notes feel punchy and tight; long notes feel smooth and full. Listen to the same line, short then long.": {
+   "f": "768134395ff6.mp3",
+   "d": 11.26,
+   "v": "0B,11A,19D,31B,90C,96H,103B,124G,131C,145B,166A,179C,188B,195G,202B,230A,240C,245B,277C,284B,291A,299D,313B,390E,404A,414C,419E,424B,445G,452B,459F,466A,474D,486B,535C,556B,605A,616E,623F,636A,644C,652F,659B,673G,680F,694B,708A,718F,751B,765G,779E,786F,807B,814X,853B,876F,904B,918C,925B,946D,965C,970B,995X,1008B,1035F,1042B,1070A,1080D,1103C,1117B,1124X"
+  },
+  "You can play slightly ahead of the beat for urgency, right on it for precision, or slightly behind it for a laid-back, heavy feel. Great bassists choose deliberately.": {
+   "f": "d02ef10e6326.mp3",
+   "d": 10.56,
+   "v": "0X,1B,7F,19A,27H,41C,48B,62H,69C,76A,84B,103C,124B,131G,138A,146B,180G,187A,195F,227B,248C,262B,283X,297B,310C,317B,324E,331A,339B,349G,363A,374B,401F,436B,491H,498A,506B,519A,532E,549B,591X,605B,611E,624H,638C,645B,652A,660C,720B,741G,755B,769F,776H,797X,842B,853C,860A,868C,886B,935F,963B,998A,1004E,1010A,1018H,1031C,1038B,1052X"
+  },
+  "When the room starts nodding, you've found the pocket.": {
+   "f": "58d2ac9513fc.mp3",
+   "d": 3.11,
+   "v": "0X,1B,14C,28F,56B,70D,80C,84G,91B,98C,112E,119B,154X,177B,183F,196G,210C,217E,224A,227B,235A,243D,257B,306X"
+  }
+ }
+}

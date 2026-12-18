@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Many film songs and bhajans move in keherwa, eight beats, or dadra, six beats. The bass locks with the tabla's dha and dhin, just as it locks with a kick drum in rock.": {
+   "f": "31845ba4d650.mp3",
+   "d": 10.97,
+   "v": "0X,2C,15B,29G,43B,50A,61B,74E,95B,102A,110C,129B,164C,178A,186B,193C,220B,241G,248D,262C,276B,290C,297A,305B,346E,353B,360D,388B,402D,416B,437C,444B,472A,486B,504C,532B,546A,554C,566B,587E,594F,622B,636D,646C,650A,658D,680C,686B,718C,725B,746C,760B,809C,816B,830C,851B,872C,879B,914D,928F,949B,963C,982E,987F,1012E,1019A,1028B,1049D,1063H,1070B,1077G,1084B,1091X"
+  },
+  "Keherwa: dha ge na ti, na ka dhi na. Play the root on dha, the first beat, and fill with the fifth on the strong beats. The sam, the first beat, is always the strongest.": {
+   "f": "07ea4579fd78.mp3",
+   "d": 10.73,
+   "v": "0X,3C,15B,22C,43G,50D,57B,106C,113B,141C,148E,155C,183B,190C,197D,222C,229B,274C,316B,323C,330A,339C,361B,375F,382B,389D,403B,424C,431B,452C,466B,494C,501B,508A,516B,532C,560G,574C,581H,588F,595B,637A,645E,657A,666B,689D,699C,703A,711B,725A,738B,758C,786B,821C,828E,835A,847B,869C,876B,883A,891B,936E,943F,964C,971B,999D,1020C,1041B,1069X"
+  },
+  "Dadra has six beats: dha dhi na, dha ti na. It sways in two groups of three. A root on the first beat of each group, with a passing note, sounds natural.": {
+   "f": "f1bf10ad4669.mp3",
+   "d": 10.3,
+   "v": "0X,6B,12D,49C,56B,80C,87B,157C,164B,185C,192B,213C,220B,241D,248B,269D,276B,297C,304B,325C,332B,339C,360B,374D,388C,395B,402C,430B,458F,465C,472B,500C,519E,524F,542B,563G,570B,612C,640B,647C,661A,672B,685D,695C,699A,709B,716G,730C,737B,744A,752B,768A,776B,789F,810B,817A,825F,837B,844A,852C,862B,883C,911B,932C,939E,946A,954B,961C,975B,1003E,1024X"
+  },
+  "When the bass and tabla agree, the whole song sways.": {
+   "f": "84b9417a7ec3.mp3",
+   "d": 3.24,
+   "v": "0X,6B,10F,21B,35C,42B,70C,84A,97H,104D,118F,139B,167E,188F,202B,216E,223F,237B,258F,265C,279B,314X"
+  }
+ }
+}

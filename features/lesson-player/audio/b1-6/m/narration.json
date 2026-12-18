@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Bass strings ring for a long time, and the open strings vibrate in sympathy with the notes you play. Without muting, the low end gets muddy. Good bassists control every string.": {
+   "f": "3dbdfdde9181.mp3",
+   "d": 11.65,
+   "v": "0B,6C,12B,89G,96B,110A,119E,134B,141C,169B,176A,185B,193X,220B,245E,252A,261F,278B,327A,335C,348A,363B,418C,425B,467F,488C,502E,509B,523F,537A,545H,564C,578B,648C,655A,674F,687B,722X,746B,751C,756B,763E,777F,784C,805B,843A,845C,851A,857B,885X,924B,929F,933A,941C,959B,1022E,1057F,1071B,1085G,1092B,1162X"
+  },
+  "To stop a fretted note, simply release the pressure, keeping the finger touching the string. To stop an open string, touch it with a free fretting finger, or with the plucking finger.": {
+   "f": "01cf3657a60e.mp3",
+   "d": 11.11,
+   "v": "0B,26A,38G,57C,64B,85C,92E,99F,106A,113B,132X,149B,184F,191B,233A,246B,252C,258B,272E,279B,323A,335B,351G,365B,372C,393B,400D,407A,415B,479C,486B,521X,569B,575C,580B,587D,594A,602F,609C,616E,630A,640F,660B,688C,695B,730X,743B,750D,763B,777F,805G,819B,840G,847B,854C,861B,882G,896C,924A,962E,969F,990B,997A,1005D,1018B,1046G,1060B,1067C,1088B,1109X"
+  },
+  "In the plucking hand, rest the thumb on the E string when playing higher strings, so it stays silent. When you play the D or G strings, the thumb can slide down to rest across the lower strings. This is called the floating thumb.": {
+   "f": "3911f3c905b3.mp3",
+   "d": 14.72,
+   "v": "0X,1B,16A,26H,33B,47C,96B,110X,133B,139C,145B,152A,163B,181D,191C,195A,207E,215A,222B,228A,236B,278C,285B,299F,306B,313H,327C,334B,341C,369B,376E,383B,446X,475B,481E,487F,494B,515C,522B,557D,564C,571B,606X,650B,655F,663E,667H,688C,695B,751E,765B,786C,800B,856X,886B,892C,897G,904E,911F,918A,926F,947B,961H,968C,982B,989C,1010E,1017A,1025F,1048C,1055B,1069C,1076E,1097B,1104A,1112C,1122A,1131E,1142F,1156B,1219X,1261B,1309E,1337A,1352B,1358G,1371F,1378A,1386B,1430D,1440C,1444A,1461B,1469X"
+  },
+  "Clean low end makes the whole band sound better. Great work.": {
+   "f": "394da4cbf6fa.mp3",
+   "d": 4.39,
+   "v": "0F,11B,32A,41E,59F,66C,87B,122C,128B,149E,170A,180C,225B,239C,246E,253A,265C,276F,297G,304B,311X,344B,358C,372F,414B,435X"
+  }
+ }
+}

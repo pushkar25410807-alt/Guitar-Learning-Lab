@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Reggae and Latin music give the bass a starring role, with deep tones and rhythms that leave the downbeat open. They feel very different from rock.": {
+   "f": "b2e6c89f5b35.mp3",
+   "d": 8.49,
+   "v": "0X,1B,5X,6A,11C,17B,50C,64B,120C,127B,148G,155B,176C,183B,211C,218D,237C,242B,260D,274H,281B,288C,295A,303B,341A,349B,354C,376E,382F,407B,435C,442A,452B,499G,506B,527C,534E,541A,549B,566C,580A,588C,612A,623C,640A,652C,669B,676G,683B,697G,704B,711E,718B,753G,760B,774G,781B,788A,798E,815C,822B,843X"
+  },
+  "Reggae bass is deep and round, played near the neck with a soft touch. It often leaves beat one empty, the famous one drop, and plays melodic phrases that are as catchy as the vocal.": {
+   "f": "870c6348550f.mp3",
+   "d": 10.75,
+   "v": "0X,2B,15F,29A,37C,51B,123C,137A,146C,163E,170B,177A,185C,209B,237C,256E,261F,286B,314G,321B,328D,342B,377C,405B,426E,440F,447G,454B,475C,489B,531F,545C,573B,580C,594B,671F,685B,706D,713A,733C,753A,761H,776C,783B,790C,818B,825C,839B,846G,853C,860B,909E,923C,930B,937C,965B,993C,1000B,1014G,1021C,1028B,1035E,1056F,1063B,1070X"
+  },
+  "In Latin music, the tumbao pattern anticipates: the bass plays on the and of two, and on beat four, tied into the next bar. It floats over the clave rhythm and pushes the band forward.": {
+   "f": "39385bee1cc6.mp3",
+   "d": 10.73,
+   "v": "0B,10C,31B,73C,87B,108C,122A,131C,141A,149C,162B,183C,197B,232A,240C,255A,267B,282C,303B,310A,318C,333B,340A,348H,358C,372B,386D,393A,404B,440C,461B,468F,482C,489E,496F,503A,511B,542G,549E,563F,570B,577D,602C,609B,640C,661B,668A,676D,703C,710B,717C,738A,750B,764G,778B,785C,799B,813G,820B,827A,842B,848C,854B,861G,868B,889C,896A,909C,913A,921F,936B,971A,979C,1001B,1008G,1022E,1029F,1050B,1071X"
+  },
+  "Different feels open new worlds. Enjoy them.": {
+   "f": "1f6b1ef93905.mp3",
+   "d": 3.07,
+   "v": "0X,6B,19G,26F,33G,40B,54F,61B,75C,82A,90F,148C,155H,162B,190C,218B,239E,246B,267C,274A,287B,295X"
+  }
+ }
+}

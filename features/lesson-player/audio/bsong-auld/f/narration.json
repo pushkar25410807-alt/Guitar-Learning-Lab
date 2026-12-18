@@ -1,0 +1,55 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Auld Lang Syne (verse). Traditional Scotland. In this video we'll read the song on the bass clef staff, find every note on the bass, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "54ada6ff201d.mp3",
+   "d": 13.53,
+   "v": "0E,7F,14C,35B,70C,77H,84C,91B,98G,105B,154F,168B,196C,203E,210F,217B,224E,238B,287C,301B,322C,336B,343A,351B,356F,410B,445E,473A,481B,486C,491B,498C,505B,512C,540B,561C,568E,582G,603B,617C,638G,645B,659C,673D,683C,687A,694B,701A,708C,723B,744C,786B,793G,807C,821B,828A,836C,844B,858G,865B,872C,886B,914C,956A,964C,1003B,1010A,1018C,1040B,1061C,1068B,1103C,1124B,1131C,1145A,1153C,1169A,1183C,1209B,1272C,1279B,1321C,1342B,1349X"
+  },
+  "Before you play, read the signs at the start of the staff. The key signature has one flat: B flat. So every B is played flat. The song is in F major.": {
+   "f": "31d1ec38c793.mp3",
+   "d": 9.22,
+   "v": "0X,6B,15G,22E,29B,36A,44H,55C,69B,76F,90B,160C,167B,188C,195H,202B,209C,223B,251D,265C,272G,279B,293C,314B,370C,384B,398C,412B,433F,440E,447A,457G,468D,475B,489A,497B,512G,526B,533C,540B,568C,589G,596B,603A,611B,640A,648C,669B,676G,690C,704B,725C,732B,767E,781C,795B,816C,844H,851G,858A,866C,875B,896C,910B,917X"
+  },
+  "The time signature is four-four: four beats in every bar, counted one, two, three, four. The first bar is a pickup, so the song starts before beat one. The tempo is about 80 beats per minute.": {
+   "f": "748ea83672c6.mp3",
+   "d": 11.46,
+   "v": "0X,5B,16D,35C,40B,58C,72B,86C,93B,121G,128F,142G,149B,156H,177G,191F,198A,206B,239C,260B,267A,275D,289C,295A,306C,328B,342A,350H,360C,367B,430G,444E,458F,472B,479C,500B,528C,535B,542A,550D,572C,577B,595A,603C,612A,620C,635B,670C,677B,698E,719B,726D,752C,757B,775G,782F,789A,797B,814A,826F,834D,848B,862C,890B,904C,932B,939C,946F,953C,960B,967A,975C,982B,988C,1009B,1030A,1038B,1063A,1071C,1112B,1140X"
+  },
+  "This song uses seven different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "bf5b77ef9c2e.mp3",
+   "d": 7.94,
+   "v": "0X,5B,30D,44C,58B,107C,114G,121B,142G,149B,163C,184B,205C,226B,247A,255C,268B,275C,282E,289G,296A,304F,312C,333B,347D,375C,382B,410A,418F,431B,459F,473B,508F,515C,522B,529A,539B,548C,555A,565B,571D,577A,586B,595A,603C,613D,627C,634G,641C,655F,662C,669B,676F,697G,704C,711B,718C,753B,760F,788X"
+  },
+  "The pickup and bars one to two. It starts with a pickup: a short first bar. Count the missing beats silently, then come in. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "eea384de3936.mp3",
+   "d": 11.03,
+   "v": "0X,1C,9A,16C,24A,32C,50B,64A,72D,108B,115F,122B,150C,164B,192C,199A,208B,241A,249D,256G,262F,276A,284C,293A,301C,319A,336B,348C,355F,390B,404C,411B,418A,426D,455B,462A,470C,486A,494B,533A,541B,582A,590C,594B,598H,605B,640C,647A,655C,667E,674A,682C,689B,716C,744F,758C,765B,821C,849B,863E,884F,891B,905G,912C,919F,926B,947D,968H,975B,982C,1003B,1038A,1045C,1052A,1060C,1065B,1097X"
+  },
+  "Bars three to four. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "dff7ad8f7e59.mp3",
+   "d": 5.16,
+   "v": "0X,9B,14D,31C,35B,82G,96F,103H,124E,131F,145C,152B,173E,187B,215C,236B,257C,285E,292F,299C,306B,313E,320F,334B,348C,355D,376H,383B,390D,409C,414B,446A,454C,475B,510X"
+  },
+  "Bars five to six. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "1319c82f7c25.mp3",
+   "d": 5.31,
+   "v": "0X,9B,16D,36B,43A,51C,66B,101C,115B,136C,157F,171C,178B,241C,262B,283A,291C,307B,335G,342F,356C,370D,398H,405C,426B,461A,469C,491B,526X"
+  },
+  "Bars seven to eight. Watch the dotted note: hold it for one and a half times its value.": {
+   "f": "e6704910e300.mp3",
+   "d": 5.27,
+   "v": "0X,6B,12D,30C,35B,53C,60G,67B,88C,102B,137C,144F,165C,172B,235C,256B,277C,298B,326G,333F,347C,368D,389H,396B,403D,422C,427B,459A,467C,485B,520X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the left hand.": {
+   "f": "3e071385197c.mp3",
+   "d": 4.82,
+   "v": "0X,1B,7C,20D,27F,41E,62F,76B,111C,132A,140C,158A,174C,193G,207B,228C,253E,260F,284A,293B,313C,327E,334B,355F,362C,369B,390H,397C,460B,474X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Auld Lang Syne (verse) all the way through.": {
+   "f": "2de457046d86.mp3",
+   "d": 5.8,
+   "v": "0X,1F,8C,15B,22C,29D,50C,64A,80B,119F,126B,133G,147C,161B,182C,210B,217A,225B,266A,274C,293B,307F,321C,342B,377A,385B,469E,476F,489B,496C,503F,510C,517B,545C,559B,573X"
+  }
+ }
+}

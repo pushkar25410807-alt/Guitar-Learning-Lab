@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The major scale is Sa Re Ga Ma Pa Dha Ni Sa. On bass, it fits into one compact, movable box shape. Learn it once, and you can play it in any key.": {
+   "f": "2a5bccfbc97d.mp3",
+   "d": 10.54,
+   "v": "0X,1B,9A,18C,25B,53C,74E,81F,88B,109D,123B,137D,157C,165A,174D,182A,190D,208C,213B,231C,245B,287D,301H,308B,358C,363A,373C,389B,424X,444B,453G,467B,488F,523B,544A,554C,575B,615A,623F,632G,642A,645B,653A,661D,679C,686B,714C,721A,741B,788F,801B,815F,829D,836C,843B,871X,891B,898F,912B,926H,947C,954B,996C,1045B,1052X"
+  },
+  "Start on C, the A string, third fret, with the second finger. Then fifth fret with the fourth. On the D string: frets two, three and five. On the G string: two, four and five.": {
+   "f": "2caffb2b5843.mp3",
+   "d": 11.39,
+   "v": "0B,4A,8D,28E,35F,42B,70A,82B,128C,135B,156F,191G,205B,226F,240B,268C,275B,310C,331B,395G,409B,416G,423B,430G,444B,451F,479G,500E,521G,535B,542X,578B,582A,590B,597C,624B,687G,694B,714F,749B,791G,798D,819B,833G,840B,847X,882B,886D,890A,898F,905B,919C,933B,989F,1031G,1045E,1066B,1073G,1087D,1101C,1108B,1115G,1129B,1136X"
+  },
+  "And back down. Keep one finger per fret, and the hand still.": {
+   "f": "4ad39d4c57f5.mp3",
+   "d": 3.9,
+   "v": "0X,1B,9A,17C,32B,46C,67E,74F,95X,116B,124A,132F,162G,169B,183A,191F,208G,229C,236B,289C,324B,338F,380B,387X"
+  },
+  "Slide the whole box: starting on the A string, fifth fret, it's D major. On the E string, third fret, with the same shape one string lower, it's G major.": {
+   "f": "32da17de3829.mp3",
+   "d": 10.75,
+   "v": "0B,14D,21C,28B,42C,49E,63A,72E,99C,106B,175D,189B,196C,203D,210A,218B,265C,293G,307B,314G,342B,370X,386B,427A,437C,445B,466D,473B,487X,532B,537D,541A,549B,604C,611B,632F,660B,667G,681B,709X,733B,738F,749B,763C,777B,805C,812B,833F,847B,882E,910F,917B,945X,960B,1009A,1017C,1024B,1030F,1051B,1072X"
+  },
+  "This box is your map of every major key.": {
+   "f": "30e7261a2a5b.mp3",
+   "d": 3.22,
+   "v": "0X,1B,16A,24E,44C,51B,86F,107A,122C,130A,149B,157X,177B,183G,195C,209G,216B,223A,233C,240B,247F,261B,317X"
+  }
+ }
+}

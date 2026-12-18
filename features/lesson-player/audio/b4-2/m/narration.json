@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Two shapes are the bass player's best friends: the octave and the fifth. With the root, they make countless classic bass lines, from disco to rock to film songs.": {
+   "f": "44bfa933d1ef.mp3",
+   "d": 10.3,
+   "v": "0F,20B,34C,48B,62F,69A,77C,91B,98A,106H,118C,125B,139A,147C,167B,181G,188B,195C,202B,237X,266B,276E,290F,325G,332C,353B,367G,381B,395G,423X,464B,485C,492F,513B,534X,553B,557A,565C,573A,581C,613B,648C,655B,662A,670C,691B,705H,712D,719E,726B,761C,784B,786A,793B,814F,870E,891B,898F,919G,933B,940F,947A,959B,972E,986F,1007B,1028X"
+  },
+  "From any root on the E or A string, the octave is two strings up and two frets higher. Root with the first finger, octave with the fourth.": {
+   "f": "beff7ffa424b.mp3",
+   "d": 8.81,
+   "v": "0X,1B,7A,15B,35F,49E,63A,71B,80A,88B,122F,129E,150B,178C,185B,220X,234B,244E,258B,279G,286B,293F,335B,377D,384A,400B,414C,421F,449G,463B,484C,505B,512C,519B,533X,577B,584F,625B,632G,646F,660B,674G,681B,688C,709B,744E,751F,778G,792F,806B,813G,827E,855G,876X"
+  },
+  "The fifth is one string up and two frets higher. It sounds strong and supportive under both major and minor chords. And the fifth below the root is on the same fret, one string down.": {
+   "f": "3505595a4af2.mp3",
+   "d": 12.25,
+   "v": "0X,1B,7C,13G,20B,69F,83B,118C,132D,139A,153B,178F,212G,226B,247D,261E,268B,275C,282B,296X,334B,344G,358C,372B,386E,414B,449A,457E,478F,499G,506X,518B,528A,536E,550G,564A,575C,582B,617C,638A,647C,652B,664E,692B,795G,809B,858E,865F,872B,879C,886F,928X,943B,955E,962A,970B,990C,1004B,1018G,1032B,1039C,1046B,1067X,1091B,1098F,1104D,1111C,1118B,1167C,1195E,1216B,1223X"
+  },
+  "Put them together: root, fifth, octave, fifth. Move the shape to each chord's root, and you have a full line.": {
+   "f": "9f55bf5659eb.mp3",
+   "d": 6.85,
+   "v": "0X,1B,6F,17B,24A,32B,40C,61B,89X,106B,111F,130B,137G,158B,172G,186B,207E,214F,242G,270B,284G,305B,346A,354F,368G,375B,396C,403B,452E,480A,488F,524B,538X,551B,557F,577B,584G,605E,612F,619H,633D,647C,654B,682X"
+  },
+  "Simple shapes, endless grooves.": {
+   "f": "97073fa53abb.mp3",
+   "d": 2.28,
+   "v": "0B,13A,21E,29F,50C,64B,92X,107B,111C,115H,136C,143B,150F,220X"
+  }
+ }
+}

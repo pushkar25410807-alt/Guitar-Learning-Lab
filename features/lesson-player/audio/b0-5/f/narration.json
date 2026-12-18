@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A well set-up bass with good strings is easier to play and sounds better. A little care keeps it that way for years.": {
+   "f": "370e47906a74.mp3",
+   "d": 6.81,
+   "v": "0X,1E,8F,22E,36B,43C,50B,57D,64A,72C,93B,100F,121A,129F,142B,163C,170B,212C,240B,261A,269H,283C,290B,325C,339E,346A,354C,370B,377C,398B,405C,433B,454E,468C,496A,508B,577F,584B,598G,605B,675X"
+  },
+  "Roundwound strings are bright and punchy, the most common. Flatwound strings are smooth, warm and thumpy, the classic sound of old records. Change them when they sound dull and lose sustain, typically every few months.": {
+   "f": "fc48e1b6dbf9.mp3",
+   "d": 12.42,
+   "v": "0X,1B,4X,5A,9C,15E,21A,30H,39C,53B,60C,74B,95C,102A,121B,126C,131B,138C,152A,160D,177C,181B,228C,242B,256D,270C,277A,285C,300B,307C,335B,342G,349C,356A,364C,390B,404C,411B,432C,439B,460C,481B,488F,516E,537A,546C,562B,569C,576A,585B,616C,644B,665G,672C,679B,700G,707E,714B,742C,749F,777B,798C,826B,840C,847B,868C,875A,887F,894C,907B,921C,928E,935C,942B,956E,963H,984C,991B,1054C,1068B,1082C,1096A,1104C,1110B,1137C,1144G,1151B,1165G,1179B,1186A,1196D,1204B,1239X"
+  },
+  "A setup adjusts the neck relief, the string height and the intonation. If the strings feel high and hard to press, or notes buzz, or the twelfth fret is out of tune with the open string, a setup by a technician will help a lot.": {
+   "f": "ee22cafa3dc5.mp3",
+   "d": 13.31,
+   "v": "0X,1B,19C,26B,33D,40A,48C,54B,81C,88B,116C,137B,144F,151B,186G,200B,235C,263B,277C,291B,333C,347B,382A,393C,435B,443G,450B,520H,527D,548B,562C,569D,590B,597C,611A,623B,631C,645B,659E,673F,680C,694B,708A,716D,739C,744B,762E,769F,783B,797F,804E,811F,818B,832G,839B,874C,881B,895A,903B,935F,942A,950B,964C,978A,986F,1005B,1026C,1033B,1054C,1089B,1096G,1103C,1110B,1124A,1132C,1150B,1157C,1178B,1185C,1192B,1220F,1230E,1234H,1241C,1255A,1263F,1285B,1327X"
+  },
+  "Wipe the strings and neck after playing. Keep the bass away from heaters, direct sun and damp. Use a padded case or a stand, never lean it on a wall where it can fall.": {
+   "f": "317a66187256.mp3",
+   "d": 9.6,
+   "v": "0A,3E,16B,51C,65B,86C,135G,142B,149A,157C,182B,203C,224B,252A,260C,275B,289C,296F,303C,310G,317F,324A,332B,360C,374B,402A,410C,422B,443D,457C,478B,485C,499E,506A,519B,529C,557B,578A,586C,601B,615C,643B,664E,678B,706C,734B,741C,762B,769A,777B,802E,809F,816E,823A,833F,837H,862F,869C,883F,904G,918E,932F,946B,953X"
+  },
+  "Look after your bass, and it will look after you.": {
+   "f": "7e99e31076be.mp3",
+   "d": 2.67,
+   "v": "0X,1B,12F,19C,33G,40B,61C,68E,75F,82C,103B,124C,131B,145F,152E,159A,167C,189E,196G,203B,217C,238B,259X"
+  }
+ }
+}

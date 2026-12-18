@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Rock and pop bass is about driving eighth notes, solid roots and a few well-placed melodic moves. It's the engine under the guitars and vocals.": {
+   "f": "ca3a99a01c22.mp3",
+   "d": 9.71,
+   "v": "0B,7E,20F,34A,42D,54B,75C,82B,110X,122B,130A,138C,148B,176D,183B,190G,197C,225B,246C,260E,267A,282B,303X,327B,342E,349F,398B,452C,464G,471F,499C,506A,514H,527C,534B,541A,558C,565E,572A,580B,599A,607F,617A,633G,640B,654X,696B,727C,734B,762C,790B,832D,867F,881B,895G,902E,916C,923B,965X"
+  },
+  "The classic: eighth notes on the root, steady and even, all the way through. With fingers or a pick. It sounds simple, but holding it perfectly even for a whole song is a real skill.": {
+   "f": "2e385cbc26fe.mp3",
+   "d": 11.99,
+   "v": "0X,1B,21C,35B,42C,49B,70X,85B,90C,95B,116C,123E,130B,151E,158A,166B,171C,176F,204B,239C,246B,302C,316E,330F,337H,351C,358F,365C,372B,393E,400F,421B,472G,493B,542E,556B,563A,571C,594B,615X,653B,675C,682E,689A,697B,720A,731E,747F,754B,794C,812H,833B,847A,855F,874G,888B,937G,944B,951G,958B,972E,986F,1000B,1014E,1028F,1049B,1056X,1073B,1085C,1099F,1106B,1113C,1120E,1127F,1141B,1162E,1176F,1183B,1197X"
+  },
+  "Pop lines add movement: root, octave, fifth, and passing notes into the next chord. Here's a melodic pop line over the same chords.": {
+   "f": "4d33154a73cc.mp3",
+   "d": 9.26,
+   "v": "0B,4D,8A,21H,27D,44C,48B,74C,81B,95A,103F,111G,118A,126B,151X,183B,190F,217B,231X,246B,251E,255B,283F,290G,318B,367X,381B,385A,393C,415B,429C,450A,458B,486F,500B,507C,521B,535E,577B,598X,636B,672A,682C,690A,698F,703B,714A,722D,733C,738A,752H,759D,773B,780C,801B,829C,836B,843C,850E,885B,920X"
+  },
+  "Solid and steady, with a touch of melody. That's great pop bass.": {
+   "f": "e3cfd01cd866.mp3",
+   "d": 4.35,
+   "v": "0B,16E,37B,79C,86B,121X,133B,138F,142B,149C,156D,177B,191G,198A,211C,220F,227G,234B,262X,288B,294C,299G,306B,327C,334B,341A,349D,358A,366C,395B,430X"
+  }
+ }
+}

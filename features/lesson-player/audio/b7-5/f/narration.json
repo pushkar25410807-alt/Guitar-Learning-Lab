@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Alone, a bass with lots of deep low end sounds great. In a band, that same tone can disappear or turn to mud. A good band tone has enough mids to be heard and controlled lows to support.": {
+   "f": "e5102e917d0b.mp3",
+   "d": 11.69,
+   "v": "0B,10H,17C,52A,60C,78B,92F,127E,134F,148B,155G,162B,176A,184C,210H,217C,245B,259E,266A,274B,281H,301B,336C,357B,378A,401C,421B,456G,470C,477B,491C,512B,561A,569B,596C,603E,617B,624C,659B,666A,676D,686B,707C,735B,742C,749F,770A,778C,854B,868D,875H,882G,889C,903B,924A,932B,975C,996B,1045H,1066B,1108A,1116E,1136B,1164X"
+  },
+  "The low end gives weight, but the low mids, around five hundred to eight hundred hertz, let people hear the notes on small speakers and in a busy mix. Cut a little extreme low end, and add some mids.": {
+   "f": "ade161340135.mp3",
+   "d": 11.67,
+   "v": "0X,5B,9C,13A,21D,37F,44B,93F,100C,107B,121A,129C,147B,161A,169C,183A,197C,207B,228C,242F,249C,263G,277A,285C,293A,301D,313B,341C,355B,362D,376B,383C,390B,446C,474B,481C,495B,509A,521B,562C,583B,604E,611F,625A,633F,647B,654A,662B,673A,681C,699B,713C,727B,741C,748A,756B,782A,791C,803B,831C,852B,859A,867D,883B,890C,897B,911F,918H,925C,939B,974A,984C,1002F,1016C,1037B,1044C,1058B,1065C,1079B,1100C,1128B,1163X"
+  },
+  "For pop and film songs, clean and round with a compressor. For rock, a little drive. For funk, bright and punchy. For modern ballads, deep and smooth.": {
+   "f": "e81d8d2a0bfc.mp3",
+   "d": 8.77,
+   "v": "0X,1B,9A,17C,29A,39B,96E,103F,117B,159C,180A,188C,200E,207F,228B,249A,263B,283C,297B,304C,332B,339C,346A,354D,366C,394B,436D,443C,450B,457C,464B,478C,485B,499C,506G,520D,527C,534B,541A,558B,577C,591A,599D,619C,626B,633C,640B,654C,668B,682A,690D,697B,710A,718C,747B,789F,803B,824C,838B,873X"
+  },
+  "The right tone makes your part sit perfectly in the band.": {
+   "f": "00caf18f9324.mp3",
+   "d": 3.33,
+   "v": "0X,6B,11C,16A,24D,30B,43C,71B,85A,93C,97F,115A,123D,138B,166C,173A,181C,212G,219B,254C,261A,269C,302B,323X"
+  }
+ }
+}

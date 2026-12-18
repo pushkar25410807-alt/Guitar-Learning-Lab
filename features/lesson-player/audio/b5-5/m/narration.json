@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Walking bass moves in steady quarter notes, one per beat, walking from chord to chord. It's the heartbeat of jazz, swing and blues.": {
+   "f": "3a33200e3b35.mp3",
+   "d": 8.92,
+   "v": "0B,6E,11B,32A,40C,55B,69A,82F,104G,111B,160E,188B,195C,223B,244C,275B,280D,284F,305A,313B,362X,377B,382F,387B,415G,422B,429E,457B,471C,485F,520B,541X,586B,598A,606D,637C,642B,660C,674G,681B,695C,702B,716E,723F,744X,758B,776F,783C,790B,818A,826F,853A,867B,889X"
+  },
+  "A simple recipe for each bar: beat one, the root. Beats two and three, chord tones or scale notes. Beat four, an approach note leading to the next root.": {
+   "f": "ea3594fffaf1.mp3",
+   "d": 10.01,
+   "v": "0B,22A,30E,38F,45B,52C,59B,66A,74B,96G,103E,117B,131A,139D,169H,176B,183X,209B,226F,240D,254C,268B,275C,282F,303B,331C,354B,373F,415B,457E,485B,492E,520F,541B,548E,555F,569C,590E,597F,611E,618F,625B,660X,699B,721G,735E,763B,770X,784B,790C,795A,803E,825F,839C,846E,853A,861B,898F,912B,919C,933B,947F,982B,996X"
+  },
+  "Here's a walk over C, F, G, C. Listen for the root on each beat one, and how beat four leads you in.": {
+   "f": "0eb10b77dbb8.mp3",
+   "d": 6.51,
+   "v": "0B,12C,19B,26F,40E,68F,75C,82B,131X,159B,163C,174G,188B,230C,237B,286G,293B,307F,328B,335E,342F,349B,370A,378B,402F,416E,423A,431B,468C,489E,496A,504B,535G,549E,563B,584F,612E,619B,647X"
+  },
+  "Keep walking: it's a skill that grows for a lifetime.": {
+   "f": "b098bd5c25bb.mp3",
+   "d": 3.5,
+   "v": "0G,7B,27A,35E,48B,90X,113B,150F,171E,178F,185B,199E,220F,227A,235B,241G,254B,261A,271D,280C,287G,294D,320C,325B,343X"
+  }
+ }
+}

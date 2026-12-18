@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Modes and ragas give each song its mood. As the bassist, choosing notes from the right mode or raga keeps your lines in the same world as the melody.": {
+   "f": "c6506193ae30.mp3",
+   "d": 9.32,
+   "v": "0X,2B,15C,29F,36B,50C,71B,78D,113B,120C,134B,141G,148B,190D,197C,211B,239C,246B,274C,302B,316C,323B,337C,344B,351C,358B,372C,386B,455C,476B,497G,504B,525G,532C,539B,560C,574B,581E,602G,609B,616D,654C,662B,700F,714D,721A,729C,735B,789C,803A,811F,825B,874A,882C,893B,900C,914B,928X"
+  },
+  "Ionian is the major scale. Dorian is minor with a raised sixth, for funk and soul. Mixolydian is major with a flat seventh, for rock and folk. Aeolian is the natural minor. Phrygian has a dark flat second.": {
+   "f": "f72d7768307e.mp3",
+   "d": 12.97,
+   "v": "0C,7B,20D,27B,48C,62B,76C,90B,118C,146E,153C,160X,178B,183E,195B,216C,223B,237A,246B,259C,273F,280B,287C,294F,308C,315B,350C,364B,392G,413E,427B,469C,476H,490B,504C,546B,560A,568B,589C,603B,617C,631B,645F,680B,687G,694B,701C,708B,729C,736G,743C,750B,771C,778F,785D,792F,820G,834C,841B,848F,855B,869C,883B,890C,918B,939C,953B,974C,988F,1016A,1026C,1033B,1039C,1053B,1060C,1081G,1102C,1109B,1130C,1151B,1158C,1165B,1179D,1186C,1193B,1200G,1207B,1242C,1263B,1291X"
+  },
+  "For film songs based on ragas, use the raga's notes in your line. Yaman has tivra Ma, the raised fourth. Bhupali has only five notes, Sa Re Ga Pa Dha. Avoiding the missing notes keeps the raga's flavour.": {
+   "f": "64f5e66dbf86.mp3",
+   "d": 13.29,
+   "v": "0X,2B,21C,35A,46B,59F,80A,88C,101B,115E,122F,136B,143D,150E,171C,178B,227A,235B,241D,282B,289C,303B,324F,352D,366B,394C,436A,446C,450B,510G,517C,524A,537D,550C,564B,571C,578F,585C,592B,620G,627F,648B,662C,683B,697A,705C,725B,774C,781B,802G,816A,824C,829B,841C,862B,883C,890D,897B,911C,918D,928C,932A,940D,958C,963B,981C,995E,1002B,1016C,1058G,1065B,1121C,1149B,1212G,1219D,1226C,1233D,1254B,1268G,1275C,1289B,1303C,1317B,1324X"
+  },
+  "Match the mood, and your bass line becomes part of the story.": {
+   "f": "ebe2b402fe07.mp3",
+   "d": 3.69,
+   "v": "0X,2B,8C,27B,48A,57C,67B,81C,109F,116A,124C,142B,156F,170D,177C,184B,191A,199B,206C,219A,227B,234A,241D,259B,266C,280B,308E,329B,357X"
+  }
+ }
+}

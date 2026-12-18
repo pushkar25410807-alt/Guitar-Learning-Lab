@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Let's find the first notes on the bass, in first position: the open strings, plus the notes on the first three frets. With these, you can play hundreds of bass lines.": {
+   "f": "6ee570ba3a3d.mp3",
+   "d": 10.99,
+   "v": "0B,26G,33C,40B,54G,68F,89C,96E,103B,124A,131B,138A,145C,166B,194X,211B,226G,233F,254A,262B,335C,362B,376E,383A,391F,416B,486X,500B,504D,515B,536C,557E,564B,592E,599F,606A,614B,619G,631F,652B,694G,708B,715C,722A,733B,757X,796B,871X,890B,896F,902B,909A,917H,926C,933B,940D,959C,964B,989A,997C,1017B,1031H,1045D,1052E,1059B,1094X"
+  },
+  "On the E string: open E, F at the first fret with the first finger, G at the third fret with the ring and little fingers together.": {
+   "f": "e4b72e4e5920.mp3",
+   "d": 8.68,
+   "v": "0B,5E,10A,18B,89C,103B,144E,150A,158F,168B,250C,264G,278A,289B,294G,305F,326B,333G,347B,354F,382B,389G,403F,424B,445C,473B,487C,501X,514B,562F,597B,604G,611B,618C,625F,653B,660C,667F,674B,681C,688B,746G,753B,767G,774B,809C,837B,865X"
+  },
+  "On the A string: open A, B at the second fret with the second finger, and C at the third fret.": {
+   "f": "a2e97981aaa9.mp3",
+   "d": 6.36,
+   "v": "0X,1B,6F,10A,18B,70C,98X,122B,126E,130F,149E,154C,179B,212A,220C,247B,296G,310B,317F,352B,366C,373B,394G,401B,408C,429B,457X,471B,523A,533B,540F,574B,581G,595C,602B,630X"
+  },
+  "On the D string: open D, E at the second fret, F at the third. On the G string: open G, and A at the second fret.": {
+   "f": "7e0c993b55a1.mp3",
+   "d": 8.36,
+   "v": "0B,4E,8A,19B,73C,94B,101X,115B,120E,124A,132F,157B,220C,227B,283G,290B,297C,332G,346A,356B,362F,409B,423X,441B,454X,467B,471E,475A,484F,491B,505C,519B,575X,593B,597E,601A,609F,639B,707C,719A,732B,749C,756B,777G,791B,798C,805B,833X"
+  },
+  "Those are your first notes. Everything else builds on them.": {
+   "f": "1a72346ad2d6.mp3",
+   "d": 3.9,
+   "v": "0B,8E,15F,36B,57F,78G,92F,113B,127C,148A,156B,185X,208B,212C,216G,223B,244C,265H,272B,328E,342A,353B,363A,372B,385X"
+  }
+ }
+}

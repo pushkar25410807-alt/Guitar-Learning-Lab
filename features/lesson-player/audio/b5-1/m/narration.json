@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "On bass, intervals are shapes on the fretboard. Because the bass is tuned in fourths, every interval has the same shape anywhere on the neck. Learn the shapes, and you can build any line.": {
+   "f": "3996be2a9c75.mp3",
+   "d": 11.63,
+   "v": "0B,9A,17C,32B,81A,89E,103B,138C,145B,152A,162B,171D,181C,185A,194B,201G,207B,214A,222E,254B,333A,341C,356B,412F,419B,447G,461E,489B,524X,537B,541C,545G,552B,587G,594E,601F,608C,622B,636C,643B,657C,664B,692C,699B,720C,734B,748F,755C,769E,783C,790B,797C,825B,846X,887B,896E,903F,924B,945C,952B,959A,970B,989X,1011B,1017F,1030B,1051A,1059B,1102H,1116D,1130C,1137B,1158X"
+  },
+  "From a root on the A string, third fret: the minor third is three frets up, or one string up, two frets back. The major third is one string up, one fret back.": {
+   "f": "553a1e964fe1.mp3",
+   "d": 10.28,
+   "v": "0B,7A,15C,25F,39B,46E,60C,67B,116C,123B,144F,179B,186G,193B,200C,207B,228X,262B,270A,279C,283B,287A,295C,300F,319B,382G,389B,417D,424A,440B,467E,474F,495B,523C,537D,544A,563B,568F,594G,608B,622A,630C,652B,673X,686B,718A,726C,734B,755F,776A,787B,811F,818B,853C,867D,874A,891B,916F,944G,958B,965A,973C,1003B,1024X"
+  },
+  "The perfect fourth is one string up, same fret. The fifth is one string up, two frets higher. The octave is two strings up, two frets higher.": {
+   "f": "ce72ac3ff51a.mp3",
+   "d": 9.09,
+   "v": "0B,4A,8F,23G,37C,44B,58G,65E,79B,107F,121B,156C,170D,177A,195B,214C,221B,242G,256B,291X,331B,337G,349B,391F,405B,433C,447D,454A,471B,488F,515G,522B,543D,550E,564B,599C,620B,628E,642F,670B,677F,712B,754D,761A,778B,797F,822G,829B,850D,871E,878C,885B,906X"
+  },
+  "The flat seventh is two strings up, same fret. Two frets below the octave. It's the bluesy note in dominant chords.": {
+   "f": "7385e30f0423.mp3",
+   "d": 7.57,
+   "v": "0B,6G,19C,26B,47C,54G,61C,68A,77B,95F,137B,179D,186A,201B,229C,236B,243A,254G,266B,273C,280B,308C,329E,334F,356G,363B,384A,396C,400E,411F,418B,432E,439F,474G,481B,488X,519B,539A,547F,567B,588C,595E,602B,637E,651A,659B,675E,703F,717A,730B,753X"
+  },
+  "Shapes plus ears: the toolkit for every bass line.": {
+   "f": "98ae1d553b3a.mp3",
+   "d": 3.52,
+   "v": "0X,1B,16C,23B,30A,38D,59C,64B,96E,103B,124X,150B,156C,161F,203B,210G,217B,224C,238G,245B,252A,260C,276B,297H,304D,318B,346X"
+  }
+ }
+}

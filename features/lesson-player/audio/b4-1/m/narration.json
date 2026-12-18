@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Most bass lines start from roots on the E and A strings. Knowing every note on these two strings lets you find any chord's root instantly, anywhere on the neck.": {
+   "f": "a2dbfa6e537b.mp3",
+   "d": 10.39,
+   "v": "0X,1B,7E,13F,20A,28C,48B,62H,69D,76E,83B,111A,122D,140B,147G,154B,161A,171F,189B,203E,210A,218B,236C,271B,320C,348B,369X,415B,422E,436B,443C,464G,471B,478C,492E,499B,506E,513A,521B,534F,569B,660F,681G,688C,695B,723E,751B,765F,786B,842H,856C,863B,877X,904B,928F,942C,949E,970A,978B,983C,1008B,1015G,1029B,1036X"
+  },
+  "On the E string: open E, G at three, A at five, B at seven, C at eight, D at ten, and E again at twelve. The dots at three, five, seven and twelve are your landmarks.": {
+   "f": "496cd9201a41.mp3",
+   "d": 11.58,
+   "v": "0B,7A,15B,94X,116B,121E,125A,133F,141B,218A,226B,268C,282A,293G,306D,327C,334G,355B,393C,400G,407B,463C,477B,533C,540B,547C,589B,596C,603B,624C,666B,680F,687E,701F,715G,722B,729X,776B,785E,799A,810B,820C,827G,841B,876G,897D,911B,918G,925B,939C,953B,981F,995E,1009F,1016G,1023B,1048C,1055E,1069A,1079C,1090A,1107D,1120B,1155X"
+  },
+  "On the A string: open A, B at two, C at three, D at five, E at seven, F at eight, G at ten, and A at twelve.": {
+   "f": "158eb969b8bd.mp3",
+   "d": 7.72,
+   "v": "0B,8A,16B,29C,36B,92X,116B,121E,125A,133F,149B,156C,163B,170A,178B,200A,208F,242B,277A,287B,348C,355G,369D,390B,397G,404B,411X,428B,465C,479G,486C,521G,528B,535C,549B,615C,622B,629C,664A,682B,714F,728E,742F,756G,763B,770X"
+  },
+  "The sharps and flats sit in between: one fret above a note is its sharp, one below is its flat. So F sharp on the E string is fret two, and B flat on the A string is fret one.": {
+   "f": "26d80e1d8fda.mp3",
+   "d": 11.86,
+   "v": "0X,1B,21D,35B,63G,70H,77C,84A,94B,132A,140C,151B,158F,165B,200X,230B,235F,239B,253G,260B,267C,274A,282C,326F,333B,389D,399C,403A,421B,429X,457B,462F,467B,474A,485C,490E,502F,516B,551G,558H,565C,572B,600X,639B,646E,660C,681B,702D,709A,718E,736A,744B,791C,798B,826G,833B,847A,855F,898B,912X,928B,932A,940B,960G,974H,981B,1009E,1016A,1024B,1064C,1092B,1113G,1127C,1134B,1141F,1148E,1162A,1176B,1184X"
+  },
+  "Know these two strings cold, and you'll never be lost.": {
+   "f": "35b68cbf661c.mp3",
+   "d": 3.41,
+   "v": "0B,7E,20F,27G,34B,41F,83B,118E,153F,167B,181X,206B,211F,230A,240C,246G,251A,259B,278E,299B,334X"
+  }
+ }
+}

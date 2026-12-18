@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Chord tones, the root, third and fifth, are the strongest notes you can play under a chord. Playing them one after another is an arpeggio, and it's a key bass-line ingredient.": {
+   "f": "11b3d85b028a.mp3",
+   "d": 9.81,
+   "v": "0E,16B,23C,58B,93G,100B,163C,177G,191C,198B,212D,231C,236B,254D,264C,268A,276B,300C,321B,356A,364C,382B,410C,417E,445F,459B,466C,487A,499C,524B,545A,553F,564D,571C,585G,599B,606C,620D,627B,634C,641B,662D,669A,677C,723F,730C,758B,779A,787B,814A,822C,836B,864C,871H,878C,885B,892C,899B,976X"
+  },
+  "C major: C on the A string third fret, E on the D string second fret, G on the D string fifth fret, and C on the G string fifth fret.": {
+   "f": "8e90ed32f7f5.mp3",
+   "d": 8.49,
+   "v": "0X,2B,21A,29C,38B,59C,66B,115A,123B,161A,169C,188B,195G,209B,237X,253B,275D,282A,290B,337C,351B,365A,373F,390G,397B,404C,411A,432B,460E,467A,475B,533G,547B,554G,561B,568G,575C,582B,603C,638B,673D,680A,688B,757G,771B,792G,799B,806C,813B,841X"
+  },
+  "A minor from the E string fifth fret: A, C at the eighth fret, E on the A string seventh fret, and A on the D string seventh fret.": {
+   "f": "8122357df95b.mp3",
+   "d": 7.49,
+   "v": "0X,1B,9A,18E,22B,26C,40G,54B,75C,96B,131G,138C,145B,159G,166B,173C,180B,201C,236B,299C,306B,327G,334B,341C,348B,390E,397A,405B,459C,473B,494G,501B,508C,515B,529C,543B,550E,564F,571A,579B,658C,665G,672B,686G,700B,707C,714B,742X"
+  },
+  "Over C, A minor, F and G, play each chord's arpeggio. It sounds musical, and always fits.": {
+   "f": "e6dc0254d12d.mp3",
+   "d": 6.14,
+   "v": "0X,4B,10C,16G,23B,72C,79A,92B,109C,151G,165B,200A,220B,302A,310C,348F,362C,390B,418E,425A,433B,455F,490B,504E,518F,532B,560C,574B,609X"
+  },
+  "Chord tones are your safest, strongest notes. Use them freely.": {
+   "f": "e2f2799db1c3.mp3",
+   "d": 3.9,
+   "v": "0X,4E,19F,26B,33C,75B,124C,131B,173D,187B,215C,236B,306A,314G,328B,349C,356B,377X"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "An unplugged film song on one acoustic guitar: the kind of thing everyone gathers around. Let's put together a full, warm accompaniment with keherwa strumming, a capo for the singer, and little fills.": {
+   "f": "31c79a5861b9.mp3",
+   "d": 12.07,
+   "v": "0B,6C,18D,25A,36C,53B,74G,81B,95A,104B,119F,126E,140A,148F,159B,173A,181B,215C,222A,230B,246C,260E,267D,281B,288C,302A,313C,339B,360C,367B,374C,395G,402B,409F,416C,444B,465C,472A,480C,492E,506B,520C,548B,562C,569B,576A,584F,590B,610C,624B,631E,645C,652G,666F,687A,705F,710E,715F,722A,724C,730A,736C,753A,761B,804F,811C,839B,846C,867G,874D,888B,902D,912C,916A,924C,928B,946C,974D,988C,995A,1003C,1015B,1022G,1029F,1036B,1057C,1106B,1120F,1141G,1155B,1162E,1176F,1204X"
+  },
+  "Keherwa is an eight-beat taal. On the guitar, a common version is: down, down up, chuck, up down up. The chuck, a muted slap, gives it the beat of the dholak.": {
+   "f": "1e75b14e5cce.mp3",
+   "d": 9.73,
+   "v": "0X,2C,22B,29C,43G,50D,78B,92C,113B,120A,128B,146C,167H,174B,195C,216E,230B,265F,272D,286F,293D,307C,314A,322B,339C,353B,367C,381B,409C,423E,430C,437B,444C,458E,465C,472D,479A,495B,506D,520B,534A,547B,556C,563E,570C,577D,584A,606C,633B,668D,675B,682C,710B,766C,773B,829A,837B,906E,927F,934B,955G,962B,969X"
+  },
+  "First, find the singer's scale and set the capo. Then use easy shapes like G, C, D and E minor, or A minor, F and G.": {
+   "f": "4546caef5a00.mp3",
+   "d": 7.59,
+   "v": "0X,1B,5G,16C,30B,44G,51C,58B,100C,128H,135B,170C,177D,191C,198A,206F,235B,242C,270B,277C,284F,305B,361C,368B,389H,396C,403A,411B,474C,495B,551A,562C,567B,572C,586B,593E,625A,627D,634A,640B,648C,683G,697B,718C,725B,753X"
+  },
+  "In the mukhda, keep it light: fewer strums, maybe just down strokes. In the antara, open up. Between lines, add a short fill: a hammer-on or a bass run into the next chord.": {
+   "f": "73358d47125b.mp3",
+   "d": 10.13,
+   "v": "0X,1B,19A,27B,46C,53B,67A,75B,121C,128G,135F,149C,156B,163C,177E,184A,193B,208C,215A,223B,274C,281E,288C,295B,316C,323B,330C,337B,358C,386B,407C,421D,449B,456C,463B,470C,477A,485F,500D,510C,514A,527B,539C,546A,555B,595C,609B,637C,644B,679E,686F,700G,714C,721E,735F,742C,777A,787B,794D,801B,808E,829A,837C,855B,869F,890D,897C,904B,925C,939B,946F,988B,1009X"
+  },
+  "Now you're ready for the next jam session. Have fun.": {
+   "f": "ab604e2c9844.mp3",
+   "d": 3.07,
+   "v": "0X,2B,8C,20E,27B,34C,41E,48F,55B,76F,90B,97C,111B,146E,153A,161B,168C,182B,238G,252E,266D,273C,287B,294X"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Sometimes the bass steps into the spotlight: playing the melody, or taking a solo. The secret is to play higher on the neck, with a clear tone, and to phrase like a singer.": {
+   "f": "584d87442b5e.mp3",
+   "d": 9.88,
+   "v": "0B,10C,17A,25B,32C,46B,67A,75C,90B,104C,118B,146A,154B,162A,170E,182A,190H,197C,204B,246H,251C,258B,279A,287C,301B,329F,336B,343C,364B,413C,420F,427C,441B,448F,455B,462C,490B,525C,532B,574A,582C,597B,611D,632C,646F,653D,660A,668B,674C,693A,706B,719F,726B,733A,741B,780C,801B,808F,815C,836B,850G,871B,906H,913B,948C,969B,983X"
+  },
+  "Melodies sound clearest on the D and G strings, from the fifth fret up. Use the bridge pickup or plucking near the bridge for definition, and let notes sing with vibrato.": {
+   "f": "eec2fd42f63d.mp3",
+   "d": 9.98,
+   "v": "0X,2B,13C,20B,62C,69B,76A,84C,101B,108F,122B,136E,143F,150A,158F,164B,254C,261B,282G,289B,317C,324B,345G,352B,373D,380A,394B,406C,440B,468A,476B,499A,505C,511A,519C,533A,541E,557A,565D,585C,590B,643A,654B,659C,664B,692C,706G,713B,762C,797B,804C,811A,819C,839B,874C,881B,895F,902B,916A,924E,949B,963C,977F,984B,991X"
+  },
+  "For a solo, start with the pentatonic box, short phrases and space, just as guitarists do. Mix in slides and hammer-ons, and always keep a sense of the groove underneath.": {
+   "f": "3267806fb3e9.mp3",
+   "d": 10.5,
+   "v": "0X,2B,7G,11B,39C,67B,95D,116F,130A,138C,156B,163C,170B,177D,191C,198A,206E,231C,238B,273E,280A,291G,305B,347C,361B,368A,376C,385B,392C,399B,413C,420B,441C,448B,490D,518B,532G,539B,546C,560B,581C,602B,616C,630B,679E,686A,694C,698B,709C,723D,737C,744A,752B,760D,774C,781B,795C,802B,809E,823F,837B,865A,876B,892C,913B,920G,927B,948F,955B,969G,976B,1025C,1039B,1046X"
+  },
+  "The bass has a voice of its own. Let it be heard.": {
+   "f": "7ce788323eb6.mp3",
+   "d": 3.09,
+   "v": "0X,1B,8A,15C,35B,56C,63B,70A,78E,92B,134C,153E,158F,176B,190A,198C,205B,212A,220B,296X"
+  }
+ }
+}

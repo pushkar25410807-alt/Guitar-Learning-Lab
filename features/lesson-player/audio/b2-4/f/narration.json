@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The one-finger-per-fret warm-up is the bass player's daily stretch. It builds strength, independence and coordination between both hands.": {
+   "f": "4adeb0362928.mp3",
+   "d": 8.13,
+   "v": "0X,5B,10F,22D,36C,43G,50B,57C,64A,72C,93G,100B,114F,135A,145C,152B,180A,188C,196B,210A,218C,235B,270C,277B,319C,333B,354C,375B,459C,466B,523A,531C,556B,584C,591F,619E,626B,640C,654B,675A,683B,710A,718C,731B,745C,787B,808X"
+  },
+  "Start at the fifth fret, where the frets are closer. Fingers one, two, three, four, one per fret, on each string from E to G. Keep each finger down until you need it.": {
+   "f": "23e181e747ea.mp3",
+   "d": 9.54,
+   "v": "0B,16D,30F,51B,86G,93B,100C,107B,121F,128B,142G,156C,163B,177H,198B,219C,233B,247C,282G,289B,324F,331D,338B,408G,422E,429F,450D,457A,465C,479G,493B,500C,507B,521C,528D,542B,612G,619B,626C,640B,689C,710B,752C,759B,808C,829E,843B,857C,892B,913C,934B,948X"
+  },
+  "Then come back down from the G string to the E string, four, three, two, one.": {
+   "f": "b2a8b5ce2bf9.mp3",
+   "d": 4.39,
+   "v": "0X,4C,39A,49C,55B,75C,82E,89A,97G,109B,123C,130B,165C,172B,214C,228B,249C,256B,270C,284G,298F,319B,354C,375B,382F,403D,417C,424B,431X"
+  },
+  "Shift down one fret each time, towards the nut, as the stretch gets wider. If the first position is too wide, use the ring and little fingers together on low frets.": {
+   "f": "e68b1ee932fc.mp3",
+   "d": 10.01,
+   "v": "0X,1B,17C,24G,31B,45C,52E,59C,66F,80B,87G,101C,108B,150C,171B,178F,206B,241C,248D,255B,269A,277C,289B,331C,338B,345C,359B,380F,387B,408C,422B,429C,472B,478G,483B,490G,504C,518B,525C,539B,546C,553B,567C,581B,595C,609A,617E,634C,648B,662C,676B,711A,719B,729C,757B,792G,806B,834C,862B,869E,890C,925F,932G,946B,953C,960A,976B,995X"
+  },
+  "Do this every day for a few minutes. Your hands will thank you.": {
+   "f": "aef95125d331.mp3",
+   "d": 3.61,
+   "v": "0X,6B,16C,30B,44C,58G,65B,79C,93B,100G,107E,114G,135B,142A,150C,162B,204C,211E,218H,225C,239E,246A,256B,293C,300B,335F,349X"
+  }
+ }
+}

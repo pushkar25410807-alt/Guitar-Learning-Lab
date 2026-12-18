@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "In Indian music, songs are often played in the singer's scale, like kali do or safed paanch. The guitarist can use a capo, but the bassist can't. You need to move your lines to the new key yourself.": {
+   "f": "5313e23b37f5.mp3",
+   "d": 13.23,
+   "v": "0B,7C,21B,84A,95B,103X,125B,137E,144F,165B,172D,179E,200G,207B,214A,222H,235C,242B,291C,298B,326C,347B,354E,361F,375X,394B,401A,407C,412B,423D,451B,465F,521B,542C,549B,556A,564D,583C,591A,599B,621X,661B,681C,695D,709B,751F,765B,772C,779D,793C,800A,808E,829F,836B,843X,865B,876A,884C,900B,935D,955C,963A,971B,1066A,1076F,1087G,1094C,1101E,1108H,1122D,1136B,1157F,1213B,1241C,1248E,1255B,1276C,1283H,1297B,1318X"
+  },
+  "First find Sa: ask the singer to sing it, and find the matching note on the E or A string. That's the key. Safed paanch is G; kali do is E flat; safed char is F.": {
+   "f": "65ff910dedab.mp3",
+   "d": 11.56,
+   "v": "0X,2B,8F,27B,34G,41E,48B,76F,83H,104B,128C,133E,140G,147B,196C,203B,252X,266B,275G,289C,296B,317A,325C,330B,355C,369E,376B,390E,397A,405B,415A,423B,449F,456E,477B,540X,552B,581C,588G,594F,608B,664X,693B,704C,711B,718A,726D,757C,765B,860C,864D,882B,889F,924B,952G,966H,973C,980B,1001X,1016B,1026C,1033B,1040G,1054B,1068D,1082B,1110C,1124B,1131C,1145B,1152X"
+  },
+  "Because bass shapes are movable, just slide the whole line so the root lands on the new Sa. A line in G at the third fret becomes a line in A at the fifth fret, with exactly the same shape.": {
+   "f": "46b5d78a285c.mp3",
+   "d": 12.16,
+   "v": "0B,21A,29C,46B,67C,81B,95C,102A,113F,122G,129A,140B,175X,188B,196C,203B,224H,231C,238B,252C,259E,280F,287A,296D,308C,315B,352C,359B,366C,373F,387A,395H,408C,436B,443F,450B,499E,506D,527H,534B,541X,590B,594E,598H,612D,619B,682C,689B,703F,731B,738G,752B,800E,821A,829B,836C,842A,851D,859E,866B,894C,908B,922G,936B,943G,964B,999X,1032B,1038F,1044B,1065D,1072A,1080B,1127C,1134B,1176C,1183A,1204B,1212X"
+  },
+  "A bassist who follows the singer's scale is gold in any group.": {
+   "f": "fb57305e63b0.mp3",
+   "d": 4.37,
+   "v": "0X,1B,4X,5A,8C,29B,57F,85G,99D,106F,113E,120F,134C,141B,183C,204B,211E,218F,225B,232X,258B,269E,304F,318B,350F,357C,371B,378F,406A,420B,431X"
+  }
+ }
+}

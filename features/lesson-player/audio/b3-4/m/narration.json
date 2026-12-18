@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Besides the bass clef, bassists read TAB, chord charts and number charts. Each shows something different. In this lesson we'll read the same bass line in each, so you can move between them easily.": {
+   "f": "0f52c9298029.mp3",
+   "d": 13.01,
+   "v": "0X,1B,20D,27B,48A,56C,68B,82H,96C,110B,124X,147B,154C,161B,210A,218B,250C,257A,265B,320E,342B,363D,373C,377A,393B,413C,434E,441A,449F,459B,473D,483C,487A,505B,526X,562B,599E,606F,613B,627E,634A,642B,679G,686B,693A,701B,718X,734B,745X,758B,796H,803C,810B,817C,845F,852E,859F,873B,908C,915B,922A,932C,943B,964H,971D,985B,1097F,1111C,1132A,1140F,1158A,1168B,1180F,1194B,1208A,1216B,1250F,1260E,1264H,1271C,1285B,1299X"
+  },
+  "Bass TAB has four lines, one per string: G at the top, E at the bottom. Each number is a fret. Under the staff, the TAB tells you exactly where; the staff above tells you the rhythm.": {
+   "f": "6fba12c555e5.mp3",
+   "d": 12.97,
+   "v": "0X,1B,7C,12B,54C,61A,69B,92C,106B,120G,134E,148H,155D,169B,204X,220B,225F,265B,286C,293B,375C,382B,389D,403C,410A,429B,437X,450B,468C,475A,483E,502B,509E,516A,527B,538X,567B,593C,600E,607A,615E,634B,655G,676B,711X,749B,758F,779B,786A,794D,810C,817G,824B,885C,892A,900B,924E,945F,973B,987C,994B,1022F,1029C,1043B,1071X,1101B,1131C,1138E,1145G,1152A,1160E,1171F,1178G,1185E,1206F,1234B,1241C,1248B,1269A,1277B,1294X"
+  },
+  "TAB alone often leaves out the rhythm. Here's a line with eighths and a dotted note; without the staff, you'd have to know the song to play it right.": {
+   "f": "2b93e687b664.mp3",
+   "d": 9.62,
+   "v": "0B,20C,27A,35B,61G,68B,75E,89F,117B,123E,128G,135B,184C,191E,198B,212C,219F,226B,240A,248B,265X,304B,333E,340A,353D,365E,372B,379F,400A,408C,422B,457C,478B,485E,506F,513B,520C,534E,548B,590X,603B,607F,611B,618E,625C,632B,646A,654C,678G,692B,699X,728B,742C,756B,770C,784E,791F,805B,819E,833F,847B,854A,862H,881B,902F,909B,916D,923E,930B,958X"
+  },
+  "A chord chart shows only chords and slashes for the beats. You make up the bass line: start with roots on beat one, then add rhythm and passing notes to suit the style. Here's a chart, and a simple root line from it.": {
+   "f": "844374a1e857.mp3",
+   "d": 13.82,
+   "v": "0B,7E,28B,56D,70F,105B,112E,119F,126A,135B,141E,182B,217H,231C,238F,266G,273F,280A,288B,392A,400C,424B,431A,439C,458B,472H,479D,486C,493B,521X,543B,551D,576E,583F,621B,635F,642A,653B,674F,688E,702C,723B,755C,774E,779F,797B,825A,841B,848C,854A,862C,877B,912E,919B,947F,982B,989A,997D,1012C,1019B,1026F,1040B,1047X,1088B,1152D,1159B,1187X,1209B,1247A,1255E,1262F,1290A,1300H,1306D,1318B,1332G,1339B,1346A,1354B,1379X"
+  },
+  "And a more interesting line from the same chart: root, fifth and an approach note into each chord.": {
+   "f": "ff6a5d934dd1.mp3",
+   "d": 6.34,
+   "v": "0B,14A,22E,33B,96H,103D,124B,138G,145A,153B,171C,178B,206E,220B,248X,284B,289F,308B,329X,341B,346G,358B,365G,372B,416C,437A,445E,468F,489A,497B,504E,510F,517B,566E,601B,629X"
+  },
+  "Number charts write chords as numbers in the key: one, six minor, four, five. In C, that's C, A minor, F, G. Say the key, and you know every root. Change the key, and the same chart still works.": {
+   "f": "e271c92c75b3.mp3",
+   "d": 12.97,
+   "v": "0X,1B,6E,11A,19F,25B,45D,55C,59G,66B,80C,87E,129B,157C,164E,171A,180B,196C,203B,279E,295B,303E,310C,324B,352A,363C,370B,383G,404E,418G,439E,446C,453B,467G,474B,481X,516B,569F,583B,625C,632A,645C,652B,679C,700G,707B,770C,777B,861F,881C,888E,895F,902C,916G,923B,930F,958B,979X,1013B,1023C,1030B,1051C,1058B,1107X,1119B,1147C,1161B,1189D,1196A,1211F,1261B,1296X"
+  },
+  "Here's that chart in C, then in G.": {
+   "f": "63ac5696e70c.mp3",
+   "d": 2.84,
+   "v": "0A,4B,19F,33A,41F,54B,68E,82G,89C,103B,159X,179B,183C,194B,236C,243B,278X"
+  },
+  "Staff, TAB, chords and numbers: four ways into the same music. Use whichever the band hands you.": {
+   "f": "0077dda040fd.mp3",
+   "d": 6.51,
+   "v": "0B,21D,31C,35G,56B,63C,77B,84A,93B,111E,141F,162C,176E,183A,193E,206F,227B,255G,259E,280F,287C,294B,350C,357B,364A,379F,394B,401E,415C,422B,460F,495B,516C,523G,530B,537A,545C,570A,578C,606E,613F,644X"
+  }
+ }
+}

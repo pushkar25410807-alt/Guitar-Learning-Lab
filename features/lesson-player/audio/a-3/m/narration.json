@@ -1,0 +1,40 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Fingerpicking on a steel-string acoustic has a bright, sparkling sound, heard on countless singer-songwriter records. Steel strings feel different from nylon, so let's adapt the technique.": {
+   "f": "85572f8dcf82.mp3",
+   "d": 12.1,
+   "v": "0X,2B,11C,25A,33C,48B,62E,76A,84C,88B,120F,134B,155C,169F,204B,211C,218B,260C,274B,281A,298B,306D,313C,320B,341A,349D,365C,372B,407C,428E,435C,442B,480F,504B,511E,525C,553E,560C,567A,575C,582B,623E,630F,644E,651B,658F,679E,707A,724B,743X,791B,823F,837B,879G,893F,900B,921G,928B,949A,957C,963D,976C,983E,1004A,1014B,1022X,1044B,1055F,1062H,1069E,1076F,1090B,1097C,1111A,1130B,1144C,1158B,1165A,1173B,1207X"
+  },
+  "Steel strings wear down fingernails quickly. Many players pluck with the flesh of the fingertip for a warm sound, and some use a thumb pick for a stronger bass.": {
+   "f": "35bb278f0a7f.mp3",
+   "d": 10.6,
+   "v": "0B,20F,34B,90F,104B,111C,132E,139A,147G,157B,178A,186C,191B,195E,202F,209B,230F,237B,279X,316B,324A,331C,337B,343A,351H,367C,374F,388A,396D,412C,419B,433F,454G,475H,482C,489F,510B,517G,531B,566A,579B,605E,618F,632E,646A,657B,669C,690E,697C,704B,739X,751B,771E,778F,827X,847B,877D,884A,902C,924B,938G,945B,966E,987C,994A,1002C,1022B,1057X"
+  },
+  "Pluck a little more firmly than on nylon, and let the thumb rest briefly on the next string after each bass note, which keeps the bass punchy.": {
+   "f": "18a8dd0e35a8.mp3",
+   "d": 9.28,
+   "v": "0B,6D,11B,39G,46F,53A,61E,75G,89F,103A,118B,158C,165E,172C,186D,200B,207E,228A,239B,267X,279B,283C,287H,294C,301A,316B,334E,341F,348A,369B,376C,383B,390A,398B,428G,435H,442C,449B,480A,488B,495C,509B,579D,593B,600E,614B,649C,656B,677C,684E,698B,719X,754B,790A,801B,811A,819C,839B,846A,854D,875C,882B,896C,910B,924X"
+  },
+  "Here's a pattern that mixes Travis picking with a melody on top: the thumb alternates bass strings, while the fingers pinch and fill. Slowly first.": {
+   "f": "ad7ef51f69d4.mp3",
+   "d": 9.66,
+   "v": "0B,21A,29C,48G,55C,76B,83C,90A,102B,151C,158E,165G,172B,221F,242A,253C,258F,263A,271B,285E,299C,306D,320C,327A,341B,373C,396G,409D,419C,423A,437E,449F,456B,463C,491B,498A,506C,526B,603X,617B,621D,632B,639G,646B,674A,682B,725C,746G,760B,774E,788F,795B,802X,835B,849E,863F,870A,878B,891F,919B,926G,933B,961X"
+  },
+  "When the thumb and a finger play together, it's called a pinch. It gives the pattern its shape.": {
+   "f": "a0844f17fe77.mp3",
+   "d": 5.38,
+   "v": "0X,1B,5F,16B,37D,47C,51A,68C,84G,105B,119A,127H,145B,159C,180B,208X,227B,244E,265F,272C,279A,287C,303B,338X,368B,377F,405B,412A,420D,434C,441G,448B,476F,497C,504A,526B,534X"
+  },
+  "Through C, G, A minor and F. For the F, a small four-string shape keeps it easy: the first finger flattens across the top two strings at the first fret.": {
+   "f": "aad4ef30a874.mp3",
+   "d": 10.24,
+   "v": "0E,20B,69C,76B,120A,134D,141E,147C,161A,169C,209G,230X,270C,277B,298C,312G,333X,354B,374A,383E,389F,401G,415E,429B,478C,492B,534C,562B,639G,646F,660B,674G,681B,702G,716H,723B,751F,758E,772F,779A,787C,793B,799D,809C,813A,824F,858B,914A,923B,930G,937F,958B,972G,986B,1021X"
+  },
+  "Once this pattern is in your hands, you can use it on almost any song. Enjoy it.": {
+   "f": "7989cbc24550.mp3",
+   "d": 5.33,
+   "v": "0B,6F,11B,39A,47C,66G,73B,122C,129E,136B,143C,185B,199X,223B,229F,270B,277E,284A,292E,303A,311F,316E,320B,369E,404B,411X,440B,473E,487B,529X"
+  }
+ }
+}

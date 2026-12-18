@@ -1,0 +1,55 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "An acoustic guitar is made of thin wood that breathes with the air around it. A little care keeps it sounding great and playing easily for decades.": {
+   "f": "9b795e910b54.mp3",
+   "d": 10.01,
+   "v": "0C,13B,34A,42B,57A,65F,72B,79E,114B,150A,158C,166B,180G,187B,229F,243E,250F,257B,285X,300B,308A,329B,354F,389B,403C,431B,452C,459E,466C,473B,501X,548B,553F,558H,565E,569F,579C,621B,691C,698E,705B,740C,747B,782X,799B,803A,811H,827C,834B,869F,883B,904G,911C,953B,995X"
+  },
+  "Solid-wood guitars like the air at around forty-five to fifty-five percent humidity. A small hygrometer in the case tells you the number.": {
+   "f": "b2e7aff4cb89.mp3",
+   "d": 9.47,
+   "v": "0B,10E,17A,25F,48B,69D,104B,118H,125B,153C,160B,167C,181B,195X,219B,226G,233E,240B,247C,261E,268C,282G,296E,303B,324G,338D,352B,359G,373B,387G,401B,408G,415B,429G,436D,450B,457G,464A,476B,497C,504B,511F,532A,540B,590X,636B,655A,663E,680C,694D,708C,715A,723B,728E,746B,760C,788B,816X,839B,846E,859F,887B,894C,901D,908A,918F,924B,944X"
+  },
+  "In a dry season, or a room with air conditioning or a heater, the wood shrinks. Use a case humidifier, a small pouch or sponge that releases moisture slowly.": {
+   "f": "9b142659ab5b.mp3",
+   "d": 11.29,
+   "v": "0B,29D,36C,43B,85C,106B,113X,129B,133E,158F,197E,204C,228B,291C,305E,326B,354C,368B,382X,413B,419C,425F,439B,516X,562B,586C,600B,635F,642B,656G,670C,677B,684C,691E,698B,732C,739B,753A,762E,767F,772A,780C,799A,811B,828E,842B,849A,857D,878C,892B,927A,935F,953B,995A,1005E,1011B,1073E,1087F,1094A,1102C,1113B,1127X"
+  },
+  "In the monsoon, the wood swells. Keep the guitar in its case with a dehumidifier pack, and don't leave it on a stand in a damp room.": {
+   "f": "5faf4db96e2d.mp3",
+   "d": 8.77,
+   "v": "0B,17A,25D,34A,42F,95B,102X,116B,120C,124F,138B,166F,180E,194F,222B,229X,268B,312C,326E,333D,347B,375C,396B,424F,438B,466F,487B,501G,515E,522B,529A,537C,563B,605C,619E,633F,640A,648B,663G,670B,677E,691A,699C,706B,726C,747B,791C,812A,820F,866B,873X"
+  },
+  "Too dry? Run your hand along the edge of the fretboard. If the fret ends feel sharp, the wood has shrunk. The strings may also sit lower and start to buzz.": {
+   "f": "130d98e60dd9.mp3",
+   "d": 10.09,
+   "v": "0F,23E,44C,58B,90D,97C,111E,118C,139B,153G,160E,167F,174B,202C,209B,216F,230G,237C,244G,258B,265A,273E,294B,356G,360B,374G,388B,395C,430B,444G,451B,458E,465B,479D,489C,493A,512B,520X,541B,546C,550F,571B,613D,620C,627B,648X,688B,739A,747C,755B,762F,776B,783C,797B,825A,835E,842F,849E,856B,906D,916C,920A,934B,938A,946E,970F,984B,1005X"
+  },
+  "Too humid? The top can rise behind the bridge, the strings get higher, and chords feel harder to press. The tone also turns dull.": {
+   "f": "08432b362c0d.mp3",
+   "d": 8.79,
+   "v": "0F,20B,34F,41A,49B,73X,93B,99D,108C,112A,120B,162D,176B,183A,191B,202C,216B,230A,242B,249C,256B,284C,311B,379D,400B,407C,421B,435X,448B,453C,458E,486B,507G,514B,521F,528D,556F,563B,570C,577A,588B,594C,607B,635X,676B,685E,706F,720B,727E,741F,811B,832E,853F,867B,874X"
+  },
+  "Both are fixable if you catch them early, so check your guitar every few weeks.": {
+   "f": "654f5bd16cba.mp3",
+   "d": 5.27,
+   "v": "0B,7E,14F,21B,28E,35G,56C,63B,77A,85E,107F,114B,121G,128F,135C,163B,184A,193B,204E,211F,218B,246X,273B,280E,287B,308C,315B,329C,336F,357D,392B,406X,418B,424G,437B,444G,458F,479B,521X"
+  },
+  "Once a year, take the guitar to a technician for a setup. They'll adjust the neck, the string height and the intonation, so it plays as easily as possible.": {
+   "f": "ddc4fddaf934.mp3",
+   "d": 9.75,
+   "v": "0B,7F,13B,62F,76B,90C,104B,132D,158E,163F,181B,188C,202B,223F,251G,265E,272B,293C,300G,307D,314A,328B,336X,355B,367X,379B,383C,387F,401B,415D,422B,450C,478B,499X,526B,563E,591B,619X,631B,661C,682B,689F,724B,752F,766A,774H,792C,799B,855F,869B,890F,897A,905D,922B,936A,947H,971X"
+  },
+  "Change the strings every two to three months, one at a time, and wipe them after every session. Fresh strings make an acoustic sound bright and alive again.": {
+   "f": "8331d24a0b22.mp3",
+   "d": 10.67,
+   "v": "0X,1B,9C,16B,79C,86B,114C,121G,128B,142F,177B,205A,216D,220A,228B,290E,295A,303C,309B,314C,321D,356B,363A,378B,394X,406B,412F,438B,473A,488B,507D,518F,532B,581C,588B,630X,677G,684B,691C,698B,754A,762C,767B,778F,785B,806A,815B,854C,861E,868A,876B,884A,901B,909D,916B,937X,952B,959C,966E,973H,980D,1001B,1008G,1015C,1050B,1064X"
+  },
+  "A happy guitar is easier to play, and sounds better too. See you in the next lesson.": {
+   "f": "9c88513de058.mp3",
+   "d": 5.5,
+   "v": "0X,1B,5D,16A,24B,54E,89B,145C,152A,160H,178C,192B,206X,221B,248C,262A,270C,284F,340B,347X,380B,410F,438B,459C,473B,487H,501C,508B,515C,522A,534B,546X"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Many rock and punk bassists play with a pick. It gives a brighter, punchier attack, and makes fast eighth-note lines easy to keep even.": {
+   "f": "fb97bb7d5081.mp3",
+   "d": 8.17,
+   "v": "0X,1B,13C,20B,34A,45E,51F,71A,79D,93B,100A,108C,121B,156A,164H,173C,180B,187F,201A,209C,241B,255C,276B,325A,333D,347C,351B,370C,377A,388C,392D,408C,412B,445C,480B,487C,529B,543G,550D,571B,578C,592B,620C,634B,648D,655H,662B,690C,711B,746A,754B,787C,808B,815X"
+  },
+  "Use a medium or heavy pick. Hold it between the thumb and the side of the index finger, with just the tip showing. Pick from the wrist, not the whole arm.": {
+   "f": "321b0e77bd4e.mp3",
+   "d": 8.66,
+   "v": "0X,2B,55C,76A,84B,97H,104C,125B,132A,140C,167B,188C,195B,209C,223B,279C,286B,300D,310C,314A,322B,365C,372B,421C,435B,470C,477A,485B,513C,520B,541C,555B,583C,590B,597C,604B,618C,639B,646A,654C,671B,678G,685B,706G,713B,720C,727B,748C,755D,762A,774C,780E,793B,800D,834C,842A,853B,861X"
+  },
+  "All downstrokes give a driving, aggressive sound, great for rock at medium tempos. Alternate picking, down up down up, is better for faster lines.": {
+   "f": "b9e3346ccd5a.mp3",
+   "d": 9.11,
+   "v": "0E,13B,20C,41E,48B,55C,76B,125D,139B,146G,153C,174B,230C,244E,251F,258B,272C,279B,300C,314B,321G,328F,335E,349C,370B,426C,440A,448C,464B,492C,520B,552C,573A,581C,621B,649C,656E,663D,677B,691C,698E,705C,712D,719A,727C,739B,760C,774B,781C,788B,802G,816E,823F,830B,837C,851B,907X"
+  },
+  "Rest the side of your picking hand lightly on the strings near the bridge for a short, thumpy, muted sound. It's a classic for pop and rock.": {
+   "f": "dc6a05534c90.mp3",
+   "d": 7.87,
+   "v": "0X,1B,5X,6A,10C,18B,60F,81A,89C,98B,119C,145E,150F,168B,203D,210A,218B,240C,247B,324C,331B,352E,366B,387E,394B,429D,436A,445B,465A,475B,508G,515C,529E,543B,557C,598B,616C,644B,651C,665G,672A,680D,691C,696A,704C,729A,738E,760B,781X"
+  },
+  "Fingers or pick: both are valid. Use whichever suits the song.": {
+   "f": "3373988e4359.mp3",
+   "d": 3.9,
+   "v": "0X,1B,6G,11C,18B,25A,36C,46B,53E,60A,68C,95A,103C,119B,140A,148C,165H,172C,179B,193C,207B,228F,249B,263C,270G,277B,340C,354E,382X"
+  }
+ }
+}

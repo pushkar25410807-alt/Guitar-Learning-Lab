@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Chord tones, the root, third and fifth, are the strongest notes you can play under a chord. Playing them one after another is an arpeggio, and it's a key bass-line ingredient.": {
+   "f": "217b610ab270.mp3",
+   "d": 11.14,
+   "v": "0E,24B,31C,52E,59F,80B,115C,119A,127F,146B,167G,181F,202B,216G,230B,237G,251B,321E,342B,370C,391B,426F,440A,448H,461C,468B,475A,482B,498E,526B,554X,599B,605H,611C,618B,639A,652E,666A,674C,692B,713C,720D,734B,741E,748B,769A,776D,783A,789C,810B,817C,824E,838F,852B,881C,902B,937A,947C,970B,991H,998D,1005E,1012B,1068C,1089B,1110X"
+  },
+  "C major: C on the A string third fret, E on the D string second fret, G on the D string fifth fret, and C on the G string fifth fret.": {
+   "f": "1faf7532dc62.mp3",
+   "d": 9.73,
+   "v": "0X,1B,21A,30C,42B,63E,70B,84X,109B,132D,142C,146A,154B,199F,234B,241G,248B,255C,262B,283X,312B,323C,330D,337A,345B,420C,434B,441A,449G,460B,488X,515B,553F,560A,568B,631G,638B,645G,659A,674B,679C,684B,794E,801A,811F,818B,888G,895B,902G,909B,916A,928B,934C,939B,967X"
+  },
+  "A minor from the E string fifth fret: A, C at the eighth fret, E on the A string seventh fret, and A on the D string seventh fret.": {
+   "f": "0c32603ec62d.mp3",
+   "d": 8.51,
+   "v": "0B,6A,14D,22B,36G,43B,50A,58B,78C,99B,134G,141B,148G,155B,169G,176B,183C,190B,211X,247B,254C,261B,303A,311B,328C,335B,356G,370B,398X,427B,438C,445E,459B,529C,543B,578C,585B,606X,636B,644C,651E,665A,674B,727C,748B,762C,769G,776A,784B,797G,804B,811C,818B,846X"
+  },
+  "Over C, A minor, F and G, play each chord's arpeggio. It sounds musical, and always fits.": {
+   "f": "ed65440d57ab.mp3",
+   "d": 6.78,
+   "v": "0B,5E,10G,17C,24B,73F,80A,93C,100B,106C,127B,148C,160G,174C,188B,251C,264B,292E,320A,330B,334A,342C,377E,384F,391B,398X,439B,460C,467E,474A,482B,490A,499F,518E,539F,553B,567C,574E,581F,602B,616G,630C,637A,650B,675X"
+  },
+  "Chord tones are your safest, strongest notes. Use them freely.": {
+   "f": "905869dd16d5.mp3",
+   "d": 4.42,
+   "v": "0E,25B,32E,53F,74B,81C,88B,95F,109B,130C,137B,144G,158B,200E,214B,242C,256E,263A,270B,298X,325B,329F,354B,361A,370G,382B,403H,410C,424B,438X"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The minor scale gives a sad or serious mood, and the Dorian mode, minor with a brighter sixth, is the favourite minor sound for funk, soul and many film grooves.": {
+   "f": "7f556735ad01.mp3",
+   "d": 11.16,
+   "v": "0X,1B,8A,16C,22B,42C,63E,70B,91G,98B,126C,140B,154E,175B,203F,210B,238A,250F,260A,268B,285X,322B,343E,371B,378C,392A,400E,416F,430B,463A,471C,478B,485C,492F,513A,527B,534C,541B,632X,644B,670G,684C,691B,698G,705B,719A,729C,734B,766C,780E,787B,801F,808G,829E,843C,850B,864X,891B,908E,915F,943B,950X,968B,981A,989B,1012G,1026B,1047F,1075A,1088G,1094B,1114X"
+  },
+  "A natural minor, from the E string fifth fret: five, seven, eight; on the A string five, seven, eight; on the D string five and seven. Fingers one, three, four.": {
+   "f": "2826f7ad0a43.mp3",
+   "d": 10.86,
+   "v": "0B,7C,21F,42A,52D,59B,65A,73C,89B,115A,124B,190G,211B,225G,232B,239C,246B,292G,306C,313B,320C,327G,334B,348C,355G,362F,369C,397B,432C,446E,460A,468B,519G,533D,554B,561G,568B,575C,589B,624C,631B,666C,685B,689E,693A,701F,708B,770G,777D,791B,798G,805B,826C,833G,840B,868X,904B,942F,956D,970C,991B,1033G,1047E,1075B,1082X"
+  },
+  "Dorian raises the sixth note by one fret. Instead of F, play F sharp. That single change makes the minor sound cooler and more hopeful. Listen to the difference.": {
+   "f": "28af4d45598a.mp3",
+   "d": 11.29,
+   "v": "0X,1B,7E,26B,61C,75B,89C,96B,152C,166E,173A,181C,201B,208F,222B,229G,243B,250C,257B,337C,344B,351G,358C,379G,386B,400X,415B,420H,424C,438B,445C,459G,466B,480D,490C,494A,514B,522X,559B,591F,612B,626C,640B,668A,678C,683B,708A,719C,726B,753C,760E,767A,774B,779F,832B,839X,851B,859A,872E,888F,909B,916G,923B,951X,982B,1022F,1043B,1064G,1078B,1127X"
+  },
+  "Two moods, one small change.": {
+   "f": "65a6c5428876.mp3",
+   "d": 2.22,
+   "v": "0F,21A,32E,39F,53B,74X,86B,93D,100A,108B,122A,130E,134F,138B,159C,173B,215X"
+  }
+ }
+}

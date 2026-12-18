@@ -1,0 +1,50 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Syncopation means playing off the beat, on the ands and e's and a's between the numbers. Groove-based bass lines are full of it. Let's read syncopated rhythms in bass clef, one at a time.": {
+   "f": "7e85769f4967.mp3",
+   "d": 11.43,
+   "v": "0X,1B,15F,22A,30C,44B,100A,108H,117C,131B,152G,159B,208D,218C,222A,230B,242C,277B,347C,368B,424C,438B,445A,455B,487C,515B,536F,543B,550A,558C,571B,585A,593C,609B,623C,630B,658C,665H,672G,686E,700C,707G,714C,721B,735C,763B,770C,777B,840C,847A,855C,871B,892F,899B,913C,920A,928B,945A,953C,966B,980H,1001C,1015G,1029F,1050C,1064B,1071C,1078D,1110C,1117B,1141X"
+  },
+  "First, just the ands. Tap your foot on the numbers, and play only between them.": {
+   "f": "0687c5f8388b.mp3",
+   "d": 4.44,
+   "v": "0X,1B,6G,18C,32B,88C,123B,137C,144A,156B,161C,166A,174F,195G,209C,223A,231F,246A,254B,260C,266B,287A,295C,311B,318A,326E,337F,344B,358A,369B,384F,391B,398C,419A,429B,437X"
+  },
+  "Now a quarter note that starts on an and. It crosses the beat, which is what makes it syncopated.": {
+   "f": "85633d682968.mp3",
+   "d": 5.91,
+   "v": "0X,1B,6C,25E,60B,74C,102B,130A,138C,148D,162B,169E,183C,232B,246C,267B,281C,288D,309B,316C,323B,337A,345B,387F,394B,415F,436A,452C,461B,475A,483B,510C,517A,525C,563B,584X"
+  },
+  "The three-three-two rhythm, two dotted quarters and a quarter, is the most common syncopation in pop, Latin and film music.": {
+   "f": "1de066b6a9c5.mp3",
+   "d": 7.32,
+   "v": "0X,4B,8C,12B,68C,82F,89G,96C,103B,110C,117A,136B,141C,153B,195F,216B,251C,258A,266E,285B,299C,313B,320C,341B,362A,370B,383C,390D,404C,411A,419B,437A,443C,449A,457C,471B,506A,514D,526C,532A,548B,562C,569B,576C,590B,611C,632G,646E,653F,660A,676B,698C,712B,726X"
+  },
+  "An anticipation plays the next chord's root on the and of four, tied over the bar line. Here it is over A minor to F to C to G.": {
+   "f": "7b328545240e.mp3",
+   "d": 8.36,
+   "v": "0X,3B,9C,22B,50A,58C,74B,95A,103C,120B,141C,162B,169F,225B,246D,260C,267A,275B,281C,293B,300C,314B,328G,349E,363F,384B,416C,423B,430C,444B,458A,466D,497H,504D,518B,539C,574B,630C,637B,644G,651E,658A,669C,689B,703C,724B,794C,801B,829X"
+  },
+  "In funk, the syncopation is on the sixteenths: the e and the a. Count one e and a, and lock onto each note.": {
+   "f": "5d91f13fa721.mp3",
+   "d": 6.38,
+   "v": "0X,1B,17G,24D,34C,38A,46B,72C,79A,87C,105B,119C,133B,147D,154A,164B,179C,193B,321C,342B,356C,363A,371C,391A,399E,422C,436B,457C,485B,499C,506F,562B,583C,604B,632X"
+  },
+  "Your turn. Read and count before it plays.": {
+   "f": "7caf50a022b6.mp3",
+   "d": 2.75,
+   "v": "0X,1B,7F,20C,69B,76A,84B,100C,114A,122C,142A,151C,170G,177E,184B,191A,199H,207C,221B,263X"
+  },
+  "And a funkier one.": {
+   "f": "8518b46a92b0.mp3",
+   "d": 1.6,
+   "v": "0X,1B,8C,14B,28G,49B,63F,105D,119C,126B,147X"
+  },
+  "Syncopation is the spice of groove. Feel it in your body.": {
+   "f": "38aba168317d.mp3",
+   "d": 3.67,
+   "v": "0B,18F,25A,33C,51B,72C,86B,107A,115C,130B,151G,158B,179C,186F,200G,214C,228G,242B,256C,277B,291E,298A,306E,320B,327C,334B,355X"
+  }
+ }
+}

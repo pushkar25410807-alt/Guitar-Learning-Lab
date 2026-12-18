@@ -1,0 +1,60 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Eighth notes, dotted notes and ties create the long-short patterns that make bass lines bounce. Let's read each one in bass clef and hear it in a groove.": {
+   "f": "7d8648d02714.mp3",
+   "d": 9.15,
+   "v": "0B,4C,15B,29C,50B,85A,93B,113C,127B,162D,190C,197B,232C,239B,253C,288B,316A,324C,333B,389A,397C,406A,414C,430B,451F,458H,465B,479A,487C,509E,516A,527B,547C,575B,589C,596B,659F,673C,680B,687A,695C,708B,722C,750G,764C,778B,806F,813C,820B,841C,848E,869B,876F,890G,904B,911X"
+  },
+  "Two eighth notes fill one beat. Count one and, two and. Beams join them in beat groups.": {
+   "f": "1307cb125ff4.mp3",
+   "d": 5.21,
+   "v": "0B,5C,10B,17F,24C,38B,59C,66B,108F,115C,122A,131B,166C,173A,181C,198B,212F,219D,233C,275F,282H,289C,310B,317C,324A,332B,358A,367B,386E,393B,414C,421B,428A,436B,458C,479A,495B,516X"
+  },
+  "Root and octave in eighths, the disco sound.": {
+   "f": "a0b59abdfbe5.mp3",
+   "d": 2.92,
+   "v": "0X,1B,6H,18C,25B,32C,46B,53E,67B,88G,95C,130A,144B,165C,184E,189F,207E,214B,228C,242E,249A,257B,280X"
+  },
+  "A dot adds half the note's value. A dotted quarter is one and a half beats, usually followed by an eighth: one, two and. This long-short is one of the most common bass rhythms in pop and film songs.": {
+   "f": "ca5950eccb92.mp3",
+   "d": 11.93,
+   "v": "0C,13B,20E,27B,34C,55B,69D,90H,97G,104C,125B,153C,167B,195C,223B,258E,279B,286C,300B,321F,335D,342C,363D,384H,391B,454F,468B,482G,496C,510A,518C,530B,537C,558B,565A,578G,590B,610F,616D,630B,637C,665F,679C,707B,721C,749B,784C,805F,819B,854F,861C,875B,889C,896B,910D,924C,931A,937B,943A,951C,963B,984F,991B,998C,1005B,1033A,1041D,1051C,1055A,1063C,1087G,1101B,1115A,1125B,1140E,1168B,1189X"
+  },
+  "A dotted half is three beats. In three-four, it fills the bar.": {
+   "f": "c4be56d92f05.mp3",
+   "d": 3.99,
+   "v": "0X,4B,13C,27B,41D,69H,76G,83B,125A,133B,187C,215B,243G,257F,264E,271B,292G,306B,313E,320F,327B,334A,342D,375B,389X"
+  },
+  "A dotted eighth and a sixteenth make a skip: one, a. It gives a shuffle feel.": {
+   "f": "d2884c77dbab.mp3",
+   "d": 4.74,
+   "v": "0B,5C,10B,17E,24B,38C,59B,66A,80B,117C,124B,131C,152B,159A,167B,195C,216B,223A,238C,255F,269D,283C,311B,325C,332B,360C,367B,388G,395B,409G,423B,430C,437E,451F,458B,465X"
+  },
+  "A tie joins two notes of the same pitch: pluck once, hold for both. Ties let a note cross the bar line, or start on an off-beat.": {
+   "f": "5c69d023b215.mp3",
+   "d": 7.66,
+   "v": "0B,9D,35C,40B,58E,65B,86C,100B,107C,128B,170C,177B,184A,193C,210B,238X,254B,258C,262A,270D,294C,301B,315E,329F,336G,350A,358C,379B,400C,421B,435C,449B,470C,477B,484C,512D,533B,547A,555E,565D,579C,586B,593C,600B,649C,656D,663B,670C,677B,684C,691E,705G,712B,761X"
+  },
+  "Here's the classic anticipation: the next root comes in on the and of four, tied over the bar line. It pushes the music forward.": {
+   "f": "e302e4bb3b75.mp3",
+   "d": 7.85,
+   "v": "0B,17C,24B,38C,45B,80C,101B,129A,137C,154B,196C,217B,224C,245B,280D,294C,301A,310B,323C,330E,337F,344A,356B,363C,383B,397G,418E,432F,453D,474C,481B,488C,495B,509A,517E,533D,547H,554D,568C,575B,596C,603A,613C,623A,631F,645B,708C,715B,722G,736E,743F,757B,778X"
+  },
+  "Read these. Find the dots and ties first.": {
+   "f": "ce934e56f750.mp3",
+   "d": 2.84,
+   "v": "0X,1B,4X,5A,9F,15B,70A,78C,93B,121E,128F,142B,184C,191B,205A,216B,269X"
+  },
+  "And one more.": {
+   "f": "77d4e8758590.mp3",
+   "d": 1.34,
+   "v": "0X,2B,8G,14B,21A,29D,40C,45A,53F,62E,69F,97B,125X"
+  },
+  "Long, short, long, short. Now that's a bounce.": {
+   "f": "ad66fb7abf0d.mp3",
+   "d": 2.67,
+   "v": "0X,1B,15F,57A,65B,73E,80F,94B,115E,122F,136C,157A,165C,175B,196C,231B,252X"
+  }
+ }
+}

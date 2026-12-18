@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "The most important note a bass player plays is the root: the note a chord is named after. On a C chord, play C. On G, play G. On A minor, play A. Simple, and incredibly effective.": {
+   "f": "8c29e52637a8.mp3",
+   "d": 12.59,
+   "v": "0B,6A,14E,20F,25B,39A,47E,67G,74B,81C,95E,102B,109C,116A,124C,140B,147A,155H,172B,179A,187H,202C,209B,251C,258F,293B,307C,336B,342C,354E,361B,368C,375E,403B,431C,445B,452D,466C,473G,480E,494B,508X,549B,555C,568B,589E,617B,624A,632H,646C,653B,709X,728B,733F,738B,773A,785H,799C,806B,876X,889B,894C,898B,905A,915C,921B,926C,947A,955H,970B,984C,998B,1019X,1033B,1052A,1060E,1080F,1087B,1146C,1153B,1160A,1173B,1191G,1205B,1233G,1254X"
+  },
+  "In a chord chart, the letter is the root. C, C minor, C seven and C major seven all have C as the root. Ignore the rest for now: just find the letter.": {
+   "f": "034a87b9400e.mp3",
+   "d": 10.39,
+   "v": "0B,6C,12E,40B,61D,75B,111C,131B,145E,152B,180C,187F,208B,229X,266B,334A,342D,347E,352B,359C,387B,429C,436G,443C,478B,499A,508C,514B,548C,555G,562B,576A,584E,610C,617G,624B,659A,667C,677F,705B,771C,785E,799C,813B,820C,827B,834G,848C,876E,890B,897X,918B,929C,936B,943G,957E,964B,985A,993C,1001B,1036X"
+  },
+  "Here's a common progression: C, G, A minor, F. Play each root four times, in quarter notes. C on the A string third fret; G on the E string third fret; A open; F on the E string first fret.": {
+   "f": "5d55e47ca15e.mp3",
+   "d": 13.12,
+   "v": "0X,1B,25D,39C,46A,54B,63A,74B,92C,99B,134X,150B,218C,225A,238C,247B,254C,282G,303B,317X,330B,337C,344B,379F,393B,400G,414E,428D,453C,460B,484C,491E,512F,526C,540E,547A,555B,584X,622B,651E,658A,668B,703F,738B,745G,759B,787X,817B,849E,856A,864B,924F,959B,966G,980B,1035C,1049E,1056A,1064F,1093B,1107X,1120B,1125C,1129G,1136D,1143A,1151B,1225G,1232E,1239F,1246B,1260G,1274C,1281B,1309X"
+  },
+  "The new root must land exactly on beat one of the new bar. Look ahead to the next chord while you play the current one.": {
+   "f": "e6a8c472a036.mp3",
+   "d": 7.7,
+   "v": "0X,1B,13F,55B,76A,86C,92B,105H,119C,140B,175C,189B,217E,224A,234B,275F,296B,303G,310B,317F,338A,346D,391B,398X,441B,446F,451B,479F,500B,507C,528B,535F,563E,577B,605X,620B,631F,638A,646H,660C,667B,681C,702E,716C,723F,730E,744A,755B,767X"
+  },
+  "Roots on time: that alone makes you a useful bass player in any band.": {
+   "f": "f101ab51849f.mp3",
+   "d": 4.69,
+   "v": "0B,7F,20B,27E,41C,48B,55D,76C,83B,90A,99B,108X,139B,145G,150C,164E,185F,199A,207C,211F,285A,293C,309B,316A,324H,341C,348E,362B,369C,390B,397A,405C,439A,447B,464X"
+  }
+ }
+}

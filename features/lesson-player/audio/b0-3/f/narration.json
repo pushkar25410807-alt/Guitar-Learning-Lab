@@ -1,0 +1,35 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A relaxed, balanced posture lets you play for hours without strain, and makes everything easier. Let's set up the body, the plucking hand and the fretting hand.": {
+   "f": "04c7fcb2f198.mp3",
+   "d": 9.22,
+   "v": "0X,1B,7C,12F,19C,26D,33B,40C,47B,61A,69C,91B,105A,113E,134F,154E,162H,169C,176B,190A,198C,218B,225G,232A,240C,258E,272B,279F,293B,300C,307B,342C,349B,363C,405B,419C,440G,447B,482C,503B,524C,531B,545C,580B,587C,601B,622C,629B,636C,643B,650A,658B,706A,721H,727B,747C,796B,803C,817B,824G,831B,852C,901B,915X"
+  },
+  "Sit up straight, with the bass resting on your right leg, the neck angled slightly upwards. Standing, adjust the strap so the bass sits at the same height as when you sit. Keep your shoulders relaxed.": {
+   "f": "a85eb8040964.mp3",
+   "d": 11.24,
+   "v": "0X,1B,18C,32A,44B,73F,101B,108C,129B,150F,157B,178C,192F,213B,220C,227B,248C,262B,288C,301A,309C,337B,351A,360B,373D,380C,387B,408C,415A,430F,438B,466C,494B,501G,515B,522C,571B,592D,599H,606B,641D,648B,662C,669B,676A,684C,700B,721C,728B,742C,749B,770C,777B,784A,792D,807B,814C,835B,842F,849B,891C,898B,926C,933A,943B,959A,967F,988B,1009C,1016B,1037F,1051B,1058C,1093B,1121X"
+  },
+  "Rest the thumb on the pickup, or on the E string. Pluck with the index and middle fingers, alternating, pulling the string across, towards the next string, not upwards. The finger comes to rest on the next string.": {
+   "f": "5848eed9c281.mp3",
+   "d": 11.73,
+   "v": "0B,4A,8C,18B,46C,53E,61A,63D,70A,77B,84A,90C,122B,129A,140E,176B,225C,246B,267C,281A,295D,308F,329A,337B,372C,393B,407C,421F,442G,456B,470C,484B,517E,522F,529C,557B,564C,571B,578A,586F,607B,649C,663D,688E,695F,745E,750C,768B,796C,803B,838C,845D,852A,866F,873B,901C,936B,971C,978A,986C,995E,1002A,1010B,1030A,1038C,1052B,1059D,1069C,1073A,1081B,1088C,1108B,1136C,1143B,1171X"
+  },
+  "Pluck with the soft pad of the finger, not the tip, for a round, full tone.": {
+   "f": "2b0d5e14cd51.mp3",
+   "d": 4.05,
+   "v": "0B,4D,8F,36B,57E,64B,71A,79C,96B,152C,166D,173A,181C,193B,214A,229C,236G,250E,257F,271B,278C,285E,292C,299B,306G,320F,334B,341C,376B,397X"
+  },
+  "The thumb sits behind the neck, around the middle, opposite the second finger. Press just behind the fret with the fingertip. Bass frets are wide, so we use one finger per fret in a position, and on low frets, the ring and little fingers work together.": {
+   "f": "8033453751f2.mp3",
+   "d": 13.87,
+   "v": "0X,2B,21D,31C,35A,45B,55C,62B,83C,104B,118C,160B,167C,174E,181C,188B,209E,223F,230E,237B,293C,300B,321G,328B,342C,384B,391A,402B,407C,412B,454A,466C,484B,505G,512B,519C,526B,533F,540B,561G,575B,596C,610A,622B,631C,652B,659A,667C,676B,697G,704B,711C,718B,732E,739F,753E,760H,767B,809C,816B,844E,865C,879G,886B,893C,900A,908C,924G,938B,966A,974B,1033C,1061B,1068E,1075C,1117G,1131C,1138B,1159G,1166C,1173A,1181B,1188C,1223B,1258G,1272B,1300F,1321B,1342C,1356B,1384X"
+  },
+  "Good posture now saves you from strain later. Great start.": {
+   "f": "a9b096df96a5.mp3",
+   "d": 3.86,
+   "v": "0X,6B,17A,25D,38F,73C,87E,94G,108C,115B,143F,150A,158B,182C,196B,203C,217B,224C,245A,259C,280B,312G,326C,333D,340B,375X"
+  }
+ }
+}

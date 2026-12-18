@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Film-song bass has changed over the decades: from the walking, jazzy lines of the golden era, to the disco octaves of the eighties, to the deep synth-like grooves of today. Let's hear each style.": {
+   "f": "b692b270262f.mp3",
+   "d": 11.48,
+   "v": "0X,1G,8B,15E,22A,33B,42D,52C,56A,64C,76B,97C,104B,125C,132B,160C,167G,174B,195C,223B,251C,279G,293B,307F,321E,335C,349B,384C,391E,398B,412H,419D,433B,468A,476E,490F,497B,539F,546C,553B,574C,581B,602E,623D,630B,658G,665B,672C,679G,686B,700C,707B,714C,742B,784C,791B,805A,816B,831C,845G,852D,866B,873F,894B,901G,908B,936C,957B,978C,1013B,1034G,1041C,1055E,1062B,1104H,1111C,1118B,1146X"
+  },
+  "Golden-era songs often used upright bass or bass guitar with walking lines and root–fifth patterns, gentle and swinging.": {
+   "f": "da1120df4d27.mp3",
+   "d": 7.57,
+   "v": "0E,11F,18B,74E,102B,116E,130G,137B,165D,175C,179A,187C,199B,206A,214C,236B,257F,264A,272C,287B,315C,336D,350H,357B,371F,378B,399C,413D,427B,455C,469F,476G,483B,504G,518B,525A,533C,550B,599C,620B,634C,648B,655E,669F,676C,690B,704F,711B,718C,732B,753X"
+  },
+  "The disco era brought bouncing octaves in eighth notes, with funky slides. Pure dance energy.": {
+   "f": "f9892af04fdd.mp3",
+   "d": 5.72,
+   "v": "0X,5B,14C,28F,49B,70F,77A,85E,103A,111C,131E,138B,152E,173B,215C,236B,243A,255B,261C,281B,295F,323A,336B,384D,398C,405B,433C,440A,448F,476B,483C,504B,518C,525B,567X"
+  },
+  "Modern film songs favour deep, sustained, synth-like bass: long notes, few of them, sitting low and warm under the mix. Sometimes just one note a bar.": {
+   "f": "ae2b09ba3593.mp3",
+   "d": 9.13,
+   "v": "0X,1B,5X,6A,11D,17B,37G,44B,58A,67B,78E,99B,113C,120A,128B,161A,169B,214C,221B,284E,291C,305A,313C,332B,353C,367A,386C,395E,402C,437B,458G,465C,479G,486C,493B,542C,556B,563F,577A,585E,608A,616F,623B,637C,665B,686C,714B,721C,728A,736B,742C,754B,782C,789B,803F,810C,838B,845C,852A,860D,902B,909X"
+  },
+  "Know the styles, and you'll always play the right part for the song.": {
+   "f": "9eb99fb531de.mp3",
+   "d": 3.56,
+   "v": "0X,3B,9C,22B,57A,65C,70B,74E,81F,88B,102C,109F,123B,130E,144F,158B,165A,173C,192B,206G,220C,227A,235D,249B,270G,277B,305C,319E,347X"
+  }
+ }
+}

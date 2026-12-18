@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Two shapes are the bass player's best friends: the octave and the fifth. With the root, they make countless classic bass lines, from disco to rock to film songs.": {
+   "f": "af953095fbad.mp3",
+   "d": 9.05,
+   "v": "0B,35C,42B,63F,70A,78C,92B,99A,107C,122B,157C,164B,178G,192C,220B,234A,242B,255E,262B,297G,304C,325G,339C,346B,353G,374B,381C,409F,423B,437F,451C,458B,486A,494C,501A,509D,544B,558C,586B,593A,601C,613B,634C,641H,648C,655B,683G,690B,725C,744E,749F,767B,774D,781B,830A,839B,852E,880B,901X"
+  },
+  "From any root on the E or A string, the octave is two strings up and two frets higher. Root with the first finger, octave with the fourth.": {
+   "f": "2538d2a105dd.mp3",
+   "d": 7.89,
+   "v": "0X,2B,8F,13A,21B,35A,43B,50D,64B,78A,86B,121E,135B,170C,177B,184A,192B,235G,242C,249B,326D,333A,341C,357B,385G,399C,406A,415B,421D,441B,448C,462B,469C,497B,504A,517B,530F,551B,572C,586B,621C,635B,660E,665B,679C,686B,693G,700F,721G,735E,749F,763G,777B,784X"
+  },
+  "The fifth is one string up and two frets higher. It sounds strong and supportive under both major and minor chords. And the fifth below the root is on the same fret, one string down.": {
+   "f": "494b44d68985.mp3",
+   "d": 10.69,
+   "v": "0X,5B,39G,46B,53C,60B,67F,81B,116C,130D,137A,152B,188G,195B,223D,237B,244C,258B,265C,286B,314E,321A,329B,344E,365B,393A,401E,419B,440G,447B,454C,475B,489C,503B,531C,559A,569B,585F,606E,620F,627B,648C,697B,704G,718C,725G,732B,746C,767B,781C,788F,795B,837E,844A,853B,872C,886B,900G,914C,921B,942F,956C,963A,971B,1010D,1038E,1052C,1059B,1066X"
+  },
+  "Put them together: root, fifth, octave, fifth. Move the shape to each chord's root, and you have a full line.": {
+   "f": "8196b608ac3b.mp3",
+   "d": 6.04,
+   "v": "0A,4F,7A,15C,59B,87F,94A,102C,106B,138C,152G,159B,208G,229C,236B,243G,264C,285B,299C,306G,313B,334C,341A,349B,390F,439B,460C,467B,474C,509G,523B,530H,551D,565B,572C,579B,600X"
+  },
+  "Simple shapes, endless grooves.": {
+   "f": "c6b4522ed09d.mp3",
+   "d": 2.15,
+   "v": "0X,1B,15A,23F,40B,54C,61B,89C,103B,131E,145B,152C,159F,173G,180B,201X"
+  }
+ }
+}

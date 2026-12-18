@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "In Indian music, songs are often played in the singer's scale, like kali do or safed paanch. The guitarist can use a capo, but the bassist can't. You need to move your lines to the new key yourself.": {
+   "f": "8587ceaca395.mp3",
+   "d": 11.41,
+   "v": "0X,1B,74C,88B,116E,123F,137B,144D,158C,165G,172B,179A,187C,205B,289C,310F,317H,331B,345D,373B,387C,401F,415E,422F,429B,443C,450B,457A,465D,498C,505B,519C,547B,561C,575B,582D,603E,610B,666D,680C,687A,695F,716B,723C,730B,751C,758B,786D,812C,817B,835C,863B,912C,919G,926F,940E,947H,954D,961B,1024A,1032B,1060C,1067E,1074B,1095C,1102E,1116G,1130B,1137X"
+  },
+  "First find Sa: ask the singer to sing it, and find the matching note on the E or A string. That's the key. Safed paanch is G; kali do is E flat; safed char is F.": {
+   "f": "d4940d28280e.mp3",
+   "d": 10.18,
+   "v": "0X,2B,16C,23B,37G,44B,72D,82C,86A,113B,129C,136B,164C,178B,234G,241H,248B,262C,290B,297C,325D,335C,339A,347B,396E,410B,473C,522B,585C,592B,620C,627B,634A,642D,663C,669B,708C,748D,767C,772B,797F,804B,832G,846D,853B,895C,902B,909A,921B,928C,935D,949B,970C,991G,1005B,1012X"
+  },
+  "Because bass shapes are movable, just slide the whole line so the root lands on the new Sa. A line in G at the third fret becomes a line in A at the fifth fret, with exactly the same shape.": {
+   "f": "cf6f708b7971.mp3",
+   "d": 11.05,
+   "v": "0X,6B,10C,28A,36C,51B,72C,79B,100C,107A,117B,125G,132A,143B,180C,187B,201D,211C,215A,229E,256F,263H,277C,284B,326F,340B,361C,375B,396E,403A,411B,463D,477B,498C,540B,547H,554C,568B,603C,631B,652C,659B,673G,680B,687C,694A,702B,706C,724A,732B,738C,751B,758A,766C,775B,789C,796A,804C,814B,842G,849B,856G,870C,877B,898C,905B,919F,926B,961A,969B,1022C,1029B,1057C,1064B,1078A,1091B,1099X"
+  },
+  "A bassist who follows the singer's scale is gold in any group.": {
+   "f": "3ae6b29d94b3.mp3",
+   "d": 3.82,
+   "v": "0X,4B,10C,15B,22C,29B,78G,92E,99B,169C,197H,204C,211B,218A,226E,245H,259B,287C,308B,322C,343A,362B,370X"
+  }
+ }
+}

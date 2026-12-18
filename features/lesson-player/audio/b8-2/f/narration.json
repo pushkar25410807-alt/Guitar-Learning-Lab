@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The bass can do much more than single low notes. Harmonics give bell-like tones, and small chords, played higher on the neck, add colour in quiet songs and solos.": {
+   "f": "c93681bda51b.mp3",
+   "d": 9.66,
+   "v": "0X,1B,7A,12C,22B,71A,81B,100A,108B,162E,183B,190C,197B,204C,232A,245B,260C,288D,302C,309A,317D,331C,338B,366G,379B,384C,396H,403D,410C,417B,431C,459B,480C,494B,508A,516F,563B,570A,578C,598B,605C,626B,633F,640D,647A,655B,660C,686B,707A,718B,728A,736D,759C,773B,780E,808B,843F,892B,899C,913F,920C,934B,941F,962X"
+  },
+  "Touch the string lightly directly over the twelfth fret, pluck, and lift. Over the seventh fret, you get the fifth above; over the fifth fret, two octaves up. Plucking near the bridge makes them ring brighter.": {
+   "f": "5f04aecee49f.mp3",
+   "d": 11.24,
+   "v": "0B,5D,16B,72H,79D,86B,107C,121B,128A,136C,142B,168C,175G,182B,203F,224G,245B,266A,283H,288D,293B,300C,342B,370C,398B,412C,419B,447C,461B,475G,489C,496A,504B,522C,543B,550G,564C,571G,578B,585A,595B,618G,625C,653G,660B,695G,716C,723B,758F,772E,786B,814C,821D,828A,850C,860A,882H,889B,944A,961B,966C,977B,991A,999C,1009B,1030A,1039F,1044B,1056A,1068B,1074C,1079B,1093C,1121X"
+  },
+  "Chords on bass work best as two or three notes, played higher up so they don't sound muddy. A root and a tenth, or a third and seventh shell, sound rich and clear.": {
+   "f": "06b79fa2ef16.mp3",
+   "d": 9.15,
+   "v": "0X,2E,21F,28B,35D,42A,50C,66E,70F,96A,107C,121B,135F,177B,205C,226B,261C,268B,275C,303F,310B,317A,325B,361C,368B,396C,403E,410A,426B,463C,491B,498C,505A,513F,519B,560C,595B,609E,623F,630B,651C,665B,700C,707G,714B,742C,749E,763B,784C,791E,798B,812F,819C,826B,889C,903B,910X"
+  },
+  "Use these colours sparingly. They shine in the quiet moments.": {
+   "f": "564d106b0958.mp3",
+   "d": 3.69,
+   "v": "0X,1B,50D,69C,74B,113C,127B,134C,141H,148C,155B,162C,176B,183C,190B,211E,218C,225B,239C,253E,274C,288B,295A,303C,309B,314A,323C,340B,361X"
+  }
+ }
+}

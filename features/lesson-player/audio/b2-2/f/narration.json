@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Moving between strings smoothly is where many bassists stumble. Two tricks help: raking, using the same finger when moving to a lower-pitched, thinner string, and careful finger choice when crossing.": {
+   "f": "b04d97b919ca.mp3",
+   "d": 11.07,
+   "v": "0X,1B,4X,5A,8C,15G,22B,50C,64B,120A,128B,182F,196C,203A,212C,217B,222A,230C,245B,301A,315B,335C,368B,375C,382B,403C,410B,424C,438E,445A,461C,477E,484A,494C,526B,547C,568B,603C,610B,624G,631B,645E,659F,673B,694G,701B,708F,729B,736A,747C,753H,759A,767C,782B,831C,845B,873C,908B,915C,943G,950B,957G,964B,978C,992B,999E,1013B,1020F,1041D,1062B,1076C,1083B,1104X"
+  },
+  "When moving from a lower string to a higher one, like E to A to D to G, the finger that just played can rake through, falling onto the next string and plucking it in one motion. It's efficient and smooth.": {
+   "f": "283e9f0526e7.mp3",
+   "d": 11.43,
+   "v": "0X,1B,7F,12A,20C,28A,41B,49G,56A,64C,72A,81C,94H,101B,136F,155E,160C,185B,192F,213D,220B,227H,234C,241B,276F,304B,339C,353B,395C,416B,430G,444B,458C,472B,500F,507A,515C,566A,576C,591B,619C,626F,640G,654F,661E,668B,675C,682B,703C,717B,752C,759B,780A,788D,803C,807B,861F,868D,875A,890C,897B,917C,931B,938C,966B,986C,991G,998B,1005G,1019B,1047C,1075B,1089A,1097C,1105B,1140X"
+  },
+  "Going back down, from G to E, keep alternating, and lead with the finger that's naturally closer. Practise the pattern slowly until your fingers choose automatically.": {
+   "f": "424a155bdcb7.mp3",
+   "d": 9.79,
+   "v": "0X,1B,8C,15B,22A,30C,37B,58C,72E,79A,87G,101B,136C,150B,185A,193B,203A,211E,232F,239C,267B,281C,323A,331B,347F,354C,361B,375G,389B,403C,417B,445C,466B,487C,515B,529C,536B,557C,585A,593D,607B,635A,643D,661C,666B,698C,712F,719B,740C,754E,768F,796G,803B,817C,831B,880E,894B,908A,918B,935C,956B,977X"
+  },
+  "Try this: root, fifth and octave patterns across strings. It's a real bass-line shape, and great crossing practice.": {
+   "f": "e52ffe67ce31.mp3",
+   "d": 6.74,
+   "v": "0B,10D,17B,24A,32C,43F,71B,99G,106C,120G,134B,155D,162B,183A,191C,210B,238C,245D,264C,269B,287C,294B,322C,357B,378F,392B,406A,414C,428B,449E,456C,463B,484C,498B,505C,519B,540C,554D,573C,578B,596A,608B,668X"
+  },
+  "Smooth crossings make your lines flow.": {
+   "f": "8900df32d3d1.mp3",
+   "d": 2.54,
+   "v": "0X,1B,16C,30B,44D,63C,68B,100C,114B,128C,135E,142H,149A,157C,164B,184G,198C,219E,233F,240X"
+  }
+ }
+}

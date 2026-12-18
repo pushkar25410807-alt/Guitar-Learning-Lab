@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Slap bass is the explosive, percussive sound of funk and disco. The thumb slaps the low strings, and the fingers pop the high strings. It's great fun, and it starts simply.": {
+   "f": "b2a2f303ac74.mp3",
+   "d": 11.75,
+   "v": "0X,1B,13H,20B,41C,48B,76A,84B,111A,119E,137F,144B,165G,172B,190C,215B,229G,236B,250C,257E,264A,271B,285G,306E,313B,362F,411X,431B,442X,456B,462C,467B,474E,481F,488A,505B,518H,525C,532A,544B,555C,562A,570E,575F,587B,650X,676B,692G,706B,734A,742D,753C,758A,776C,782E,795B,802C,809B,837C,844B,886X,921B,936C,964B,971G,985D,1006C,1020B,1027X,1048B,1073A,1081D,1091C,1095A,1103B,1123A,1131B,1172X"
+  },
+  "Make a loose fist with the thumb pointing up. Rotate the forearm, like turning a doorknob, so the side of the thumb strikes the E string at the end of the neck, and bounces straight off. It's a slap, not a push.": {
+   "f": "a32a107a347a.mp3",
+   "d": 13.44,
+   "v": "0X,1B,8C,15B,22F,57G,71B,99F,127B,148F,155A,173E,189B,210C,217D,227C,231A,250B,258X,293B,300A,306F,313B,327C,334B,355G,369E,390B,397D,404H,411A,433B,440A,447C,452B,456F,484B,505E,533A,541E,549B,598F,612B,626D,640B,654G,661B,682D,692C,696A,713B,736C,743B,778C,799B,834C,855B,869C,876F,890G,897B,904C,932B,960X,978B,983A,991C,1005E,1012F,1040B,1061C,1068B,1082E,1096G,1117B,1124X,1166B,1180C,1194B,1208H,1215C,1222A,1241B,1262C,1266E,1273C,1280A,1288E,1307F,1335B,1342X"
+  },
+  "Hook the index finger under the D or G string, and pull it away from the body, letting it snap back against the frets. That's the pop.": {
+   "f": "620f65bbc34c.mp3",
+   "d": 8.41,
+   "v": "0F,11B,53C,67B,81G,88B,95F,116D,130B,193F,200E,214B,277C,284B,319X,332B,336A,344F,365B,372E,379F,393C,400G,407B,415A,417B,423A,428E,443B,471X,492B,498C,503B,552C,559A,567C,587F,601B,636A,644B,648G,659B,666C,673A,685B,711X,751B,756C,760B,781A,789D,801C,806A,826B,838X"
+  },
+  "Combine them: slap on E, pop the octave on D. Thumb, pop, thumb, pop. Start slowly, it's a rotation of the forearm, back and forth.": {
+   "f": "6e2f33a16f23.mp3",
+   "d": 9.07,
+   "v": "0B,5C,9A,17C,30B,51A,60B,77A,85E,95B,157D,162A,170B,192F,213G,220E,227B,283X,330B,338E,345F,352A,377D,388C,393A,410B,430F,437A,460D,470C,475A,495B,537D,551B,579F,600B,635F,677C,691B,719G,726B,733G,747E,782F,789A,801C,819B,847G,861E,882B,903X"
+  },
+  "Funky! Keep it loose and bouncy.": {
+   "f": "7f739fabcf1d.mp3",
+   "d": 2.5,
+   "v": "0X,2G,9D,23C,65B,72A,80F,90B,97A,111F,134B,164A,172E,188F,202B,216C,230B,244X"
+  }
+ }
+}

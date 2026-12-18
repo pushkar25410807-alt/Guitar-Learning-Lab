@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "A well set-up bass with good strings is easier to play and sounds better. A little care keeps it that way for years.": {
+   "f": "c4e9c45020c7.mp3",
+   "d": 7.98,
+   "v": "0B,5E,9F,16C,23H,37B,51C,58G,65A,73C,94B,149G,155F,176B,204C,225B,312F,319C,326A,334H,348C,362B,411C,418E,425A,427B,434A,441C,455B,490X,532E,539F,546B,567C,588B,595C,609B,660C,674B,688F,702C,709B,716G,723B,758E,772B,793X"
+  },
+  "Roundwound strings are bright and punchy, the most common. Flatwound strings are smooth, warm and thumpy, the classic sound of old records. Change them when they sound dull and lose sustain, typically every few months.": {
+   "f": "e2a5fbfc00bf.mp3",
+   "d": 14.14,
+   "v": "0B,9C,16E,23A,40C,45E,49C,56B,105A,124B,130C,136B,143C,157A,165D,181C,188B,223X,246B,254A,262E,269B,282D,296C,303A,311B,336X,384B,389G,394C,401A,409C,424E,431C,438B,480C,487B,508A,518F,551G,558B,580E,601A,612B,635D,642A,651B,728C,735B,763C,777E,784C,791B,805G,812E,819F,826B,847E,875B,903X,915B,952C,959B,994A,1005F,1019C,1026B,1040C,1047E,1054A,1062B,1076E,1104F,1118B,1132A,1140B,1163C,1170B,1191C,1205B,1255F,1264A,1274B,1309C,1316G,1323B,1337G,1344B,1351F,1360A,1366D,1371A,1379B,1412X"
+  },
+  "A setup adjusts the neck relief, the string height and the intonation. If the strings feel high and hard to press, or notes buzz, or the twelfth fret is out of tune with the open string, a setup by a technician will help a lot.": {
+   "f": "96571462c19f.mp3",
+   "d": 14.98,
+   "v": "0B,22C,36A,44F,58B,79D,86B,114C,142B,184G,198X,228B,264C,271D,292C,299B,327C,334B,362C,376B,404A,418B,428X,473B,480G,486B,542G,549B,556H,563D,589C,594B,612D,626C,633A,645B,651C,657A,668B,674C,686B,714X,737B,744E,751C,758E,765B,779A,787E,814F,833E,838C,864B,869E,873F,887B,894F,901B,929G,936B,943C,950B,985C,992F,1006G,1013B,1034F,1062A,1070B,1089E,1096A,1106F,1128B,1156C,1184B,1240C,1247G,1254C,1261A,1270E,1286B,1300C,1314B,1335F,1370B,1377X,1392B,1399E,1419A,1427E,1441A,1454E,1468B,1496X"
+  },
+  "Wipe the strings and neck after playing. Keep the bass away from heaters, direct sun and damp. Use a padded case or a stand, never lean it on a wall where it can fall.": {
+   "f": "ad773cfb9fb8.mp3",
+   "d": 11.14,
+   "v": "0X,1B,7F,13C,27B,97C,125D,153C,160A,168H,182C,196B,267A,283C,301B,315F,329C,336B,343G,350B,357A,365B,381F,423X,446B,451C,463B,505D,519C,526A,534C,550B,557C,578A,594B,602X,644F,657B,664A,672C,699B,706C,734B,783E,797B,818C,839A,847B,871C,891B,898C,904G,911B,946D,953A,961E,968F,982E,1010F,1017E,1024F,1052G,1066E,1073H,1101B,1108X"
+  },
+  "Look after your bass, and it will look after you.": {
+   "f": "d065f81f018d.mp3",
+   "d": 2.94,
+   "v": "0B,4A,8C,31E,38B,59F,66A,74C,99B,134X,153B,159F,186A,195C,215E,229B,243F,271A,279B,290X"
+  }
+ }
+}

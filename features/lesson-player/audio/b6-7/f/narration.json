@@ -1,0 +1,40 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Let's read complete bass parts for songs, in bass clef. We'll use traditional and public-domain tunes, each with a different style of bass line: roots, root and fifth, walking, and a groove.": {
+   "f": "e7c02b8fff09.mp3",
+   "d": 10.92,
+   "v": "0B,7C,20B,62A,70B,93A,102C,117B,124A,132D,149C,157G,164B,192E,220B,241A,249C,262B,276C,311G,318A,330C,359B,366F,373B,394F,413E,418C,436B,450C,457E,464B,471A,479D,487A,495C,509B,523A,531C,536B,561C,589B,624F,638B,659G,673B,694C,708B,715C,722B,736C,743B,757C,764H,771C,778B,792C,813F,827B,862F,883B,918G,932C,939B,946A,958F,970E,977C,998B,1005C,1040B,1047F,1054C,1061F,1075G,1082B,1089X"
+  },
+  "First, Twinkle Twinkle Little Star, a traditional tune. The bass plays the roots of the chords, C, F and G, in half notes. Notice the last line: G to C, a perfect cadence.": {
+   "f": "4d4a8754284d.mp3",
+   "d": 11.07,
+   "v": "0X,2G,16C,37B,65F,86B,114C,121H,128C,135B,163D,198C,205F,219B,254C,261E,268B,324C,352B,373C,380B,387A,395C,412B,433C,440F,447B,482E,517B,573C,587G,594F,608B,650C,657D,671C,678G,685C,706B,734C,762B,776C,783B,818C,825D,832E,846B,860E,867F,874C,881B,923C,937B,972A,980C,1004B,1032C,1053B,1102X"
+  },
+  "Ode to Joy, by Beethoven, in the public domain. This bass part alternates root and fifth: C and G under C, G and D under G.": {
+   "f": "88c3043c96ea.mp3",
+   "d": 8.53,
+   "v": "0B,4C,15B,50E,64B,71A,79C,88A,96C,115B,136G,143C,150B,164C,171A,179D,187C,191A,202B,227A,235C,251B,272C,307B,321A,329C,340B,347A,355D,372B,379E,393F,400B,414C,428B,435F,463C,470B,477C,498G,512C,526G,533C,547B,582C,596B,638D,645B,715C,729B,771D,785B,813C,820B,848X"
+  },
+  "When the Saints Go Marching In, a traditional spiritual, with a walking bass: one note per beat, walking between chords, with an approach note on beat four.": {
+   "f": "9f56e70b8db2.mp3",
+   "d": 8.9,
+   "v": "0X,3B,37C,44B,58C,72B,79A,90D,96B,116C,137B,144C,172F,186C,207B,221C,228F,235B,242A,250C,260B,267C,274F,316B,323C,330F,344B,365A,373C,392B,413C,448F,462D,469C,490A,499C,510A,518B,561F,575B,589A,597B,625E,653F,660B,681A,689F,708B,715A,731B,738C,744B,765C,786E,807A,815B,842G,849B,856H,877B,884X"
+  },
+  "And a groove in A minor with a repeat and first and second endings, like a real song form. Trace the road map first.": {
+   "f": "024b641309bf.mp3",
+   "d": 7.0,
+   "v": "0X,3B,20H,41C,48G,55B,69A,80B,98C,112B,126F,133A,141B,191G,198B,226C,247B,282C,296B,303C,310B,359C,373A,382B,430E,451G,465F,472E,486A,500C,528B,543C,550B,571F,585B,606A,614C,618B,692X"
+  },
+  "Your turn: a new bass part, in G major. Scan the key, the rhythm and the range, then read along.": {
+   "f": "2487a5056437.mp3",
+   "d": 5.85,
+   "v": "0X,1B,7F,12B,19C,68B,82A,90C,106B,113A,121D,144C,150B,189A,197C,203B,223C,237B,244C,272B,279C,293B,307A,315B,369C,376F,383B,397A,405C,417B,424G,431B,438C,445B,487C,494F,508B,522C,529E,550F,564B,578X"
+  },
+  "You're reading real bass parts now. Brilliant.": {
+   "f": "1048a42cd6cb.mp3",
+   "d": 2.88,
+   "v": "0X,1B,14E,21A,30B,74A,82C,99B,106A,114D,128B,156C,184E,198B,220C,227B,241C,248B,276X"
+  }
+ }
+}

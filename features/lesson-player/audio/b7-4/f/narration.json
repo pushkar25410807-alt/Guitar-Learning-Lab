@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A fill is a short phrase at the end of a section that leads into the next. Bass fills tell the band and the listener: something new is coming. They should be short, tasteful and in time.": {
+   "f": "e62a70904ed6.mp3",
+   "d": 10.62,
+   "v": "0B,5C,9G,23C,37B,86E,100C,107G,121B,128C,135B,177C,191B,198G,205B,254A,262C,268B,336C,364B,399C,413B,440C,446B,495C,516B,523A,531C,544E,558B,565C,579B,586C,600B,614C,635B,642C,656B,670A,678B,705F,726B,740D,754C,761A,769C,774B,792C,799A,807C,820F,827A,835B,867E,874F,888B,902C,916B,937G,944B,951C,979B,1000D,1028C,1035B,1042A,1050B,1058X"
+  },
+  "Fills usually come in the last beat or two of a four or eight-bar section: before a chorus, before a bridge, or at the end of a verse. Watch the drummer: if they're filling, you might keep it simple, so you don't collide.": {
+   "f": "8ea5d42dc49b.mp3",
+   "d": 11.97,
+   "v": "0B,5G,10B,17F,31B,66A,74C,90A,98B,104C,138B,145A,153B,165F,186B,228G,235C,242G,263E,270B,284E,298F,305C,319B,326A,334D,356B,370C,377B,412C,426A,436B,449G,456E,470B,477E,505F,512B,526A,534B,544G,551E,558B,565A,573B,615E,629B,636A,644B,661C,675B,696G,703B,710C,724B,752C,773B,787F,794C,801B,836D,843A,851C,856B,881G,888B,895C,909G,923B,930C,937B,965A,976B,982C,988B,1002A,1010F,1024B,1038C,1045F,1073B,1108C,1150E,1157C,1164B,1192X"
+  },
+  "A walk up the scale to the next root. An octave jump. A quick pentatonic run. Or simply a pause, a dramatic silence before the downbeat.": {
+   "f": "a1551bb8c51c.mp3",
+   "d": 8.11,
+   "v": "0X,1B,7F,19C,33A,41B,61C,82E,89B,110C,124F,152B,199C,205D,219B,247G,254B,275E,282A,302C,330B,344C,351A,359C,379B,400D,421C,428B,442D,456C,477E,484F,491B,505A,513B,527A,535E,559F,573B,587C,594B,608A,618B,662C,669B,711G,718F,732B,739C,753E,760A,768B,805X"
+  },
+  "A good fill is like a wink: brief, but noticed.": {
+   "f": "ebe6720b8fa0.mp3",
+   "d": 2.99,
+   "v": "0X,2C,9F,37G,51B,58H,72B,79H,86C,93E,107F,121B,142A,163B,185A,193F,204C,232B,288X"
+  }
+ }
+}

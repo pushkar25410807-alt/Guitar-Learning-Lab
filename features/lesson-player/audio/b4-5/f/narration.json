@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The pentatonic scale has five notes, and almost any of them sounds good over the chords. It's the source of endless bass riffs in rock, blues and funk.": {
+   "f": "e8726047a56a.mp3",
+   "d": 9.28,
+   "v": "0X,4C,11B,24C,31B,38C,45D,66C,73B,80C,108E,115B,136A,144D,153A,161C,167B,172G,179C,200B,221C,249B,256E,263F,270A,278B,294C,308B,322G,329B,364C,378B,399C,413B,434E,462F,476B,497C,525B,588E,595F,602B,616G,623C,637B,665A,673C,686B,700F,714C,721B,756F,763B,777D,784B,791A,806B,812C,825B,867G,881D,895B,909G,916B,923X"
+  },
+  "A minor pentatonic, from the fifth fret: E string five and eight, A string five and seven, D string five and seven, G string five and seven.": {
+   "f": "d784a3352dd0.mp3",
+   "d": 8.43,
+   "v": "0X,2B,10A,21B,34A,42C,68B,75F,94E,99C,117B,124G,131B,159C,166B,180G,194B,201C,208B,222C,243B,313G,320C,327B,334G,341C,362B,390C,397B,432G,446C,453B,460G,467B,488C,495G,502C,523B,579G,593H,600B,607G,614B,635C,642B,670A,678B,740G,754H,761C,768G,775B,796C,803G,810C,831B,838X"
+  },
+  "Add the flat fifth, the blue note, on the A string sixth fret, and it becomes the blues scale. Use it as a passing note.": {
+   "f": "a0aafc5cbcdd.mp3",
+   "d": 6.89,
+   "v": "0B,4A,8B,11A,22B,26G,37D,44A,57G,65C,79B,102A,110B,132C,153B,160E,181A,189B,251C,265B,272G,293B,300C,307B,321C,370E,377A,385B,400A,408B,414C,419B,447C,461E,482A,495C,523B,558C,572B,579A,587E,613B,627C,655B,683X"
+  },
+  "Here's a classic riff using the pentatonic: root, root, flat three, four, with the blue note sliding through.": {
+   "f": "3ea2ecf24f15.mp3",
+   "d": 6.06,
+   "v": "0B,12C,19B,26C,54B,75F,82C,89B,96G,103B,131A,139C,163B,177D,198C,212B,226C,254F,261C,268B,296A,304B,311C,317B,338G,345D,352B,359G,373F,380B,394G,408E,422F,443B,450C,457B,464C,492B,520D,527B,562E,569C,576B,597X"
+  },
+  "The pentatonic is a bass player's playground. Have fun.": {
+   "f": "73bd04c6175d.mp3",
+   "d": 3.43,
+   "v": "0X,3B,7A,15C,30B,51E,72C,86B,107A,115C,136B,143A,151H,159C,166B,180A,188H,203C,210B,224C,231E,238C,245B,252C,273G,294D,315C,329B,336X"
+  }
+ }
+}

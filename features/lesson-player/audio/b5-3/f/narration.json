@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Root and fifth is the bass line of country, folk and many bhajans. Root and octave is the bouncing sound of disco and dance music. Both are simple, and powerful.": {
+   "f": "d4b412d4f331.mp3",
+   "d": 10.11,
+   "v": "0X,1B,43G,50C,57B,64G,71B,78C,85B,99A,107C,120B,141F,148C,155B,169D,197C,204B,232G,246C,253B,260C,288A,296C,302B,307A,315C,327B,376C,411F,425C,453B,460D,467C,474B,495G,502C,509B,523A,531C,552E,559B,594C,601B,650C,671F,678B,692C,706B,755C,769B,783C,797A,809C,829B,850C,857B,878F,904E,909C,927A,935C,956E,970G,984F,1005X"
+  },
+  "Play the root on beat one, and the fifth on beat three. Or the fifth below, on the same fret on the next string down, for a deeper sound. Two-beat feel: boom, chick, boom, chick.": {
+   "f": "3b8d9fe42d72.mp3",
+   "d": 10.07,
+   "v": "0X,4B,15C,22B,36A,45B,58D,65B,100F,107D,128C,142B,170A,178D,189A,197B,211A,221B,266C,294E,308B,329C,336B,343A,351C,385E,392D,399A,407B,429C,436B,450G,464B,471C,478B,485D,492A,500C,518B,567C,588E,595C,602G,609B,637A,648B,665C,679E,686F,700B,707C,721A,733B,753A,761B,790G,797B,811E,818F,825B,846C,852B,887C,894B,901A,909C,931B,966C,973A,991G,997B,1003X"
+  },
+  "For disco, play eighth notes alternating root and octave: low, high, low, high. Keep the octave short and bouncy.": {
+   "f": "e8700eef0aa5.mp3",
+   "d": 7.53,
+   "v": "0X,1B,6F,11C,32B,53A,61C,77B,91C,98B,112C,133B,161F,175C,196B,224H,231C,238B,259C,266E,280C,287B,294C,308G,322C,343B,357C,371E,378F,385D,417C,424B,448C,469F,476D,502C,507B,525C,532A,540B,579D,586B,614G,621B,635E,642F,656B,663C,670B,677C,698A,706B,717C,724B,745X"
+  },
+  "With these two patterns, you can play along with almost anything.": {
+   "f": "268dcccc1a10.mp3",
+   "d": 3.63,
+   "v": "0X,3B,12A,20B,66A,74C,89B,145C,166A,178B,184C,189B,196C,203E,231B,245E,252F,259A,267C,273B,285C,299B,327C,334B,355X"
+  }
+ }
+}

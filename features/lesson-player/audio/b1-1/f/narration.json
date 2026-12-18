@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Bass music is written in the bass clef, also called the F clef. Its two dots sit either side of the F line. Learning to read it opens up every bass part ever written.": {
+   "f": "0ae3f8047e72.mp3",
+   "d": 10.28,
+   "v": "0X,7B,14C,21B,63F,98B,133C,147B,154C,161B,175C,203G,217F,224E,231F,238B,252C,259F,280A,288B,307C,321G,328C,363G,384C,398B,433C,454B,461D,471C,475A,488B,506C,527B,562C,569B,604C,618G,632H,646B,674C,695B,709C,723B,730F,758B,779C,798E,803F,828B,835A,843C,870B,877A,885C,901B,908A,916D,934B,941C,962G,969E,976F,983B,1025X"
+  },
+  "The five lines, from bottom to top, are G, B, D, F, A. A memory trick: Good Boys Do Fine Always.": {
+   "f": "31e2d4ed60a8.mp3",
+   "d": 6.12,
+   "v": "0B,11G,25C,32A,40F,55D,62B,97A,110B,146D,156C,160A,168C,187B,222A,233B,281C,295G,302C,323B,337C,365A,376B,394C,408B,443A,451E,468B,503G,517B,545E,559F,573C,580B,608X"
+  },
+  "The four spaces, from bottom to top, are A, C, E, G. All Cows Eat Grass.": {
+   "f": "7c8ff5186246.mp3",
+   "d": 4.63,
+   "v": "0X,7B,14G,28B,42A,50C,65B,93G,100A,113B,138C,145B,152E,166A,174C,188B,202C,209B,237C,265B,307E,335C,363E,370B,391C,426B,454X"
+  },
+  "The open E string, the lowest note on a four-string bass, sits below the staff. F is the space just under the bottom line, and E is on the first ledger line below. Bass music sounds an octave lower than written, just like guitar music.": {
+   "f": "1f77454f5dd6.mp3",
+   "d": 14.27,
+   "v": "0X,2B,17C,24A,32F,42B,91C,98B,119C,140B,147C,154B,168C,182B,189D,203B,210G,224E,238B,266A,274C,291B,319C,326B,347C,361B,396D,410C,417G,438C,459B,473C,487G,501B,529A,537C,547B,582F,596B,617A,632B,651A,659H,665D,678C,706B,769D,776A,784B,789G,808B,822C,829B,836H,850B,899A,907C,940B,947F,954B,961C,982B,989A,997C,1010B,1052C,1059B,1073C,1080E,1087A,1095B,1113D,1120B,1148G,1155F,1162C,1176F,1183C,1190B,1275C,1282B,1296D,1310B,1331D,1358C,1366A,1375B,1396C,1410B,1424X"
+  },
+  "Reading is a superpower. A few minutes a day, and it'll come naturally.": {
+   "f": "5b7ac6f43fe1.mp3",
+   "d": 4.12,
+   "v": "0X,1F,14B,21C,35B,56C,63B,84A,90F,96A,104C,120E,134H,141B,148C,176G,190B,197A,205C,212F,231E,236C,254B,268C,275B,289F,303D,317C,324A,332C,347B,368E,375C,396B,403X"
+  }
+ }
+}

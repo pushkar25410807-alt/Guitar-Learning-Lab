@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Für Elise (opening). Ludwig van Beethoven 1810. In this video we'll read the song on the bass clef staff, find every note on the bass, and learn it phrase by phrase: note by note, then slowly, then at tempo. First, just listen.": {
+   "f": "9285c733373b.mp3",
+   "d": 15.53,
+   "v": "0X,1B,6G,18F,25D,39B,95C,102A,110C,136B,143A,152C,168B,182D,189B,224C,231A,239C,249B,277G,284F,305E,312A,321C,339E,346B,360C,374B,381D,402F,416B,437C,472B,486C,507B,521C,535B,542A,550B,558F,614B,649E,677A,685B,699C,706B,720C,741B,762C,769E,783G,811B,825C,846G,853B,867C,881B,888D,898C,902A,910B,916C,921B,928C,935B,956C,998B,1005G,1019C,1033B,1040A,1048E,1057B,1064G,1078B,1085D,1092C,1099B,1127C,1141F,1155C,1162B,1169A,1177C,1209B,1237C,1251B,1265H,1272C,1279B,1314C,1335B,1342C,1356A,1364C,1378B,1385A,1395C,1419B,1426G,1433B,1496C,1510B,1524C,1545B,1552X"
+  },
+  "Before you play, read the signs at the start of the staff. There are no sharps or flats in the key signature, so the song is in A minor.": {
+   "f": "235fe53bc737.mp3",
+   "d": 7.66,
+   "v": "0X,6B,11C,16G,23E,30B,37A,45C,70B,77F,84B,133C,140B,161C,168B,196D,203B,210C,224B,252C,259E,266G,287C,315B,322C,329B,336C,364B,378D,388C,392A,409B,417E,431G,438C,445D,459B,536C,550B,564C,578B,585C,599B,606C,613B,641E,648B,697C,704A,717B,731C,752B,759X"
+  },
+  "The time signature is three-eight: three eighth notes in every bar, felt as one beat of three. The first bar is a pickup, so the song starts before beat one. The tempo is about 60 beats per minute.": {
+   "f": "498cb06a5c3b.mp3",
+   "d": 11.71,
+   "v": "0X,4B,11D,29C,34B,87E,94B,136C,150B,209C,216B,237C,258B,279C,300B,307A,315D,339H,346G,360C,367B,395F,409B,416A,424B,496C,524B,545C,559A,567D,596E,603B,610A,618C,631A,639C,654B,717E,738B,745C,752D,762C,766G,773B,794G,801F,808A,816B,849F,856D,870C,877B,884C,912B,926C,940B,968H,975B,989C,1003B,1031C,1038B,1059A,1067B,1090A,1098C,1110B,1131C,1145B,1166X"
+  },
+  "This song uses nine different notes. Here they are from low to high. For each one, see where it sits on the staff, and where your finger goes.": {
+   "f": "efa3bff78ae4.mp3",
+   "d": 8.04,
+   "v": "0X,5B,36D,43C,57B,106A,114B,142G,156C,184B,212C,226B,247A,255C,269B,276E,283F,297A,305F,318C,332B,346D,367H,374C,381B,402C,416F,437B,465F,472B,514F,521C,528B,577D,584A,594B,616C,630E,637G,651C,665F,672C,679B,707G,721B,742C,763B,770F,798X"
+  },
+  "The pickup and bars one to four. It starts with a pickup: a short first bar. Count the missing beats silently, then come in. There's a rest: stop the string and count the silence.": {
+   "f": "d731fa7b7708.mp3",
+   "d": 10.24,
+   "v": "0X,1B,8A,14C,45A,57B,67D,102B,109F,116B,144G,151F,158H,172B,186C,207B,235A,243D,250G,257F,271A,279C,314A,330B,366E,380F,387B,394C,408B,415A,423D,449C,457A,465C,480A,488B,523A,531B,574C,581B,630C,658A,666C,674B,695C,709A,721C,743B,750C,757A,767C,779B,814C,835B,870C,877B,898A,906C,921E,928F,942B,963C,970B,977H,984B,1019X"
+  },
+  "Bars five to eight. There's a rest: stop the string and count the silence. Notice the D sharp: an accidental, written in front of the note, lasting to the end of the bar.": {
+   "f": "ca443a2758dc.mp3",
+   "d": 9.98,
+   "v": "0X,6B,13E,20D,34B,41G,48C,55B,62F,83C,97B,146C,153B,160C,167A,177C,195B,223E,230F,237B,272C,279B,300A,308C,329F,343B,364A,372C,377B,381H,388C,402B,416C,444B,458C,465B,542E,549D,556A,573C,616B,637C,658B,665E,672F,679A,688B,714C,721B,735G,749B,756C,770B,777C,805B,819C,840A,848B,903C,917B,938A,946E,978D,985B,992X"
+  },
+  "Now the whole song at tempo. Follow the cursor on the staff, and watch the left hand.": {
+   "f": "3e071385197c.mp3",
+   "d": 4.82,
+   "v": "0X,1B,7C,20D,27F,41E,62F,76B,111C,132A,140C,158A,174C,193G,207B,228C,253E,260F,284A,293B,313C,327E,334B,355F,362C,369B,390H,397C,460B,474X"
+  },
+  "Well done. Practise one phrase at a time, and soon you'll play Für Elise (opening) all the way through.": {
+   "f": "691676fbdd96.mp3",
+   "d": 5.8,
+   "v": "0X,3B,8F,12H,19B,26D,54B,61C,68A,82B,121F,128B,135G,149B,156C,163B,184C,212B,219A,227C,235B,263F,270A,278C,299B,306F,334E,348B,355A,364B,390A,398C,410A,426B,432C,437B,471F,483A,495B,502F,509B,544C,558B,572X"
+  }
+ }
+}

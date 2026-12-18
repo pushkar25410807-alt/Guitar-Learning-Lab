@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Time to read a real bass line. It's built on the roots of C, G, A minor and F, in quarter notes. Read along as you listen.": {
+   "f": "adc80020d53e.mp3",
+   "d": 7.68,
+   "v": "0X,4B,11D,24B,31F,59B,80G,94B,108A,116C,127B,148H,155D,162C,169B,190C,197B,253D,263C,267A,275B,315G,322B,336C,343B,399C,406A,419C,426B,446A,454C,468G,482B,510F,524B,531C,552B,580C,608F,622B,636C,650E,671C,690E,695F,713C,720B,734C,755B,762X"
+  },
+  "Now slowly, with the click. C on the A string, third fret; G on the E string, third fret; open A; F on the E string, first fret; and G to finish.": {
+   "f": "d692e4d76df7.mp3",
+   "d": 8.75,
+   "v": "0X,2C,15F,29B,43H,50C,57F,71B,85F,92B,99C,134B,148C,176B,211A,219B,242C,256B,298G,305B,312C,319B,326A,334B,376A,384B,452C,459B,473G,480B,487C,494B,515C,522A,530C,561B,575C,596G,603B,610A,618B,680G,687C,701B,715G,722C,729B,743C,771B,827C,841B,869X"
+  },
+  "Here's a version that moves more, adding chord notes after each root. Half notes last two beats. Watch the score and follow the fingers.": {
+   "f": "c758553fe6e2.mp3",
+   "d": 7.79,
+   "v": "0B,17C,24B,31A,44B,74C,95B,102A,110B,121G,128B,163A,171C,181B,195E,223B,237C,251B,272C,279G,286B,335C,342B,356C,370B,384D,405H,412G,419C,433B,454C,461A,469B,495A,503B,520A,533B,541C,562F,576C,583B,611E,632F,639E,646B,667G,674D,681H,688C,695B,730C,744B,772X"
+  },
+  "You just read and played a real bass line. That's a big step.": {
+   "f": "2f8d24e7ff02.mp3",
+   "d": 3.73,
+   "v": "0X,2B,21D,28F,56B,84A,92C,106B,113C,127A,139F,145B,158A,166C,182B,203E,210F,217B,238C,273B,280C,308B,329C,336A,353B,364X"
+  }
+ }
+}

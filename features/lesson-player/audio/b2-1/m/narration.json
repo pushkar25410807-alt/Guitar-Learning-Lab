@@ -1,0 +1,30 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "Alternating index and middle fingers is the core plucking technique on bass. Done well, it's even, fast and effortless, like walking: left, right, left, right.": {
+   "f": "ea0e57c89da9.mp3",
+   "d": 10.82,
+   "v": "0X,1B,15C,43B,85C,99B,127A,135B,142E,148F,155G,169B,211X,236B,259E,294D,308B,343C,357B,364A,372B,379E,399A,409C,427B,462X,508B,514C,520A,532F,539C,545E,552F,566B,573X,589B,648G,662D,676B,704C,725F,732A,740F,753C,760B,774H,781C,788B,795F,809E,816B,902C,916B,937F,951B,958E,965B,986H,993C,1007G,1014B,1028F,1035B,1042D,1049B,1077X"
+  },
+  "Pluck with the index, letting it come to rest on the next string. Then the middle finger plucks while the index recovers. Strict alternation: never the same finger twice in a row.": {
+   "f": "cf68790523a7.mp3",
+   "d": 11.39,
+   "v": "0B,4D,8A,16F,39B,74C,88B,116X,134B,143C,150B,171E,192A,200F,216B,223C,230B,244E,251F,258A,267C,286B,328C,335B,388X,401B,432A,441B,445E,456F,463G,477C,498A,511H,517D,522B,572F,578B,606C,620B,627F,641C,662G,669E,676F,697B,704X,741B,779E,800C,828B,877X,898B,904C,916G,923F,937B,951C,958B,965A,973G,982B,989F,1003B,1017E,1031B,1066C,1073E,1115F,1129B,1136X"
+  },
+  "Listen for evenness. If one finger is louder, slow down and match them. Many bassists find the middle finger is stronger at first.": {
+   "f": "780a6ffca828.mp3",
+   "d": 8.68,
+   "v": "0B,37G,44E,51B,72G,79C,107B,128X,158B,170F,184B,198G,205B,212F,226B,247H,254C,261F,289B,296X,312B,324E,338A,346B,351C,376E,383C,390A,403B,414A,422C,429B,463A,471B,485X,517B,524A,531B,541A,549C,565B,600A,608D,630B,644A,652B,660E,667F,674G,688B,695F,716E,723B,744E,793A,803G,815F,843B,864X"
+  },
+  "Use the metronome. Quarter notes at sixty, then eighth notes, then triplets, then sixteenths. Raise the tempo only when every note is even.": {
+   "f": "84ef65453afe.mp3",
+   "d": 9.98,
+   "v": "0X,1B,7F,34B,41A,50C,55B,73C,80E,94F,101A,109B,145E,157F,178C,185E,192F,220B,315C,342B,363C,377E,384B,426X,442B,475A,483F,503B,531X,547B,609G,616B,716C,723B,744C,751B,758C,772A,780E,796F,803E,817F,824B,838F,852C,880G,887B,894C,908E,915B,964F,971A,979B,994X"
+  },
+  "Smooth alternation is the engine of your bass playing.": {
+   "f": "225022ee958e.mp3",
+   "d": 3.95,
+   "v": "0B,13A,22F,31A,39E,62C,90B,97F,132B,139X,163B,171A,179B,194C,215B,267G,274E,281A,289C,314B,321A,329H,348C,362B,390X"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "voice": "bm_george",
+ "lines": {
+  "A capo clamps all the strings at one fret, raising the pitch of the open strings. It lets you play in any key with familiar open shapes, and it makes the guitar ring like a bell.": {
+   "f": "51a75ee19e57.mp3",
+   "d": 12.05,
+   "v": "0B,6D,19C,25A,33E,57C,64G,71C,78A,86B,100E,114F,128B,191F,205B,219G,240C,247B,268X,298B,307C,314B,349A,357F,375B,410G,424B,431E,445F,473B,543X,586B,601H,608B,615F,629A,637H,650C,664B,678C,692B,748F,762B,769G,776B,783A,793B,815A,823E,838A,846F,869B,883C,890B,897A,907B,950C,957A,965B,973A,983C,994B,1008F,1029B,1036C,1050D,1069C,1074B,1120H,1127C,1134B,1141A,1149D,1185E,1199X"
+  },
+  "Put the capo just behind the fret, not on top of it, and straight across. Not too tight, or the strings go sharp. After placing it, check the tuning.": {
+   "f": "74baab79d979.mp3",
+   "d": 9.73,
+   "v": "0X,1B,16D,30C,37A,45E,60B,81C,88A,96B,108C,122B,136G,150B,157C,164B,185X,203B,208D,221C,227A,235B,239D,250A,258F,274G,281B,361F,375E,410B,438X,472B,477D,481A,489F,521C,535E,542B,570X,586B,649F,677B,691D,701C,705A,725B,768D,773B,787H,801C,808B,878C,885B,969X"
+  },
+  "With a capo, chord names refer to shapes. A G shape with the capo at the second fret actually sounds as A. Every fret adds a semitone.": {
+   "f": "3862c352f4a6.mp3",
+   "d": 9.73,
+   "v": "0B,13C,20D,34C,41A,49E,73F,80E,108A,116C,136B,171G,185F,206B,227C,234A,250B,270X,284B,363C,370B,384F,398B,405C,412D,426C,433A,441E,454F,475B,489C,496B,524G,538B,566X,582B,587F,613B,641C,648E,655A,664F,682B,689C,703B,731X,767B,781G,788B,795G,809B,851C,857B,899C,906A,914B,969X"
+  },
+  "To find the best capo for a key, pick an easy shape family, like G, C or D, and count up. In the Indian system, singers often name their key by the black and white keys of the harmonium: safed and kali. The capo helper in the app does this for you.": {
+   "f": "d46493a1f982.mp3",
+   "d": 16.6,
+   "v": "0B,6C,11G,25B,39A,47C,63B,70D,84C,91A,99E,112G,126B,182X,208B,229C,257B,285C,292A,304B,318E,325A,333B,362X,380B,385C,396B,494F,501E,508A,516B,593E,600F,607B,614D,621A,640B,648X,691B,725F,746B,795A,809B,849C,863B,870E,884B,891C,912B,919A,927B,932C,937B,972A,984C,997B,1004A,1016H,1020D,1024B,1045A,1055F,1061C,1073B,1122G,1129D,1143C,1150A,1160E,1165F,1170A,1178C,1193A,1207B,1253C,1267B,1309D,1341C,1348B,1372X,1408B,1413D,1426C,1432A,1440E,1469A,1477E,1499B,1527C,1534A,1554B,1567F,1574B,1602G,1616F,1651B,1658X"
+  },
+  "A pro trick: when two guitars play together, one plays open shapes, and the other uses a capo higher up with different shapes in the same key. The sound becomes rich and full.": {
+   "f": "fe467a2a020d.mp3",
+   "d": 11.93,
+   "v": "0B,5A,10E,29A,37B,62A,72C,82X,106B,113F,140B,161D,181C,189A,197H,213C,220B,234C,255B,305F,312B,319A,327H,336C,343B,364F,371A,379F,400B,414C,421B,484C,491B,512C,519F,533B,540F,554B,582C,589D,603C,610A,618E,636F,643C,664B,671F,678E,685D,692F,713B,734G,741B,762C,769A,784B,842C,856B,919X,961B,967C,972B,979C,1000E,1007B,1014A,1026E,1047A,1056F,1072B,1121C,1135G,1149F,1156H,1184B,1191X"
+  },
+  "The capo is the acoustic guitarist's best friend. Use it freely.": {
+   "f": "7cad245341c8.mp3",
+   "d": 4.8,
+   "v": "0X,1B,5C,9D,23C,30A,38E,52F,73B,108C,115F,140E,147C,199E,206B,213C,220B,234A,242C,264B,278G,285B,334X,368B,373F,384B,405G,419B,440H,447C,461B,475X"
+  }
+ }
+}

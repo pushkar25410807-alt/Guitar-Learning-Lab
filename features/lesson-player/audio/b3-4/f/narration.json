@@ -1,0 +1,45 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Besides the bass clef, bassists read TAB, chord charts and number charts. Each shows something different. In this lesson we'll read the same bass line in each, so you can move between them easily.": {
+   "f": "c1927e85a3a1.mp3",
+   "d": 11.37,
+   "v": "0X,6B,23D,37B,51A,59C,74B,81C,109G,123B,130C,137B,179F,186B,228C,235A,243B,275E,296B,317C,324D,334C,338G,345B,373A,381C,390B,404D,414C,418A,435B,447C,468B,517C,524B,538D,545A,553B,572C,586G,600B,607C,614B,628C,656B,698H,705C,712B,733F,740B,747F,761B,796C,803B,810A,818C,832B,853C,867B,916C,930B,944F,979B,986C,993G,1007B,1035C,1049B,1070C,1091B,1133X"
+  },
+  "Bass TAB has four lines, one per string: G at the top, E at the bottom. Each number is a fret. Under the staff, the TAB tells you exactly where; the staff above tells you the rhythm.": {
+   "f": "4dc332ad01e6.mp3",
+   "d": 11.35,
+   "v": "0X,6B,13C,20B,55C,62A,70B,89C,103B,117G,124E,138H,145D,159B,187F,194B,201A,209C,224B,266A,274B,305C,312B,326D,336C,340A,348B,396A,404E,417B,424C,438B,445C,459B,508A,517B,521E,532B,546C,553G,567B,574C,588B,602C,616B,623A,631D,646C,660B,688D,702C,709G,716B,758A,766B,786C,805E,810F,828C,835B,849A,856B,882F,896C,917B,931C,945B,973C,987E,994B,1001A,1015B,1026C,1047B,1089F,1096B,1110C,1124B,1131X"
+  },
+  "TAB alone often leaves out the rhythm. Here's a line with eighths and a dotted note; without the staff, you'd have to know the song to play it right.": {
+   "f": "b87366fd35db.mp3",
+   "d": 8.79,
+   "v": "0B,22C,29B,64C,92F,99B,106D,120H,127G,134B,176C,183E,190C,204F,211B,225C,232A,250C,271B,299C,306B,313C,320F,327D,334A,343C,351B,365F,372C,393B,400A,415B,482C,517B,531C,552F,566B,573C,580A,593B,606C,620D,630C,634G,648B,655C,676B,683C,711B,746E,760B,767C,795B,816A,824B,832D,839B,874X"
+  },
+  "A chord chart shows only chords and slashes for the beats. You make up the bass line: start with roots on beat one, then add rhythm and passing notes to suit the style. Here's a chart, and a simple root line from it.": {
+   "f": "e7e9c0c57dc6.mp3",
+   "d": 12.37,
+   "v": "0B,7E,27F,34B,55D,69B,83C,90B,97A,105C,112B,133F,168B,217C,231B,238C,245B,266A,274B,296A,311B,325C,353B,360C,381A,389C,407B,428C,435B,449E,456F,463C,470B,484C,498B,512C,519D,526A,534F,563B,584A,592B,611A,624F,631D,645C,694F,708B,743C,750A,758C,777B,791C,819B,896C,910B,917E,924A,936C,963B,984C,991B,998C,1012B,1026D,1033B,1061C,1068B,1103A,1111E,1122F,1136B,1150F,1164D,1171B,1192G,1199A,1207C,1213B,1232X"
+  },
+  "And a more interesting line from the same chart: root, fifth and an approach note into each chord.": {
+   "f": "07dc99cfd19e.mp3",
+   "d": 5.7,
+   "v": "0X,5B,13A,21E,32F,39B,46C,53B,88C,102D,109B,137G,144B,172C,179B,207D,221B,242C,269B,283C,290B,311G,325C,339G,346C,381A,396B,403C,409B,430C,451B,472A,480B,506F,541B,562X"
+  },
+  "Number charts write chords as numbers in the key: one, six minor, four, five. In C, that's C, A minor, F, G. Say the key, and you know every root. Change the key, and the same chart still works.": {
+   "f": "27543b5736f8.mp3",
+   "d": 11.31,
+   "v": "0X,2B,15A,23F,27B,45E,52D,59B,80C,87B,94E,122F,129B,164A,172B,250C,264F,285D,292B,306C,313B,327A,337C,342B,347C,361G,368F,389G,396D,403A,412C,423B,444C,465B,500C,507B,514A,522C,530B,572A,590B,601C,629A,637B,678C,685A,693B,762C,776F,783C,797G,804B,846C,860B,881C,888B,951C,958B,986C,993B,1021D,1028B,1070F,1084B,1126X"
+  },
+  "Here's that chart in C, then in G.": {
+   "f": "1e58e745f2e9.mp3",
+   "d": 2.54,
+   "v": "0X,1B,21C,28A,36C,43B,63C,70E,77B,133A,141C,155B,190G,197C,204B,232X"
+  },
+  "Staff, TAB, chords and numbers: four ways into the same music. Use whichever the band hands you.": {
+   "f": "04b84fbf07f9.mp3",
+   "d": 5.72,
+   "v": "0X,1B,23D,33C,37G,44C,65A,75B,80F,113B,134C,148B,155A,166B,171C,176B,197G,211E,218F,232C,239B,288C,295B,344C,351B,365C,379B,407F,421B,435C,449G,456B,463A,471C,495B,502C,530B,565X"
+  }
+ }
+}

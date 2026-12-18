@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "A band score shows every instrument together. Your part is the bass clef staff, usually just above the drums. Reading it in context, with the melody above and the drums below, shows you how your line fits.": {
+   "f": "63ccf516a5e0.mp3",
+   "d": 12.35,
+   "v": "0X,1B,4A,17B,89C,96B,117C,131G,138B,166F,180A,188B,200C,228B,249C,283B,287C,291A,299D,323C,329B,361A,369C,382B,396C,424B,445C,452E,459G,466B,501F,515B,557A,572B,583G,590B,618D,625A,639B,653C,681B,688F,702B,751D,779C,786B,793C,807B,828F,842B,856C,884B,898A,906D,933H,940B,961D,976C,983A,986B,994A,1002C,1016H,1023C,1051B,1065C,1072B,1093C,1107E,1114F,1128E,1135B,1177G,1191C,1198A,1212B,1232X"
+  },
+  "Here's your bass line on its own, with the cursor. Root and fifth, following the chords written above the melody.": {
+   "f": "6c14c754e373.mp3",
+   "d": 6.31,
+   "v": "0X,1B,22C,29F,43A,51C,69B,76F,90E,97H,104C,111B,118D,125C,132B,146C,167B,181F,188B,195A,203C,234B,269C,304F,311B,353G,367C,374B,381G,388B,395C,402A,410E,422C,429B,457E,478F,506B,527C,541A,549B,557G,564B,571A,579C,585B,625X"
+  },
+  "Now the whole band. Watch your staff, but notice the kick drum on beats one and three, landing with your roots, and the melody above.": {
+   "f": "446226336a03.mp3",
+   "d": 7.36,
+   "v": "0X,2B,6C,24E,31B,38E,59A,76C,115B,122C,143F,157C,164F,192B,206D,220C,227G,234B,248C,262B,304C,325B,332D,346C,353A,361E,366C,370A,378B,408F,415B,478C,520B,541F,569G,576B,611C,625B,632A,640C,645B,671C,678A,687B,710G,731X"
+  },
+  "Look up at the melody and chord symbols, and down at the drums. If the melody holds a long note, your line can move. If the drums play a fill, you might hold. And watch for hits: notes with accents that the whole band plays together.": {
+   "f": "8fedbab6622c.mp3",
+   "d": 13.01,
+   "v": "0B,12C,19A,27C,43B,50C,64B,92C,106B,155A,164B,199C,220E,227C,241B,262C,269E,276A,288B,300C,335G,342B,349C,363B,391E,405B,426C,440E,447C,475B,496F,510B,524D,531B,608G,615C,650B,678E,686A,691B,699A,712B,718C,723B,730C,737G,758C,765H,779B,793A,804C,809B,813D,841H,862B,876C,911F,925C,932B,953C,967B,995C,1016F,1023C,1037B,1044F,1058C,1072A,1079B,1128C,1142E,1163A,1172C,1197B,1204A,1212C,1235B,1249C,1270B,1277C,1291B,1298X"
+  },
+  "Reading in context makes you a true ensemble player.": {
+   "f": "2c7ae95dadf7.mp3",
+   "d": 3.46,
+   "v": "0X,3B,48D,76C,83B,90C,104B,118A,126C,131F,157A,172B,184F,205B,212D,226C,240B,254D,261A,269B,276A,283C,329B,336X"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "An approach note is a note just before a chord change that leads smoothly into the new root. It's what makes a bass line sound like it's going somewhere.": {
+   "f": "bb8c72aa5ca9.mp3",
+   "d": 8.81,
+   "v": "0X,3B,8C,13A,21C,40B,61C,75B,110C,138B,184A,195B,201G,207E,221C,228E,249C,256B,277C,284B,333F,347B,396C,403B,438C,445B,480F,494G,508C,515B,536C,577B,593H,600B,607A,615C,621B,648C,655B,676E,683H,690C,697B,718C,732B,739H,746B,774C,795B,823C,830A,841F,848B,854C,868B,875X"
+  },
+  "The simplest: one fret below or above the next root, on the last beat. To get to A, play G sharp, or B flat, just before.": {
+   "f": "f28faa0b73f2.mp3",
+   "d": 7.57,
+   "v": "0X,4B,29A,37F,43B,48C,55B,76F,90B,104G,111B,118C,125B,139C,160F,174E,195A,206B,216G,223C,244B,279D,293C,300A,309C,327A,337B,390C,411B,418C,481B,488A,496C,513B,569D,576A,585E,596A,604B,624G,638D,645C,652B,673C,680B,701G,715H,743B,750X"
+  },
+  "Or approach from a scale note: a step above or below the target. To get from C to F, walk C, D, E, F.": {
+   "f": "0dfb17c4610c.mp3",
+   "d": 6.85,
+   "v": "0X,5B,27A,43B,48C,52B,80A,88B,94C,121F,128B,135C,149B,163C,177B,191C,202A,204B,210A,216D,233C,241G,248B,255A,268B,279C,286B,300D,328C,342B,356C,384B,398C,412B,419G,426B,475C,503G,517F,524E,538B,580C,615B,629C,650G,678X"
+  },
+  "And the dominant approach: the fifth of the next chord, leading strongly into its root. It's the sound of a perfect cadence in miniature.": {
+   "f": "099519cd769e.mp3",
+   "d": 7.77,
+   "v": "0X,4B,41E,48A,56B,86A,101B,106C,117B,145C,166B,187C,194G,201B,222C,243B,250F,292B,348D,362B,390F,411C,418B,425F,446C,453B,481C,509B,551C,565B,579F,586A,594C,624B,631C,666B,708A,716B,722C,728B,770X"
+  },
+  "Approach notes give your lines direction. Use them on purpose.": {
+   "f": "5230128f54ea.mp3",
+   "d": 3.9,
+   "v": "0X,1C,5A,13C,26B,47C,61B,89A,97B,108E,115H,122D,129C,136B,150C,164B,227C,241B,283A,291E,299A,308C,326A,336B,341C,346B,381X"
+  }
+ }
+}

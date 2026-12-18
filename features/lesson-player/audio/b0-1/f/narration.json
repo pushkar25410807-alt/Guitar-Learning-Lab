@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Welcome to the bass! The bass guitar is the bridge between rhythm and harmony. It locks with the drums to make people move, and it plays the root of each chord so the harmony makes sense. Take it away, and the song feels empty.": {
+   "f": "c200c290d981.mp3",
+   "d": 13.08,
+   "v": "0X,2B,7F,12C,19B,33A,41B,60A,68C,91B,119C,133B,140A,148C,156B,184C,205D,219B,247A,263B,269C,275B,289A,301B,338G,345B,359C,380B,387D,401C,408A,416C,439B,446C,467B,488D,502F,530B,565D,572A,582B,606C,613A,621B,638A,649B,658A,668C,672B,690G,704C,718B,725A,733C,759B,780A,788B,814G,821B,842F,877B,891C,898B,905D,919C,926A,934B,947C,968B,989C,1010B,1024C,1052B,1066C,1080B,1101E,1108F,1115C,1136B,1150C,1164B,1192E,1213G,1227B,1248C,1262B,1269C,1290B,1304X"
+  },
+  "The bass has two jobs. Rhythm: play in time with the kick drum, steady and confident. Harmony: play the root, the note the chord is named after, so everyone hears where the music is.": {
+   "f": "2a02966f0612.mp3",
+   "d": 10.28,
+   "v": "0X,4B,18C,25B,46C,53B,102D,112C,116A,125B,144C,172F,179B,193C,200A,211C,230B,251D,272B,279F,286B,293A,301C,318B,325A,336B,343C,349E,356A,367B,380C,387B,415C,422D,436C,443A,451G,456B,461C,482B,489C,524D,544C,552A,560C,572B,579A,587C,605B,626A,635B,668C,682B,696F,717B,745C,759B,773C,787G,801C,815B,829F,836C,850G,857B,864F,878B,906C,913B,920F,927C,934B,976C,997B,1025X"
+  },
+  "A standard bass has four strings, tuned E, A, D, G, the same as the lowest four strings of a guitar, but an octave lower. It has a long neck and thick strings, so notes are deep and sustain well.": {
+   "f": "b7d2fefa887d.mp3",
+   "d": 11.35,
+   "v": "0X,1B,21D,35B,49A,57C,73B,101A,109E,122F,129B,143C,157B,192C,206B,241C,255B,304C,318B,339C,346B,353A,361B,377C,405B,426G,433B,468C,482B,510C,524D,534C,538A,548B,576D,583A,591B,614G,621B,628C,635B,670C,698B,712C,740F,754E,768C,789B,831C,838B,859C,866B,894C,915B,922C,950B,971C,978B,1013C,1020B,1062C,1069B,1083F,1097C,1111E,1125B,1132X"
+  },
+  "Great bass players often play very few notes. One well-timed root note, held for the right length, can move a whole room. Listen to just roots, in time.": {
+   "f": "0ce3f6df57de.mp3",
+   "d": 9.07,
+   "v": "0B,20A,28C,43B,50A,58C,78B,85C,92B,106E,113G,120B,127A,135C,154B,161G,168B,175C,182B,196G,203B,217C,231B,266C,287F,301D,308C,315F,329C,336B,343D,362C,367B,406C,420B,427C,455B,483G,497B,518C,560B,581G,588F,595E,623F,630A,638F,645C,652B,673C,694B,715C,722B,771F,792B,806A,814B,848C,883B,904X"
+  },
+  "You're the foundation of the band. Let's build it, step by step.": {
+   "f": "49e110f50552.mp3",
+   "d": 3.8,
+   "v": "0X,2B,7F,18A,26B,31G,43C,50E,57B,64C,71B,99G,106B,113A,121B,136C,157B,164C,199B,206A,214E,231F,238B,245C,252B,280A,288E,308B,336C,343A,359B,369X"
+  }
+ }
+}

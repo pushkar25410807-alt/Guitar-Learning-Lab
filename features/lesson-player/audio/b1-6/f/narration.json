@@ -1,0 +1,25 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "Bass strings ring for a long time, and the open strings vibrate in sympathy with the notes you play. Without muting, the low end gets muddy. Good bassists control every string.": {
+   "f": "b24742f49c38.mp3",
+   "d": 10.39,
+   "v": "0X,6B,11C,16B,44C,51F,72B,93G,100B,107E,135B,142C,163B,177A,185C,195B,216C,223A,231F,250B,264C,278B,292A,300C,312A,326B,332C,337B,379C,386B,435C,463B,484A,492H,501C,508B,515C,522A,531C,545A,557B,576C,583A,591B,647C,675F,682C,696B,703A,711C,718B,738A,746B,781C,808B,814F,819A,827C,840B,875F,903B,917E,938F,945C,959G,966B,987C,1008B,1036X"
+  },
+  "To stop a fretted note, simply release the pressure, keeping the finger touching the string. To stop an open string, touch it with a free fretting finger, or with the plucking finger.": {
+   "f": "3533e38f5d5b.mp3",
+   "d": 9.86,
+   "v": "0X,2B,21C,28A,36E,46G,60B,88C,116B,214A,228B,251C,258A,266B,310G,324B,331C,338B,345D,359B,429C,436B,457C,499B,520C,527A,535F,547B,554C,561A,569F,594B,615C,622B,636A,651B,655D,666C,673B,680C,687B,694F,708G,722B,743G,757B,785G,792C,799B,813C,820B,834F,848E,855F,869B,876A,884D,897B,932G,939B,953C,974B,981X"
+  },
+  "In the plucking hand, rest the thumb on the E string when playing higher strings, so it stays silent. When you play the D or G strings, the thumb can slide down to rest across the lower strings. This is called the floating thumb.": {
+   "f": "915af6c9db1a.mp3",
+   "d": 12.95,
+   "v": "0X,1B,13A,21D,32B,53C,88B,109A,118C,125B,160D,170C,174A,182D,188B,256F,270A,278C,294B,301C,329B,350C,364B,399C,406H,413C,420B,434C,441B,476A,484B,492C,506B,527C,555F,562B,569A,577C,601B,608F,622B,664E,671B,727C,741B,783D,790A,798C,819B,840D,847B,868C,882E,889F,910C,924B,938D,957C,962B,980C,994B,1001F,1008B,1022C,1036B,1064C,1092B,1141F,1169A,1182B,1187G,1199B,1255C,1262E,1269A,1282B,1290X"
+  },
+  "Clean low end makes the whole band sound better. Great work.": {
+   "f": "d935a15bfd59.mp3",
+   "d": 3.99,
+   "v": "0X,5B,32C,53F,60C,81B,95C,109B,123C,130E,144A,156B,164A,172B,202C,216A,224C,233A,241B,254C,261A,275C,292B,327F,341B,390X"
+  }
+ }
+}

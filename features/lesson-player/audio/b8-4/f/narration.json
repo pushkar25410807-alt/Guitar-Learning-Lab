@@ -1,0 +1,30 @@
+{
+ "voice": "bf_alice",
+ "lines": {
+  "The five-string bass adds a low B string, extending the range down to B. It gives modern pop, gospel, metal and film scores their deep, powerful low end.": {
+   "f": "fa3cdc0e1b49.mp3",
+   "d": 9.49,
+   "v": "0X,4B,10C,16G,23C,30B,51C,58B,65A,73C,91B,105C,119B,133C,161A,169B,208C,215B,229C,257B,278C,285B,320F,327C,334B,362C,369E,376B,383C,397B,432C,460B,495G,502B,509A,517D,523B,535A,543D,555C,560A,571B,608A,616F,638A,648C,653B,664E,671F,685G,699B,706A,714B,762C,769B,797A,813C,831E,845G,859H,873C,880F,894C,929B,943X"
+  },
+  "On the B string: open B, C at one, D at three, E at five, the same E as your open E string, F at six, G at eight, and A at ten.": {
+   "f": "4b0dbddf83b1.mp3",
+   "d": 8.06,
+   "v": "0X,7B,15A,23B,56C,70B,104C,109A,118B,126A,134B,181A,194F,200D,205B,268C,289B,317G,331H,338C,345B,352G,366B,387C,394A,402B,426C,433F,447A,455C,463B,477C,512B,561C,575G,582F,589B,610C,624B,666C,680B,708C,736B,764C,792B,799X"
+  },
+  "The low B lets you play lines in one position instead of shifting. A line in D can stay around the third to fifth frets, using the B string for the low notes.": {
+   "f": "96073df02c7b.mp3",
+   "d": 9.77,
+   "v": "0X,5C,12H,19C,33A,41B,75C,82B,103A,116B,121C,125B,132H,139C,146B,188F,202E,209A,225B,260C,288B,337C,344G,351B,358C,372B,379A,389C,413B,427C,434B,504F,525B,539C,546B,553C,560A,568C,573E,577A,585B,612C,626B,647G,661C,668G,675B,682G,689B,696C,703A,717B,733C,747B,789A,797B,865G,879B,886C,914F,921C,935B,942A,953B,972X"
+  },
+  "More strings means more muting. Rest the thumb on the B string when playing higher, and use the floating thumb technique across both low strings.": {
+   "f": "3efe9a37fb2b.mp3",
+   "d": 8.36,
+   "v": "0X,1B,4X,6A,10E,18F,32B,67A,75B,101A,110E,117F,123A,132B,148C,162B,183C,218F,225C,232B,267D,277C,281A,286D,291A,299B,306A,313B,364F,378A,386H,396C,417D,438C,459B,466C,494B,529G,543B,585C,592A,600B,605C,623B,644C,665D,686B,693A,701C,719B,733H,740C,754B,782C,789B,831X"
+  },
+  "Use the low B for impact. A little goes a long way.": {
+   "f": "6380b901f9c9.mp3",
+   "d": 3.67,
+   "v": "0X,2B,44H,51C,58A,66B,96G,103C,117B,124A,132C,160B,174C,209G,216B,230E,251F,258B,265C,272A,285E,300F,314C,321B,328C,335B,356X"
+  }
+ }
+}
