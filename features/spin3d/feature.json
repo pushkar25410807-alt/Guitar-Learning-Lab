@@ -1,10 +1,13 @@
 {
   "name": "Turning 3D header guitar",
-  "about": "The guitar in the header soundhole as a 3D model that turns once every 10 seconds (Settings > Header guitar). Remove this folder or take it out of features/enabled.json to go back to the still picture.",
+  "about": "The guitar in the header soundhole as a 3D model that turns once every 10 seconds (Settings > Header guitar). Remove this folder or take it out of features/enabled.json to go back to the still picture. It also stores the 3D engine for offline use, so the turning guitar (and lesson videos) start without a download.",
   "js": [
     "features/spin3d/spin3d.js"
   ],
   "css": [
     "features/spin3d/spin3d.css"
+  ],
+  "assets": [
+    "features/lesson-player/three.module.min.js"
   ]
 }

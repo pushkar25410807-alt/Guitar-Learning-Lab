@@ -91,6 +91,7 @@ html = f"""<!DOCTYPE html>
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
 
 assets = ["./", "index.html", "manifest.webmanifest"] + files_js + files_css + feature_assets + ["icons/" + f for f in sorted(os.listdir(os.path.join(ROOT, "icons")))]
+assets = list(dict.fromkeys(assets))   # each file once: the offline cache refuses a list with repeats
 sw = f"""/* Offline support: everything the app needs is cached on install; fonts and pdf.js are cached the first time they load. */
 const V="gll-{VERSION}";
 const ASSETS={json.dumps(assets)};
