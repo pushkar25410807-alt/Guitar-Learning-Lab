@@ -11,6 +11,7 @@
 const {h, icon, S, go} = App;
 const SC=['#EF6A4A','#F2B24D','#F3D35A','#4FA391','#5B95F5','#A78BFA'];
 const LIVE=()=>S.get("logoLive", true);
+const FX={a:0.26, r:0.30, white:0.30, pow:4};   // how strongly a dot swells when it shimmers
 const reduce=()=>document.documentElement.dataset.motion==="reduce" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 /* ---------------- the logo: the startup guitar in dots ---------------- */
@@ -37,8 +38,9 @@ function drawLogo(cv,t,live){ const P=dots(), bx=[100,46,300,610], W=cv.width, H
   g.translate((W-(bx[2]-bx[0])*k)/2,(H-(bx[3]-bx[1])*k)/2); g.scale(k,k); g.translate(-bx[0],-bx[1]); g.globalCompositeOperation='lighter';
   // live: individual dots swell and dim slowly, each on its own timing; a gentle bump, not a flash
   for(const p of P){ const base= p.role==='guard'? 0.55 : 1; let a=base, r= p.role==='hw'? 2.3 : 2.9;
-    if(live){ const sn=Math.max(0,Math.sin(t*p.sp+p.ph)), w=sn*sn*sn*sn*(3-2*sn); a=base*(0.84+0.16*w) + (p.role==='guard'? 0.14*w : 0); r*=1+0.16*w; }
-    g.globalAlpha=Math.min(1,a); g.fillStyle=p.col; g.fillRect(p.x-r,p.y-r,r*2,r*2); }
+    let w=0; if(live){ const sn=Math.max(0,Math.sin(t*p.sp+p.ph)); w=Math.pow(sn,FX.pow)*(3-2*sn); a=base*(1-FX.a+FX.a*w) + (p.role==='guard'? 0.14*w : 0); r*=1+FX.r*w; }
+    g.globalAlpha=Math.min(1,a); g.fillStyle=p.col; g.fillRect(p.x-r,p.y-r,r*2,r*2);
+    if(w>0.05 && FX.white>0){ g.globalAlpha=FX.white*w; g.fillStyle='#fff'; const q=r*0.6; g.fillRect(p.x-q,p.y-q,q*2,q*2); } }
   g.globalCompositeOperation='source-over'; g.globalAlpha=1; }
 const logos=new Set();
 let last=0;
@@ -111,5 +113,5 @@ try{ const st=App.screens.settings, sb=st.build;
       return h("label",{class:"hx-opt"}, i, h("span",{}, h("b",{text:label}), h("span",{class:"tiny muted", text:sub}))); };
     b.appendChild(App.card(App.h2row("Header logo"), mk("true","Live","The guitar's dots shimmer softly"), mk("false","Static","The guitar stays still"))); };
 }catch(e){}
-window.__header2={ upgradeAll, drawLogo };
+window.__header2={ upgradeAll, drawLogo, FX, dots };
 })();
