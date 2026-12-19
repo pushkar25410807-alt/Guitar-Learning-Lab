@@ -38,3 +38,4 @@
 .shead.hx > .hx-logo, .shead.hx > .back{order:0} .shead.hx > .tt{order:1; flex-basis:auto!important} .shead.hx > .hx-sh{order:2}
 /* the speaker in every header shows the sound state, so the floating "sound off" banner is not needed */
 #audioBanner{display:none!important}
+.shead.hx h1.hx-2l{white-space:normal; line-height:1.08}
