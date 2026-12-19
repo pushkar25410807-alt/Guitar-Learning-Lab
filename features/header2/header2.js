@@ -68,9 +68,16 @@ function paintSound(){ const on=soundOn(); document.querySelectorAll(".hx-snd").
 { const prev=window.onSoundState; window.onSoundState=function(){ try{ prev&&prev(); }catch(e){} paintSound(); }; }
 setInterval(()=>{ if(!document.hidden) paintSound(); }, 1500);
 function initials(){ try{ const u=window.Users&&Users.cur(); const n=((u&&u.name)||"").trim(); return n? n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase() : "?"; }catch(e){ return "?"; } }
-function guitarArt(){ try{ return Guitar.art(Guitar.id,{w:26,h:70,rotate:32}); }catch(e){ return ""; } }
+/* the guitar circle: the chosen guitar standing upright, its name curved round the top like a soundhole label */
+const HX_NAMES={acoustic:"Acoustic", classical:"Classical", twelve:"12-String", electric_sc:"Electric SC", electric_hb:"Electric HB", hollow:"Hollow-body", bass4:"Bass 4", bass5:"Bass 5"};
+let hxArcN=0;
+function guitarArt(){ try{ const C=70, gh=C*0.76, gw=gh*120/320, top=C*0.19, rr=C/2-5.2, a=1.25, id="hxarc"+(++hxArcN);
+    const name=HX_NAMES[Guitar.id]||Guitar.def.name;
+    return `<svg class="hx-name" viewBox="0 0 ${C} ${C}" width="${C}" height="${C}" aria-hidden="true"><defs><path id="${id}" d="M ${C/2-rr*Math.sin(a)} ${C/2-rr*Math.cos(a)} A ${rr} ${rr} 0 0 1 ${C/2+rr*Math.sin(a)} ${C/2-rr*Math.cos(a)}"/></defs>
+      <text font-size="6.25" font-weight="500" letter-spacing=".25" fill="rgba(195,202,214,.78)"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${name}</textPath></text></svg>
+      <div class="hx-gart" style="left:${(C-gw)/2}px;top:${top}px;width:${gw}px;height:${gh}px">${Guitar.art(Guitar.id,{w:gw,h:gh})}</div>`; }catch(e){ return ""; } }
 function cluster(){
-  const ctr=h("button",{type:"button", class:"hx-ctr", "aria-label":"Your guitar. Tap to change.", html:guitarArt(), onclick:()=>{ try{ Guitar.pickSheet(()=>{}); }catch(e){} }});
+  const ctr=h("button",{type:"button", class:"hx-ctr", "aria-label":"Your guitar: "+(HX_NAMES[Guitar.id]||"")+". Tap to change.", html:guitarArt(), onclick:()=>{ try{ Guitar.pickSheet(()=>{}); }catch(e){} }});
   const items=[
     ["hx-user", ()=>{ try{ window.UserMenu(); }catch(e){ go("settings"); } }, "Switch user", `<b>${initials()}</b>`],
     ["updbtn hx-upd", ()=>{ try{ AppUpdate.tap(); }catch(e){} }, "Check for app updates", icon("loop",15,2.4)],
@@ -81,7 +88,7 @@ function cluster(){
   const c=h("div",{class:"hx-sh", role:"group", "aria-label":"Guitar and controls"}, h("span",{class:"hx-glow", "aria-hidden":"true"}), ctr);
   items.forEach(([cls,fn,label,html],k)=>{ const b=h("button",{type:"button", class:"hx-o "+cls, "aria-label":label, title:label, html, onclick:fn}); b.style.setProperty("--a", (-90+k*60)+"deg"); c.appendChild(b); });
   return c; }
-document.addEventListener("guitarchange",()=>document.querySelectorAll(".hx-ctr").forEach(b=>b.innerHTML=guitarArt()));
+document.addEventListener("guitarchange",()=>document.querySelectorAll(".hx-ctr").forEach(b=>{ b.innerHTML=guitarArt(); b.setAttribute("aria-label","Your guitar: "+(HX_NAMES[Guitar.id]||"")+". Tap to change."); }));
 
 /* ---------------- rebuild each screen header into the new layout ---------------- */
 function greetingOf(text){ return String(text||"").split(",")[0].trim(); }
