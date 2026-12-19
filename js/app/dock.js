@@ -89,7 +89,7 @@ function draw(){
         <circle cx="${x}" cy="${postY}" r="3.4" fill="${on?'#4a2e08':'#2a2f37'}"/><circle cx="${x}" cy="${postY}" r="3.4" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".6"/>`;
     s+=`<text x="${x}" y="${postY-14}" text-anchor="middle" font-size="9.5" font-weight="${on?800:600}" fill="${on?'#fff':OFF}" font-family="${FONT}">${k.name}</text>`; });
   // "Crafted by" and the signature, centred on the neck
-  { const box=SIG.box, sh=17, sw=sh*box[2]/box[3], gx=Math.round(42*sc), cb=6.5, gy=NC-(cb+2+sh)/2+cb+2;
+  { const box=SIG.box, sh=14.5, sw=sh*box[2]/box[3], gx=Math.round(50*sc), cb=6, gy=NC-(cb+2+sh)/2+cb+2;   // clear of the iPhone's rounded corner
     s+=`<text x="${gx}" y="${gy-2.5}" text-anchor="middle" font-size="${cb}" font-weight="500" letter-spacing=".02em" fill="rgba(195,202,214,.75)" font-family="${FONT}">Crafted by</text>
         <svg x="${gx-sw/2}" y="${gy}" width="${sw}" height="${sh}" viewBox="${box.join(" ")}"><g fill="url(#d2sig)"><path d="${SIG.w1}"/><path d="${SIG.w2}"/><path d="${SIG.sw}"/></g></svg>`; }
   // the arrow on the tip, on the head's centre line

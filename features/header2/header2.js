@@ -106,12 +106,19 @@ function upgradeAll(){ document.querySelectorAll(".screen").forEach(upgrade); }
 document.addEventListener("screen", ()=>{ upgradeAll(); });
 setTimeout(upgradeAll, 0);
 
+/* ---------------- grille cloth on the header (on by default; Settings > Header texture) ---------------- */
+const GRILLE=()=>S.get("hdrGrille", true);
+const paintGrille=()=>document.documentElement.classList.toggle("hx-grille", !!GRILLE());
+paintGrille();
+
 /* ---------------- Settings: live or static logo ---------------- */
 try{ const st=App.screens.settings, sb=st.build;
   st.build=function(b,p,el){ sb.call(this,b,p,el);
     const mk=(val,label,sub)=>{ const i=h("input",{type:"radio", name:"logoLive", value:val}); i.checked= String(LIVE())===val; i.onchange=()=>{ S.set("logoLive", val==="true"); redrawAll(); };
       return h("label",{class:"hx-opt"}, i, h("span",{}, h("b",{text:label}), h("span",{class:"tiny muted", text:sub}))); };
-    b.appendChild(App.card(App.h2row("Header logo"), mk("true","Live","The guitar's dots shimmer softly"), mk("false","Static","The guitar stays still"))); };
+    b.appendChild(App.card(App.h2row("Header logo"), mk("true","Live","The guitar's dots shimmer softly"), mk("false","Static","The guitar stays still")));
+    b.appendChild(App.card(App.h2row("Header texture"), h("p",{class:"tiny muted", text:"A fine amplifier grille cloth behind the header, or the plain colour."}),
+      App.seg([["on","Grille cloth"],["off","Plain"]], GRILLE()? "on":"off", v=>{ S.set("hdrGrille", v==="on"); paintGrille(); }))); };
 }catch(e){}
-window.__header2={ upgradeAll, drawLogo, FX, dots };
+window.__header2={ upgradeAll, drawLogo, FX, dots, paintGrille };
 })();

@@ -136,7 +136,7 @@ function prompt(x,r,a){ x.save(); x.globalAlpha=a;
   x.globalAlpha=a; x.textAlign='center'; x.shadowBlur=0;     // no shadow: it darkened the string dots behind the words into a band
   const yb=promptBase(x); x.font=`700 19px ${FONT}`; x.fillStyle='#C3CAD6'; x.fillText('Tap the pick to',200,yb-32);
   x.font=`800 25px ${FONT}`; const L2='Enter the world of guitar', tw=x.measureText(L2).width, g=x.createLinearGradient(200-tw/2,0,200+tw/2,0), off=(r*0.2)%1;
-  for(let k=0;k<=10;k++){ const q=k/10; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,(q+off)%1)), 0.6)); }
+  for(let k=0;k<=10;k++){ const q=k/10; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,((q-off)%1+1)%1)), 0.6)); }
   x.fillStyle=g; x.fillText(L2,200,yb); x.restore(); }
 // the two lines sit above the strings with the same gap as the credit has below them
 const STR_TOP=HY-240, STR_BOT=HY+240; let pbKey="", pbVal=HY-168;
@@ -180,7 +180,7 @@ function signature(T){
   // the ink: string colours softened towards white, drifting slowly (the same recipe as the "Enter the world of guitar" line)
   sx.setTransform(sigS,0,0,sigS,-SIG.box[0]*sigS,-SIG.box[1]*sigS);
   const g=sx.createLinearGradient(SIG.box[0],0,SIG.box[0]+SIG.box[2],0), off=(T*0.2)%1;
-  for(let k=0;k<=10;k++){ const q=k/10; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,(q+off)%1)), 0.6)); }
+  for(let k=0;k<=10;k++){ const q=k/10; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,((q-off)%1+1)%1)), 0.6)); }
   sx.setTransform(1,0,0,1,0,0);
   const soft=260, u1=eio(seg(T,...SIG_W1)), u2=eio(seg(T,...SIG_W2)), u3=eio(seg(T,...SIG_SW));
   const x1=lerp(SIG.x[0],SIG.x[1]+soft,u1), x2=lerp(SIG.x[2],SIG.x[3]+soft,u2), x3=lerp(SIG.box[0],SIG.box[0]+SIG.box[2]+soft,u3);
