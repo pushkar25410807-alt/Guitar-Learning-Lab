@@ -11,7 +11,7 @@
 "use strict";
 if(!window.App || !App.S) { document.documentElement.classList.add("splash-off"); return; }
 const {h, S, card, h2row} = App;
-const ON=()=>S.get("splashOn", true), SND=()=>S.get("splashSound", true);
+const ON=()=>S.get("splashOn", true), SND=()=>S.get("splashSound", true), WEAVE=()=>S.get("splashWeave", true);
 const root=document.documentElement;
 const reduce=root.dataset.motion==="reduce" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 const off=()=>root.classList.add("splash-off");          // drops the dark boot cover (splash.css)
@@ -21,7 +21,7 @@ try{ const st=App.screens.settings, sb=st.build;
   st.build=function(b,p,el){ sb.call(this,b,p,el);
     const sw=(key,label)=>{ const i=h("input",{type:"checkbox", class:"sw", "aria-label":label}); i.checked=S.get(key,true); i.onchange=()=>S.set(key,i.checked); return i; };
     const row=(text,inp)=>h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text}), inp);
-    b.appendChild(card(h2row("Startup"), row("Play the startup animation when the app opens.", sw("splashOn","Startup animation")), row("Play its music (silent while the phone is on silent).", sw("splashSound","Startup music")))); };
+    b.appendChild(card(h2row("Startup"), row("Play the startup animation when the app opens.", sw("splashOn","Startup animation")), row("Play its music (silent while the phone is on silent).", sw("splashSound","Startup music")), row("Weave the amplifier grille cloth behind it (off: the plain dark background).", sw("splashWeave","Grille cloth background")))); };
 }catch(e){}
 
 // automated test browsers skip it (unless a test asks for it), so other tests are not covered for 6 s
@@ -95,9 +95,18 @@ function size(){ dpr=Math.min(2, window.devicePixelRatio||1); VW=innerWidth; VH=
 size(); addEventListener("resize", size);
 let glow=('filter' in x), sparse=1, slow=0, frames=0;
 const design=c=>c.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy);
+// the amplifier grille cloth of the header, woven across the whole screen behind everything (a 6px basketweave)
+let weavePat=null, weaveDpr=0;
+function weave(){ if(weavePat && weaveDpr===dpr) return weavePat; weaveDpr=dpr;
+  const n=Math.round(6*dpr), u=n/6, c=document.createElement("canvas"); c.width=c.height=n; const g=c.getContext("2d");
+  [[0,0,1],[3,0,0],[0,3,0],[3,3,1]].forEach(([bx,by,hor])=>{ for(let k=0;k<3;k++){
+    g.fillStyle="rgba(255,255,255,.096)"; if(hor) g.fillRect(bx*u,(by+k)*u,3*u,.55*u); else g.fillRect((bx+k)*u,by*u,.55*u,3*u);
+    g.fillStyle="rgba(0,0,0,.30)"; if(hor) g.fillRect(bx*u,(by+k+.55)*u,3*u,.45*u); else g.fillRect((bx+k+.55)*u,by*u,.45*u,3*u); } });
+  weavePat=x.createPattern(c,"repeat"); return weavePat; }
 function frame(t){
   x.setTransform(1,0,0,1,0,0); const g0=x.createRadialGradient(cv.width/2,cv.height*0.45,20,cv.width/2,cv.height*0.47,Math.max(cv.width,cv.height)*0.8);
   g0.addColorStop(0,'#151b26'); g0.addColorStop(1,'#05070a'); x.fillStyle=g0; x.fillRect(0,0,cv.width,cv.height);
+  if(WEAVE()){ const pt=weave(); if(pt){ x.fillStyle=pt; x.fillRect(0,0,cv.width,cv.height); } }
   design(x);
   // the dark of the soundhole and its ripples
   x.save(); zoomT(x,t); const ha=ease(seg(t,0.3,0.9))*(1-ease(seg(t,1.8,2.6))); if(ha>0){ x.globalAlpha=ha; x.fillStyle='#020305'; x.beginPath(); x.arc(HX,HY,88,0,7); x.fill(); x.globalAlpha=1; }
