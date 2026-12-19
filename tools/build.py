@@ -38,8 +38,8 @@ guide = guide.replace('data-part="Part VII · Reference"', 'data-part="Part VIII
 views["guide"] = guide
 
 files_js = ["js/legacy.js", "js/app/core.js", "js/app/sound.js", "js/app/guitar.js", "js/app/rig.js", "js/app/course.js", "js/app/lessons.js", "js/app/technique.js",
-            "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/session.js", "js/app/reading.js", "js/app/indian.js", "js/app/profiles.js", "js/app/rigui.js", "js/app/bass.js", "js/app/review.js", "js/app/a11y.js", "js/app/guitarart.js", "js/app/complete.js", "js/app/tuner.js", "js/app/users.js", "js/app/polish.js", "js/app/update.js", "js/app/main.js"]
-files_css = ["css/legacy.css", "css/app.css"]
+            "js/app/screens.js", "js/app/songs.js", "js/app/ear.js", "js/app/teacher.js", "js/app/notation_plus.js", "js/app/session.js", "js/app/reading.js", "js/app/indian.js", "js/app/profiles.js", "js/app/rigui.js", "js/app/bass.js", "js/app/review.js", "js/app/a11y.js", "js/app/guitarart.js", "js/app/complete.js", "js/app/tuner.js", "js/app/users.js", "js/app/polish.js", "js/app/update.js", "js/app/dock.js", "js/app/main.js"]
+files_css = ["css/legacy.css", "css/app.css", "css/dock.css"]
 # optional, self-contained features (see features/README.md): switched on by features/enabled.json
 _fe = os.path.join(ROOT, "features", "enabled.json")
 feature_assets = []   # extra files a feature wants cached for offline use
@@ -52,13 +52,6 @@ for f in files_js + files_css: h.update(open(os.path.join(ROOT, f), "rb").read()
 h.update(guide.encode())
 VERSION = time.strftime("%Y.%m.%d") + "-" + h.hexdigest()[:7]
 
-TABS = [("today", "today", "Today"), ("learn", "learn", "Learn"), ("play", "play", "Play"), ("songs", "songs", "Songs"), ("tools", "tools", "Tools")]
-ICONS = rd("js/app/core.js")
-def icon_svg(name):
-    m = re.search(r'\b%s\s*:\s*[`"\'](.*?)[`"\']\s*,' % name, ICONS)
-    inner = m.group(1) if m else ""
-    return '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % inner
-cockpit = "".join('<a href="#%s" data-tab="%s">%s<span>%s</span></a>' % (t, t, icon_svg(ic), lab) for t, ic, lab in TABS)
 
 holder = "\n".join(views[k] for k in ["today", "explorer", "chords", "guide", "practice", "metro", "notation", "songs", "circle", "drills"])
 
@@ -91,7 +84,6 @@ html = f"""<!DOCTYPE html>
 {holder}
 </div>
 {float_html}
-<nav id="cockpit" aria-label="Main">{cockpit}</nav>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 {"".join(f'<script src="{f}?v={VERSION}"></script>' + chr(10) for f in files_js)}</body>
 </html>

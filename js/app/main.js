@@ -4,10 +4,8 @@
 const {go, S, toast, Look, parseHash, h, icon} = App;
 Look.apply();
 try{ Claude.hook(); }catch(e){}
-// cockpit links route through the app
-document.querySelectorAll("#cockpit a").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); go(a.dataset.tab); }));
 // links inside content like <a href="#settings">
-document.addEventListener("click", e=>{ const a=e.target.closest && e.target.closest("a[href^='#']"); if(!a || a.closest("#cockpit") || a.closest("#view-guide")) return; const raw=a.getAttribute("href").slice(1); const [n,p]=raw.split("/"); if(App.screens[n]){ e.preventDefault(); go(n, p? decodeURIComponent(p):null); } });
+document.addEventListener("click", e=>{ const a=e.target.closest && e.target.closest("a[href^='#']"); if(!a || a.closest("#view-guide")) return; const raw=a.getAttribute("href").slice(1); const [n,p]=raw.split("/"); if(App.screens[n]){ e.preventDefault(); go(n, p? decodeURIComponent(p):null); } });
 const [hn,hp]=parseHash(); const last=S.get("last",null);
 if(hn && App.screens[hn]) go(hn,hp,{replace:true});
 else if(last && App.screens[last[0]] && !["lesson","playalong"].includes(last[0])) go(last[0],last[1],{replace:true});

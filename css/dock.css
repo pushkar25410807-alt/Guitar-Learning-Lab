@@ -1,6 +1,5 @@
-/* Headstock dock: see dock2.js. Hides the original floating dock while this feature is on. */
-body.dock2-on #cockpit{display:none}
-#dock2{position:fixed; left:0; bottom:0; width:min(100%, 560px); height:calc(78px + var(--safe-b)); z-index:50; pointer-events:none}
+/* The headstock menu: see js/app/dock.js */
+#dock2{position:fixed; left:0; bottom:0; width:min(100%, 560px); --d2k:1.25; height:calc(78px * var(--d2k) + var(--safe-b)); z-index:50; pointer-events:none}
 body.fullscreen #dock2{display:none}
 #dock2 .d2-slide{position:absolute; inset:0; transition:transform .6s cubic-bezier(.65,0,.35,1); will-change:transform}
 #dock2.d2-hidden .d2-slide{transform:translateX(calc(-100% + 32px)); transition:transform .6s cubic-bezier(.65,0,.35,1)}

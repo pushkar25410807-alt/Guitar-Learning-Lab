@@ -1,4 +1,4 @@
-/* App core: icons, storage, router, themes, background patterns, cockpit, sheets, toasts, practice log. */
+/* App core: icons, storage, router, themes, background patterns, sheets, toasts, practice log. */
 (function(){
 "use strict";
 const $ = (s, r=document)=>r.querySelector(s);
@@ -162,8 +162,6 @@ function go(name, param=null, opts={}){
   el.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>App.back());
   try{ if(typeof legacyInit==="function") legacyInit(def.legacy || "none"); }catch(e){ console.error(e); }
   try{ def.show && def.show(el.querySelector(".sbody"), param, el, prev); }catch(e){ console.error(e); }
-  // cockpit
-  $$("#cockpit a").forEach(a=>a.setAttribute("aria-current", a.dataset.tab===def.tab? "page":"false"));
   document.body.classList.toggle("fullscreen", !!(def.fullscreen && def.fullscreen()));
   const hash="#"+name+(param!=null&&param!==""?"/"+encodeURIComponent(param):"");
   try{ if(location.hash!==hash) history[opts.back||opts.replace?"replaceState":"pushState"](null,"",hash); }catch(e){}
