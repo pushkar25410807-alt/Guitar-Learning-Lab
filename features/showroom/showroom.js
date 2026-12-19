@@ -83,6 +83,19 @@ Guitar.pickSheet=function(onChange){
     sc+=poly([[0,0],[wx0,CT],[wx0,FL],[0,RH]], `linear-gradient(90deg, rgba(20,10,4,.6), rgba(20,10,4,.3)), ${WALL}`);
     sc+=poly([[W,0],[wx1,CT],[wx1,FL],[W,RH]], `linear-gradient(270deg, rgba(20,10,4,.6), rgba(20,10,4,.3)), ${WALL}`);
     sc+=poly([[0,0],[W,0],[wx1,CT],[wx0,CT]], `linear-gradient(180deg,#121418,#2a2d33)`);
+    /* false ceiling: a recessed tray with a warm LED cove round its edge (no downlights); soft and dim */
+    { const G={a:0.55, b:0.35}; {
+      const P=(u,k)=>[W/2+(u*W-W/2)*k, VPy+(0-VPy)*k];                 // ceiling point: across u (0..1), depth scale k (1 front .. s back)
+      const kf=1.0, kb=s+(1-s)*0.32, u0=0.13, u1=0.87;
+      const A=P(u0,kf), B=P(u1,kf), C=P(u1,kb), D=P(u0,kb), lip=Math.max(3, CT*0.06);
+      const pts=q=>q.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+      sc+=`<svg class="sr-a" style="left:0;top:0;overflow:visible" width="${W}" height="${CT+2}" aria-hidden="true"><defs>
+        <filter id="srCv" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="${(CT*0.05).toFixed(1)}"/></filter>
+        <filter id="srCv2" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="${(CT*0.012+0.6).toFixed(1)}"/></filter></defs>
+        <polygon points="${pts([A,B,C,D])}" fill="#0b0c0f"/>
+        <polyline points="${pts([A,D,C,B])}" fill="none" stroke="rgba(255,200,128,${G.a})" stroke-width="${(lip*2.2).toFixed(1)}" stroke-linejoin="round" filter="url(#srCv)"/>
+        <polyline points="${pts([A,D,C,B])}" fill="none" stroke="rgba(255,214,150,${G.b})" stroke-width="${(lip*0.45).toFixed(1)}" stroke-linejoin="round" filter="url(#srCv2)"/>
+        <polyline points="${pts([A,D,C,B])}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1" stroke-linejoin="round"/></svg>`; } }
     sc+=poly([[wx0,FL],[wx1,FL],[W,RH],[0,RH]], `radial-gradient(90% 70% at 50% 30%, #8a8d92, #5d6066)`);
     { const ry0=FL+Math.round((RH-FL)*0.2), rw=W*0.8; const rug=rugTex();
       sc+=`<div class="sr-a" style="left:${W/2-rw/2}px;top:${ry0}px;width:${rw}px;height:${(RH-ry0)*1.25}px;border-radius:50%;background:${rug?`url(${rug}) center/cover`:"#ddd5c6"};box-shadow:inset 0 0 0 1.5px rgba(120,105,85,.6), 0 3px 6px rgba(0,0,0,.35)"></div>`; }
