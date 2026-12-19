@@ -25,7 +25,7 @@ let DOTS=null;
 function dots(){ if(DOTS) return DOTS; DOTS=[]; const c=document.createElement('canvas'); c.width=390; c.height=660; const g=c.getContext('2d',{willReadFrequently:true});
   const PICK=[[195,420],[197,452],[200,488]], BR=[186,512,30,14], KN=[[244,470],[252,494],[256,518]];
   const grab=(draw,step,role,col)=>{ g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.clearRect(0,0,390,660); g.fillStyle='#fff'; draw(); const d=g.getImageData(0,0,390,660).data;
-    for(let y=0;y<660;y+=step){ const row=Math.round(y/step); for(let x=(row%2)*step/2;x<390;x+=step){ if(d[(Math.floor(y)*390+Math.floor(x))*4+3]>140) DOTS.push({x,y,role,col:col(x,y),u:(x-110)/190, sp:0.5+Math.random()*1.3, ph:Math.random()*6.28}); } } };
+    for(let y=0;y<660;y+=step){ const row=Math.round(y/step); for(let x=(row%2)*step/2;x<390;x+=step){ if(d[(Math.floor(y)*390+Math.floor(x))*4+3]>140) DOTS.push({x,y,role,col:col(x,y),u:(x-110)/190, sp:0.5+Math.random()*0.6, ph:Math.random()*6.28}); } } };
   grab(()=>{ g.fill(BODY); g.globalCompositeOperation='destination-out'; g.fill(GUARD); }, 6.2,'body',(x)=>gradC((x-110)/190));
   grab(()=>{ g.fill(GUARD); g.globalCompositeOperation='destination-out'; PICK.forEach(([a,b])=>g.fillRect(a-17,b-5,34,10)); g.fillRect(...BR); KN.forEach(([a,b])=>{ g.beginPath(); g.arc(a,b,7,0,7); g.fill(); }); }, 7,'guard',()=>'#dfe6f0');
   grab(()=>{ PICK.forEach(([a,b])=>g.fillRect(a-16,b-4.5,32,9)); g.fillRect(...BR); KN.forEach(([a,b])=>{ g.beginPath(); g.arc(a,b,6,0,7); g.fill(); }); }, 4,'hw',()=>'#F2B24D');
@@ -35,14 +35,14 @@ function dots(){ if(DOTS) return DOTS; DOTS=[]; const c=document.createElement('
 function drawLogo(cv,t,live){ const P=dots(), bx=[100,46,300,610], W=cv.width, H=cv.height, k=Math.min(W/(bx[2]-bx[0]), H/(bx[3]-bx[1]));
   const g=cv.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,W,H);
   g.translate((W-(bx[2]-bx[0])*k)/2,(H-(bx[3]-bx[1])*k)/2); g.scale(k,k); g.translate(-bx[0],-bx[1]); g.globalCompositeOperation='lighter';
-  // live: individual dots flare softly now and then, each on its own timing (like the startup soundhole while it waits)
+  // live: individual dots swell and dim slowly, each on its own timing; a gentle bump, not a flash
   for(const p of P){ const base= p.role==='guard'? 0.55 : 1; let a=base, r= p.role==='hw'? 2.3 : 2.9;
-    if(live){ const w=Math.pow(Math.max(0,Math.sin(t*p.sp+p.ph)),16); a=base*(0.72+0.28*w) + (p.role==='guard'? 0.25*w : 0); r*=1+0.45*w; }
+    if(live){ const sn=Math.max(0,Math.sin(t*p.sp+p.ph)), w=sn*sn*sn*sn*(3-2*sn); a=base*(0.84+0.16*w) + (p.role==='guard'? 0.14*w : 0); r*=1+0.16*w; }
     g.globalAlpha=Math.min(1,a); g.fillStyle=p.col; g.fillRect(p.x-r,p.y-r,r*2,r*2); }
   g.globalCompositeOperation='source-over'; g.globalAlpha=1; }
 const logos=new Set();
 let last=0;
-function tick(now){ requestAnimationFrame(tick); if(!LIVE() || reduce() || document.hidden) return; if(now-last<50) return; last=now;   // twenty frames a second keeps the twinkle smooth and cheap
+function tick(now){ requestAnimationFrame(tick); if(!LIVE() || reduce() || document.hidden) return; if(now-last<33) return; last=now;   // thirty frames a second keeps the slow swell smooth and still cheap
   logos.forEach(cv=>{ if(!cv.isConnected){ logos.delete(cv); return; } if(cv.offsetParent!==null) drawLogo(cv, now/1000, true); }); }
 requestAnimationFrame(tick);
 function makeLogo(){ const dpr=Math.min(2, window.devicePixelRatio||1); const cv=h("canvas",{class:"hx-logo-cv", width:String(Math.round(44*dpr)), height:String(Math.round(118*dpr)), "aria-hidden":"true"});
