@@ -1,0 +1,10 @@
+{
+  "name": "Guitar showroom",
+  "about": "The instrument chooser as a small 3D guitar shop: dark walnut wall with the eight guitars, glass name plates, a lit cone over the chosen guitar, amps on the floor and a touch-screen kiosk for Hear it, Guitar types & pickups and My rig. Remove this folder or take it out of features/enabled.json to go back to the original chooser.",
+  "js": [
+    "features/showroom/showroom.js"
+  ],
+  "css": [
+    "features/showroom/showroom.css"
+  ]
+}

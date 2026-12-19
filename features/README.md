@@ -13,3 +13,5 @@ To remove it completely: also delete its folder. Nothing outside `features/` ref
 Narration is pre-recorded with the open Kokoro voice model (Apache-2.0) into `features/lesson-player/audio/<lesson>/` (MP3, about 0.35 MB a minute, downloaded only when a video plays). Regenerate after editing a script:
 `python3 features/lesson-player/tools/narrate.py 1-5 af_heart` (only new or changed lines are rendered). Without audio files the player falls back to the phone's voice.
 
+
+- **showroom** — the instrument chooser as a 3D guitar shop: walnut wall, glass plates, a lit cone on the chosen guitar, amps and a touch-screen kiosk (Hear it, Guitar types & pickups, My rig). Take `showroom` out of `enabled.json` to bring back the original chooser.
