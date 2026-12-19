@@ -85,7 +85,9 @@ export async function open(lessonId, host){
   const neckLen=NUT-0.11; add(new THREE.BoxGeometry(neckLen,neckW,0.03), M(0x8a5a32), V(0.11+neckLen/2,0,0.005), G);
   const fbLen=NUT-0.02; add(new THREE.BoxGeometry(fbLen,neckW+0.006,0.006), mat.board, V(0.02+fbLen/2,0,BOARD_Z-0.003), G);
   for(let n=1;n<=21;n++){ const x=fx(n); if(x<0.03) break; add(new THREE.BoxGeometry(0.0022,neckW+0.006,0.0024), mat.metal, V(x,0,BOARD_Z+0.001), G); }
-  if(KIND!=="classical") [3,5,7,9].forEach(n=>add(new THREE.CylinderGeometry(0.0035,0.0035,0.002,16), mat.white, V((fx(n)+fx(n-1))/2,0,BOARD_Z+0.0005), G).rotation.x=Math.PI/2);
+  // position dots at 3, 5, 7, 9, 12 (double), 15, 17, 19 - as far up as this fretboard has frets
+  if(KIND!=="classical") [3,5,7,9,12,15,17,19].forEach(n=>{ if(fx(n)<0.03) return; const x=(fx(n)+fx(n-1))/2;
+    (n===12? [-neckW*0.26, neckW*0.26] : [0]).forEach(y=>add(new THREE.CylinderGeometry(0.0035,0.0035,0.002,16), mat.white, V(x,y,BOARD_Z+0.0005), G).rotation.x=Math.PI/2); });
   add(new THREE.BoxGeometry(0.006,neckW+0.006,0.008), M(0xf3eee2), V(NUT+0.003,0,BOARD_Z+0.002), G);   // nut
   const headMat=M((KIND==="electric"||BASS)?0xd9a066:0x6e4423);
   const EL=KIND==="electric"||BASS; const headG=add(new THREE.BoxGeometry(KIND==="twelve"?0.25:BASS?0.2:0.19,EL?0.062:0.085,0.018), headMat, V(NUT+(KIND==="twelve"?0.13:0.1),EL?0.012:0,0.004), G); headG.rotation.y=EL?0:0.18;
@@ -101,7 +103,15 @@ export async function open(lessonId, host){
   const toPeg=(sid, s, yOff=0)=>{ const p=PEGS[sid]; if(!p) return; const a=V(NUT+0.004, sy(s,NUT)+yOff, STR_Z-0.002), b=V(p.position.x, p.position.y, 0.02); const len=a.distanceTo(b); const m=new THREE.Mesh(new THREE.CylinderGeometry(0.0004,0.0004,len,5), mat.metal); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V(0,1,0), b.clone().sub(a).normalize()); G.add(m); };
   for(let s=1;s<=NS;s++){ toPeg(s,s); if(KIND==="twelve") toPeg(s+"o",s,0.0018); }
   const strings=[]; const nylon=KIND==="classical";
-  for(let s=1;s<=NS;s++){ const x0=BASS? NUT-L+0.002 : KIND==="electric"? -0.215 : -0.192, x1=NUT; const a=V(x0, sy(s,x0), 0.016), b=V(x1, sy(s,x1), STR_Z); const len=a.distanceTo(b);
+  /* the strings stay above the frets along the whole fretboard (they used to sink into it past the 7th fret, so close-ups
+     lost them): they leave the nut at STR_Z and are still 2 mm higher than the fret tops where the fretboard ends,
+     so the bridge is raised to meet them */
+  const SX0=BASS? NUT-L+0.002 : KIND==="electric"? -0.215 : -0.192, FB_END=0.02, Z_END=BOARD_Z+0.0042;
+  const BRIDGE_Z=STR_Z-(STR_Z-Z_END)*(NUT-SX0)/(NUT-FB_END);
+  { const span=Math.abs(sy(NS,SX0)-sy(1,SX0))+0.016, hgt=BRIDGE_Z-0.0035, metal=KIND==="electric"||BASS;
+    add(new THREE.BoxGeometry(0.014, span, hgt), metal? mat.metal : mat.board, V(SX0-0.002, 0, 0.0025+hgt/2), G);
+    if(!metal) add(new THREE.BoxGeometry(0.0035, span-0.01, 0.0025), mat.white, V(SX0, 0, BRIDGE_Z-0.0008), G); }
+  for(let s=1;s<=NS;s++){ const x0=SX0, x1=NUT; const a=V(x0, sy(s,x0), BRIDGE_Z), b=V(x1, sy(s,x1), STR_Z); const len=a.distanceTo(b);
     const r=BASS? 0.0009+s*0.00022 : nylon? 0.0006+s*0.00012 : 0.0004+s*0.00011;
     const sm= nylon? (s>3? M(0xd8d8d8,{metalness:0.7,roughness:0.35}) : M(0xf6f1e4,{roughness:0.3})) : (s>3||BASS? M(BASS?0xb9bec6:0xc9a45c,{metalness:0.7,roughness:0.35}) : mat.metal);
     const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,6), sm); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V(0,1,0), b.clone().sub(a).normalize()); G.add(m); strings.push({m, a, b, vib:0, base:sm});
