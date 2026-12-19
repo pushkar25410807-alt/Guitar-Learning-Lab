@@ -40,5 +40,5 @@ if("serviceWorker" in navigator && location.protocol==="https:"){
     r.addEventListener("updatefound",()=>{ const nw=r.installing; nw && nw.addEventListener("statechange",()=>{ if(nw.state==="installed" && navigator.serviceWorker.controller){ U.ready=true; paint("ready"); } }); }); }).catch(()=>{});
 }
 setTimeout(()=>check(true), 4000);
-window.AppUpdate={ check:()=>check(false), state:()=>U };
+window.AppUpdate={ check:()=>check(false), state:()=>U, tap };
 })();

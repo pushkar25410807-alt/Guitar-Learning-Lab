@@ -66,6 +66,7 @@ function phoneSwitch(){ const on=soundOn();
 function paintSw(){ const on=soundOn(); document.querySelectorAll(".phonesw").forEach(b=>{ b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); b.title= on? "Sound is on. Tap to mute the app." : "Sound is off. Tap to turn it on."; });
   const ban=document.getElementById("audioBanner"); if(ban) ban.textContent= window.APP_MUTED? "Sound muted · tap to turn on" : "Phone sound is off · tap to turn on"; }
 window.onSoundState=paintSw;
+window.UserMenu=userMenu;   // used by the header controls (features/header2)
 setInterval(()=>{ if(document.visibilityState==="visible"){ paintSw(); if(typeof audioBanner==="function") audioBanner(); } }, 1500);
 
 /* ---------- Today header: [streak / phone sound] [user / instrument] ---------- */

@@ -5,6 +5,7 @@ Each folder here is a self-contained feature. `enabled.json` lists the ones buil
 To switch a feature off: remove its name from `enabled.json` and run `python3 tools/build.py`.
 To remove it completely: also delete its folder. Nothing outside `features/` refers to it except `tools/build.py`, which reads `enabled.json`.
 
+- `header2` — every screen header the same height: the startup guitar as the logo (live with soft colour shifts, or static: Settings → Header logo), a gold "Guitar Learning Lab" line over the title, and a soundhole of controls on the right (guitar picker in the middle; user, app updates, progress, appearance, phone sound and settings round it). Sub-screens show their back button where the logo sits.
 - `splash` — 6-second startup animation (particle soundhole that becomes an electric guitar) with an original soundtrack (`startup.mp3`, made with `tools/soundtrack.py G1E3`). Settings → Startup has switches for the animation and its music. The music plays by default and follows the phone's silent mode; where the phone needs a touch before sound (iPhone), the soundhole waits with a glowing pick ("Tap the pick to / Enter the world of guitar") while its dots twinkle, and the tap is the first strum. Once playing, a tap skips. Skipped when the phone asks for reduced motion.
 - `lesson-player` — animated teacher videos (prototype, lesson 1-5). The 3D player and three.js (MIT licence) load only when a video is opened.
 

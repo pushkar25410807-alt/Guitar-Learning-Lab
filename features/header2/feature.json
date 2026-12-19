@@ -1,0 +1,10 @@
+{
+  "name": "Header v2",
+  "about": "Same-height headers: the app logo (live or static, chosen in Settings), a gold brand line over each title, and a soundhole of controls (guitar in the middle; user, updates, progress, appearance, phone sound, settings round it). Remove this folder or take it out of features/enabled.json to go back to the previous headers.",
+  "js": [
+    "features/header2/header2.js"
+  ],
+  "css": [
+    "features/header2/header2.css"
+  ]
+}
