@@ -584,10 +584,11 @@ details.qgroup .chipset{padding:0 0 10px}
 html{overflow-x:clip}   /* the band's shadow reaches past the page edges; never let it widen the page */
 :root{--theme-meta:var(--cock-bg)}   /* phones tint the status bar to match the band (core.js reads this), so iOS draws no light fade over it */
 /* iOS 26 ignores theme-color: it tints the status bar from the html/body background, or from a fixed element at the top.
-   So the page canvas takes the band colour (the body keeps the page colour and fills the screen), and a fixed strip in the
-   band colour sits behind the status bar. Not in full-screen views (lesson player, notation). */
-html{background:var(--cock-bg)}
-body{min-height:100vh; min-height:100dvh}
+   So html and body take the band colour, the page colour is painted by the fixed background layer starting below the
+   status bar, and a fixed strip in the band colour sits behind the status bar. Not in full-screen views (lesson player, notation). */
+html, body{background:var(--cock-bg)}
+#bgLayer{background:var(--bg); top:env(safe-area-inset-top, 0px)}       /* the page colour, painted below the status bar only */
+body.fullscreen{background:var(--bg)} body.fullscreen #bgLayer{top:0}
 body:not(.fullscreen)::after{content:""; position:fixed; left:0; right:0; top:0; height:env(safe-area-inset-top, 0px); background:var(--cock-bg); z-index:29; pointer-events:none}
 .screen > .shead{--hb:var(--cock-bg); background:var(--hb); color:#fff;
   /* the band reaches the screen edges and the top of the screen (status bar), but never below the header */
