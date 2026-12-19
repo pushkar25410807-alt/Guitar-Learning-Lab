@@ -1,0 +1,18 @@
+/* Headstock dock: see dock2.js. Hides the original floating dock while this feature is on. */
+body.dock2-on #cockpit{display:none}
+#dock2{position:fixed; left:0; bottom:0; width:min(100%, 560px); height:calc(78px + var(--safe-b)); z-index:50; pointer-events:none}
+body.fullscreen #dock2{display:none}
+#dock2 .d2-slide{position:absolute; inset:0; transition:transform .6s cubic-bezier(.65,0,.35,1); will-change:transform}
+#dock2.d2-hidden .d2-slide{transform:translateX(calc(-100% + 32px)); transition:transform .6s cubic-bezier(.65,0,.35,1)}
+#dock2:not(.d2-hidden) .d2-slide{transition:transform .65s cubic-bezier(.34,1.32,.64,1)}
+#dock2 .d2-svg{position:absolute; left:0; top:0; overflow:visible; display:block}
+#dock2 .d2-shadow{transition:opacity .5s ease}
+#dock2.d2-hidden .d2-shadow{opacity:0}
+#dock2 .d2-chev{transition:transform .5s ease; transform-box:view-box}
+#dock2.d2-hidden .d2-chev{transform:rotate(180deg)}
+#dock2 .d2-hit, #dock2 .d2-arrow{position:absolute; pointer-events:auto; background:none; border:0; padding:0; margin:0; cursor:pointer; -webkit-tap-highlight-color:transparent; border-radius:12px}
+#dock2 .d2-arrow{width:44px; height:44px}
+#dock2 .d2-hit:focus-visible, #dock2 .d2-arrow:focus-visible{outline:2px solid #F2B24D; outline-offset:-2px}
+#dock2.d2-hidden .d2-hits{pointer-events:none}
+@media (prefers-reduced-motion: reduce){ #dock2 .d2-slide, #dock2 .d2-shadow, #dock2 .d2-chev{transition:none!important} }
+:root[data-motion="reduce"] #dock2 .d2-slide, :root[data-motion="reduce"] #dock2 .d2-shadow, :root[data-motion="reduce"] #dock2 .d2-chev{transition:none!important}

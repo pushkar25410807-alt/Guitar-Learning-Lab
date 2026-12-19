@@ -12,3 +12,5 @@ To remove it completely: also delete its folder. Nothing outside `features/` ref
 ### Lesson-player narration
 Narration is pre-recorded with the open Kokoro voice model (Apache-2.0) into `features/lesson-player/audio/<lesson>/` (MP3, about 0.35 MB a minute, downloaded only when a video plays). Regenerate after editing a script:
 `python3 features/lesson-player/tools/narrate.py 1-5 af_heart` (only new or changed lines are rendered). Without audio files the player falls back to the phone's voice.
+
+- **dock2** — the bottom dock as a guitar headstock: six tuning keys (Today, Learn, Play, Songs, Tools, Tuner) that turn when tapped, the signature on the neck, a floating shadow, and a gold arrow that slides it away to the left and back. Take `dock2` out of `enabled.json` to bring back the floating dock.
