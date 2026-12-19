@@ -134,10 +134,16 @@ function prompt(x,r,a){ x.save(); x.globalAlpha=a;
   x.strokeStyle='#F2B24D'; x.globalAlpha=a*(0.3+0.25*Math.sin(r*3)); x.lineWidth=1.5; x.beginPath(); x.arc(HX,HY,46+5*Math.sin(r*3)+hop*10,0,7); x.stroke();
   // two lines above the soundhole: the instruction, then the promise, which shimmers slowly through the string colours
   x.globalAlpha=a; x.textAlign='center'; x.shadowBlur=0;     // no shadow: it darkened the string dots behind the words into a band
-  x.font=`700 19px ${FONT}`; x.fillStyle='#C3CAD6'; x.fillText('Tap the pick to',200,HY-200);
+  const yb=promptBase(x); x.font=`700 19px ${FONT}`; x.fillStyle='#C3CAD6'; x.fillText('Tap the pick to',200,yb-32);
   x.font=`800 25px ${FONT}`; const L2='Enter the world of guitar', tw=x.measureText(L2).width, g=x.createLinearGradient(200-tw/2,0,200+tw/2,0), off=(r*0.2)%1;
   for(let k=0;k<=10;k++){ const q=k/10; g.addColorStop(q, mix('#F6F7F9', colAt(lerp(X0,X1,(q+off)%1)), 0.6)); }
-  x.fillStyle=g; x.fillText(L2,200,HY-168); x.restore(); }
+  x.fillStyle=g; x.fillText(L2,200,yb); x.restore(); }
+// the two lines sit above the strings with the same gap as the credit has below them
+const STR_TOP=HY-240, STR_BOT=HY+240; let pbKey="", pbVal=HY-168;
+function promptBase(c){ const key=VW+"x"+VH; if(key===pbKey) return pbVal; pbKey=key;
+  const r=credit.getBoundingClientRect(), ct=(r.top-oy)/k, gap=Math.max(14, ct-STR_BOT);
+  c.save(); c.font=`800 25px ${FONT}`; const d=c.measureText('Enter the world of guitar').actualBoundingBoxDescent||6; c.restore();
+  pbVal=STR_TOP-gap-d; return pbVal; }
 function strumFx(x,d){ if(d<0||d>0.5) return;      // after the tap: the pick sweeps across the strings with a colour trail
   const fade=1-cl((d-0.32)/0.18), u=eio(cl(d/0.32)), fx=lerp(X0,X1,u);
   for(let k=10;k>=0;k--){ const tx=lerp(X0,X1,eio(cl((d-k*0.012)/0.32))); x.save(); x.globalAlpha=(1-k/11)*0.7*fade; x.fillStyle=colAt(tx); x.beginPath(); x.arc(tx,HY,9*(1-k/14),0,7); x.fill(); x.restore(); }
