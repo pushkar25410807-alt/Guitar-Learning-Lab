@@ -18,8 +18,8 @@ export async function attach({ THREE, scene, floor }){
       if(/^g3_/.test(n)) drop.push(o);
       else if(n==="hanger"){ o.geometry.computeBoundingBox(); const bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); if(bb.max.x<-0.4 && bb.min.y<0.1) drop.push(o); } });
     drop.forEach(o=>o.parent&&o.parent.remove(o));
-    /* the snake plant stands 2 cm further right, so more of the wall guitar shows */
-    const PDX=0.02;
+    /* the snake plant stands 3 cm further right, so more of the wall guitar shows */
+    const PDX=0.03;
     eraseStandShadow(THREE, gltf.scene, PDX);
     gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } }); }
   lamps(THREE, gltf.scene);
@@ -97,7 +97,7 @@ function lamps(THREE, root){
   const round=glowTex(THREE,"round"), cone=glowTex(THREE,"cone"), column=glowTex(THREE,"column");
   const WALL=-1.66;
   /* floor lamp */
-  const LX=-0.79, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
+  const LX=-0.81, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
   add(new THREE.BoxGeometry(0.2,0.008,0.17), black, LX, 0.004, LZ);   // base plate, resting on the floor
   add(new THREE.BoxGeometry(F,H,D), wood, LX-Wd/2+F/2, 0.008+H/2, LZ);
   add(new THREE.BoxGeometry(F,H,D), wood, LX+Wd/2-F/2, 0.008+H/2, LZ);
