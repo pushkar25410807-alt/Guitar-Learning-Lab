@@ -78,13 +78,17 @@ Guitar.pickSheet=function(onChange){
           <div class="sr-kacts">
             <button type="button" class="sr-kb pri sr-in" style="--i:3" data-act="hear"><span class="sr-ic">${PLAY}</span><span>Hear it</span></button>
             <button type="button" class="sr-kb sr-in" style="--i:4" data-act="learn"><span class="sr-ic">${App.icon("book")}</span><span>Guitar types<br>&amp; pickups</span></button>
-            <button type="button" class="sr-kb sr-in" style="--i:5" data-act="rig"><span class="sr-ic">${App.icon("bolt")}</span><span>My rig</span></button></div></div></div>
+            <button type="button" class="sr-kb sr-in" style="--i:5" data-act="rig"><span class="sr-ic">${App.icon("bolt")}</span><span>My rig</span></button></div></div>
+          <div class="sr-more" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>
         <div class="sr-kbtn"></div></div></div>`;
     room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}`;
     sh.querySelector(".grab") && sh.insertBefore(sh.querySelector(".grab"), null);
 
     /* state */
-    const kname=room.querySelector(".sr-kname"), kopt=room.querySelector(".sr-kopt");
+    const kname=room.querySelector(".sr-kname"), kopt=room.querySelector(".sr-kopt"), kin=room.querySelector(".sr-kin"), more=room.querySelector(".sr-more");
+    /* the kiosk screen scrolls with a swipe when its content is taller than the screen; a soft fade and a gold chevron say there is more */
+    const moreCheck=()=>{ more.classList.toggle("show", kin.scrollTop+kin.clientHeight < kin.scrollHeight-2); };
+    kin.addEventListener("scroll", moreCheck, {passive:true});
     function paint(swing){ const id=Guitar.id;
       room.querySelectorAll(".sr-g").forEach(g=>{ const on=g.dataset.id===id; g.classList.toggle("on", on); g.querySelector(".sr-hit").setAttribute("aria-pressed", on? "true":"false");
         if(on && swing && !reduce()){ const a=g.querySelector(".sr-art"); a.classList.remove("swing"); void a.offsetWidth; a.classList.add("swing"); } });
@@ -95,7 +99,7 @@ Guitar.pickSheet=function(onChange){
       kopt.classList.toggle("four", !!d.bass);
       if(d.pick) chipRow([["neck","Neck"],["middle","Middle"],["bridge","Bridge"]], Guitar.pickpos, v=>{ Guitar.set({pickpos:v}); paint(); onChange&&onChange(); });
       else if(d.bass) chipRow(Object.keys(Guitar.BSTYLE).map(k=>[k,Guitar.BSTYLE[k][0]]), Guitar.bstyle, v=>{ Guitar.set({bstyle:v}); Guitar.load().then(()=>Guitar.riff()); paint(); onChange&&onChange(); });
-      kopt.hidden=!(d.pick||d.bass); }
+      kopt.hidden=!(d.pick||d.bass); requestAnimationFrame(moreCheck); }
     function swap(){ if(reduce()) return paint(true); const scr=room.querySelector(".sr-scr"); scr.classList.remove("swap"); void scr.offsetWidth; scr.classList.add("swap"); setTimeout(()=>paint(false), 180); }
     room.addEventListener("click", e=>{
       const hit=e.target.closest(".sr-hit");
@@ -109,6 +113,7 @@ Guitar.pickSheet=function(onChange){
       else if(b.dataset.act==="learn"){ close(); go("guide","g-tg-pickups"); } });
     paint(false);
     if(!reduce()) room.classList.add("boot");
+    setTimeout(moreCheck, 900);
   },{label:"Choose your instrument"});
 };
 

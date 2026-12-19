@@ -41,7 +41,13 @@
 .sr-scr.swap .sr-kname{animation:srSwap .36s ease-in-out}
 @keyframes srSheen{to{transform:translateX(60%)}}
 @keyframes srSwap{0%{opacity:1; transform:none} 50%{opacity:0; transform:translateY(-3px)} 100%{opacity:1; transform:none}}
-.sr-kin{position:relative; padding:7px 6px 6px}
+.sr-kin{position:absolute; inset:0; padding:7px 6px 10px; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; scrollbar-width:none}
+.sr-kin::-webkit-scrollbar{display:none}
+.sr-more{position:absolute; left:0; right:0; bottom:0; height:30px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:2px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(14,12,10,0), rgba(14,12,10,.92) 70%); opacity:0; transition:opacity .25s}
+.sr-more.show{opacity:1}
+.sr-more svg{width:16px; height:16px; fill:none; stroke:#F2B24D; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; animation:srNudge 1.6s ease-in-out infinite}
+@keyframes srNudge{0%,100%{transform:translateY(0)} 50%{transform:translateY(2px)}}
 .sr-k1{padding:0 2px; font:800 7.5px/1 Inter,-apple-system,sans-serif; letter-spacing:.14em; color:#F2B24D}
 .sr-kname b{display:block; padding:4px 2px 0; font:800 15px/1.05 Inter,-apple-system,sans-serif; white-space:nowrap; color:#fff}
 .sr-kname span{display:block; padding:2px 2px 6px; font:600 9.5px/1.2 Inter,-apple-system,sans-serif; color:rgba(244,237,226,.8)}
