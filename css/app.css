@@ -596,3 +596,15 @@ body:not(.fullscreen)::after{content:""; position:fixed; left:0; right:0; top:0;
 .screen > .shead .act :is(button, a):not(.uchip):not(.phonesw):not(.instbadge){color:#fff}
 .screen > .shead .updbtn:not(.has):not([data-state="ok"]){background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.16); color:var(--cock-off)}
 .screen > .shead .updbtn .udot{border-color:var(--hb)}
+
+/* the "Switching to bass / guitar" screen that covers the restart (js/app/guitar.js) */
+.famswitch{position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; opacity:0; transition:opacity .5s ease;
+  background:radial-gradient(60% 45% at 50% 42%, #2a1f12, #0b0a09 75%); font-family:Inter,-apple-system,sans-serif; text-align:center}
+.famswitch.in{opacity:1} .famswitch.now{transition:opacity .5s ease}
+.famswitch .fs-art{position:relative; width:94px; height:250px} .famswitch .fs-art svg{position:relative; width:100%; height:100%}
+.famswitch .fs-glow{position:absolute; inset:-30px; background:radial-gradient(50% 50% at 50% 40%, rgba(255,226,170,.35), transparent 70%)}
+.famswitch .fs-k{font:800 11px/1 Inter,-apple-system,sans-serif; letter-spacing:.16em; color:#F2B24D}
+.famswitch .fs-t{font:800 22px/1.2 Inter,-apple-system,sans-serif; color:#fff}
+.famswitch .fs-bar{width:160px; height:4px; border-radius:2px; background:rgba(255,255,255,.12); overflow:hidden}
+.famswitch .fs-bar i{display:block; height:100%; background:linear-gradient(90deg,#F2B24D,#FFE2A6)}
+.famswitch .fs-s{font:500 11px/1.45 Inter,-apple-system,sans-serif; color:rgba(244,237,226,.65)}

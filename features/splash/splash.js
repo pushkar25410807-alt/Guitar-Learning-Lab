@@ -26,7 +26,7 @@ try{ const st=App.screens.settings, sb=st.build;
 
 // automated test browsers skip it (unless a test asks for it), so other tests are not covered for 6 s
 const underTest=navigator.webdriver && !localStorage.getItem("splash-test");
-if(!ON() || reduce || underTest){ off(); return; }
+if(!ON() || reduce || underTest || window.__famSwitched){ off(); return; }   // no startup animation right after switching between guitar and bass
 
 /* ---------------- drawing ---------------- */
 const W=390, H=844, DUR=6.0, FADE0=4.3, GS=0.6, GD=1.5, GOFF=1.85, STRUMS=[3.7], TITLE=3.6;

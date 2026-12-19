@@ -31,16 +31,49 @@ function rugTex(){ if(RUG) return RUG; const c=document.createElement("canvas");
   try{ RUG=c.toDataURL("image/jpeg",.85); }catch(e){ RUG=""; } return RUG; }
 
 
+/* the portal: the room opens out of the header's guitar circle while the page zooms towards it, and closes back into it */
+const ease=t=>t<.5? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+function portalOrigin(){ const c=document.querySelector(".screen:not([hidden]) .hx-ctr"); if(c){ const r=c.getBoundingClientRect(); if(r.width && r.bottom>0 && r.top<innerHeight) return {x:r.left+r.width/2, y:r.top+r.height/2, r:r.width/2}; }
+  return {x:innerWidth/2, y:innerHeight*0.3, r:30}; }
+function portal(sh, from, to, done){
+  const room=sh.querySelector(".sr-room"), screens=[...document.querySelectorAll(".screen")], dock=document.getElementById("dock2");
+  const o=sh.__origin||portalOrigin(), sr=sh.getBoundingClientRect(), ox=o.x-sr.left, oy=o.y-sr.top;
+  const R1=Math.hypot(Math.max(ox, sr.width-ox), Math.max(oy, sr.height-oy))+24;
+  let ring=sh.__ring; if(!ring){ ring=document.createElement("div"); ring.className="sr-ring"; document.body.appendChild(ring); sh.__ring=ring; }
+  const set=p=>{ const q=ease(p), rad=o.r+(R1-o.r)*q;
+    sh.style.clipPath=`circle(${rad}px at ${ox}px ${oy}px)`; sh.style.webkitClipPath=sh.style.clipPath;
+    room.style.transformOrigin=`${ox}px ${oy}px`; room.style.transform=`scale(${0.42+0.58*q})`; room.style.filter=`brightness(${0.6+0.4*q})`;
+    screens.forEach(s=>{ s.style.transformOrigin=`${o.x}px ${o.y}px`; s.style.transform=`scale(${1+1.6*q})`; s.style.filter= q>0.01? `blur(${q*3}px)` : ""; });
+    if(dock) dock.style.opacity=String(1-q);
+    ring.style.left=(o.x-rad)+"px"; ring.style.top=(o.y-rad)+"px"; ring.style.width=ring.style.height=(2*rad)+"px"; ring.style.opacity=String(q<1? 0.15+0.85*(1-q) : 0); };
+  const D=900, t0=performance.now();
+  set(from);
+  const step=now=>{ const k=Math.min(1,(now-t0)/D), p=from+(to-from)*k; set(p); if(k<1) requestAnimationFrame(step); else { done&&done(); } };
+  requestAnimationFrame(step); }
+function portalClean(sh){ document.querySelectorAll(".screen").forEach(s=>{ s.style.transform=""; s.style.filter=""; s.style.transformOrigin=""; });
+  const dock=document.getElementById("dock2"); if(dock) dock.style.opacity="";
+  if(sh){ sh.style.clipPath=""; sh.style.webkitClipPath=""; const r=sh.querySelector(".sr-room"); if(r){ r.style.transform=""; r.style.filter=""; } if(sh.__ring){ sh.__ring.remove(); sh.__ring=null; } } }
+
 Guitar.pickSheet=function(onChange){
   if(innerHeight<600) return original(onChange);
-  sheet((sh, close)=>{
+  const origin=portalOrigin();
+  let shRef=null;
+  sheet((sh, closeNow)=>{
+    shRef=sh; sh.__origin=origin;
+    let closing=false;
+    const close=(after)=>{ if(closing) return; closing=true;
+      const fin=()=>{ closeNow(); portalClean(null); after&&after(); };
+      if(reduce()) return fin(); room.classList.remove("boot"); portal(sh, 1, 0, fin); };
     sh.classList.add("showroom-sheet");
-    const SH=Math.round(Math.min(innerHeight*0.86, 900)); sh.style.height=SH+"px";
+    const SAFE_T=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-t"))||0;
+    const SH=innerHeight; sh.style.height=SH+"px";
     const room=h("div",{class:"sr-room"}); sh.appendChild(room);
     const W=room.clientWidth||sh.clientWidth||innerWidth, RH=SH;
     /* one-point perspective: the back wall is the panel scaled about the vanishing point */
-    const SW=Math.round(W*0.128), CT=56, s=(W-2*SW)/W, VPy=CT/(1-s), FL=Math.round(RH-(RH-VPy)*(1-s)), wx0=SW, wx1=W-SW;
-    const rail1=CT+12, gh=Math.max(120, Math.min(Math.min(240, 168*Math.max(1,W/390)), Math.floor((FL-152-rail1)/2), Math.floor(((wx1-wx0)/4-10)*320/120))), gw=gh*120/320, rail2=rail1+gh+36;
+    const SW=Math.round(W*0.128), CT=Math.round(SAFE_T+64), s=(W-2*SW)/W, VPy=CT/(1-s), FL=Math.round(RH-(RH-VPy)*(1-s)), wx0=SW, wx1=W-SW;
+    let rail1=CT+12; const gh=Math.max(120, Math.min(Math.min(240, 180*Math.max(1,W/390)), Math.floor((FL-152-rail1)/2), Math.floor(((wx1-wx0)/4-10)*320/120))), gw=gh*120/320;
+    { const spare=(FL-104)-(rail1+2*gh+68); if(spare>0) rail1+=Math.round(spare*0.45); }
+    const rail2=rail1+gh+36;
     const platesBottom=rail2+gh+32, gx=k=>wx0+(wx1-wx0)/4*(k+.5);
     const poly=(pts,bg,extra="")=>`<div class="sr-p" style="clip-path:polygon(${pts.map(p=>p[0]+"px "+p[1]+"px").join(",")});background:${bg};${extra}"></div>`;
     const WALL=`repeating-linear-gradient(90deg, rgba(0,0,0,.42) 0 2px, transparent 2px 24px), repeating-linear-gradient(90deg, rgba(255,210,160,.05) 0 1px, transparent 1px 5px, rgba(0,0,0,.06) 5px 7px, transparent 7px 12px), linear-gradient(180deg,#5b3920,#3c2413)`;
@@ -81,7 +114,8 @@ Guitar.pickSheet=function(onChange){
             <button type="button" class="sr-kb sr-in" style="--i:5" data-act="rig"><span class="sr-ic">${App.icon("bolt")}</span><span>My rig</span></button></div></div>
           <div class="sr-more" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>
         <div class="sr-kbtn"></div></div></div>`;
-    room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}`;
+    room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}<button type="button" class="sr-close" style="top:${SAFE_T+12}px" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button>`;
+    room.querySelector(".sr-close").addEventListener("click",()=>close());
     sh.querySelector(".grab") && sh.insertBefore(sh.querySelector(".grab"), null);
 
     /* state */
@@ -104,17 +138,20 @@ Guitar.pickSheet=function(onChange){
     room.addEventListener("click", e=>{
       const hit=e.target.closest(".sr-hit");
       if(hit){ const k=hit.dataset.id; if(k===Guitar.id){ Guitar.load().then(()=>Guitar.riff()); return; }
-        const was=Inst.isBass(); Guitar.set({inst:k});
-        if(was===Inst.isBass()){ paint(true); swap(); onChange&&onChange(); Guitar.load().then(()=>Guitar.riff()); } else close(); return; }
+        const was=Inst.isBass();
+        const toBass=/^bass/.test(k);
+        if(was!==toBass){ close(()=>Guitar.set({inst:k})); return; }
+        Guitar.set({inst:k}); paint(true); swap(); onChange&&onChange(); Guitar.load().then(()=>Guitar.riff()); return; }
       const b=e.target.closest(".sr-kb"); if(!b) return;
       b.classList.remove("tap"); void b.offsetWidth; b.classList.add("tap");
       if(b.dataset.act==="hear"){ Guitar.load().then(()=>Guitar.riff()); }
-      else if(b.dataset.act==="rig"){ close(); go("rig"); }
-      else if(b.dataset.act==="learn"){ close(); go("guide","g-tg-pickups"); } });
+      else if(b.dataset.act==="rig"){ close(()=>go("rig")); }
+      else if(b.dataset.act==="learn"){ close(()=>go("guide","g-tg-pickups")); } });
     paint(false);
-    if(!reduce()) room.classList.add("boot");
+    if(!reduce()){ portal(sh, 0, 1, ()=>{ sh.style.clipPath=""; sh.style.webkitClipPath=""; room.style.transform=""; room.style.filter=""; if(sh.__ring){ sh.__ring.remove(); sh.__ring=null; } });
+      setTimeout(()=>room.classList.add("boot"), 650); }
     setTimeout(moreCheck, 900);
-  },{label:"Choose your instrument"});
+  },{label:"Choose your instrument", onClose:()=>portalClean(shRef)});
 };
 
 function cone(x, y0, gw, gh){ const len=gh*1.02, wb=gw*1.25, id="src"+Math.random().toString(36).slice(2,8);

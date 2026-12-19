@@ -1,0 +1,10 @@
+{
+  "name": "Turning 3D header guitar",
+  "about": "The guitar in the header soundhole as a 3D model that turns once every 10 seconds (Settings > Header guitar). Remove this folder or take it out of features/enabled.json to go back to the still picture.",
+  "js": [
+    "features/spin3d/spin3d.js"
+  ],
+  "css": [
+    "features/spin3d/spin3d.css"
+  ]
+}

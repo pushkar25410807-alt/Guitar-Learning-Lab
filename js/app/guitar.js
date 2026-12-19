@@ -47,7 +47,7 @@ const Guitar = {
     if(o.inst!==undefined) S.set("inst",o.inst); if(o.bstyle!==undefined) S.set("bstyle",o.bstyle); if(o.pickpos!==undefined) S.set("pickpos",o.pickpos);
     if(o.engine!==undefined) S.set("gsound",o.engine); if(o.room!==undefined) S.set("groom",o.room);
     this.load(); document.dispatchEvent(new CustomEvent("guitarchange")); try{ Rig.rebuild(); }catch(e){}
-    if((famBefore==="bass") !== (this.type==="bass") && !o.quiet){ toast(this.type==="bass"? "Switching the app to bass…" : "Switching the app to guitar…"); setTimeout(()=>location.reload(), 900); } },
+    if((famBefore==="bass") !== (this.type==="bass") && !o.quiet){ famSwitch(this.type==="bass"); } },
   /* plays one sample set straight to the speakers (other band parts, comping), not through your rig */
   playDirect(f, midi, when=0, vol=0.5){ const set=this.ready(f); if(!set){ this.load(f); return synthPlay(midi, when, vol); } const c=ctx(); if(!c) return; playBuf(c, set, this.sets[f].sm, midi, c.currentTime+when, vol, directBus(c)); },
   riff(){ ctx(); if(this.def.bass){ [[28,0],[28,.5],[35,1],[33,1.5],[31,2],[28,2.5],[40,3],[38,3.5]].forEach(([m,t])=>play(m+(this.id==="bass5"?0:0), 0.05+t*0.32, 0.6)); }
@@ -63,6 +63,22 @@ function playBuf(c, set, SM, midi, t, vol, dest, rate=1){
   src.connect(g); g.connect(dest); src.start(t); src.stop(t+dur+0.4);
   try{ live.push(src); trimLive(); }catch(e){}
 }
+/* switching between guitar and bass restarts the app (the course, notation and lessons are set up for one or the
+   other at start-up); a calm "Switching to bass" screen covers the restart, the startup animation is skipped and the
+   screen fades away on the other side */
+function famScreen(bass, pct){ const d=document.createElement("div"); d.className="famswitch"; d.setAttribute("role","status");
+  const art=(Guitar.art? Guitar.art(Guitar.id,{w:94,h:250}) : "");
+  d.innerHTML=`<div class="fs-art"><div class="fs-glow"></div>${art}</div><div class="fs-k">SWITCHING TO ${bass?"BASS":"GUITAR"}</div>
+    <div class="fs-t">Setting up your<br>${bass?"bass":"guitar"} lessons</div><div class="fs-bar"><i style="width:${pct}%"></i></div>
+    <div class="fs-s">${bass?"Bass clef, bass lines and the bass course":"Treble clef, chords and the guitar course"}<br>Back in a moment</div>`;
+  document.body.appendChild(d); return d; }
+function famSwitch(bass){ try{ sessionStorage.setItem("fl-famswitch", bass?"bass":"guitar"); }catch(e){}
+  const d=famScreen(bass, 8); requestAnimationFrame(()=>{ d.classList.add("in"); const i=d.querySelector(".fs-bar i"); i.style.transition="width 1.1s ease-out"; requestAnimationFrame(()=>i.style.width="70%"); });
+  setTimeout(()=>location.reload(), 1100); }
+(function(){ let was=null; try{ was=sessionStorage.getItem("fl-famswitch"); sessionStorage.removeItem("fl-famswitch"); }catch(e){}
+  if(!was) return; window.__famSwitched=true;
+  const show=()=>{ const d=famScreen(was==="bass", 100); d.classList.add("in","now"); setTimeout(()=>{ d.classList.remove("in"); setTimeout(()=>d.remove(), 600); }, 700); };
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", show); else setTimeout(show, 0); })();
 window.Guitar=Guitar; window.Inst={ isBass:()=>Guitar.def.bass===true, open:()=>Guitar.def.open||[64,59,55,50,45,40], id:()=>Guitar.id };
 window.SCORE_CLEF = Inst.isBass()? "bass" : "treble";
 

@@ -1,0 +1,3 @@
+/* Turning 3D guitar in the header: see spin3d.js */
+.shead.hx .hx-ctr .hx-spin{position:absolute; left:0; top:0; width:70px; height:70px; pointer-events:none}
+.shead.hx .hx-ctr.spin3d .hx-gart{visibility:hidden}
