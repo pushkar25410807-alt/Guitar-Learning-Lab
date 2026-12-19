@@ -18,7 +18,10 @@ export async function attach({ THREE, scene, floor }){
       if(/^g3_/.test(n)) drop.push(o);
       else if(n==="hanger"){ o.geometry.computeBoundingBox(); const bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); if(bb.max.x<-0.4 && bb.min.y<0.1) drop.push(o); } });
     drop.forEach(o=>o.parent&&o.parent.remove(o));
-    eraseStandShadow(THREE, gltf.scene); }
+    /* the snake plant stands 2 cm further right, so more of the wall guitar shows */
+    const PDX=0.02;
+    eraseStandShadow(THREE, gltf.scene, PDX);
+    gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } }); }
   lamps(THREE, gltf.scene);
   /* the props (guitars, plant, canvases) are lit like the teacher */
   room.add(new THREE.HemisphereLight(0xffffff, 0xb4bfcf, 1.7));
@@ -94,7 +97,7 @@ function lamps(THREE, root){
   const round=glowTex(THREE,"round"), cone=glowTex(THREE,"cone"), column=glowTex(THREE,"column");
   const WALL=-1.66;
   /* floor lamp */
-  const LX=-0.74, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
+  const LX=-0.79, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
   add(new THREE.BoxGeometry(0.2,0.008,0.17), black, LX, 0.004, LZ);   // base plate, resting on the floor
   add(new THREE.BoxGeometry(F,H,D), wood, LX-Wd/2+F/2, 0.008+H/2, LZ);
   add(new THREE.BoxGeometry(F,H,D), wood, LX+Wd/2-F/2, 0.008+H/2, LZ);
@@ -116,7 +119,7 @@ function lamps(THREE, root){
 
 /* The guitar stand's shadow is baked into the floor texture. Paint it out by copying a clean patch of the same floor
    from three planks further left (the planks run front to back, 16 cm wide, so the seams line up). */
-function eraseStandShadow(THREE, root){ try{
+function eraseStandShadow(THREE, root, plantDX){ try{
   let shell=null; root.traverse(o=>{ if(o.isMesh && o.material && o.material.map && o.material.map.image && o.material.map.image.width>=1024) shell=o; });
   if(!shell) return; const map=shell.material.map, img=map.image, P=shell.geometry.attributes.position, U=shell.geometry.attributes.uv;
   // the floor quad: four corners at y=0 spanning the room
@@ -127,18 +130,23 @@ function eraseStandShadow(THREE, root){ try{
   const a=c(-3.4,-1.7), b=c(3.4,-1.7), d=c(-3.4,2.6), e=c(3.4,2.6); if(!a||!b||!d||!e) return;
   const uv=(x,z)=>{ const s=(x+3.4)/6.8, t=(z+1.7)/4.3; const L=(i)=>(a[i]*(1-s)+b[i]*s)*(1-t)+(d[i]*(1-s)+e[i]*s)*t; return [L(2)*img.width, L(3)*img.height]; };
   const cv=document.createElement("canvas"); cv.width=img.width; cv.height=img.height; const g=cv.getContext("2d"); g.drawImage(img,0,0);
-  const X0=-0.92, X1=-0.36, Z0=-1.665, Z1=-1.0, SH=-0.48;
   const box=(x0,x1,z0,z1)=>{ const q=[uv(x0,z0),uv(x1,z0),uv(x0,z1),uv(x1,z1)]; const xs=q.map(p=>p[0]), ys=q.map(p=>p[1]); return [Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)]; };
-  const T=box(X0,X1,Z0,Z1), S=box(X0+SH,X1+SH,Z0,Z1);
-  // feathered copy: the patch fades in over its outer edges so no seam shows
-  const pc=document.createElement("canvas"); pc.width=Math.ceil(T[2]); pc.height=Math.ceil(T[3]); const pg=pc.getContext("2d");
-  pg.drawImage(cv, S[0],S[1],S[2],S[3], 0,0,pc.width,pc.height);
-  pg.globalCompositeOperation="destination-in"; const f=Math.max(3, Math.min(pc.width,pc.height)*0.18);
-  const m=document.createElement("canvas"); m.width=pc.width; m.height=pc.height; const mg=m.getContext("2d");
-  const ramp=(x0,y0,x1,y1,len)=>{ const gr=mg.createLinearGradient(x0,y0,x1,y1), k=f/len; gr.addColorStop(0,"rgba(0,0,0,0)"); gr.addColorStop(k,"#000"); gr.addColorStop(1-k,"#000"); gr.addColorStop(1,"rgba(0,0,0,0)"); return gr; };
-  mg.fillStyle=ramp(0,0,pc.width,0,pc.width); mg.fillRect(0,0,pc.width,pc.height);
-  mg.globalCompositeOperation="destination-in"; mg.fillStyle=ramp(0,0,0,pc.height,pc.height); mg.fillRect(0,0,pc.width,pc.height);
-  pg.drawImage(m,0,0); g.drawImage(pc, T[0], T[1]);
+  const patch=(X0,X1,Z0,Z1,SH)=>{ const T=box(X0,X1,Z0,Z1), S=box(X0+SH,X1+SH,Z0,Z1);
+    // feathered copy: the patch fades in over its outer edges so no seam shows
+    const pc=document.createElement("canvas"); pc.width=Math.ceil(T[2]); pc.height=Math.ceil(T[3]); const pg=pc.getContext("2d");
+    pg.drawImage(cv, S[0],S[1],S[2],S[3], 0,0,pc.width,pc.height);
+    pg.globalCompositeOperation="destination-in"; const f=Math.max(3, Math.min(pc.width,pc.height)*0.18);
+    const m=document.createElement("canvas"); m.width=pc.width; m.height=pc.height; const mg=m.getContext("2d");
+    const ramp=(x0,y0,x1,y1,len)=>{ const gr=mg.createLinearGradient(x0,y0,x1,y1), k=f/len; gr.addColorStop(0,"rgba(0,0,0,0)"); gr.addColorStop(k,"#000"); gr.addColorStop(1-k,"#000"); gr.addColorStop(1,"rgba(0,0,0,0)"); return gr; };
+    mg.fillStyle=ramp(0,0,pc.width,0,pc.width); mg.fillRect(0,0,pc.width,pc.height);
+    mg.globalCompositeOperation="destination-in"; mg.fillStyle=ramp(0,0,0,pc.height,pc.height); mg.fillRect(0,0,pc.width,pc.height);
+    pg.drawImage(m,0,0); g.drawImage(pc, T[0], T[1]); };
+  patch(-0.92,-0.36,-1.665,-1.0,-0.48);          // the guitar stand's shadow
+  if(plantDX){ patch(0.48,0.98,-1.665,-1.1,0.64);   // the plant pot's old contact shadow
+    // and a soft contact shadow where the pot now stands
+    const [cx,cy]=uv(0.72+plantDX,-1.35), [ex]=uv(0.72+plantDX+0.15,-1.35), [,ey]=uv(0.72+plantDX,-1.35+0.15);
+    const rx=Math.abs(ex-cx)||1, ry=Math.abs(ey-cy)||1; g.save(); g.translate(cx,cy); g.scale(1, ry/rx);
+    const gr=g.createRadialGradient(0,0,0,0,0,rx); gr.addColorStop(0,"rgba(30,18,8,.55)"); gr.addColorStop(.6,"rgba(30,18,8,.25)"); gr.addColorStop(1,"rgba(30,18,8,0)"); g.fillStyle=gr; g.beginPath(); g.arc(0,0,rx,0,7); g.fill(); g.restore(); }
   const t=new THREE.CanvasTexture(cv); t.flipY=map.flipY; t.colorSpace=map.colorSpace; t.wrapS=map.wrapS; t.wrapT=map.wrapT; t.repeat.copy(map.repeat); t.offset.copy(map.offset); t.anisotropy=4;
   shell.material.map=t; shell.material.needsUpdate=true; map.dispose();
 }catch(err){ console.warn("room: shadow patch skipped", err); } }
