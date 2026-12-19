@@ -90,8 +90,8 @@ Guitar.pickSheet=function(onChange){
     [rail1,rail2].forEach(ry=>{ sc+=`<div class="sr-a" style="left:${wx0+8}px;top:${ry}px;width:${wx1-wx0-16}px;height:14px;border-radius:2px;background:linear-gradient(180deg,#2b2f36,#121418);box-shadow:0 5px 8px rgba(0,0,0,.45)"></div>`; });
     sc+=accessories(wx0, FL+5);
     /* the guitars (each one lit or in low light), their holders, cones of light and plates */
-    let gs="";
-    IDS.forEach((id,i)=>{ const ry=i<4? rail1 : rail2, x=gx(i%4), [n,sub]=PLATE[id];
+    let gs=""; const GEO={};
+    IDS.forEach((id,i)=>{ const ry=i<4? rail1 : rail2, x=gx(i%4), [n,sub]=PLATE[id]; GEO[id]={x, top:ry-6, gw, gh};
       gs+=`<div class="sr-g" data-id="${id}">
         ${cone(x, ry+11, gw, gh)}
         <button type="button" class="sr-hit" data-id="${id}" aria-label="${esc(n+", "+sub)}" style="left:${x-gw/2-4}px;top:${ry-6}px;width:${gw+8}px;height:${gh+34}px"></button>
@@ -105,7 +105,7 @@ Guitar.pickSheet=function(onChange){
       <div class="sr-kiosk" style="left:${kx}px;top:${ky}px;width:${kw}px;height:${kh}px"><div class="sr-kbody">
         <div class="sr-kbase" style="top:${kh-24}px"></div><div class="sr-kbase2" style="top:${kh-3}px"></div><div class="sr-kcase"></div>
         <div class="sr-scr" style="height:${scrH}px"><div class="sr-sheen"></div><div class="sr-kin">
-          <div class="sr-k1 sr-in" style="--i:0">YOUR INSTRUMENT</div>
+          <div class="sr-k1 sr-in" style="--i:0"></div>
           <div class="sr-kname sr-in" style="--i:1"><b></b><span></span></div>
           <div class="sr-kopt sr-in" style="--i:2"></div>
           <div class="sr-kacts">
@@ -123,36 +123,59 @@ Guitar.pickSheet=function(onChange){
     /* the kiosk screen scrolls with a swipe when its content is taller than the screen; a soft fade and a gold chevron say there is more */
     const moreCheck=()=>{ more.classList.toggle("show", kin.scrollTop+kin.clientHeight < kin.scrollHeight-2); };
     kin.addEventListener("scroll", moreCheck, {passive:true});
-    function paint(swing){ const id=Guitar.id;
+    let hi=Guitar.id;   // the guitar under the light (highlighted); it becomes your instrument only when you grab it
+    function paint(swing){ const id=hi, d=Guitar.INSTR[id];
+      room.querySelector(".sr-k1").textContent= id===Guitar.id? "YOUR INSTRUMENT" : "ON DISPLAY";
       room.querySelectorAll(".sr-g").forEach(g=>{ const on=g.dataset.id===id; g.classList.toggle("on", on); g.querySelector(".sr-hit").setAttribute("aria-pressed", on? "true":"false");
         if(on && swing && !reduce()){ const a=g.querySelector(".sr-art"); a.classList.remove("swing"); void a.offsetWidth; a.classList.add("swing"); } });
-      kname.querySelector("b").textContent=Guitar.def.name; kname.querySelector("b").style.fontSize= Guitar.def.name.length>9? "13.5px" : "";
-      kname.querySelector("span").textContent=(PLATE[id]||["",Guitar.def.sub])[1];
-      const d=Guitar.def; kopt.innerHTML="";
+      kname.querySelector("b").textContent=d.name; kname.querySelector("b").style.fontSize= d.name.length>9? "13.5px" : "";
+      kname.querySelector("span").textContent=(PLATE[id]||["",d.sub])[1];
+      kopt.innerHTML="";
       const chipRow=(list,cur,on)=>{ list.forEach(([v,l])=>{ const b=h("button",{type:"button", class:"sr-chip"+(v===cur?" on":""), text:l, "aria-pressed":v===cur?"true":"false", onclick:()=>on(v)}); kopt.appendChild(b); }); };
       kopt.classList.toggle("four", !!d.bass);
-      if(d.pick) chipRow([["neck","Neck"],["middle","Middle"],["bridge","Bridge"]], Guitar.pickpos, v=>{ Guitar.set({pickpos:v}); paint(); onChange&&onChange(); });
-      else if(d.bass) chipRow(Object.keys(Guitar.BSTYLE).map(k=>[k,Guitar.BSTYLE[k][0]]), Guitar.bstyle, v=>{ Guitar.set({bstyle:v}); Guitar.load().then(()=>Guitar.riff()); paint(); onChange&&onChange(); });
+      if(d.pick) chipRow([["neck","Neck"],["middle","Middle"],["bridge","Bridge"]], Guitar.pickpos, v=>{ Guitar.set({pickpos:v}); paint(); onChange&&onChange(); Guitar.preview(hi); });
+      else if(d.bass) chipRow(Object.keys(Guitar.BSTYLE).map(k=>[k,Guitar.BSTYLE[k][0]]), Guitar.bstyle, v=>{ Guitar.set({bstyle:v}); paint(); onChange&&onChange(); Guitar.preview(hi); });
       kopt.hidden=!(d.pick||d.bass); requestAnimationFrame(moreCheck); }
     function swap(){ if(reduce()) return paint(true); const scr=room.querySelector(".sr-scr"); scr.classList.remove("swap"); void scr.offsetWidth; scr.classList.add("swap"); setTimeout(()=>paint(false), 180); }
     room.addEventListener("click", e=>{
       const hit=e.target.closest(".sr-hit");
-      if(hit){ const k=hit.dataset.id; if(k===Guitar.id){ Guitar.load().then(()=>Guitar.riff()); return; }
-        const was=Inst.isBass();
-        const toBass=/^bass/.test(k);
-        if(was!==toBass){ close(()=>Guitar.set({inst:k})); return; }
-        Guitar.set({inst:k}); paint(true); swap(); onChange&&onChange(); Guitar.load().then(()=>Guitar.riff()); return; }
+      if(hit){ const k=hit.dataset.id; const changed=k!==hi; hi=k; paint(true); if(changed) swap(); showHand(k); Guitar.preview(k); return; }
+      const hand=e.target.closest(".sr-hand");
+      if(hand){ grab(hand.dataset.id); return; }
       const b=e.target.closest(".sr-kb"); if(!b) return;
       b.classList.remove("tap"); void b.offsetWidth; b.classList.add("tap");
-      if(b.dataset.act==="hear"){ Guitar.load().then(()=>Guitar.riff()); }
+      if(b.dataset.act==="hear"){ Guitar.preview(hi); }
       else if(b.dataset.act==="rig"){ close(()=>go("rig")); }
       else if(b.dataset.act==="learn"){ close(()=>go("guide","g-tg-pickups")); } });
+    /* the grab hand: slides in once from the right onto the highlighted guitar's neck; tap it to make that guitar yours */
+    function showHand(id){ room.querySelectorAll(".sr-hand").forEach(x=>x.remove()); const G=GEO[id]; if(!G) return;
+      const S=G.gw*1.25/120, Wd=120*S, Hd=60*S, ny=G.top+G.gh*0.40, x=G.x-40*S, y=ny-30*S, [n,sub]=PLATE[id];
+      const b=h("button",{type:"button", class:"sr-hand", "data-id":id, "aria-label":`Grab the ${n} (${sub}): make it your instrument`, style:`left:${x}px;top:${y}px;width:${Wd*0.92}px;height:${Hd}px;--slide:${G.gw*0.38}px`});
+      b.innerHTML=HAND; room.querySelector(".sr-guitars").appendChild(b);
+      if(!reduce()) requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add("in"))); else b.classList.add("in"); }
+    function grab(id){ const wasBass=Inst.isBass(), toBass=/^bass/.test(id);
+      if(wasBass!==toBass){ close(()=>Guitar.set({inst:id})); return; }
+      if(id!==Guitar.id){ Guitar.set({inst:id}); onChange&&onChange(); Guitar.load().then(()=>Guitar.riff()); }
+      close(); }
     paint(false);
     if(!reduce()){ portal(sh, 0, 1, ()=>{ sh.style.clipPath=""; sh.style.webkitClipPath=""; room.style.transform=""; room.style.filter=""; if(sh.__ring){ sh.__ring.remove(); sh.__ring=null; } });
       setTimeout(()=>room.classList.add("boot"), 650); }
     setTimeout(moreCheck, 900);
   },{label:"Choose your instrument", onClose:()=>portalClean(shRef)});
 };
+
+const HAND=`<svg viewBox="0 0 110 60" aria-hidden="true"><defs>
+  <linearGradient id="srHk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D2B0"/><stop offset=".6" stop-color="#E2AE86"/><stop offset="1" stop-color="#C58E68"/></linearGradient>
+  <linearGradient id="srHs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6492"/><stop offset=".55" stop-color="#2c4b72"/><stop offset="1" stop-color="#1d3756"/></linearGradient></defs>
+  <path d="M62,14 L110,11 L110,51 L62,48 Z" fill="url(#srHs)"/>
+  <path d="M70,14 L110,12" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M66,16 L66,46" stroke="rgba(0,0,0,.18)" stroke-width="1" stroke-dasharray="1.6 1.6"/>
+  <path d="M62,14 L68,13.6 L68,48.4 L62,48 Z" fill="#ece6da"/>
+  <path d="M64,16 C56,13 46,13.5 44,17 C42,24 42,38 45,45 C50,48 58,47.5 64,46 Z" fill="url(#srHk)"/>
+  ${[0,1,2,3].map(k=>{ const y0=19+k*6.4, len=26-Math.abs(k-1.3)*2.2;
+    return `<path d="M50,${y0} C42,${y0-1.5} ${50-len},${y0-1} ${48-len},${y0+2.4} C${47-len},${y0+4.6} ${49-len},${y0+6} ${51-len},${y0+5.6} C${56-len*0.4},${y0+5} 46,${y0+5.4} 50,${y0+5.2} Z" fill="url(#srHk)" stroke="rgba(120,70,40,.45)" stroke-width=".7"/>
+      <path d="M${44-len*0.2},${y0+1.2} q1.4,1.4 0,2.8" stroke="rgba(120,70,40,.35)" stroke-width=".6" fill="none"/>`; }).join("")}
+  <path d="M52,18 C55,24 55,38 52,44" stroke="rgba(120,70,40,.25)" stroke-width="1" fill="none"/>
+  <g class="sr-htx"><text text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-size="8" font-weight="800" letter-spacing=".05em" fill="#fff"><tspan x="88" y="29">TAP TO</tspan><tspan x="88" y="39">GRAB</tspan></text></g></svg>`;
 
 function cone(x, y0, gw, gh){ const len=gh*1.02, wb=gw*1.25, id="src"+Math.random().toString(36).slice(2,8);
   return `<svg class="sr-cone" style="left:${x-wb-10}px;top:${y0-4}px" width="${2*wb+20}" height="${len+20}" aria-hidden="true">

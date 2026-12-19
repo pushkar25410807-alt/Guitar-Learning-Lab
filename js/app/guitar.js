@@ -23,7 +23,9 @@ const synthPlay=window.play;
 if(!S.get("inst",null)){ const old=S.get("gtype",null); if(old){ S.set("inst", old==="electric"? "electric_sc" : old); if(old==="electric" && S.get("gtone","clean")==="drive") S.set("rigPresetPending","crunch"); } }
 const Guitar = {
   INSTR, BSTYLE,
-  get id(){ return INSTR[S.get("inst","acoustic")]? S.get("inst","acoustic") : "acoustic"; },
+  _peek:null,   // set briefly to preview another instrument's sound without choosing it (the showroom's Hear it)
+  get id(){ if(this._peek && INSTR[this._peek]) return this._peek; return INSTR[S.get("inst","acoustic")]? S.get("inst","acoustic") : "acoustic"; },
+  preview(id){ this._peek=id; const p=this.load(); this._peek=null; return p.then(()=>{ this._peek=id; try{ this.riff(); } finally { this._peek=null; } }); },
   get def(){ return INSTR[this.id]; },
   get type(){ return this.def.fam; },               // acoustic | classical | electric | bass (used by lessons)
   get bstyle(){ return BSTYLE[S.get("bstyle","finger")]? S.get("bstyle","finger") : "finger"; },

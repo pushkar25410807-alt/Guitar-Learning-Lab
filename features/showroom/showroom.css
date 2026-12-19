@@ -81,3 +81,13 @@
 .sr-close svg{width:16px; height:16px; fill:none; stroke:#F2B24D; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
 .sr-close:focus-visible{outline:2px solid #F2B24D; outline-offset:2px}
 .sr-ring{position:fixed; z-index:201; border-radius:50%; pointer-events:none; box-shadow:0 0 0 2px rgba(242,178,77,.85), 0 0 24px 6px rgba(242,178,77,.45)}
+/* the grab hand */
+.sr-hand{position:absolute; z-index:3; padding:0; margin:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; overflow:visible;
+  opacity:0; transform:translateX(var(--slide)); transition:transform .55s cubic-bezier(.2,.8,.25,1), opacity .35s ease; filter:drop-shadow(2px 4px 4px rgba(0,0,0,.55))}
+.sr-hand.in{opacity:1; transform:none}
+.sr-hand svg{display:block; width:auto; height:100%; overflow:visible}
+.sr-hand:focus-visible{outline:2px solid #F2B24D; outline-offset:2px; border-radius:8px}
+.sr-hand.in .sr-htx{animation:srGlow 1.8s ease-in-out infinite, srNudge2 2.4s ease-in-out 1.2s infinite; transform-box:fill-box}
+@keyframes srGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,236,200,.45))} 50%{filter:drop-shadow(0 0 4.5px rgba(255,236,200,.85))}}
+@keyframes srNudge2{0%,85%,100%{transform:translateX(0)} 90%{transform:translateX(-2.2px)} 95%{transform:translateX(.6px)}}
+.sr-hand:active{transform:scale(.96)}
