@@ -100,8 +100,11 @@ function lamps(THREE, root){
   const WALL=-1.66;
   /* light choices (Settings → Studio room): steady warm white, or a slow cycle through the startup screen's colours */
   const pref=k=>{ try{ return App.S.get(k,"warm"); }catch(e){ return "warm"; } };
-  const LAMP_C=pref("lessonLamp")==="color", PLANT_C=pref("lessonPlanter")==="color";
-  ledPlanter(THREE, root, PLANT_C);
+  const hue=k=>{ try{ return +App.S.get(k,0)||0; }catch(e){ return 0; } };
+  // a light's colour now: null for warm white, else a function filling a colour (cycling, or one steady colour of the twelve)
+  const lightFn=(mode,h,shift)=> mode==="color"? (o,soft)=>cycleColor(THREE,o,soft,shift) : mode==="solid"? (o,soft)=>solidColor(THREE,o,soft,h) : null;
+  const LAMP_F=lightFn(pref("lessonLamp"),hue("lessonLampHue"),0), PLANT_F=lightFn(pref("lessonPlanter"),hue("lessonPlanterHue"),0.5), LAMP_C=!!LAMP_F;
+  ledPlanter(THREE, root, PLANT_F);
   /* floor lamp */
   const LG=(...a)=>{ const m=glow(...a); lampGlows.push(m); return m; };
   const lampCol= LAMP_C? glowTex(THREE,"column",[255,255,255]) : column, lampLed= LAMP_C? led.clone() : led, lampLedB= LAMP_C? led.clone() : led, lampGlows=[];
@@ -119,7 +122,7 @@ function lamps(THREE, root){
     // one colour drives both LED strips and every glow, so front and back change together
     const strip=new THREE.Color();
     // the strips themselves carry the richer colour (a glowing strip washes pale toward white); the front side is ~10% dimmer
-    const tick=()=>{ cycleColor(THREE,c); cycleColor(THREE,strip,0.12); lampLedB.color.copy(strip); lampLed.color.copy(strip).multiplyScalar(0.9);
+    const tick=()=>{ LAMP_F(c,0.35); LAMP_F(strip,0.12); lampLedB.color.copy(strip); lampLed.color.copy(strip).multiplyScalar(0.9);
       lampGlows.forEach(m=>m.material.color.copy(c)); frontHalo.material.color.copy(c).multiplyScalar(0.9); };
     const holder=new THREE.Mesh(new THREE.PlaneGeometry(0.001,0.001), new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false})); holder.frustumCulled=false; holder.onBeforeRender=tick; root.add(holder); tick(); }
   /* picture light above the canvases (only with the canvases; the record clock is lit from behind instead) */
@@ -144,10 +147,14 @@ function cycleColor(THREE, out, soft=0.35, shift=0){ const _pal=_pals[soft]||(_p
 
 /* LED planter: a square planter where the pot stood — ribbed black for the top 80%, a glowing LED band for the
    bottom 20% that lights the floor and the wall behind. steady warm white, or the colour cycle (Settings). */
+function solidColor(THREE, out, soft, i){ return out.set(CYCLE_PAL[((i|0)%12+12)%12]).lerp(new THREE.Color(1,1,1),soft); }
 function ledPlanter(THREE, root, colour){
   let pot=null, soil=null; root.traverse(o=>{ if(!o.isMesh) return; const n=o.material&&o.material.name; if(n==="pot") pot=o; if(n==="soil") soil=o; });
-  if(!pot) return; pot.geometry.computeBoundingBox(); const bb=pot.geometry.boundingBox.clone().applyMatrix4(pot.matrixWorld);
-  const cx=(bb.min.x+bb.max.x)/2, cz=(bb.min.z+bb.max.z)/2, S=Math.max(bb.max.x-bb.min.x, bb.max.z-bb.min.z), HT=bb.max.y-bb.min.y, LB=HT*0.2;
+  if(!pot) return; root.updateMatrixWorld(true);   // the plant was just shifted: use where it is now, not where it was
+  pot.geometry.computeBoundingBox(); const bb=pot.geometry.boundingBox.clone().applyMatrix4(pot.matrixWorld);
+  // centre on the plant's own base (its leaves where they meet the soil)
+  let sx=0,sz=0,n=0; const V=new THREE.Vector3(); root.traverse(o=>{ if(o.isMesh && /^snake2?$/.test((o.material&&o.material.name)||"")){ const P=o.geometry.attributes.position; for(let i=0;i<P.count;i+=3){ V.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld); if(V.y<bb.max.y+0.06){ sx+=V.x; sz+=V.z; n++; } } } });
+  const cx= n? sx/n : (bb.min.x+bb.max.x)/2, cz= n? sz/n : (bb.min.z+bb.max.z)/2, S=Math.max(bb.max.x-bb.min.x, bb.max.z-bb.min.z), HT=bb.max.y-bb.min.y, LB=HT*0.2;
   pot.visible=false; if(soil) soil.visible=false;
   // ribbed black body (same black as the floor lamp's base)
   const rc=document.createElement("canvas"); rc.width=256; rc.height=64; const rg=rc.getContext("2d"); rg.fillStyle="#16171a"; rg.fillRect(0,0,256,64);
@@ -169,7 +176,7 @@ function ledPlanter(THREE, root, colour){
   [wallTint,wallCore].forEach((m,i)=>{ m.position.set(cx,LB*0.6+0.06,-1.656+i*0.001); m.renderOrder=2; root.add(m); });
   const halo=G(S*1.9,LB*3.2,0.5,THREE.AdditiveBlending); halo.position.set(cx,LB/2,cz+S/2+0.01); halo.renderOrder=2; root.add(halo);
   const glows=[floorTint,floorCore,wallTint,wallCore,halo];
-  if(colour){ const c=new THREE.Color(); band.frustumCulled=false; const cs=new THREE.Color(); band.onBeforeRender=()=>{ cycleColor(THREE,c,0.35,0.5); ledM.color.copy(cycleColor(THREE,cs,0.12,0.5));   /* half a cycle from the lamp: the opposite colour */ glows.forEach(m=>m.material.color.copy(c).multiplyScalar(0.9)); }; }
+  if(colour){ const c=new THREE.Color(); band.frustumCulled=false; const cs=new THREE.Color(); band.onBeforeRender=()=>{ colour(c,0.35); ledM.color.copy(colour(cs,0.12));   /* half a cycle from the lamp: the opposite colour */ glows.forEach(m=>m.material.color.copy(c).multiplyScalar(0.9)); }; }
 }
 
 /* Record clock (the default; Settings can show the three canvases instead): a vinyl record is the clock, with a gold label as the
@@ -307,7 +314,7 @@ function eraseStandShadow(THREE, root, plantDX){ try{
   patch(-0.92,-0.36,-1.665,-1.0,-0.48);          // the guitar stand's shadow
   if(plantDX){ patch(0.48,0.98,-1.665,-1.1,0.64);   // the plant pot's old contact shadow
     // and a soft contact shadow where the pot now stands
-    const [cx,cy]=uv(0.72+plantDX,-1.35), [ex]=uv(0.72+plantDX+0.15,-1.35), [,ey]=uv(0.72+plantDX,-1.35+0.15);
+    const [cx,cy]=uv(0.727+plantDX,-1.349), [ex]=uv(0.727+plantDX+0.15,-1.349), [,ey]=uv(0.727+plantDX,-1.349+0.15);
     const rx=Math.abs(ex-cx)||1, ry=Math.abs(ey-cy)||1; g.save(); g.translate(cx,cy); g.scale(1, ry/rx);
     const gr=g.createRadialGradient(0,0,0,0,0,rx); gr.addColorStop(0,"rgba(30,18,8,.55)"); gr.addColorStop(.6,"rgba(30,18,8,.25)"); gr.addColorStop(1,"rgba(30,18,8,0)"); g.fillStyle=gr; g.beginPath(); g.arc(0,0,rx,0,7); g.fill(); g.restore(); }
   const t=new THREE.CanvasTexture(cv); t.flipY=map.flipY; t.colorSpace=map.colorSpace; t.wrapS=map.wrapS; t.wrapT=map.wrapT; t.repeat.copy(map.repeat); t.offset.copy(map.offset); t.anisotropy=4;

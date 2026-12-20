@@ -78,11 +78,20 @@ st.build=function(b,p,el){ sb.call(this,b,p,el);
   const row=h("div",{class:"lp-tchs"}, opt("m","Male","British voice"), opt("f","Female","British voice"));
   b.appendChild(card(h2row("Lesson teacher"), h("p",{class:"p", text:"Who teaches in the lesson videos: the 3D teacher (where a lesson has one) and the voice."}), row));
   const rsw=h("input",{type:"checkbox", class:"sw", "aria-label":"Studio room background"}); rsw.checked=S.get("lessonRoom", true); rsw.onchange=()=>S.set("lessonRoom", rsw.checked);
+  /* a light's choice: warm white, colour cycle, or one steady colour picked from the twelve swatches */
+  const PAL=[["#EF6A4A","Coral"],["#F2B24D","Amber"],["#F3D35A","Yellow"],["#A8D65A","Lime"],["#5CC9A0","Mint"],["#4FA391","Teal"],["#4CC3E6","Sky"],["#5B95F5","Blue"],["#6F6BF0","Indigo"],["#A78BFA","Violet"],["#D46BE0","Magenta"],["#EF6A9A","Rose"]];
+  const lightPick=(key,hueKey)=>{ const wrap=h("div",{});
+    const sw=h("div",{class:"lp-swatches", role:"radiogroup", "aria-label":"Steady colour", style:"display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px"});
+    const paintSw=()=>{ const cur=+S.get(hueKey,0)||0; [...sw.children].forEach((b,i)=>{ const on=i===cur; b.setAttribute("aria-checked",on?"true":"false"); b.style.boxShadow= on? "0 0 0 2px var(--bg), 0 0 0 4px var(--ink, #222)" : "none"; }); };
+    PAL.forEach(([c,n],i)=>sw.appendChild(h("button",{type:"button", role:"radio", "aria-label":n, title:n, style:`width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:${c};padding:0;cursor:pointer`, onclick:()=>{ S.set(hueKey,i); paintSw(); }})));
+    const show=v=>{ sw.style.display= v==="solid"? "flex" : "none"; };
+    wrap.appendChild(App.chips([["warm","Warm white"],["color","Colour cycle"],["solid","Steady colour"]], S.get(key,"warm"), v=>{ S.set(key,v); show(v); }));
+    wrap.appendChild(sw); paintSw(); show(S.get(key,"warm")); return wrap; };
   /* what hangs on the back wall: the three canvases, or the record clock (live, at the phone's time) */
   const wall=App.chips([["clock","Record clock"],["frames","Art frames"]], S.get("lessonWall","clock"), v=>S.set("lessonWall", v));
   b.appendChild(card(h2row("Studio room"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:"Show the studio room behind the teacher. Turn off for a plain background."}), rsw),
     h("span",{class:"lbl2", text:"On the back wall"}), wall, h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Record clock: a vinyl record clock with a sound wave, showing your phone's time."}),
-    h("span",{class:"lbl2", text:"Floor lamp light"}), App.chips([["warm","Warm white"],["color","Colour cycle"]], S.get("lessonLamp","warm"), v=>S.set("lessonLamp", v)),
-    h("span",{class:"lbl2", text:"Planter light"}), App.chips([["warm","Warm white"],["color","Colour cycle"]], S.get("lessonPlanter","warm"), v=>S.set("lessonPlanter", v)),
-    h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Colour cycle: a slow change through the app's colours, 12 colours, each held for 4 seconds."}))); };
+    h("span",{class:"lbl2", text:"Floor lamp light"}), lightPick("lessonLamp","lessonLampHue"),
+    h("span",{class:"lbl2", text:"Planter light"}), lightPick("lessonPlanter","lessonPlanterHue"),
+    h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Colour cycle: a slow change through 12 colours, each held for 4 seconds. Steady colour: pick one of the 12."}))); };
 })();
