@@ -109,7 +109,9 @@ function lamps(THREE, root){
   add(new THREE.BoxGeometry(Wd-2*F,H-2*F,0.006), led, LX, 0.008+H/2, LZ-D/2+0.003);   // back strip
   glow(column, 0.95, 1.75, LX, 0.72, WALL, 0.95, true); glow(column, 0.42, 1.55, LX, 0.72, WALL+0.002, 0.5);   // the back strip washing the wall: a warm tint, brightest close to the lamp
   glow(column, 0.16, 1.5, LX, 0.72, LZ+D/2+0.02, 0.6);   // the front strip's soft halo
-  /* picture light above the canvases */
+  /* picture light above the canvases (only with the canvases; the record clock is lit from behind instead) */
+  const BACKLIT=(()=>{ try{ return App.S.get("lessonWall","clock")==="clock"; }catch(e){ return false; } })();
+  if(!BACKLIT){
   const BY=1.925, BL=1.16, BH=0.02, BD=0.038;
   add(new THREE.BoxGeometry(BL,BH,BD), wood, 0, BY, WALL+0.03);
   add(new THREE.BoxGeometry(BL-0.03,0.004,BD*0.6), led, 0, BY-BH/2-0.002, WALL+0.032);
@@ -117,6 +119,7 @@ function lamps(THREE, root){
   const PI=[0.55,0.25];   // the picture light's strength: the warm tint and the brighter core
   glow(cone, BL/0.6, 0.6, 0, BY-BH/2-0.3, WALL+0.006, PI[0], true); glow(cone, BL/0.6, 0.36, 0, BY-BH/2-0.18, WALL+0.007, PI[1]);    // one soft cone down over all three canvases
      // the strip's own glow
+  }
 }
 
 /* Record clock (the default; Settings can show the three canvases instead): a vinyl record is the clock, with a gold label as the
@@ -125,11 +128,12 @@ function lamps(THREE, root){
    The artwork is drawn once; the hour and minute hands sit on their own small layer redrawn once a second, and the second
    hand is a separate plane turned smoothly every frame (a sweep, no redraw). */
 function recordClock(THREE, root){
+  const BACK=true, DY=0.06;   // lit from behind by an LED strip, and hung 6 cm higher now the picture light is gone
   root.traverse(o=>{ if(o.isMesh && /^tB_instrument_trio/.test((o.material&&o.material.name)||"")) o.visible=false; });
   patchWallBehindCanvases(THREE, root);
-  const X0=-0.60, X1=0.60, Y0=1.37, Y1=1.92, PX=1500, W=Math.round((X1-X0)*PX), H=Math.round((Y1-Y0)*PX);
+  const X0=-0.60, X1=0.60, Y0=1.37+DY, Y1=1.92+DY, PX=1500, W=Math.round((X1-X0)*PX), H=Math.round((Y1-Y0)*PX);
   const px=x=>(x-X0)*PX, py=y=>(Y1-y)*PX;
-  const K="#121214", GOLD="#d4a752", CX=px(-0.385), CY=py(1.645), R=0.175*PX, B1=px(0.585);
+  const K="#121214", GOLD="#d4a752", CX=px(-0.385), CY=py(1.645+DY), R=0.175*PX, B1=px(0.585);
   const lay=document.createElement("canvas"); lay.width=W; lay.height=H; const g=lay.getContext("2d");
   const rr=(x,y,w,h)=>{ g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,Math.min(w,h)/2); else g.rect(x,y,w,h); g.fill(); };
   const env=(i,t)=>(1-t*0.72)*(0.55+0.45*Math.abs(Math.sin(i*0.55)))*(0.6+0.4*Math.abs(Math.sin(i*0.21+1)));
@@ -152,9 +156,10 @@ function recordClock(THREE, root){
   // the whole piece stands a little off the wall: one soft shadow, cast downward by the light above
   const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const c=cv.getContext("2d");
   // the picture light from the bar above: a warm sheen on the piece, strongest near the bar and fading down
-  { const lg=g; lg.save(); lg.globalCompositeOperation="source-atop"; const gr=lg.createLinearGradient(0,0,0,H); gr.addColorStop(0,"rgba(255,206,140,.30)"); gr.addColorStop(.45,"rgba(255,206,140,.12)"); gr.addColorStop(1,"rgba(255,206,140,0)"); lg.fillStyle=gr; lg.fillRect(0,0,W,H);
+  if(!BACK){ const lg=g; lg.save(); lg.globalCompositeOperation="source-atop"; const gr=lg.createLinearGradient(0,0,0,H); gr.addColorStop(0,"rgba(255,206,140,.30)"); gr.addColorStop(.45,"rgba(255,206,140,.12)"); gr.addColorStop(1,"rgba(255,206,140,0)"); lg.fillStyle=gr; lg.fillRect(0,0,W,H);
     const ed=lg.createLinearGradient(0,0,W,0); ed.addColorStop(0,"rgba(0,0,0,.18)"); ed.addColorStop(.06,"rgba(0,0,0,0)"); ed.addColorStop(.94,"rgba(0,0,0,0)"); ed.addColorStop(1,"rgba(0,0,0,.18)"); lg.fillStyle=ed; lg.fillRect(0,0,W,H); lg.restore(); }
-  c.shadowColor="rgba(25,35,48,.40)"; c.shadowBlur=16; c.shadowOffsetX=2; c.shadowOffsetY=13; c.drawImage(lay,0,0); c.shadowColor="transparent"; c.drawImage(lay,0,0);
+  if(BACK){ const lg=g; lg.save(); lg.globalCompositeOperation="source-atop"; lg.fillStyle="rgba(255,206,140,.06)"; lg.fillRect(0,0,W,H); lg.restore(); backGlow(THREE, root, lay, X0, X1, Y0, Y1); }
+  else { c.shadowColor="rgba(25,35,48,.40)"; c.shadowBlur=16; c.shadowOffsetX=2; c.shadowOffsetY=13; c.drawImage(lay,0,0); } c.shadowColor="transparent"; c.drawImage(lay,0,0);
   const tex=new THREE.CanvasTexture(cv); try{ tex.colorSpace=THREE.SRGBColorSpace; }catch(e){} tex.anisotropy=4;
   // drawn after the picture light's wall glow (renderOrder 2), which would turn the black brown; its light is in the artwork itself
   const art=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0,Y1-Y0), new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false, toneMapped:false, color:new THREE.Color(0.9,0.88,0.85)}));
@@ -168,17 +173,32 @@ function recordClock(THREE, root){
     hand(h/12*Math.PI*2, HR*0.5, HR*0.075); hand(m/60*Math.PI*2, HR*0.74, HR*0.055);
     htex.needsUpdate=true; }
   const hands=new THREE.Mesh(new THREE.PlaneGeometry(2*R/PX,2*R/PX), new THREE.MeshBasicMaterial({map:htex, transparent:true, depthWrite:false, toneMapped:false, color:new THREE.Color(0.95,0.93,0.9)}));
-  hands.position.set(-0.385,1.645,-1.6520); hands.renderOrder=4; root.add(hands);
+  hands.position.set(-0.385,1.645+DY,-1.6520); hands.renderOrder=4; root.add(hands);
   // the second hand: drawn once pointing up, then turned every frame to the exact time, so it sweeps
   const sc=document.createElement("canvas"); sc.width=sc.height=HS; const sg=sc.getContext("2d");
   sg.translate(HR,HR); sg.strokeStyle=GOLD; sg.lineWidth=3; sg.lineCap="round"; sg.shadowColor="rgba(0,0,0,.45)"; sg.shadowBlur=5; sg.beginPath(); sg.moveTo(0,HR*0.16); sg.lineTo(0,-HR*0.8); sg.stroke();
   sg.shadowBlur=3; sg.fillStyle=GOLD; sg.beginPath(); sg.arc(0,HR*0.13,HR*0.035,0,7); sg.fill(); sg.beginPath(); sg.arc(0,0,HR*0.05,0,7); sg.fill(); sg.fillStyle="#7a5a22"; sg.beginPath(); sg.arc(0,0,HR*0.018,0,7); sg.fill();
   const stex=new THREE.CanvasTexture(sc); try{ stex.colorSpace=THREE.SRGBColorSpace; }catch(e){}
   const sec=new THREE.Mesh(new THREE.PlaneGeometry(2*R/PX,2*R/PX), new THREE.MeshBasicMaterial({map:stex, transparent:true, depthWrite:false, toneMapped:false, color:new THREE.Color(0.95,0.93,0.9)}));
-  sec.position.set(-0.385,1.645,-1.6518); sec.renderOrder=5; root.add(sec);
+  sec.position.set(-0.385,1.645+DY,-1.6518); sec.renderOrder=5; root.add(sec);
   sec.onBeforeRender=()=>{ const d=new Date(), t=d.getSeconds()+d.getMilliseconds()/1000; sec.rotation.z=-t/60*Math.PI*2; sec.updateMatrixWorld(true); };
   tick(); const loop=()=>{ if(!hands.parent) return; tick(); setTimeout(loop, 1005-(Date.now()%1000)); }; setTimeout(loop, 1005-(Date.now()%1000));
 }
+/* LED strip behind the clock art: a soft warm halo on the wall that follows the piece's outline, all round it */
+function backGlow(THREE, root, lay, X0, X1, Y0, Y1){
+  const M=0.26, W=lay.width, H=lay.height, PX=W/(X1-X0), mx=Math.round(M*PX), cw=W+2*mx, ch=H+2*mx;
+  // a soft warm silhouette: the piece blurred, then its strength lifted (gain) so the glow also builds round the thin bars
+  const mk=(blur,gain)=>{ const c=document.createElement("canvas"); c.width=cw; c.height=ch; const g=c.getContext("2d");
+    g.filter=`blur(${blur}px)`; g.drawImage(lay,mx,mx); g.filter="none";
+    const id=g.getImageData(0,0,cw,ch), d=id.data; for(let i=0;i<d.length;i+=4){ const a=255*(1-Math.exp(-(d[i+3]/255)*gain))/(1-Math.exp(-gain));   /* a soft shoulder: no hard edge where it saturates */ d[i]=255; d[i+1]=200; d[i+2]=128; d[i+3]=a; } g.putImageData(id,0,0);
+    const t=new THREE.CanvasTexture(c); try{ t.colorSpace=THREE.SRGBColorSpace; }catch(e){} return t; };
+  const plane=(tex,op,blend,z)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0+2*M,Y1-Y0+2*M), new THREE.MeshBasicMaterial({map:tex, transparent:true, opacity:op, depthWrite:false, toneMapped:false, blending:blend}));
+    m.position.set((X0+X1)/2,(Y0+Y1)/2,z); m.renderOrder=2; root.add(m); };
+  plane(mk(Math.round(0.12*PX),4), 0.62, THREE.NormalBlending, -1.6586);    // wide wash, reaching well out onto the wall
+  plane(mk(Math.round(0.05*PX),2.5), 0.45, THREE.NormalBlending, -1.6584);
+  plane(mk(Math.round(0.022*PX),1.5), 0.38, THREE.AdditiveBlending, -1.6580);   // bright rim close to the piece
+}
+
 /* The canvases always covered that part of the wall, so the baked texture there is black (with a soft shadow round each
    canvas). Repaint it: down each line of the wall, blend between the clean wall just above (y 1.965) and just below
    (y 1.325) the canvases, which follows the wall's own lighting exactly; ease into the original wall at the two ends. */
