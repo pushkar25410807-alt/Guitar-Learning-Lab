@@ -179,20 +179,27 @@ function recordClock(THREE, root){
   sec.onBeforeRender=()=>{ const d=new Date(), t=d.getSeconds()+d.getMilliseconds()/1000; sec.rotation.z=-t/60*Math.PI*2; sec.updateMatrixWorld(true); };
   tick(); const loop=()=>{ if(!hands.parent) return; tick(); setTimeout(loop, 1005-(Date.now()%1000)); }; setTimeout(loop, 1005-(Date.now()%1000));
 }
-/* The canvases always covered that part of the wall, so it was never painted in the baked texture: copy the clean wall
-   from just below, with feathered edges. */
+/* The canvases always covered that part of the wall, so the baked texture there is black (with a soft shadow round each
+   canvas). Repaint it: down each line of the wall, blend between the clean wall just above (y 1.965) and just below
+   (y 1.325) the canvases, which follows the wall's own lighting exactly; ease into the original wall at the two ends. */
 function patchWallBehindCanvases(THREE, root){ try{
   let shell=null; root.traverse(o=>{ if(o.isMesh && o.material && o.material.map && o.material.map.image && o.material.map.image.width>=1024) shell=o; });
-  const map=shell.material.map, img=map.image, IW=img.width, IH=img.height;
-  const uv=(x,y)=>{ const sx=(x+3.4)/6.8, ty=(y+0.2)/3.2, u=0.0625+(0.036-0.0625)*ty, v=0.0624+(0.013-0.0624)*sx; return [(u*map.repeat.x+map.offset.x)*IW, (v*map.repeat.y+map.offset.y)*IH]; };
-  const box=(x0,x1,y0,y1)=>{ const q=[uv(x0,y0),uv(x1,y0),uv(x0,y1),uv(x1,y1)], xs=q.map(p=>p[0]), ys=q.map(p=>p[1]); return [Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)]; };
+  const map=shell.material.map, img=map.image, IW=img.width, IH=img.height, rx=map.repeat.x, ry=map.repeat.y, ox=map.offset.x, oy=map.offset.y;
+  // wall (x,y) in metres ↔ texel: the image's columns run up the wall, its rows across it
+  const col=y=>(0.0625+(0.036-0.0625)*((y+0.2)/3.2))*rx*IW+ox*IW, row=x=>(0.0624+(0.013-0.0624)*((x+3.4)/6.8))*ry*IH+oy*IH;
+  const XL=-0.70, XR=0.70, YB=1.325, YT=1.965, EASE=0.07;
+  const c0=Math.floor(Math.min(col(YB),col(YT)))-2, c1=Math.ceil(Math.max(col(YB),col(YT)))+2, r0=Math.floor(Math.min(row(XL),row(XR)))-2, r1=Math.ceil(Math.max(row(XL),row(XR)))+2;
   const cv=document.createElement("canvas"); cv.width=IW; cv.height=IH; const c2=cv.getContext("2d"); c2.drawImage(img,0,0);
-  const T=box(-0.68,0.68,1.30,1.98), Sb=box(-0.68,0.68,0.60,1.28), pc=document.createElement("canvas"); pc.width=Math.ceil(T[2]); pc.height=Math.ceil(T[3]);
-  const pg=pc.getContext("2d"); pg.drawImage(cv, Sb[0],Sb[1],Sb[2],Sb[3], 0,0,pc.width,pc.height);
-  const m=document.createElement("canvas"); m.width=pc.width; m.height=pc.height; const mg=m.getContext("2d"), f=Math.max(3,Math.min(pc.width,pc.height)*0.16);
-  const ramp=(x0,y0,x1,y1,len)=>{ const gr=mg.createLinearGradient(x0,y0,x1,y1), k=f/len; gr.addColorStop(0,"rgba(0,0,0,0)"); gr.addColorStop(k,"#000"); gr.addColorStop(1-k,"#000"); gr.addColorStop(1,"rgba(0,0,0,0)"); return gr; };
-  mg.fillStyle=ramp(0,0,pc.width,0,pc.width); mg.fillRect(0,0,pc.width,pc.height); mg.globalCompositeOperation="destination-in"; mg.fillStyle=ramp(0,0,0,pc.height,pc.height); mg.fillRect(0,0,pc.width,pc.height);
-  pg.globalCompositeOperation="destination-in"; pg.drawImage(m,0,0); c2.drawImage(pc, T[0],T[1],T[2],T[3]);
+  const w=c1-c0+1, hh=r1-r0+1, id=c2.getImageData(c0,r0,w,hh), d=id.data;
+  const px=(c,r)=>((r-r0)*w+(c-c0))*4;
+  const cB=Math.round(col(YB)), cT=Math.round(col(YT)), cMin=Math.min(cB,cT), cMax=Math.max(cB,cT);
+  for(let r=r0;r<=r1;r++){ const x=-3.4+6.8*((0.0624-((r/IH)-oy)/ry)/(0.0624-0.013)); if(x<XL||x>XR) continue;
+    const ease=Math.min(1,(x-XL)/EASE,(XR-x)/EASE), e=ease*ease*(3-2*ease);
+    // a few texels' average at each end, so grain doesn't streak
+    const avg=cc=>{ const o=[0,0,0]; let n=0; for(let k=-2;k<=2;k++){ const c=cc+k; if(c<c0||c>c1) continue; const i=px(c,r); o[0]+=d[i]; o[1]+=d[i+1]; o[2]+=d[i+2]; n++; } return o.map(v=>v/n); };
+    const A=avg(cB), Bt=avg(cT);
+    for(let c=cMin;c<=cMax;c++){ const t=(c-cB)/(cT-cB), i=px(c,r); for(let k=0;k<3;k++){ const f=A[k]+(Bt[k]-A[k])*t; d[i+k]=Math.round(d[i+k]+(f-d[i+k])*e); } } }
+  c2.putImageData(id,c0,r0);
   const t=new THREE.CanvasTexture(cv); t.flipY=map.flipY; t.colorSpace=map.colorSpace; t.wrapS=map.wrapS; t.wrapT=map.wrapT; t.repeat.copy(map.repeat); t.offset.copy(map.offset); t.anisotropy=4;
   shell.material.map=t; shell.material.needsUpdate=true; map.dispose();
 }catch(err){ console.warn("room: wall patch skipped", err); } }
