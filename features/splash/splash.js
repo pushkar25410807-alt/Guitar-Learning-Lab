@@ -29,7 +29,7 @@ const underTest=navigator.webdriver && !localStorage.getItem("splash-test");
 if(!ON() || reduce || underTest || window.__famSwitched){ off(); return; }   // no startup animation right after switching between guitar and bass
 
 /* ---------------- drawing ---------------- */
-const W=390, H=844, DUR=6.0, FADE0=4.3, GS=0.6, GD=1.5, GOFF=1.85, STRUMS=[3.7], TITLE=3.6;
+const W=390, H=844, DUR=6.5, FADE0=4.8,   /* the title holds 0.5 s longer before the fly-through */ GS=0.6, GD=1.5, GOFF=1.85, STRUMS=[3.7], TITLE=3.6;
 const SC=['#EF6A4A','#F2B24D','#F3D35A','#4FA391','#5B95F5','#A78BFA'], INK='#E8ECF2', MUT='#8D96A6', AMB='#F2B24D';
 const HX=200, HY=470, RINGS=[[96,'#F2B24D',5],[108,'#4FA391',3],[118,'#F2B24D',2]];
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=t=>1-Math.pow(1-cl(t),3), eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}, seg=(t,a,b)=>cl((t-a)/(b-a)), lerp=(a,b,u)=>a+(b-a)*u;
@@ -76,7 +76,7 @@ function note(x,px,py,s,col,a,kind){ if(a<=0) return; x.save(); x.globalAlpha=a;
   if(kind){ x.beginPath(); x.moveTo(px+5.4*s,py-22*s); x.quadraticCurveTo(px+14*s,py-16*s,px+12*s,py-8*s); x.stroke(); } x.restore(); }
 function notes(x,t,t0,cx,cy){ for(let k=0;k<14;k++){ const nt=t-t0-k*0.06; if(nt>0&&nt<1.5){ const ang=-Math.PI/2+(rnd(k*5.3)-.5)*2.4, r=50+nt*200; note(x,cx+Math.cos(ang)*r*1.1, cy+Math.sin(ang)*r, 0.8+rnd(k)*0.6, SC[k%6], Math.min(1,nt*5)*(1-nt/1.5), k%2); } } }
 const FONT=(getComputedStyle(document.body).fontFamily||'sans-serif');
-function title(x,t){ const a=ease(seg(t,0,0.5)); if(a<=0) return; x.save(); x.globalAlpha=a; x.fillStyle=INK; x.textAlign='center';
+function title(x,t){ const a=ease(seg(t,0,0.5)); if(a<=0) return; x.save(); x.globalAlpha=a; x.fillStyle=AMB; x.textAlign='center';   // gold, like the app headers
   x.font=`800 30px ${FONT}`; x.fillText('Guitar Learning Lab', W/2, 680+(1-a)*12);
   x.font=`600 13px ${FONT}`; x.fillStyle=MUT; try{ x.letterSpacing='3px'; }catch(e){} x.fillText('TUNE · PLAY · LEARN', W/2, 708+(1-a)*12); x.restore(); }
 function zoomT(x,t){ const h=eio(seg(t,FADE0,DUR)); if(h>0){ const s=1+h*h*7; x.translate(200,470); x.scale(s,s); x.translate(-200,-470); } }
