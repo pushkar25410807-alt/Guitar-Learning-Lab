@@ -105,6 +105,7 @@ function lamps(THREE, root){
   const lightFn=(mode,h,shift)=> mode==="color"? (o,soft)=>cycleColor(THREE,o,soft,shift) : mode==="solid"? (o,soft)=>solidColor(THREE,o,soft,h) : null;
   const LAMP_F=lightFn(pref("lessonLamp"),hue("lessonLampHue"),0), PLANT_F=lightFn(pref("lessonPlanter"),hue("lessonPlanterHue"),0.5), LAMP_C=!!LAMP_F;
   ledPlanter(THREE, root, PLANT_F);
+  rug(THREE, root, 1);   // the ivory area rug under the teacher (style 2, terracotta, is kept for later)
   /* floor lamp */
   const LG=(...a)=>{ const m=glow(...a); lampGlows.push(m); return m; };
   const lampCol= LAMP_C? glowTex(THREE,"column",[255,255,255]) : column, lampLed= LAMP_C? led.clone() : led, lampLedB= LAMP_C? led.clone() : led, lampGlows=[];
@@ -136,6 +137,37 @@ function lamps(THREE, root){
   glow(cone, BL/0.6, 0.6, 0, BY-BH/2-0.3, WALL+0.006, PI[0], true); glow(cone, BL/0.6, 0.36, 0, BY-BH/2-0.18, WALL+0.007, PI[1]);    // one soft cone down over all three canvases
      // the strip's own glow
   }
+}
+
+/* Area rug under the teacher: an abstract, distressed weave — cream ground with brushed horizontal streaks of grey,
+   taupe, sand and a little rust, and a fine woven grain. Drawn once into a texture. */
+function rug(THREE, root, style){ const TERRA=style===2;
+  const W=2048, H=1600, c=document.createElement("canvas"); c.width=W; c.height=H; const g=c.getContext("2d");
+  let seed= style===2? 31 : 7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  // a soft value-noise field, so the streaks gather in drifting patches like the reference
+  const N=24, grid=[...Array((N+1)*(N+1))].map(()=>rnd()); const nz=(x,y)=>{ const gx=x*N, gy=y*N, i=Math.floor(gx), j=Math.floor(gy), fx=gx-i, fy=gy-j, s=t=>t*t*(3-2*t);
+    const a=grid[j*(N+1)+i], b=grid[j*(N+1)+i+1], cc=grid[(j+1)*(N+1)+i], d=grid[(j+1)*(N+1)+i+1]; return a+(b-a)*s(fx)+(cc-a)*s(fy)+(a-b-cc+d)*s(fx)*s(fy); };
+  g.fillStyle= TERRA? "#e8dfd2" : "#eee8dd"; g.fillRect(0,0,W,H);
+  const fbm=(x,y)=>0.6*nz(x,y)+0.3*nz((x*2.7)%1,(y*2.3)%1)+0.1*nz((x*6.1)%1,(y*5.3)%1);
+  // soft clouds of sand and grey where the pattern gathers
+  for(let k=0;k<340;k++){ const x=rnd(), y=rnd(), n=fbm(x,y); if(n<0.48) continue; const r=(60+rnd()*200)*(TERRA?1.3:1), X=x*W, Y=y*H, col= TERRA? (rnd()<0.6? "178,104,72" : "112,106,102") : (rnd()<0.55? "176,152,118" : "138,134,138");
+    const gr=g.createRadialGradient(X,Y,0,X,Y,r); gr.addColorStop(0,`rgba(${col},${(TERRA?0.16:0.10)+(TERRA?0.34:0.22)*(n-0.48)/0.52})`); gr.addColorStop(1,`rgba(${col},0)`); g.fillStyle=gr; g.fillRect(X-r,Y-r,2*r,2*r); }
+  // dry-brushed horizontal strokes, dense in the patches, sparse elsewhere; light strokes everywhere break them up
+  const dark= TERRA? [["#b2694a",0.55],["#c47e5c",0.5],["#9b573c",0.5],["#6c6764",0.48],["#857f7b",0.42],["#5a5552",0.38]] : [["#77737a",0.45],["#8d888c",0.4],["#a88e69",0.45],["#bfa47c",0.42],["#8d5e40",0.28],["#5f5c63",0.32]];
+  for(let k=0;k<110000;k++){ const x=rnd(), y=rnd(), n=fbm(x,y), light=rnd()<0.33;
+    if(!light && rnd()>Math.max(0,(n-(TERRA?0.38:0.42))*(TERRA?2.8:2.4))) continue;
+    const [col,a]= light? ["#fbf8f1",0.55] : dark[Math.floor(rnd()*dark.length)], len=12+rnd()*80, th=1.5+rnd()*5;
+    g.globalAlpha=a*(0.3+0.7*rnd()); g.fillStyle=col; g.fillRect(x*W, y*H, len, th); }
+  g.globalAlpha=1;
+  // woven grain
+  const id=g.getImageData(0,0,W,H), d=id.data; for(let i=0;i<d.length;i+=4){ const v=(rnd()-0.5)*18; d[i]+=v; d[i+1]+=v; d[i+2]+=v; } g.putImageData(id,0,0);
+  g.globalAlpha=0.35; g.strokeStyle="#8c8274"; g.lineWidth=10; g.strokeRect(5,5,W-10,H-10); g.globalAlpha=1;
+  const tex=new THREE.CanvasTexture(c); try{ tex.colorSpace=THREE.SRGBColorSpace; }catch(e){} tex.anisotropy=8;
+  const X0=-1.35, X1=1.35, Z0=-1.05, Z1=1.25;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0, Z1-Z0), new THREE.MeshBasicMaterial({map:tex, toneMapped:false, color:new THREE.Color(1,0.985,0.96)}));
+  m.userData.notShell=true; m.rotation.x=-Math.PI/2; m.position.set((X0+X1)/2, 0.01, (Z0+Z1)/2); root.add(m);
+  // a thin edge so it reads as a rug lying on the floor
+  const e=new THREE.Mesh(new THREE.BoxGeometry(X1-X0,0.006,Z1-Z0), new THREE.MeshBasicMaterial({color:0x9c907f})); e.position.set((X0+X1)/2,0.005,(Z0+Z1)/2); e.scale.y=1.5; root.add(e);
 }
 
 /* The colour-cycle light: the startup screen's colours, softened toward white like a diffused LED. Twelve colours round the
@@ -266,7 +298,7 @@ function backGlow(THREE, root, lay, X0, X1, Y0, Y1){
    canvas). Repaint it: down each line of the wall, blend between the clean wall just above (y 1.965) and just below
    (y 1.325) the canvases, which follows the wall's own lighting exactly; ease into the original wall at the two ends. */
 function patchWallBehindCanvases(THREE, root){ try{
-  let shell=null; root.traverse(o=>{ if(o.isMesh && o.material && o.material.map && o.material.map.image && o.material.map.image.width>=1024) shell=o; });
+  let shell=null; root.traverse(o=>{ if(o.isMesh && o.material && o.material.map && o.material.map.image && o.material.map.image.width>=1024 && !o.userData.notShell) shell=o; });
   const map=shell.material.map, img=map.image, IW=img.width, IH=img.height, rx=map.repeat.x, ry=map.repeat.y, ox=map.offset.x, oy=map.offset.y;
   // wall (x,y) in metres ↔ texel: the image's columns run up the wall, its rows across it
   const col=y=>(0.0625+(0.036-0.0625)*((y+0.2)/3.2))*rx*IW+ox*IW, row=x=>(0.0624+(0.013-0.0624)*((x+3.4)/6.8))*ry*IH+oy*IH;
@@ -290,7 +322,7 @@ function patchWallBehindCanvases(THREE, root){ try{
 /* The guitar stand's shadow is baked into the floor texture. Paint it out by copying a clean patch of the same floor
    from three planks further left (the planks run front to back, 16 cm wide, so the seams line up). */
 function eraseStandShadow(THREE, root, plantDX){ try{
-  let shell=null; root.traverse(o=>{ if(o.isMesh && o.material && o.material.map && o.material.map.image && o.material.map.image.width>=1024) shell=o; });
+  let shell=null; root.traverse(o=>{ if(o.isMesh && o.material && o.material.map && o.material.map.image && o.material.map.image.width>=1024 && !o.userData.notShell) shell=o; });
   if(!shell) return; const map=shell.material.map, img=map.image, P=shell.geometry.attributes.position, U=shell.geometry.attributes.uv;
   // the floor quad: four corners at y=0 spanning the room
   shell.updateWorldMatrix(true,false); const v=new THREE.Vector3(), pts=[];
