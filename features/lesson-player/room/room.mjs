@@ -138,8 +138,8 @@ function lamps(THREE, root){
 /* The colour-cycle light: the startup screen's colours, softened toward white like a diffused LED. Twelve colours round the
    wheel; each holds for 4 s, then blends into the next over 3.5 s; everything reads the same clock, so the lamp and planter stay in step. */
 const CYCLE_PAL=['#EF6A4A','#F2B24D','#F3D35A','#A8D65A','#5CC9A0','#4FA391','#4CC3E6','#5B95F5','#6F6BF0','#A78BFA','#D46BE0','#EF6A9A'], HOLD_S=4, BLEND_S=3.5; const _pals={};
-function cycleColor(THREE, out, soft=0.35){ const _pal=_pals[soft]||(_pals[soft]=CYCLE_PAL.map(h=>new THREE.Color(h).lerp(new THREE.Color(1,1,1),soft)));
-  const t=(window.__cycleT!=null? window.__cycleT : performance.now()/1000), P=HOLD_S+BLEND_S, n=_pal.length, i=Math.floor(t/P)%n, f=t%P, k=f<HOLD_S? 0 : (f-HOLD_S)/BLEND_S, e=k*k*(3-2*k);
+function cycleColor(THREE, out, soft=0.35, shift=0){ const _pal=_pals[soft]||(_pals[soft]=CYCLE_PAL.map(h=>new THREE.Color(h).lerp(new THREE.Color(1,1,1),soft)));
+  const P=HOLD_S+BLEND_S, t=(window.__cycleT!=null? window.__cycleT : performance.now()/1000)+shift*P*CYCLE_PAL.length, n=_pal.length, i=Math.floor(t/P)%n, f=t%P, k=f<HOLD_S? 0 : (f-HOLD_S)/BLEND_S, e=k*k*(3-2*k);
   return out.copy(_pal[i]).lerp(_pal[(i+1)%n], e); }
 
 /* LED planter: a square planter where the pot stood — ribbed black for the top 80%, a glowing LED band for the
@@ -169,7 +169,7 @@ function ledPlanter(THREE, root, colour){
   [wallTint,wallCore].forEach((m,i)=>{ m.position.set(cx,LB*0.6+0.06,-1.656+i*0.001); m.renderOrder=2; root.add(m); });
   const halo=G(S*1.9,LB*3.2,0.5,THREE.AdditiveBlending); halo.position.set(cx,LB/2,cz+S/2+0.01); halo.renderOrder=2; root.add(halo);
   const glows=[floorTint,floorCore,wallTint,wallCore,halo];
-  if(colour){ const c=new THREE.Color(); band.frustumCulled=false; const cs=new THREE.Color(); band.onBeforeRender=()=>{ cycleColor(THREE,c); ledM.color.copy(cycleColor(THREE,cs,0.12)); glows.forEach(m=>m.material.color.copy(c).multiplyScalar(0.9)); }; }
+  if(colour){ const c=new THREE.Color(); band.frustumCulled=false; const cs=new THREE.Color(); band.onBeforeRender=()=>{ cycleColor(THREE,c,0.35,0.5); ledM.color.copy(cycleColor(THREE,cs,0.12,0.5));   /* half a cycle from the lamp: the opposite colour */ glows.forEach(m=>m.material.color.copy(c).multiplyScalar(0.9)); }; }
 }
 
 /* Record clock (the default; Settings can show the three canvases instead): a vinyl record is the clock, with a gold label as the
