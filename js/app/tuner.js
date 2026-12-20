@@ -6,7 +6,7 @@
 "use strict";
 const {h, icon, S, toast, card, h2row, btn, chips} = App;
 const NOTE=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
-const GREEN="#1f9d6b", BLUE="#2f7be5";
+const GREEN="#1f9d6b", BLUE="#2f7be5", RED="#d9443a";
 const CENTS_OK=5, HOLD_MS=1000;
 
 /* strings, low to high, with ids; a 12-string course has a main string then its partner (octave for E A D G, unison for B e) */
@@ -60,16 +60,23 @@ function headSVG(state){ // state: {id: "done"|"now"|"wait"|"off"}
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-width:360px;margin:0 auto" role="group" aria-label="Tuning head of your ${Guitar.def.name}">${body}${strings}${keys}</svg>`;
 }
 
-/* ---------- drawing: horizontal needle gauge ---------- */
-function gaugeSVG(c){
-  const x0=18, x1=322, cx=170; let t="";
-  for(let i=-50;i<=50;i+=5){ const x=cx+i/50*(x1-cx), big=i%25===0; t+=`<line x1="${x}" x2="${x}" y1="${big?20:27}" y2="38" stroke="var(--muted)" stroke-width="${big?1.6:1}"/>`; if(big) t+=`<text x="${x}" y="54" font-size="11" fill="var(--muted)" text-anchor="middle">${i>0?"+":""}${i}</text>`; }
-  let n=""; if(c!=null){ const cc=Math.max(-50,Math.min(50,c)), px=cx+cc/50*(x1-cx), ok=Math.abs(c)<=CENTS_OK, col=ok?GREEN:BLUE;
-    n=`<polygon points="${px-7},4 ${px+7},4 ${px},15" fill="${col}"/><line x1="${px}" x2="${px}" y1="12" y2="42" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>`; }
-  return `<svg viewBox="0 0 340 60" width="100%" style="display:block" role="img" aria-label="${c==null?"Tuning gauge, waiting for a note":`${Math.round(c)} cents`}">
-    <rect x="${cx-CENTS_OK/50*(x1-cx)-6}" y="16" width="${2*CENTS_OK/50*(x1-cx)+12}" height="26" rx="5" fill="${GREEN}" opacity=".16"/>${t}<line x1="${x0}" x2="${x1}" y1="38" y2="38" stroke="var(--muted)"/>${n}</svg>`;
+/* ---------- drawing: horizontal needle gauge ----------
+   The scale is linear for ±50 cents (the ticks) and compressed beyond, out to ±6 semitones at the ends, so a string
+   that is far off still shows where it is and slides in continuously as it is tuned. The needle is drawn once and
+   moved every frame (see the screen below). */
+const GX0=18, GX1=322, GCX=170, INNER=0.8, FAR=600;
+function gx(c){ const a=Math.abs(c), sg=c<0?-1:1, half=GX1-GCX;
+  const f= a<=50? a/50*INNER : INNER+(1-INNER)*Math.min(1, Math.log1p((a-50)/80)/Math.log1p((FAR-50)/80));
+  return GCX+sg*f*half; }
+function gaugeSVG(){
+  let t=""; for(let i=-50;i<=50;i+=5){ const x=gx(i), big=i%25===0; t+=`<line x1="${x}" x2="${x}" y1="${big?20:27}" y2="38" stroke="var(--muted)" stroke-width="${big?1.6:1}"/>`; if(big) t+=`<text x="${x}" y="54" font-size="11" fill="var(--muted)" text-anchor="middle">${i>0?"+":""}${i}</text>`; }
+  [-1,1].forEach(sg=>{ for(const st of [1,2,4]){ const x=gx(sg*st*100); t+=`<line x1="${x}" x2="${x}" y1="30" y2="38" stroke="var(--muted)" stroke-width="1" opacity=".55"/>`; } });
+  const fl=gx(-50), fr=gx(50);
+  return `<svg viewBox="0 0 340 60" width="100%" style="display:block;overflow:visible" role="img" aria-label="Tuning gauge">
+    <rect x="${GX0}" y="22" width="${fl-GX0-3}" height="16" rx="4" fill="#d9443a" opacity=".08"/><rect x="${fr+3}" y="22" width="${GX1-fr-3}" height="16" rx="4" fill="#d9443a" opacity=".08"/>
+    <rect x="${gx(-CENTS_OK)-6}" y="16" width="${gx(CENTS_OK)-gx(-CENTS_OK)+12}" height="26" rx="5" fill="${GREEN}" opacity=".16"/>${t}<line x1="${GX0}" x2="${GX1}" y1="38" y2="38" stroke="var(--muted)"/>
+    <g class="tneedle" opacity="0" transform="translate(${GCX} 0)"><polygon points="-7,4 7,4 0,15"/><line x1="0" x2="0" y1="12" y2="42" stroke-width="3.5" stroke-linecap="round"/></g></svg>`;
 }
-
 /* ---------- soft chime ---------- */
 function chime(){ try{ const c=ctx(), t=c.currentTime+0.02; Sound.toneAt(91, t, 0.09, 0.5, "sine"); Sound.toneAt(96, t+0.11, 0.08, 0.7, "sine"); }catch(e){} }
 
@@ -94,8 +101,8 @@ App.screen("tuner", { tab:"tools", parent:"tools", rebuild:true, title:"Tuner", 
       status.innerHTML= T.i>=T.queue.length? `<span class="ok">${icon("check",16,2.6)} ${T.queue.length>2?"All strings in tune":"In tune"}</span>` :
         `<span>${T.sel==="auto"? `String ${T.i+1} of ${T.queue.length}` : "Selected string"}: <b style="color:${BLUE}">${c.label}${c.partner? (c.midi!==uById(c.course).midi?" (octave)":" (pair)") : ""}</b> · ${NOTE[c.midi%12]}${Math.floor(c.midi/12)-1}</span>`;
       skip.hidden= !T.running || T.i>=T.queue.length || T.queue.length<2; }
-    function reset(sel){ T.sel=sel; T.queue= sel==="auto"? U.map(u=>u.id) : U.filter(u=>u.course===sel).map(u=>u.id); T.i=0; T.done=new Set(); T.okSince=0; T.sm=null; gauge.innerHTML=gaugeSVG(null); noteEl.textContent="–"; noteEl.style.color=""; info.textContent= T.running? "Play the blue string" : "Press Start tuning, then play the blue string"; paint(); }
-    function next(){ T.done.add(cur()); T.i++; T.okSince=0; T.sm=null; paint();
+    function reset(sel){ T.sel=sel; T.queue= sel==="auto"? U.map(u=>u.id) : U.filter(u=>u.course===sel).map(u=>u.id); T.i=0; T.done=new Set(); T.okSince=0; T.sm=null; gauge.innerHTML=gaugeSVG(); noteEl.textContent="–"; noteEl.style.color=""; info.textContent= T.running? "Play the blue string" : "Press Start tuning, then play the blue string"; paint(); }
+    function next(){ T.done.add(cur()); T.i++; T.okSince=0; T.sm=null; T.target=null; T.ignoreMidi=uById(T.queue[T.i-1]).midi; T.ignAt=performance.now(); paint();   // the tuned string keeps ringing: ignore it until it stops or a new pluck
       if(T.i>=T.queue.length){ info.textContent= T.queue.length>2? "Every string is in tune." : "That string is in tune."; if(T.queue.length>2 && App.confetti) setTimeout(App.confetti,300); setTimeout(()=>{ if(T.running) stop(); }, 1200); } else info.textContent="Next: play the blue string"; }
     // string chips (kept): Auto or one string
     const sc=chips([["auto","Auto"]].concat(courses.map(c=>[c, uById(c).label + (c==="e"?" (high)":(c==="E"&&!Inst.isBass()?" (low)":""))])), "auto", v=>{ reset(v); }, "");
@@ -106,18 +113,38 @@ App.screen("tuner", { tab:"tools", parent:"tools", rebuild:true, title:"Tuner", 
     mb.onclick=async()=>{ if(T.running){ stop(); return; }
       if(T.i>=T.queue.length) reset(T.sel);
       if(!(await Mic.start())) return; T.running=true; mb.innerHTML=icon("stop",18)+"Stop"; info.textContent="Play the blue string"; paint();
-      scr._un=Mic.listen(e=>{ if(!T.running || e.type!=="pitch" || e.clarity<0.8 || T.i>=T.queue.length) return;
-        const u=uById(cur()); const d=e.exact-u.midi;
-        if(Math.abs(d)>2.5){ T.okSince=0; T.sm=null; noteEl.textContent=NOTE[e.midi%12]+(Math.floor(e.midi/12)-1); noteEl.style.color="var(--muted)"; info.textContent=`That's ${NOTE[e.midi%12]}. Play the blue ${u.label} string`; gauge.innerHTML=gaugeSVG(null); return; }
-        const c=d*100; T.sm= T.sm==null? c : T.sm*0.6+c*0.4; const ok=Math.abs(T.sm)<=CENTS_OK;
-        noteEl.textContent=NOTE[u.midi%12]+(Math.floor(u.midi/12)-1); noteEl.style.color= ok? GREEN : BLUE;
-        info.textContent=`${Math.round(midiF(u.midi)*10)/10} Hz · ${T.sm>0?"+":""}${Math.round(T.sm)} cents · ${ok? "hold it…" : T.sm<0? "tune up (tighten)" : "tune down (loosen)"}`;
-        gauge.innerHTML=gaugeSVG(T.sm);
-        const now=performance.now(); if(ok){ if(!T.okSince) T.okSince=now; else if(now-T.okSince>=HOLD_MS){ chime(); next(); } } else T.okSince=0; });
+      T.heard=null; T.lastHeard=0; T.pos=null; T.vis=0; T.ignoreMidi=null; startNeedle();
+      scr._un=Mic.listen(e=>{ if(!T.running) return;
+        if(e.type==="onset" && performance.now()-(T.ignAt||0)>250){ T.ignoreMidi=null; return; }                       // a new pluck
+        if(e.type==="silence" && T.ignoreMidi!=null && performance.now()-(T.ignHeard||0)>300){ T.ignoreMidi=null; return; }   // the old string has died away
+        if(e.type!=="pitch" || e.clarity<0.72 || T.i>=T.queue.length) return;
+        if(T.ignoreMidi!=null && Math.abs(e.exact-T.ignoreMidi)<0.6){ T.ignHeard=performance.now(); return; }
+        const u=uById(cur()), d=e.exact-u.midi, c=d*100, same=e.midi===u.midi, now=performance.now();
+        T.lastHeard=now; T.target= T.target==null||now-T.tAt>250? c : T.target*0.55+c*0.45; T.tAt=now; T.same=same;
+        // the note heard, all the time it rings: red when it is not the string being tuned
+        noteEl.textContent=NOTE[e.midi%12]+(Math.floor(e.midi/12)-1);
+        if(!same){ T.okSince=0; noteEl.style.color=RED; const st=Math.abs(d), n=st>=1.5? `${Math.round(st)} semitone${Math.round(st)===1?"":"s"}` : `${Math.round(Math.abs(c))} cents`;
+          info.textContent=`That's ${NOTE[e.midi%12]}, ${n} ${d<0?"below":"above"} ${NOTE[u.midi%12]}${Math.floor(u.midi/12)-1} · ${d<0? "tune up (tighten)" : "tune down (loosen)"}`; return; }
+        const sm=T.target, ok=Math.abs(sm)<=CENTS_OK;
+        noteEl.style.color= ok? GREEN : BLUE;
+        info.textContent=`${Math.round(midiF(u.midi)*10)/10} Hz · ${sm>0?"+":""}${Math.round(sm)} cents · ${ok? "hold it…" : sm<0? "tune up (tighten)" : "tune down (loosen)"}`;
+        if(ok){ if(!T.okSince) T.okSince=now; else if(now-T.okSince>=HOLD_MS){ chime(); next(); } } else T.okSince=0; });
     };
+    /* the needle glides to the reading every frame, like a clip-on tuner, and fades away once the string stops ringing */
+    function startNeedle(){ cancelAnimationFrame(T.raf); let last=performance.now();
+      const step=now=>{ if(!T.running){ hideNeedle(); return; } const dt=Math.min(0.1,(now-last)/1000); last=now;
+        const g=gauge.querySelector(".tneedle"); const ringing= now-T.lastHeard < 380;
+        if(ringing && T.target!=null){ const tx=gx(Math.max(-FAR,Math.min(FAR,T.target))); T.pos= T.pos==null? tx : T.pos+(tx-T.pos)*(1-Math.exp(-dt*14)); }
+        T.vis+= ((ringing?1:0)-T.vis)*(1-Math.exp(-dt*(ringing?16:6)));
+        if(!ringing && T.vis<0.04 && noteEl.textContent!=="–"){ noteEl.textContent="–"; noteEl.style.color=""; T.target=null; T.pos=null; T.okSince=0; if(T.i<T.queue.length) info.textContent=`Play the blue ${uById(cur()).label} string`; }
+        if(g && T.pos!=null){ const col= !T.same? RED : Math.abs(T.target||0)<=CENTS_OK? GREEN : BLUE; g.setAttribute("transform",`translate(${T.pos.toFixed(2)} 0)`); g.setAttribute("opacity",T.vis.toFixed(3)); g.setAttribute("fill",col); g.setAttribute("stroke",col); }
+        else if(g) g.setAttribute("opacity","0");
+        T.raf=requestAnimationFrame(step); };
+      T.raf=requestAnimationFrame(step); }
+    function hideNeedle(){ cancelAnimationFrame(T.raf); const g=gauge.querySelector(".tneedle"); if(g) g.setAttribute("opacity","0"); T.target=null; T.pos=null; T.vis=0; }
     skip.onclick=()=>{ T.i++; T.okSince=0; T.sm=null; if(T.i>=T.queue.length){ info.textContent="Done (some strings skipped)."; setTimeout(stop,900); } paint(); };
     const midiF=m=>440*Math.pow(2,(m-69)/12);
-    reset("auto"); gauge.innerHTML=gaugeSVG(null);
+    reset("auto"); gauge.innerHTML=gaugeSVG();
     b.appendChild(card(h2row("Tanpura", INDIAN_SCALE[Tanpura.sa]), h("p",{class:"p", text:"Tune each string, then play a few notes against the drone to check your ear."}), h("button",{type:"button", class:"bx", "data-tanpura":"", onclick:()=>{ Tanpura.on? Tanpura.stop():Tanpura.start(); }}))); Tanpura.ui();
   },
   onHide(){ const s=App.screens.tuner; if(s._un){ s._un(); s._un=null; } if(s.T) s.T.running=false; }
