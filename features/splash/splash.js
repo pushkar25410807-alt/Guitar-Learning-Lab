@@ -128,7 +128,8 @@ function frame(t){
 }
 
 /* ---------------- "Strum to begin" (only where sound needs a touch first) ---------------- */
-const WAIT_T=1.24;                                       // the soundhole is complete at 1.24 s
+const WAIT_T=1.24;                                       // the soundhole is complete at 1.24 s of animation time
+const SLOW=1.3;                                          // the opening runs this much slower on the clock: the soundhole at 1.6 s, the pick in place at 2.5 s
 const STRX=i=>HX-62+i*24.8, X0=STRX(0)-34, X1=STRX(5)+34;
 const colAt=fx=>{ const f=cl((fx-STRX(0))/(STRX(5)-STRX(0)))*5; const i=Math.min(4,Math.floor(f)); return mix(SC[5-i],SC[4-i],f-i); };
 const PICK=new Path2D('M0 -60 C60 -60 62 20 0 70 C-62 20 -60 -60 0 -60 Z');
@@ -136,11 +137,11 @@ let nudgeAt=-1;
 function pickAt(x,px,py,rot,glowAmt,alpha){ x.save(); x.globalAlpha=alpha; x.translate(px,py); x.rotate(rot); x.scale(0.5,0.5);
   const gr=x.createLinearGradient(-60,-60,60,70); gr.addColorStop(0,'#F6C56A'); gr.addColorStop(0.5,'#F2B24D'); gr.addColorStop(1,'#C2702A');
   x.fillStyle=gr; x.shadowColor='#F2B24D'; x.shadowBlur=30*glowAmt; x.fill(PICK); x.shadowBlur=0; x.globalAlpha=alpha*0.35; x.fillStyle='#fff'; x.beginPath(); x.ellipse(-18,-24,10,22,-0.5,0,7); x.fill(); x.restore(); }
-function prompt(x,r,a){ x.save(); x.globalAlpha=a;
+function prompt(x,r,a){ x.save(); x.globalAlpha=a; const pk=cl(r/0.9), pa=ease(pk), ps=lerp(0.6,1,1-Math.pow(1-pk,4)), ha=ease(cl((r-0.35)/0.8));
   // a pick rests on the strings in the middle of the soundhole, rocking gently, with a soft halo; a refused touch makes it hop
   const hop=nudgeAt>0? Math.max(0,1-(now()-nudgeAt)/0.5) : 0, bounce=Math.sin(hop*Math.PI*3)*hop*8;
-  pickAt(x,HX,HY-bounce,-0.4+Math.sin(r*2.2)*0.18,0.7+0.3*Math.sin(r*3),a);
-  x.strokeStyle='#F2B24D'; x.globalAlpha=a*(0.3+0.25*Math.sin(r*3)); x.lineWidth=1.5; x.beginPath(); x.arc(HX,HY,46+5*Math.sin(r*3)+hop*10,0,7); x.stroke();
+  x.save(); x.translate(HX,HY-bounce); x.scale(ps,ps); x.translate(-HX,-(HY-bounce)); pickAt(x,HX,HY-bounce,-0.4+Math.sin(r*2.2)*0.18*pa-(1-pa)*0.45,(0.7+0.3*Math.sin(r*3))*pa,pa); x.restore();
+  x.strokeStyle='#F2B24D'; x.globalAlpha=ha*(0.3+0.25*Math.sin(r*3)); x.lineWidth=1.5; x.beginPath(); x.arc(HX,HY,lerp(22,46,ha)+5*Math.sin(r*3)*ha+hop*10,0,7); x.stroke();
   // two lines above the soundhole: the instruction, then the promise, which shimmers slowly through the string colours
   x.globalAlpha=a; x.textAlign='center'; x.shadowBlur=0;     // no shadow: it darkened the string dots behind the words into a band
   const yb=promptBase(x); x.font=`700 19px ${FONT}`; x.fillStyle='#C3CAD6'; x.fillText('Tap the pick to',200,yb-32);
@@ -222,13 +223,13 @@ function endSound(){ try{ if(src) src.stop(); }catch(e){} try{ if(navigator.audi
   if(!shared) setTimeout(()=>{ try{ ac&&ac.close(); }catch(e){} }, 200); try{ window.onSoundState&&window.onSoundState(); }catch(e){} }
 
 /* ---------------- run ---------------- */
-let done=false, skipAt=null, t0=0, waiting=false, waitStart=0, begunAt=-1, shift=0;
+let done=false, skipAt=null, t0=0, waiting=false, waitStart=0, begunAt=-1;
 const now=()=>performance.now()/1000;
-function animT(){ return waiting? WAIT_T : now()-t0-shift; }
+function animT(){ return waiting? WAIT_T : (begunAt<0? (now()-t0)/SLOW : WAIT_T+(now()-begunAt)); }
 function finish(){ if(done) return; done=true; el.remove(); off(); endSound(); removeEventListener("resize", size); }
 function skip(){ if(skipAt!=null||done) return; skipAt=now(); el.style.transition="opacity .35s ease"; el.style.opacity="0";
   if(gain&&ac){ try{ gain.gain.setTargetAtTime(0, ac.currentTime, 0.08); }catch(e){} } setTimeout(finish, 380); }
-function begin(){ if(!waiting) return; waiting=false; shift+=now()-waitStart; begunAt=now(); playAt(WAIT_T); }   // the touch is the strum: time and music run on from the soundhole
+function begin(){ if(!waiting) return; waiting=false; begunAt=now(); playAt(WAIT_T); }   // the touch is the strum: time and music run on from the soundhole
 /* Phones allow sound only from a finished touch or a click; iPhones refuse it when the finger slid (a swipe).
    So the strum is taken when the finger lifts: if sound really starts, the animation and music go on together;
    if the phone refused (a swipe on iPhone), the strings shimmer and the hint asks for a tap instead. */
@@ -247,13 +248,13 @@ el.addEventListener("touchend", attempt, {passive:true});
 el.addEventListener("click", attempt);
 el.addEventListener("pointerup", e=>{ if(e.pointerType==="mouse") attempt(); });
 function loop(){ if(done) return; let t=animT();
-  if(!waiting && begunAt<0 && t>=WAIT_T && wantSound && !canHear()){ waiting=true; waitStart=now(); t=WAIT_T; }
+  if(!waiting && begunAt<0 && t>=WAIT_T){ waiting=true; waitStart=now(); t=WAIT_T; }   // always wait for the tap on the pick
   if(t>=DUR){ finish(); return; }
   const r=waiting? now()-waitStart : 0, tt=waiting? WAIT_T+0.02*Math.sin(r*1.7) : t;
   const fs=performance.now(); frame(tt);
-  if(waiting){ design(x); prompt(x, r, ease(cl(r/0.35))); }
+  if(waiting){ design(x); prompt(x, r, ease(cl(r/0.6))); }
   else if(begunAt>0 && now()-begunAt<0.5){ design(x); strumFx(x, now()-begunAt); }
-  signature(now()-t0);
+  signature(begunAt<0? (now()-t0)/SLOW : (begunAt-t0)/SLOW+(now()-begunAt));
   const cost=performance.now()-fs;
   // keep it smooth on slower phones: drop the glow, then every other particle
   if(++frames>8){ if(cost>30) slow++; else slow=Math.max(0,slow-1); if(slow>6){ if(glow) glow=false; else if(sparse===1) sparse=2; slow=0; } }
