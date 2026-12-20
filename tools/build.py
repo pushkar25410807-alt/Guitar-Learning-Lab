@@ -50,6 +50,11 @@ for _name in (json.load(open(_fe)) if os.path.exists(_fe) else []):
 h = hashlib.sha1()
 for f in files_js + files_css: h.update(open(os.path.join(ROOT, f), "rb").read())
 h.update(guide.encode())
+# modules a feature loads later (e.g. the lesson room) count too, so a change to them alone still updates installed apps
+for _dp, _dn, _fn in sorted(os.walk(os.path.join(ROOT, "features"))):
+    _dn.sort()
+    for _f in sorted(_fn):
+        if _f.endswith(".mjs"): h.update(open(os.path.join(_dp, _f), "rb").read())
 VERSION = time.strftime("%Y.%m.%d") + "-" + h.hexdigest()[:7]
 
 
