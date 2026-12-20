@@ -104,7 +104,7 @@ function lamps(THREE, root){
   ledPlanter(THREE, root, PLANT_C);
   /* floor lamp */
   const LG=(...a)=>{ const m=glow(...a); lampGlows.push(m); return m; };
-  const lampCol= LAMP_C? glowTex(THREE,"column",[255,255,255]) : column, lampLed= LAMP_C? led.clone() : led, lampGlows=[];
+  const lampCol= LAMP_C? glowTex(THREE,"column",[255,255,255]) : column, lampLed= LAMP_C? led.clone() : led, lampLedB= LAMP_C? led.clone() : led, lampGlows=[];
   const LX=-0.83, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
   add(new THREE.BoxGeometry(0.2,0.008,0.17), black, LX, 0.004, LZ);   // base plate, resting on the floor
   add(new THREE.BoxGeometry(F,H,D), wood, LX-Wd/2+F/2, 0.008+H/2, LZ);
@@ -112,12 +112,15 @@ function lamps(THREE, root){
   add(new THREE.BoxGeometry(Wd,F,D), wood, LX, TOP-F/2, LZ);
   add(new THREE.BoxGeometry(Wd,F,D), wood, LX, 0.008+F/2, LZ);
   add(new THREE.BoxGeometry(Wd-2*F,H-2*F,0.006), lampLed, LX, 0.008+H/2, LZ+D/2-0.003);   // front strip
-  add(new THREE.BoxGeometry(Wd-2*F,H-2*F,0.006), lampLed, LX, 0.008+H/2, LZ-D/2+0.003);   // back strip
+  add(new THREE.BoxGeometry(Wd-2*F,H-2*F,0.006), lampLedB, LX, 0.008+H/2, LZ-D/2+0.003);   // back strip
   LG(lampCol, 0.95, 1.75, LX, 0.72, WALL, 0.95, true); LG(lampCol, 0.42, 1.55, LX, 0.72, WALL+0.002, 0.5);   // the back strip washing the wall: a warm tint, brightest close to the lamp
-  LG(lampCol, 0.16, 1.5, LX, 0.72, LZ+D/2+0.02, 0.6);   // the front strip's soft halo
+  const frontHalo=LG(lampCol, 0.16, 1.5, LX, 0.72, LZ+D/2+0.02, 0.6);   // the front strip's soft halo
   if(LAMP_C){ const base=new THREE.Color(`rgb(${WARM.join(",")})`), c=new THREE.Color();
     // one colour drives both LED strips and every glow, so front and back change together
-    const tick=()=>{ cycleColor(THREE,c); lampLed.color.copy(c); lampGlows.forEach(m=>m.material.color.copy(c)); };
+    const strip=new THREE.Color();
+    // the strips themselves carry the richer colour (a glowing strip washes pale toward white); the front side is ~10% dimmer
+    const tick=()=>{ cycleColor(THREE,c); cycleColor(THREE,strip,0.12); lampLedB.color.copy(strip); lampLed.color.copy(strip).multiplyScalar(0.9);
+      lampGlows.forEach(m=>m.material.color.copy(c)); frontHalo.material.color.copy(c).multiplyScalar(0.9); };
     const holder=new THREE.Mesh(new THREE.PlaneGeometry(0.001,0.001), new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false})); holder.frustumCulled=false; holder.onBeforeRender=tick; root.add(holder); tick(); }
   /* picture light above the canvases (only with the canvases; the record clock is lit from behind instead) */
   const BACKLIT=(()=>{ try{ return App.S.get("lessonWall","clock")==="clock"; }catch(e){ return false; } })();
@@ -132,10 +135,10 @@ function lamps(THREE, root){
   }
 }
 
-/* The colour-cycle light: the startup screen's colours, softened toward white like a diffused LED. Each colour holds for
-   5 s, then blends into the next over 4 s; everything reads the same clock, so the lamp and planter stay in step. */
-const CYCLE_PAL=['#EF6A4A','#F2B24D','#F3D35A','#4FA391','#5B95F5','#A78BFA'], HOLD_S=5, BLEND_S=4; let _pal=null;
-function cycleColor(THREE, out){ if(!_pal) _pal=CYCLE_PAL.map(h=>new THREE.Color(h).lerp(new THREE.Color(1,1,1),0.35));
+/* The colour-cycle light: the startup screen's colours, softened toward white like a diffused LED. Twelve colours round the
+   wheel; each holds for 4 s, then blends into the next over 3.5 s; everything reads the same clock, so the lamp and planter stay in step. */
+const CYCLE_PAL=['#EF6A4A','#F2B24D','#F3D35A','#A8D65A','#5CC9A0','#4FA391','#4CC3E6','#5B95F5','#6F6BF0','#A78BFA','#D46BE0','#EF6A9A'], HOLD_S=4, BLEND_S=3.5; const _pals={};
+function cycleColor(THREE, out, soft=0.35){ const _pal=_pals[soft]||(_pals[soft]=CYCLE_PAL.map(h=>new THREE.Color(h).lerp(new THREE.Color(1,1,1),soft)));
   const t=(window.__cycleT!=null? window.__cycleT : performance.now()/1000), P=HOLD_S+BLEND_S, n=_pal.length, i=Math.floor(t/P)%n, f=t%P, k=f<HOLD_S? 0 : (f-HOLD_S)/BLEND_S, e=k*k*(3-2*k);
   return out.copy(_pal[i]).lerp(_pal[(i+1)%n], e); }
 
@@ -166,7 +169,7 @@ function ledPlanter(THREE, root, colour){
   [wallTint,wallCore].forEach((m,i)=>{ m.position.set(cx,LB*0.6+0.06,-1.656+i*0.001); m.renderOrder=2; root.add(m); });
   const halo=G(S*1.9,LB*3.2,0.5,THREE.AdditiveBlending); halo.position.set(cx,LB/2,cz+S/2+0.01); halo.renderOrder=2; root.add(halo);
   const glows=[floorTint,floorCore,wallTint,wallCore,halo];
-  if(colour){ const c=new THREE.Color(); band.frustumCulled=false; band.onBeforeRender=()=>{ cycleColor(THREE,c); ledM.color.copy(c); glows.forEach(m=>m.material.color.copy(c).multiplyScalar(0.9)); }; }
+  if(colour){ const c=new THREE.Color(); band.frustumCulled=false; const cs=new THREE.Color(); band.onBeforeRender=()=>{ cycleColor(THREE,c); ledM.color.copy(cycleColor(THREE,cs,0.12)); glows.forEach(m=>m.material.color.copy(c).multiplyScalar(0.9)); }; }
 }
 
 /* Record clock (the default; Settings can show the three canvases instead): a vinyl record is the clock, with a gold label as the

@@ -84,5 +84,5 @@ st.build=function(b,p,el){ sb.call(this,b,p,el);
     h("span",{class:"lbl2", text:"On the back wall"}), wall, h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Record clock: a vinyl record clock with a sound wave, showing your phone's time."}),
     h("span",{class:"lbl2", text:"Floor lamp light"}), App.chips([["warm","Warm white"],["color","Colour cycle"]], S.get("lessonLamp","warm"), v=>S.set("lessonLamp", v)),
     h("span",{class:"lbl2", text:"Planter light"}), App.chips([["warm","Warm white"],["color","Colour cycle"]], S.get("lessonPlanter","warm"), v=>S.set("lessonPlanter", v)),
-    h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Colour cycle: a slow change through the app's colours, each held for 5 seconds."}))); };
+    h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Colour cycle: a slow change through the app's colours, 12 colours, each held for 4 seconds."}))); };
 })();
