@@ -23,6 +23,8 @@ export async function attach({ THREE, scene, floor }){
     eraseStandShadow(THREE, gltf.scene, PDX);
     gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } }); }
   lamps(THREE, gltf.scene);
+  /* wall art: the three canvases (default) or the record clock, chosen in Settings → Studio room */
+  try{ if(window.App && App.S && App.S.get("lessonWall","frames")==="clock") recordClock(THREE, gltf.scene); }catch(e){ console.warn("room: record clock skipped", e); }
   /* the props (guitars, plant, canvases) are lit like the teacher */
   room.add(new THREE.HemisphereLight(0xffffff, 0xb4bfcf, 1.7));
   const sun=new THREE.DirectionalLight(0xfff4e8, 1.5); sun.position.set(0.6,2.4,3.0); room.add(sun);
@@ -116,6 +118,76 @@ function lamps(THREE, root){
   glow(cone, BL/0.6, 0.6, 0, BY-BH/2-0.3, WALL+0.006, PI[0], true); glow(cone, BL/0.6, 0.36, 0, BY-BH/2-0.18, WALL+0.007, PI[1]);    // one soft cone down over all three canvases
      // the strip's own glow
 }
+
+/* Record clock (a Settings choice in place of the three canvases): a vinyl record is the clock, with a gold label as the
+   dial and a gold tonearm; a sound wave of rounded bars grows out of its edge and warms from black into gold to the right.
+   It hangs where the canvases hang, behind the picture light's glow planes, so that warm light falls over it like the wall.
+   The artwork is drawn once; the hands sit on their own small layer that moves once a second to the phone's time. */
+function recordClock(THREE, root){
+  root.traverse(o=>{ if(o.isMesh && /^tB_instrument_trio/.test((o.material&&o.material.name)||"")) o.visible=false; });
+  patchWallBehindCanvases(THREE, root);
+  const X0=-0.60, X1=0.60, Y0=1.37, Y1=1.92, PX=1500, W=Math.round((X1-X0)*PX), H=Math.round((Y1-Y0)*PX);
+  const px=x=>(x-X0)*PX, py=y=>(Y1-y)*PX;
+  const K="#121214", GOLD="#d4a752", CX=px(-0.385), CY=py(1.645), R=0.175*PX, B1=px(0.585);
+  const lay=document.createElement("canvas"); lay.width=W; lay.height=H; const g=lay.getContext("2d");
+  const rr=(x,y,w,h)=>{ g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,Math.min(w,h)/2); else g.rect(x,y,w,h); g.fill(); };
+  const env=(i,t)=>(1-t*0.72)*(0.55+0.45*Math.abs(Math.sin(i*0.55)))*(0.6+0.4*Math.abs(Math.sin(i*0.21+1)));
+  // the wave: bars from the record's edge to the right, black warming into gold
+  const bw=0.015*PX, gap=0.010*PX, xs=[]; for(let x=CX+R*0.86;x<=B1-bw;x+=bw+gap) xs.push(x);
+  xs.forEach((x,i)=>{ const t=(x-xs[0])/(B1-xs[0]), h=Math.max(bw, env(i,t)*0.38*PX*(t<0.06? t/0.06 : 1)), k=Math.max(0,(t-0.35)/0.65);
+    g.fillStyle=`rgb(${Math.round(18+194*k)},${Math.round(18+149*k)},${Math.round(20+62*k)})`; rr(x,CY-h/2,bw,h); });
+  // the record: black disc, fine grooves and a soft sheen, gold label with 12 3 6 9, gold ticks round the edge
+  g.fillStyle=K; g.beginPath(); g.arc(CX,CY,R,0,7); g.fill();
+  for(let r=R*0.42;r<R*0.97;r+=R*0.028){ g.strokeStyle=`rgba(150,160,175,${0.10+0.08*Math.sin(r*0.7)})`; g.lineWidth=1.4; g.beginPath(); g.arc(CX,CY,r,0,7); g.stroke(); }
+  const sh=g.createLinearGradient(CX-R,CY-R,CX+R,CY+R); sh.addColorStop(0,"rgba(255,255,255,0)"); sh.addColorStop(.45,"rgba(255,255,255,.10)"); sh.addColorStop(.55,"rgba(255,255,255,0)"); g.fillStyle=sh; g.beginPath(); g.arc(CX,CY,R*0.97,0,7); g.fill();
+  const lab=g.createRadialGradient(CX-R*0.1,CY-R*0.1,2,CX,CY,R*0.38); lab.addColorStop(0,"#e9c779"); lab.addColorStop(1,"#a77d34"); g.fillStyle=lab; g.beginPath(); g.arc(CX,CY,R*0.38,0,7); g.fill();
+  g.strokeStyle=GOLD; g.lineWidth=4; for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; g.beginPath(); g.moveTo(CX+Math.sin(a)*R*0.985,CY-Math.cos(a)*R*0.985); g.lineTo(CX+Math.sin(a)*R*0.9,CY-Math.cos(a)*R*0.9); g.stroke(); }
+  g.fillStyle="#2a1e0c"; g.font=`800 ${Math.round(R*0.1)}px "Arial Black", Inter, sans-serif`; g.textAlign="center"; g.textBaseline="middle";
+  [["12",0],["3",3],["6",6],["9",9]].forEach(([t,i])=>{ const a=i/12*Math.PI*2; g.fillText(t,CX+Math.sin(a)*R*0.29,CY-Math.cos(a)*R*0.29+2); });
+  // gold tonearm from a pivot at the upper right, resting on the outer grooves
+  const PXv=CX+R*0.98, PYv=CY-R*0.98; g.fillStyle=K; g.beginPath(); g.arc(PXv,PYv,R*0.12,0,7); g.fill(); g.strokeStyle=GOLD; g.lineWidth=3.5; g.beginPath(); g.arc(PXv,PYv,R*0.07,0,7); g.stroke();
+  g.save(); g.strokeStyle=GOLD; g.fillStyle=GOLD; g.shadowColor="rgba(0,0,0,.45)"; g.shadowBlur=5; g.shadowOffsetY=3; g.lineWidth=8.5; g.lineCap="round";
+  g.beginPath(); g.moveTo(PXv,PYv); g.quadraticCurveTo(CX+R*1.08,CY-R*0.2,CX+R*0.74,CY+R*0.36); g.stroke(); g.translate(CX+R*0.74,CY+R*0.36); g.rotate(0.9); g.fillRect(-13,-8,26,17); g.restore();
+  // the whole piece stands a little off the wall: one soft shadow, cast downward by the light above
+  const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const c=cv.getContext("2d");
+  // the picture light from the bar above: a warm sheen on the piece, strongest near the bar and fading down
+  { const lg=g; lg.save(); lg.globalCompositeOperation="source-atop"; const gr=lg.createLinearGradient(0,0,0,H); gr.addColorStop(0,"rgba(255,206,140,.30)"); gr.addColorStop(.45,"rgba(255,206,140,.12)"); gr.addColorStop(1,"rgba(255,206,140,0)"); lg.fillStyle=gr; lg.fillRect(0,0,W,H);
+    const ed=lg.createLinearGradient(0,0,W,0); ed.addColorStop(0,"rgba(0,0,0,.18)"); ed.addColorStop(.06,"rgba(0,0,0,0)"); ed.addColorStop(.94,"rgba(0,0,0,0)"); ed.addColorStop(1,"rgba(0,0,0,.18)"); lg.fillStyle=ed; lg.fillRect(0,0,W,H); lg.restore(); }
+  c.shadowColor="rgba(25,35,48,.40)"; c.shadowBlur=16; c.shadowOffsetX=2; c.shadowOffsetY=13; c.drawImage(lay,0,0); c.shadowColor="transparent"; c.drawImage(lay,0,0);
+  const tex=new THREE.CanvasTexture(cv); try{ tex.colorSpace=THREE.SRGBColorSpace; }catch(e){} tex.anisotropy=4;
+  // drawn after the picture light's wall glow (renderOrder 2), which would turn the black brown; its light is in the artwork itself
+  const art=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0,Y1-Y0), new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false, toneMapped:false, color:new THREE.Color(0.9,0.88,0.85)}));
+  art.position.set((X0+X1)/2,(Y0+Y1)/2,-1.6525); art.renderOrder=3; root.add(art);
+  // hands: their own small layer over the label, moved once a second
+  const HS=512, hc=document.createElement("canvas"); hc.width=hc.height=HS; const hg=hc.getContext("2d"), HR=HS/2;
+  const htex=new THREE.CanvasTexture(hc); try{ htex.colorSpace=THREE.SRGBColorSpace; }catch(e){}
+  const hand=(ang,len,w)=>{ hg.save(); hg.translate(HR,HR); hg.rotate(ang); hg.fillStyle=GOLD; hg.shadowColor="rgba(0,0,0,.6)"; hg.shadowBlur=7; hg.shadowOffsetX=1; hg.shadowOffsetY=5;
+    hg.beginPath(); hg.moveTo(-w/2,HR*0.1); hg.lineTo(-w*0.3,-len*0.8); hg.lineTo(0,-len); hg.lineTo(w*0.3,-len*0.8); hg.lineTo(w/2,HR*0.1); hg.closePath(); hg.fill(); hg.restore(); };
+  function tick(){ const d=new Date(), s=d.getSeconds(), m=d.getMinutes()+s/60, h=(d.getHours()%12)+m/60; hg.clearRect(0,0,HS,HS);
+    hand(h/12*Math.PI*2, HR*0.5, HR*0.075); hand(m/60*Math.PI*2, HR*0.74, HR*0.055);
+    hg.save(); hg.translate(HR,HR); hg.rotate(s/60*Math.PI*2); hg.strokeStyle=GOLD; hg.lineWidth=3; hg.shadowColor="rgba(0,0,0,.5)"; hg.shadowBlur=4; hg.shadowOffsetY=3; hg.beginPath(); hg.moveTo(0,HR*0.14); hg.lineTo(0,-HR*0.8); hg.stroke(); hg.restore();
+    hg.fillStyle=GOLD; hg.beginPath(); hg.arc(HR,HR,HR*0.045,0,7); hg.fill(); htex.needsUpdate=true; }
+  const hands=new THREE.Mesh(new THREE.PlaneGeometry(2*R/PX,2*R/PX), new THREE.MeshBasicMaterial({map:htex, transparent:true, depthWrite:false, toneMapped:false, color:new THREE.Color(0.95,0.93,0.9)}));
+  hands.position.set(-0.385,1.645,-1.6520); hands.renderOrder=4; root.add(hands);
+  tick(); const loop=()=>{ if(!hands.parent) return; tick(); setTimeout(loop, 1005-(Date.now()%1000)); }; setTimeout(loop, 1005-(Date.now()%1000));
+}
+/* The canvases always covered that part of the wall, so it was never painted in the baked texture: copy the clean wall
+   from just below, with feathered edges. */
+function patchWallBehindCanvases(THREE, root){ try{
+  let shell=null; root.traverse(o=>{ if(o.isMesh && o.material && o.material.map && o.material.map.image && o.material.map.image.width>=1024) shell=o; });
+  const map=shell.material.map, img=map.image, IW=img.width, IH=img.height;
+  const uv=(x,y)=>{ const sx=(x+3.4)/6.8, ty=(y+0.2)/3.2, u=0.0625+(0.036-0.0625)*ty, v=0.0624+(0.013-0.0624)*sx; return [(u*map.repeat.x+map.offset.x)*IW, (v*map.repeat.y+map.offset.y)*IH]; };
+  const box=(x0,x1,y0,y1)=>{ const q=[uv(x0,y0),uv(x1,y0),uv(x0,y1),uv(x1,y1)], xs=q.map(p=>p[0]), ys=q.map(p=>p[1]); return [Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)]; };
+  const cv=document.createElement("canvas"); cv.width=IW; cv.height=IH; const c2=cv.getContext("2d"); c2.drawImage(img,0,0);
+  const T=box(-0.68,0.68,1.30,1.98), Sb=box(-0.68,0.68,0.60,1.28), pc=document.createElement("canvas"); pc.width=Math.ceil(T[2]); pc.height=Math.ceil(T[3]);
+  const pg=pc.getContext("2d"); pg.drawImage(cv, Sb[0],Sb[1],Sb[2],Sb[3], 0,0,pc.width,pc.height);
+  const m=document.createElement("canvas"); m.width=pc.width; m.height=pc.height; const mg=m.getContext("2d"), f=Math.max(3,Math.min(pc.width,pc.height)*0.16);
+  const ramp=(x0,y0,x1,y1,len)=>{ const gr=mg.createLinearGradient(x0,y0,x1,y1), k=f/len; gr.addColorStop(0,"rgba(0,0,0,0)"); gr.addColorStop(k,"#000"); gr.addColorStop(1-k,"#000"); gr.addColorStop(1,"rgba(0,0,0,0)"); return gr; };
+  mg.fillStyle=ramp(0,0,pc.width,0,pc.width); mg.fillRect(0,0,pc.width,pc.height); mg.globalCompositeOperation="destination-in"; mg.fillStyle=ramp(0,0,0,pc.height,pc.height); mg.fillRect(0,0,pc.width,pc.height);
+  pg.globalCompositeOperation="destination-in"; pg.drawImage(m,0,0); c2.drawImage(pc, T[0],T[1],T[2],T[3]);
+  const t=new THREE.CanvasTexture(cv); t.flipY=map.flipY; t.colorSpace=map.colorSpace; t.wrapS=map.wrapS; t.wrapT=map.wrapT; t.repeat.copy(map.repeat); t.offset.copy(map.offset); t.anisotropy=4;
+  shell.material.map=t; shell.material.needsUpdate=true; map.dispose();
+}catch(err){ console.warn("room: wall patch skipped", err); } }
 
 /* The guitar stand's shadow is baked into the floor texture. Paint it out by copying a clean patch of the same floor
    from three planks further left (the planks run front to back, 16 cm wide, so the seams line up). */
