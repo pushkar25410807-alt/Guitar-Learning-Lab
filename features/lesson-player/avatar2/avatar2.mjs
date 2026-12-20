@@ -47,7 +47,6 @@ export async function attach(ctx){
   G.position.add(V(...FIT.g).applyQuaternion(G.quaternion)); G.updateMatrixWorld(true);
 
   /* a stool under the teacher, and the floor at his feet (the floor is already at y=0) */
-  const stoolM=new THREE.MeshStandardMaterial({color:0xa9794c, roughness:0.55}), stoolD=new THREE.MeshStandardMaterial({color:0x7a5434, roughness:0.6});
   AV.updateMatrixWorld(true);
   const W=(b)=>b.getWorldPosition(V(0,0,0)), WQ=(b)=>b.getWorldQuaternion(Q());
 
@@ -70,20 +69,33 @@ export async function attach(ctx){
   /* right thigh a little lower, shin kept upright, so the guitar rests on top of it */
   rotWorld(B.upperleg01R, X, FIT.thigh*Math.PI/180); rotWorld(B.lowerleg01R, X, -FIT.thigh*Math.PI/180); AV.updateMatrixWorld(true);
   const legSnap={}; ["upperleg01L","upperleg01R","lowerleg01L","lowerleg01R"].forEach(n=>legSnap[n]=B[n].quaternion.clone());
-  /* a wooden stool: round seat, three splayed legs and a foot ring */
+  /* a drum throne: grey woven-fabric saddle seat on a black tripod (single legs, short braces to a lower collar) */
   { const hip=W(B.upperleg01R), knee=W(B.lowerleg01R);
     /* the seat goes right under the lowest point of the seated hips (measured on the posed clothes), so the teacher sits on it */
     let low=1e9; const vp=V();
     AV.updateMatrixWorld(true); AV.traverse(m=>{ if(!m.isSkinnedMesh) return; m.skeleton.update(); const n=m.geometry.attributes.position.count;
       for(let i=0;i<n;i+=2){ m.getVertexPosition(i,vp); m.localToWorld(vp); if(Math.abs(vp.x)<0.17 && vp.z>hip.z-0.16 && vp.z<hip.z && vp.y<hip.y && vp.y<low) low=vp.y; } });
     const seatY=(low<1e8? low+0.008 : Math.min(hip.y,knee.y)-0.075), cz=hip.z-0.08;
-    const top=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.18,0.04,40), stoolM); top.position.set(0, seatY-0.02, cz);
-    var stoolParts=[top];
-    for(let i=0;i<3;i++){ const a=i*2*Math.PI/3+Math.PI/2, rT=0.12, rB=0.2, yT=seatY-0.04;
-      const p0=V(Math.cos(a)*rT, yT, cz+Math.sin(a)*rT), p1=V(Math.cos(a)*rB, 0, cz+Math.sin(a)*rB); const L=p0.distanceTo(p1);
-      const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.013,L,10), stoolD); leg.position.copy(p0).lerp(p1,0.5); leg.quaternion.setFromUnitVectors(V(0,1,0), p0.clone().sub(p1).normalize()); stoolParts.push(leg); }
-    const ringY=seatY*0.38, ringR=0.12+(0.2-0.12)*(1-ringY/(seatY-0.04));
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(ringR,0.008,8,40), stoolD); ring.rotation.x=Math.PI/2; ring.position.set(0, ringY, cz); stoolParts.push(ring);
+    var stoolParts=[];
+    const M=(c,r,m)=>new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:m||0});
+    const add=(g,m,x,y,z)=>{ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); stoolParts.push(o); return o; };
+    const rod=(m,r,p0,p1)=>{ const L=p0.distanceTo(p1), o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,12),m); o.position.copy(p0).lerp(p1,0.5); o.quaternion.setFromUnitVectors(V(0,1,0), p1.clone().sub(p0).normalize()); stoolParts.push(o); return o; };
+      const F="heather", cv=document.createElement("canvas"); cv.width=cv.height=256; const g=cv.getContext("2d"); const R=(a,b)=>a+Math.random()*(b-a);
+      if(F==="heather"){ g.fillStyle="#55585d"; g.fillRect(0,0,256,256); for(let y=0;y<256;y+=2) for(let x=0;x<256;x+=2){ const v=R(-26,26)|0; g.fillStyle=`rgb(${85+v},${88+v},${93+v})`; g.fillRect(x,y,2,2); }
+        g.globalAlpha=.25; for(let y=0;y<256;y+=4){ g.fillStyle="#2c2e31"; g.fillRect(0,y,256,1); } for(let x=0;x<256;x+=4){ g.fillStyle="#7a7d82"; g.fillRect(x,0,1,256); } }
+      const tx=new THREE.CanvasTexture(cv); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(3,1); try{ tx.colorSpace=THREE.SRGBColorSpace; }catch(e){}
+      const fab=new THREE.MeshStandardMaterial({map:tx, bumpMap:tx, bumpScale:0.01, roughness:1}), band=M(0x2a2c30,0.7), lm=M(0x1d1e21,0.35,0.6), H=0.09;
+      const st=add(new THREE.CylinderGeometry(0.17,0.16,H,48), fab, 0, seatY-H/2, cz); st.scale.set(1.1,1,0.92);
+      const back=add(new THREE.SphereGeometry(0.1,24,12,0,Math.PI*2,0,Math.PI/2), fab, 0, seatY-0.01, cz-0.07); back.scale.set(1.6,0.45,0.9);
+      const bd=add(new THREE.CylinderGeometry(0.163,0.163,0.012,48), band, 0, seatY-H*0.55, cz); bd.scale.set(1.13,1,0.95);
+      add(new THREE.CylinderGeometry(0.03,0.03,0.03,16), lm, 0, seatY-H-0.015, cz);                      // seat clamp
+      add(new THREE.CylinderGeometry(0.017,0.017,seatY-H-0.02,14), lm, 0, (seatY-H)/2+0.0, cz);          // column
+      const hub=seatY*0.42, lowC=seatY*0.16;
+      add(new THREE.CylinderGeometry(0.026,0.026,0.03,16), lm, 0, hub, cz); add(new THREE.CylinderGeometry(0.024,0.024,0.025,16), lm, 0, lowC, cz);   // two collars
+      for(let i=0;i<3;i++){ const a=i*2*Math.PI/3+Math.PI/2, top=V(Math.cos(a)*0.022,hub,cz+Math.sin(a)*0.022), f=V(Math.cos(a)*0.24,0.012,cz+Math.sin(a)*0.24);
+        rod(lm,0.0105,top,f);                                                              // one leg
+        const mid=top.clone().lerp(f,0.55); rod(lm,0.0075,V(Math.cos(a)*0.02,lowC,cz+Math.sin(a)*0.02),mid);   // a short brace from the lower collar to the leg
+        const ft=add(new THREE.CylinderGeometry(0.018,0.02,0.016,12), M(0x0e0e0f,0.9), f.x, 0.008, f.z); }
     scene.add(...stoolParts); }
 
   /* hinge axis of each elbow at rest: the forearm folds toward the front */
