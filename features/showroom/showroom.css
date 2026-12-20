@@ -77,9 +77,10 @@
 @keyframes srLight{0%{opacity:0} 40%{opacity:0} 100%{opacity:1}}
 @media (prefers-reduced-motion: reduce){ .sr-room *{animation:none!important; transition:none!important} }
 :root[data-motion="reduce"] .sr-room *{animation:none!important; transition:none!important}
-.sr-close{position:absolute; left:14px; z-index:6; display:flex; align-items:center; justify-content:center; width:36px; height:36px; padding:0 2px 0 0; border-radius:50%; border:1px solid rgba(242,178,77,.45); background:rgba(20,18,16,.72); color:#F4EDE2; font:700 12.5px Inter,-apple-system,sans-serif; cursor:pointer}
+.sr-close{position:absolute; left:14px; z-index:6; display:flex; align-items:center; justify-content:center; width:36px; height:36px; padding:0 2px 0 0; border-radius:50%; border:none; background:rgba(0,0,0,.06); box-shadow:inset 1.4px 1.4px 2px rgba(0,0,0,.5), inset -1px -1px 1px rgba(255,226,182,.2), .6px .6px 0 rgba(255,226,182,.12); color:#F4EDE2; font:700 12.5px Inter,-apple-system,sans-serif; cursor:pointer}
 .sr-close::before{content:""; position:absolute; inset:-4px; border-radius:50%}
-.sr-close svg{width:18px; height:18px; fill:none; stroke:#F2B24D; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+/* carved into the wooden wall, with a faint gold inlay for the arrow */
+.sr-close svg{width:18px; height:18px; fill:none; stroke:rgba(242,178,77,.42); filter:drop-shadow(-.5px -.5px 0 rgba(0,0,0,.45)) drop-shadow(.6px .6px 0 rgba(255,226,182,.2)); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
 .sr-close:focus-visible{outline:2px solid #F2B24D; outline-offset:2px}
 .sr-ring{position:fixed; z-index:201; border-radius:50%; pointer-events:none; box-shadow:0 0 0 2px rgba(242,178,77,.85), 0 0 24px 6px rgba(242,178,77,.45)}
 /* the grab hand */
