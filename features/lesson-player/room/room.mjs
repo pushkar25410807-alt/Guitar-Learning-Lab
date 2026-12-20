@@ -23,8 +23,8 @@ export async function attach({ THREE, scene, floor }){
     eraseStandShadow(THREE, gltf.scene, PDX);
     gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } }); }
   lamps(THREE, gltf.scene);
-  /* wall art: the three canvases (default) or the record clock, chosen in Settings → Studio room */
-  try{ if(window.App && App.S && App.S.get("lessonWall","frames")==="clock") recordClock(THREE, gltf.scene); }catch(e){ console.warn("room: record clock skipped", e); }
+  /* wall art: the record clock (default) or the three canvases, chosen in Settings → Studio room */
+  try{ if(window.App && App.S && App.S.get("lessonWall","clock")==="clock") recordClock(THREE, gltf.scene); }catch(e){ console.warn("room: record clock skipped", e); }
   /* the props (guitars, plant, canvases) are lit like the teacher */
   room.add(new THREE.HemisphereLight(0xffffff, 0xb4bfcf, 1.7));
   const sun=new THREE.DirectionalLight(0xfff4e8, 1.5); sun.position.set(0.6,2.4,3.0); room.add(sun);
@@ -119,10 +119,11 @@ function lamps(THREE, root){
      // the strip's own glow
 }
 
-/* Record clock (a Settings choice in place of the three canvases): a vinyl record is the clock, with a gold label as the
+/* Record clock (the default; Settings can show the three canvases instead): a vinyl record is the clock, with a gold label as the
    dial and a gold tonearm; a sound wave of rounded bars grows out of its edge and warms from black into gold to the right.
    It hangs where the canvases hang, behind the picture light's glow planes, so that warm light falls over it like the wall.
-   The artwork is drawn once; the hands sit on their own small layer that moves once a second to the phone's time. */
+   The artwork is drawn once; the hour and minute hands sit on their own small layer redrawn once a second, and the second
+   hand is a separate plane turned smoothly every frame (a sweep, no redraw). */
 function recordClock(THREE, root){
   root.traverse(o=>{ if(o.isMesh && /^tB_instrument_trio/.test((o.material&&o.material.name)||"")) o.visible=false; });
   patchWallBehindCanvases(THREE, root);
@@ -165,10 +166,17 @@ function recordClock(THREE, root){
     hg.beginPath(); hg.moveTo(-w/2,HR*0.1); hg.lineTo(-w*0.3,-len*0.8); hg.lineTo(0,-len); hg.lineTo(w*0.3,-len*0.8); hg.lineTo(w/2,HR*0.1); hg.closePath(); hg.fill(); hg.restore(); };
   function tick(){ const d=new Date(), s=d.getSeconds(), m=d.getMinutes()+s/60, h=(d.getHours()%12)+m/60; hg.clearRect(0,0,HS,HS);
     hand(h/12*Math.PI*2, HR*0.5, HR*0.075); hand(m/60*Math.PI*2, HR*0.74, HR*0.055);
-    hg.save(); hg.translate(HR,HR); hg.rotate(s/60*Math.PI*2); hg.strokeStyle=GOLD; hg.lineWidth=3; hg.shadowColor="rgba(0,0,0,.5)"; hg.shadowBlur=4; hg.shadowOffsetY=3; hg.beginPath(); hg.moveTo(0,HR*0.14); hg.lineTo(0,-HR*0.8); hg.stroke(); hg.restore();
-    hg.fillStyle=GOLD; hg.beginPath(); hg.arc(HR,HR,HR*0.045,0,7); hg.fill(); htex.needsUpdate=true; }
+    htex.needsUpdate=true; }
   const hands=new THREE.Mesh(new THREE.PlaneGeometry(2*R/PX,2*R/PX), new THREE.MeshBasicMaterial({map:htex, transparent:true, depthWrite:false, toneMapped:false, color:new THREE.Color(0.95,0.93,0.9)}));
   hands.position.set(-0.385,1.645,-1.6520); hands.renderOrder=4; root.add(hands);
+  // the second hand: drawn once pointing up, then turned every frame to the exact time, so it sweeps
+  const sc=document.createElement("canvas"); sc.width=sc.height=HS; const sg=sc.getContext("2d");
+  sg.translate(HR,HR); sg.strokeStyle=GOLD; sg.lineWidth=3; sg.lineCap="round"; sg.shadowColor="rgba(0,0,0,.45)"; sg.shadowBlur=5; sg.beginPath(); sg.moveTo(0,HR*0.16); sg.lineTo(0,-HR*0.8); sg.stroke();
+  sg.shadowBlur=3; sg.fillStyle=GOLD; sg.beginPath(); sg.arc(0,HR*0.13,HR*0.035,0,7); sg.fill(); sg.beginPath(); sg.arc(0,0,HR*0.05,0,7); sg.fill(); sg.fillStyle="#7a5a22"; sg.beginPath(); sg.arc(0,0,HR*0.018,0,7); sg.fill();
+  const stex=new THREE.CanvasTexture(sc); try{ stex.colorSpace=THREE.SRGBColorSpace; }catch(e){}
+  const sec=new THREE.Mesh(new THREE.PlaneGeometry(2*R/PX,2*R/PX), new THREE.MeshBasicMaterial({map:stex, transparent:true, depthWrite:false, toneMapped:false, color:new THREE.Color(0.95,0.93,0.9)}));
+  sec.position.set(-0.385,1.645,-1.6518); sec.renderOrder=5; root.add(sec);
+  sec.onBeforeRender=()=>{ const d=new Date(), t=d.getSeconds()+d.getMilliseconds()/1000; sec.rotation.z=-t/60*Math.PI*2; sec.updateMatrixWorld(true); };
   tick(); const loop=()=>{ if(!hands.parent) return; tick(); setTimeout(loop, 1005-(Date.now()%1000)); }; setTimeout(loop, 1005-(Date.now()%1000));
 }
 /* The canvases always covered that part of the wall, so it was never painted in the baked texture: copy the clean wall

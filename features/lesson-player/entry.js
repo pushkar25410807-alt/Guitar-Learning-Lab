@@ -79,7 +79,7 @@ st.build=function(b,p,el){ sb.call(this,b,p,el);
   b.appendChild(card(h2row("Lesson teacher"), h("p",{class:"p", text:"Who teaches in the lesson videos: the 3D teacher (where a lesson has one) and the voice."}), row));
   const rsw=h("input",{type:"checkbox", class:"sw", "aria-label":"Studio room background"}); rsw.checked=S.get("lessonRoom", true); rsw.onchange=()=>S.set("lessonRoom", rsw.checked);
   /* what hangs on the back wall: the three canvases, or the record clock (live, at the phone's time) */
-  const wall=App.chips([["frames","Art frames"],["clock","Record clock"]], S.get("lessonWall","frames"), v=>S.set("lessonWall", v));
+  const wall=App.chips([["clock","Record clock"],["frames","Art frames"]], S.get("lessonWall","clock"), v=>S.set("lessonWall", v));
   b.appendChild(card(h2row("Studio room"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:"Show the studio room behind the teacher. Turn off for a plain background."}), rsw),
     h("span",{class:"lbl2", text:"On the back wall"}), wall, h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Record clock: a vinyl record clock with a sound wave, showing your phone's time."}))); };
 })();
