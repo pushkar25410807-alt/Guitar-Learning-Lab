@@ -7,5 +7,17 @@
   ],
   "css": [
     "features/lesson-player/player.css"
+  ],
+  "assets": [
+    "features/lesson-player/player.mjs",
+    "features/lesson-player/lib.mjs",
+    "features/lesson-player/rd.mjs",
+    "features/lesson-player/notation.mjs",
+    "features/lesson-player/songdata.mjs",
+    "features/lesson-player/songlib.mjs",
+    "features/lesson-player/room/room.mjs",
+    "features/lesson-player/avatar2/avatar2.mjs",
+    "features/lesson-player/avatar2/gltf.js",
+    "features/lesson-player/player.css"
   ]
 }

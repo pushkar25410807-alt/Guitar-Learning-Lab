@@ -66,6 +66,48 @@ function guideLinks(){ if(!on()) return; const all=(window.GUITAR_COURSE||[]).co
       ...show.map(l=>h("button",{type:"button", class:"chip", onclick:()=>openVideo(l.id, other? (isB(l.id)?"bass4":"acoustic") : null)}, document.createTextNode(`${l.id} · ${l.t}`), other? h("span",{class:"lp-tag", text: isB(l.id)?"bass":"guitar"}) : null)));
     const h2=sec.querySelector("h2"); if(h2) h2.after(row); else sec.prepend(row); }); }
 const gs=App.screens.guide; if(gs){ const gsh=gs.show; gs.show=function(){ const r=gsh&&gsh.apply(this,arguments); setTimeout(guideLinks,50); return r; }; const gb=gs.build; if(gb) gs.build=function(){ const r=gb.apply(this,arguments); setTimeout(guideLinks,50); return r; }; }
+/* Offline lessons: every lesson file (narration in both voices, the teachers, the room) can be saved on the phone at
+   once, in a store that app updates never clear. offline.json lists each file with a fingerprint; after an update only
+   the changed or new files are fetched, and files no longer used are removed. */
+const OFF={ cache:"lessons-offline", busy:false, done:0, total:0, bytes:0, need:null, have:0, all:0, err:"", persisted:null, subs:new Set(),
+  url:p=>new URL(p, location.href).href,
+  emit(){ this.subs.forEach(f=>{ try{ f(); }catch(e){} }); },
+  async list(){ const r=await fetch(this.url("features/lesson-player/offline.json")+"?t="+Date.now(), {cache:"no-store"}); if(!r.ok) throw new Error("list "+r.status); return (await r.json()).files; },
+  async check(){ try{ this.err=""; const files=await this.list(), c=await caches.open(this.cache), need=[]; let have=0, all=0;
+      for(let i=0;i<files.length;i+=200){ const part=files.slice(i,i+200), rs=await Promise.all(part.map(f=>c.match(this.url(f[0])))); part.forEach((f,k)=>{ all+=f[2]; if(rs[k] && rs[k].headers.get("x-h")===f[1]) have+=f[2]; else need.push(f); }); }
+      this.need=need; this.have=have; this.all=all; this.files=files;
+      if(navigator.storage && navigator.storage.persisted) this.persisted=await navigator.storage.persisted();
+    }catch(e){ this.err= navigator.onLine===false? "offline" : "check"; } this.emit(); },
+  async download(){ if(this.busy || !this.need || !this.need.length) return; this.busy=true; this.err="";
+    try{ if(navigator.storage && navigator.storage.persist) this.persisted=await navigator.storage.persist(); }catch(e){}
+    const c=await caches.open(this.cache), q=this.need.slice(); this.total=q.reduce((a,f)=>a+f[2],0); this.done=0; this.emit();
+    const one=async f=>{ for(let t=0;t<3;t++){ try{ const r=await fetch(this.url(f[0]), {cache:"no-store"}); if(!r.ok) throw 0; const b=await r.blob();
+          await c.put(this.url(f[0]), new Response(b,{headers:{"content-type": r.headers.get("content-type")||"application/octet-stream", "x-h":f[1]}})); this.done+=f[2]; return true; }catch(e){ await new Promise(z=>setTimeout(z,800*(t+1))); } } return false; };
+    let failed=0; const worker=async()=>{ while(q.length){ const f=q.shift(); if(!(await one(f))) failed++; if(this.done%5===0||!q.length) this.emit(); } };
+    let last=0; const tick=setInterval(()=>this.emit(), 400);
+    await Promise.all([1,2,3,4,5,6].map(worker)); clearInterval(tick);
+    // files that are no longer part of any lesson
+    try{ const keep=new Set(this.files.map(f=>this.url(f[0]))); (await c.keys()).forEach(r=>{ if(!keep.has(r.url)) c.delete(r); }); }catch(e){}
+    this.busy=false; if(failed) this.err= navigator.onLine===false? "offline" : "some"; await this.check(); }
+};
+const mb=n=>n>=1e9? (n/1e9).toFixed(1)+" GB" : Math.max(1,Math.round(n/1e6))+" MB";
+function offlineCard(){
+  const bar=h("div",{class:"off-bar", style:"height:8px;border-radius:4px;background:var(--line,rgba(0,0,0,.1));overflow:hidden;margin:10px 0 6px"}, h("div",{class:"off-fill", style:"height:100%;width:0;background:var(--accent,#2f7be5);transition:width .3s"}));
+  const line=h("p",{class:"p", style:"margin:0", text:"Checking what's on this phone…"}), store=h("p",{class:"tiny muted", style:"margin:6px 0 0"});
+  const btn=h("button",{type:"button", class:"bx pri", style:"margin-top:10px", disabled:true, onclick:()=>OFF.download()}, document.createTextNode("Download all lessons"));
+  const paint=()=>{ const fill=bar.firstChild, need=OFF.need;
+    if(OFF.busy){ const pc=OFF.total? OFF.done/OFF.total : 0; fill.style.width=(pc*100).toFixed(1)+"%"; line.textContent=`Downloading… ${mb(OFF.done)} of ${mb(OFF.total)}`; btn.disabled=true; btn.textContent="Downloading…"; }
+    else if(need==null){ fill.style.width="0"; line.textContent= OFF.err==="offline"? "No connection right now. Lessons already saved still play offline." : OFF.err? "Couldn't check right now. Try again later." : "Checking what's on this phone…"; btn.disabled=true; btn.textContent="Download all lessons"; }
+    else if(!need.length){ fill.style.width="100%"; line.textContent=`All lessons are saved on this phone (${mb(OFF.all)}). They play without internet.`; btn.disabled=true; btn.textContent="Download all lessons"; }
+    else { const nb=need.reduce((a,f)=>a+f[2],0); fill.style.width=(OFF.all? OFF.have/OFF.all*100 : 0).toFixed(1)+"%";
+      line.textContent= OFF.have? `${mb(nb)} of new or updated lessons to download. Saved: ${mb(OFF.have)}.` : `Save every lesson (${mb(nb)}) so they play without internet.`;
+      if(OFF.err==="offline") line.textContent+=" No connection: try again when you're online."; else if(OFF.err==="some") line.textContent+=" A few files didn't download: tap to try again.";
+      btn.disabled=false; btn.textContent="Download all lessons"; }
+    store.textContent= OFF.persisted===true? "Kept permanently on this phone. Removed only if you delete the app." : OFF.persisted===false? "Saved on this phone. Updates never clear it." : ""; };
+  OFF.subs.add(paint); paint(); if(!OFF.busy) OFF.check();
+  return card(h2row("Offline lessons"), h("p",{class:"tiny muted", style:"margin:0 0 4px", text:"Every lesson: its narration in both voices, the teachers and the studio room."}), bar, line, btn, store);
+}
+
 /* settings: a switch */
 const st=App.screens.settings, sb=st.build;
 st.build=function(b,p,el){ sb.call(this,b,p,el);
@@ -89,6 +131,7 @@ st.build=function(b,p,el){ sb.call(this,b,p,el);
     wrap.appendChild(sw); paintSw(); show(S.get(key,"warm")); return wrap; };
   /* what hangs on the back wall: the three canvases, or the record clock (live, at the phone's time) */
   const wall=App.chips([["clock","Record clock"],["frames","Art frames"]], S.get("lessonWall","clock"), v=>S.set("lessonWall", v));
+  b.appendChild(offlineCard());
   b.appendChild(card(h2row("Studio room"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:"Show the studio room behind the teacher. Turn off for a plain background."}), rsw),
     h("span",{class:"lbl2", text:"On the back wall"}), wall, h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Record clock: a vinyl record clock with a sound wave, showing your phone's time."}),
     h("span",{class:"lbl2", text:"Floor lamp light"}), lightPick("lessonLamp","lessonLampHue"),

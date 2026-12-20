@@ -50,6 +50,23 @@ for _name in (json.load(open(_fe)) if os.path.exists(_fe) else []):
 h = hashlib.sha1()
 for f in files_js + files_css: h.update(open(os.path.join(ROOT, f), "rb").read())
 h.update(guide.encode())
+# lessons for offline use: every file a lesson needs (narration in both voices, its script, the teachers, the room), each with a
+# fingerprint, so the app can download them all once and later fetch only what changed
+_lp=os.path.join(ROOT, "features", "lesson-player")
+if os.path.isdir(_lp):
+    _files=[]
+    for _sub in ("audio", "scripts"):   # narration, and each lesson's own script
+        for _dp, _dn, _fn in sorted(os.walk(os.path.join(_lp, _sub))):
+            _dn.sort()
+            for _f in sorted(_fn): _files.append(os.path.join(_dp, _f))
+    for _f in ("avatar2/teacher_m.glb", "avatar2/teacher_m.json", "avatar2/teacher_f.glb", "avatar2/teacher_f.json", "avatar2/preview_m.webp", "avatar2/preview_f.webp", "room/room.glb"):
+        if os.path.exists(os.path.join(_lp, _f)): _files.append(os.path.join(_lp, _f))
+    _list=[]
+    for _f in _files:
+        _b=open(_f, "rb").read(); _list.append([os.path.relpath(_f, ROOT).replace(os.sep, "/"), hashlib.sha1(_b).hexdigest()[:10], len(_b)])
+    _off=json.dumps({"files": _list}, separators=(",", ":"))
+    open(os.path.join(_lp, "offline.json"), "w").write(_off)
+    h.update(_off.encode())
 # modules a feature loads later (e.g. the lesson room) count too, so a change to them alone still updates installed apps
 for _dp, _dn, _fn in sorted(os.walk(os.path.join(ROOT, "features"))):
     _dn.sort()
@@ -105,7 +122,7 @@ self.addEventListener("activate", e=>{{ e.waitUntil(caches.keys().then(ks=>Promi
 self.addEventListener("fetch", e=>{{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET") return;
-  if(u.pathname.endsWith("/version.json")) return;
+  if(u.pathname.endsWith("/version.json") || u.pathname.endsWith("/offline.json")) return;
   if(u.hostname==="api.anthropic.com" || u.pathname.endsWith("/v1/messages")) return;
   const cdn=/fonts\\.(googleapis|gstatic)\\.com|cdnjs\\.cloudflare\\.com/.test(u.hostname);
   if(u.origin===location.origin){{

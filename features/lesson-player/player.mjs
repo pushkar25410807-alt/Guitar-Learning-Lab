@@ -387,7 +387,7 @@ export async function open(lessonId, host){
   $(".lp-cc").onclick=e=>{ e.currentTarget.classList.toggle("on"); sub.classList.toggle("off"); };
   function close(){ alive=false; gen++; reset(); if(AVT){ try{ AVT.dispose(); }catch(e){} AVT=null; } if(ROOM){ try{ ROOM.dispose(); }catch(e){} ROOM=null; } cancelAnimationFrame(raf); removeEventListener("resize",resize); ro.disconnect(); R.dispose(); root.remove(); document.body.classList.remove("lp-open"); }
   $(".lp-x").onclick=close; root.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
-  shot("wide",1); setChord([],1); prefetch(0);
+  shot("wide",1); setChord([],1); prefetch(0); setTimeout(()=>S.scenes.forEach((_,i)=>prefetch(i)), 400);   // the whole lesson's narration, so a slow connection doesn't stall it later
   sub.textContent= NARR? "Press play to start." : "Press play to start. Turn your sound on (and the silent switch off for the voice).";
   $(".lp-play").focus();
   return { close };
