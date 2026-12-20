@@ -188,10 +188,16 @@ function recordClock(THREE, root){
 function backGlow(THREE, root, lay, X0, X1, Y0, Y1){
   const M=0.26, W=lay.width, H=lay.height, PX=W/(X1-X0), mx=Math.round(M*PX), cw=W+2*mx, ch=H+2*mx;
   // a soft warm silhouette: the piece blurred, then its strength lifted (gain) so the glow also builds round the thin bars
-  const mk=(blur,gain)=>{ const c=document.createElement("canvas"); c.width=cw; c.height=ch; const g=c.getContext("2d");
-    g.filter=`blur(${blur}px)`; g.drawImage(lay,mx,mx); g.filter="none";
-    const id=g.getImageData(0,0,cw,ch), d=id.data; for(let i=0;i<d.length;i+=4){ const a=255*(1-Math.exp(-(d[i+3]/255)*gain))/(1-Math.exp(-gain));   /* a soft shoulder: no hard edge where it saturates */ d[i]=255; d[i+1]=200; d[i+2]=128; d[i+3]=a; } g.putImageData(id,0,0);
-    const t=new THREE.CanvasTexture(c); try{ t.colorSpace=THREE.SRGBColorSpace; }catch(e){} return t; };
+  // a soft warm silhouette: the piece blurred, then lifted (gain) so the glow builds round the thin bars too. The blur is done
+  // here (three box passes on a quarter-size copy), not with a canvas filter, which Safari ignores.
+  const Q=4, sw=Math.ceil(cw/Q), sh=Math.ceil(ch/Q), small=document.createElement("canvas"); small.width=sw; small.height=sh;
+  const sg=small.getContext("2d"); sg.drawImage(lay,mx/Q,mx/Q,W/Q,H/Q); const base=sg.getImageData(0,0,sw,sh).data, A0=new Float32Array(sw*sh); for(let i=0;i<sw*sh;i++) A0[i]=base[i*4+3]/255;
+  const boxH=(src,dst,r)=>{ for(let y=0;y<sh;y++){ let acc=0; const o=y*sw; for(let x=-r;x<=r;x++) acc+=src[o+Math.min(sw-1,Math.max(0,x))]; for(let x=0;x<sw;x++){ dst[o+x]=acc/(2*r+1); acc+=src[o+Math.min(sw-1,x+r+1)]-src[o+Math.max(0,x-r)]; } } };
+  const boxV=(src,dst,r)=>{ for(let x=0;x<sw;x++){ let acc=0; for(let y=-r;y<=r;y++) acc+=src[Math.min(sh-1,Math.max(0,y))*sw+x]; for(let y=0;y<sh;y++){ dst[y*sw+x]=acc/(2*r+1); acc+=src[Math.min(sh-1,y+r+1)*sw+x]-src[Math.max(0,y-r)*sw+x]; } } };
+  const mk=(blur,gain)=>{ const r=Math.max(1,Math.round(blur/Q/1.73)); let a=A0.slice(), t=new Float32Array(sw*sh); for(let k=0;k<3;k++){ boxH(a,t,r); boxV(t,a,r); }
+    const c=document.createElement("canvas"); c.width=sw; c.height=sh; const g=c.getContext("2d"), id=g.createImageData(sw,sh), d=id.data, n=1-Math.exp(-gain);
+    for(let i=0;i<sw*sh;i++){ d[i*4]=255; d[i*4+1]=200; d[i*4+2]=128; d[i*4+3]=Math.round(255*(1-Math.exp(-a[i]*gain))/n); }   /* a soft shoulder: no hard edge where it saturates */
+    g.putImageData(id,0,0); const tx=new THREE.CanvasTexture(c); try{ tx.colorSpace=THREE.SRGBColorSpace; }catch(e){} return tx; };
   const plane=(tex,op,blend,z)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0+2*M,Y1-Y0+2*M), new THREE.MeshBasicMaterial({map:tex, transparent:true, opacity:op, depthWrite:false, toneMapped:false, blending:blend}));
     m.position.set((X0+X1)/2,(Y0+Y1)/2,z); m.renderOrder=2; root.add(m); };
   plane(mk(Math.round(0.12*PX),4), 0.62, THREE.NormalBlending, -1.6586);    // wide wash, reaching well out onto the wall
