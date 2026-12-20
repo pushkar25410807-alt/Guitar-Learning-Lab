@@ -25,7 +25,11 @@ const Guitar = {
   INSTR, BSTYLE,
   _peek:null,   // set briefly to preview another instrument's sound without choosing it (the showroom's Hear it)
   get id(){ if(this._peek && INSTR[this._peek]) return this._peek; return INSTR[S.get("inst","acoustic")]? S.get("inst","acoustic") : "acoustic"; },
-  preview(id){ this._peek=id; const p=this.load(); this._peek=null; return p.then(()=>{ this._peek=id; try{ this.riff(); } finally { this._peek=null; } }); },
+  /* wakes the audio inside the tap itself: iPhones put it to sleep when the app goes to the background and only let a tap wake it,
+     so waiting for the samples first (an await) would leave the riff silent */
+  wake(){ if(window.APP_MUTED){ try{ window.soundMute(false); App.toast("Phone sound is on"); }catch(e){} }   // asking to hear it turns phone sound back on
+    try{ const c=ctx(); if(c){ const b=c.createBuffer(1,1,22050), s0=c.createBufferSource(); s0.buffer=b; s0.connect(c.destination); s0.start(0); } }catch(e){} return true; },
+  preview(id){ this.wake(); this._peek=id; const p=this.load(); this._peek=null; return p.then(()=>{ this._peek=id; try{ this.riff(); } finally { this._peek=null; } }); },
   get def(){ return INSTR[this.id]; },
   get type(){ return this.def.fam; },               // acoustic | classical | electric | bass (used by lessons)
   get bstyle(){ return BSTYLE[S.get("bstyle","finger")]? S.get("bstyle","finger") : "finger"; },

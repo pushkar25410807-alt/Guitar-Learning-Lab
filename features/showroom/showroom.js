@@ -169,7 +169,7 @@ Guitar.pickSheet=function(onChange){
       if(!reduce()) requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add("in"))); else b.classList.add("in"); }
     function grab(id){ const wasBass=Inst.isBass(), toBass=/^bass/.test(id);
       if(wasBass!==toBass){ close(()=>Guitar.set({inst:id})); return; }
-      if(id!==Guitar.id){ Guitar.set({inst:id}); onChange&&onChange(); Guitar.load().then(()=>Guitar.riff()); }
+      if(id!==Guitar.id){ Guitar.wake&&Guitar.wake(); Guitar.set({inst:id}); onChange&&onChange(); Guitar.load().then(()=>Guitar.riff()); }
       close(); }
     paint(false);
     if(!reduce()){ portal(sh, 0, 1, ()=>{ sh.style.clipPath=""; sh.style.webkitClipPath=""; room.style.transform=""; room.style.filter=""; if(sh.__ring){ sh.__ring.remove(); sh.__ring=null; } });

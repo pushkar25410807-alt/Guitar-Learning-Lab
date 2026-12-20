@@ -93,3 +93,6 @@
 @keyframes srGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,236,200,.45))} 50%{filter:drop-shadow(0 0 4.5px rgba(255,236,200,.85))}}
 @keyframes srNudge2{0%,85%,100%{transform:translateX(0)} 90%{transform:translateX(-2.2px)} 95%{transform:translateX(.6px)}}
 .sr-hand:active{transform:scale(.96)}
+
+/* messages (such as "Phone sound is on") show above the room */
+body:has(.showroom-sheet) #toast{z-index:260; bottom:calc(var(--safe-b) + 24px)}
