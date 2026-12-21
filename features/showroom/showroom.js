@@ -151,7 +151,7 @@ Guitar.pickSheet=function(onChange){
           <div class="sr-more" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>
         <div class="sr-kbtn"></div></div></div>`;
     const GAPB=10;   // the back button sits in the back wall's top-left corner, the same distance from both edges
-    room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}<button type="button" class="sr-close" style="left:${wx0+GAPB}px;top:${CT+GAPB}px" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>`;
+    room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}<button type="button" class="sr-close" style="left:${wx0+GAPB}px;top:${CT+GAPB}px" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sr-brand" aria-hidden="true" style="top:${CT+GAPB+18}px"><span>Guitar</span><span>Learning Lab</span></div>`;
     room.querySelector(".sr-close").addEventListener("click",()=>close());
     sh.querySelector(".grab") && sh.insertBefore(sh.querySelector(".grab"), null);
 
