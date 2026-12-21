@@ -33,8 +33,8 @@
 .sr-kbody{position:absolute; inset:0; transform:rotateY(-24deg); transform-origin:right center; transform-style:preserve-3d}
 .sr-kbase{position:absolute; left:-8px; right:-8px; height:48px; border-radius:12px; background:linear-gradient(180deg,#c4bfb6,#9d988f); transform:rotateX(72deg); box-shadow:0 0 0 1px #8f8b84 inset}
 .sr-kbase2{position:absolute; left:-8px; right:-8px; height:5px; border-radius:0 0 4px 4px; background:#9d988f}
-/* the kiosk is in natural titanium, like an iPhone; its screen stays dark */
-.sr-kcase{position:absolute; inset:0; border-radius:7px; background:linear-gradient(180deg,#c9c4bb,#a9a49b); box-shadow:-4px 6px 14px rgba(0,0,0,.55), inset 0 0 0 1.5px #8f8b84, inset -3px 0 0 #8f8b84}
+/* the kiosk is in natural titanium with a polished chrome edge, like an iPhone; its screen stays dark */
+.sr-kcase{position:absolute; inset:0; border-radius:7px; border:2.5px solid transparent; background:linear-gradient(180deg,#c9c4bb,#a9a49b) padding-box, linear-gradient(135deg,#ffffff,#9aa0a8 25%,#f4f6f8 45%,#7d838c 65%,#eef1f4 85%,#a5abb3) border-box; box-shadow:-4px 6px 14px rgba(0,0,0,.55), 0 0 0 .5px rgba(0,0,0,.4)}   /* polished chrome edge */
 .sr-kbtn{position:absolute; left:50%; bottom:10px; width:16px; height:3px; margin-left:-8px; border-radius:2px; background:#8f8b84}
 .sr-scr{position:absolute; left:5px; right:5px; top:5px; border-radius:4px; overflow:hidden; background:radial-gradient(120% 70% at 50% 0%, #2a2216, #0e0c0a); box-shadow:0 0 18px rgba(255,214,150,.18)}
 .sr-sheen{position:absolute; inset:-40% -60%; background:linear-gradient(115deg, transparent 42%, rgba(255,240,210,.16) 50%, transparent 58%); transform:translateX(-60%); pointer-events:none}
