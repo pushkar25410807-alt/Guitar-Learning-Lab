@@ -177,11 +177,11 @@ cw.show=function(b,p,el){ cshow.call(this,b,p,el); if(Inst.isBass()) return;
 
 /* ---------------- Learn: your track ---------------- */
 const lm=App.screens.learn, lb=lm.build;
-lm.build=function(b,p,el){ lb.call(this,b,p,el); if(Inst.isBass()) return; const pr=PROFILE(); const ls=pr.track.map(id=>Lessons.byId(id)).filter(Boolean); if(!ls.length) return;
+lm.build=function(b,p,el){ lb.call(this,b,p,el); if(p==="lessons"||Inst.isBass()) return; const pr=PROFILE(); const ls=pr.track.map(id=>Lessons.byId(id)).filter(Boolean); if(!ls.length) return;
   const done=ls.filter(l=>Lessons.LS.get(l.id).status==="mastered").length;
   const c=h("details",{class:"card trackcard"}); const sm=h("summary",{}, h2row(`Your ${Guitar.def.name.toLowerCase()} track`, `${done} of ${ls.length} mastered`)); c.appendChild(sm);
   c.appendChild(h("div",{class:"trackhead", html:`<span class="th-art">${Guitar.art(Guitar.id,{w:22,h:58,rotate:30})}</span><span class="small">Lessons made for the ${escH(Guitar.def.name.toLowerCase())} (${escH(Guitar.def.sub)}). They also appear inside the levels below, next to the shared lessons.</span>`}));
   ls.forEach(l=>{ const st=Lessons.LS.get(l.id).status; c.appendChild(h("button",{type:"button", class:"lrow", onclick:()=>go("lesson",l.id), html:`<span class="dot ${st}"></span><span class="t"><b>${escH(l.t)}</b><span>Level ${l.lv}</span></span>${icon("chev",16,2)}`})); });
   c.appendChild(h("label",{class:"toggle2", style:"padding:0"}, h("span",{class:"t"}, h("b",{style:"font-size:14px", text:"Show lessons for every guitar type"}), h("span",{text:"for players with more than one guitar"})), h("input",{type:"checkbox", class:"sw", ...(S.get("allTracks",false)?{checked:true}:{}), onchange:e=>{ S.set("allTracks",e.target.checked); go("learn",null,{replace:true}); }})));
-  b.insertBefore(c, b.children[1]||null); };
+  const lsec=b.querySelector(".sg-list"); if(lsec) lsec.after(c); else b.insertBefore(c, b.children[1]||null); };
 })();

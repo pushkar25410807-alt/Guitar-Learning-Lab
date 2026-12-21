@@ -201,7 +201,7 @@ L.build=function(b,id,el){ lb.call(this,b,id,el); const l=Lessons.byId(id); if(!
 
 /* Learn map: daily reading + recital cards */
 const LM=App.screens.learn; const lmb=LM.build;
-LM.build=function(b,p,el){ lmb.call(this,b,p,el);
+LM.build=function(b,p,el){ lmb.call(this,b,p,el); if(p==="lessons") return;
   const lg=S.get("sightLog",[]).filter(x=>x.day===Log.day()&&x.first); const rg=S.get("rhythmLog",[]).filter(x=>x.day===Log.day()&&x.first);
   const c=card(h2row("Daily reading", `${lg.length+rg.length} of 2 today`), h("p",{class:"p", text:"A new sight-reading piece and rhythm every day. One take each, about 3 minutes."}), btn("Open daily reading",{pri:!(lg.length&&rg.length), icon:"sight", on:()=>go("sight")}));
   const rc=S.get("recitals",{}); const r=h("details",{class:"card trackcard"}); r.appendChild(h("summary",{}, h2row("Level recitals","perform, record, pass at 85 %")));

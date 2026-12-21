@@ -29,22 +29,33 @@ const FILTERS0=[["all","All"],["rh","Right hand"],["scales","Scales"],["chords",
 const FMAP0={rh:[2], scales:[4], chords:[5], reading:[1,3], songs:[6], band:[7], indian:[8], gear:[9]};
 function dotFor(st){ return `<span class="dot ${st}" title="${st}"></span>`; }
 App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn", rebuild:true,
-  build(b){
+  build(b,p){
     const sug=LS.suggested(); const ALLV=Lessons.ALL(); const mastered=ALLV.filter(l=>LS.get(l.id).status==="mastered").length;
     // compact top: continue + overall progress + quick links
     const rd=(()=>{ const d=App.Log.day(); return S.get("sightLog",[]).filter(x=>x.day===d&&x.first).length+S.get("rhythmLog",[]).filter(x=>x.day===d&&x.first).length; })();
     const ql=(ic,t,sub,fn)=>h("button",{type:"button", class:"qlink", onclick:fn, html:`<span class="mi">${icon(ic,18,2.2)}</span><b>${escH(t)}</b><span>${escH(sub)}</span>`});
-    b.appendChild(card(
+    if(p!=="lessons"){
+      /* Learn home: Syllabus, Drills and Guide tiles; Continue; the Lessons section; then (added by other modules) your track and level recitals */
+      const tl=(ic,t,on)=>h("button",{type:"button", class:"tile", onclick:on}, h("span",{class:"ti", html:icon(ic,19,2)}), h("b",{text:t}));
+      const g=h("div",{class:"tiles pgrid"}, tl("grid","Syllabus",()=>go("syllabus")), tl("ear","Drills",()=>go("quizzes")), tl("book","Guide",()=>go("guide")));
+      b.appendChild(g);
+      const cc=card(
       h("div",{class:"row2", style:"flex-wrap:nowrap"}, h("div",{class:"stack", style:"flex:1; gap:2px; min-width:0"}, h("span",{class:"kick", text:"Continue"}), h("b",{style:"font-size:17px", text:sug.t}), h("span",{class:"tiny muted", text:`Level ${sug.lv} · ${sug.lvT}`})), btn("Start",{pri:true, icon:"playf", on:()=>go("lesson",sug.id)})),
-      h("div",{class:"lprog"}, bar(mastered*100/Math.max(1,ALLV.length)), h("span",{class:"tiny muted", text:`${mastered} of ${ALLV.length} lessons mastered · every lesson is open`})),
-      h("div",{class:"qlinks"}, ql("grid","Syllabus","every area",()=>go("syllabus")), ql("ear","Drills","quizzes",()=>go("quizzes")), ql("sight","Daily reading",`${rd} of 2 today`,()=>go("sight")), ql("book","Guide","textbook",()=>go("guide")))));
+      h("div",{class:"lprog"}, bar(mastered*100/Math.max(1,ALLV.length)), h("span",{class:"tiny muted", text:`${mastered} of ${ALLV.length} lessons mastered · Daily reading ${rd} of 2 today`}))); cc.classList.add("lcont"); b.appendChild(cc);
+      requestAnimationFrame(()=>{ const t=g.firstChild; if(t&&t.offsetHeight) cc.style.minHeight=(t.offsetHeight*2+8)+"px"; });
+      b.appendChild(h("section",{class:"card sg-list"}, h("button",{type:"button", class:"sg-row", onclick:()=>go("learn","lessons")},
+        h("span",{class:"sg-ic", "aria-hidden":"true", style:"background:#2f7be522", text:"📚"}), h("span",{class:"sg-t"}, h("b",{text:"Lessons"}), h("span",{text:`${COURSE.length} levels · filters, review and every lesson`})), h("span",{class:"sg-chev", "aria-hidden":"true", text:"›"}))));
+      return;
+    }
+    /* Lessons section: back to Learn, review due, filters (pinned) and every level */
+    b.appendChild(h("div",{class:"sg-nav"}, h("button",{type:"button", class:"sg-back", onclick:()=>go("learn"), text:"‹ Learn"}), h("span",{class:"sg-title", text:"Lessons"}), h("span",{class:"sg-sp"})));
     const due=LS.due(); if(due.length) b.appendChild(card(h2row("Review due", due.length+" lesson"+(due.length>1?"s":"")), h("div",{class:"chipset"}, ...due.slice(0,8).map(l=>h("button",{class:"cx", type:"button", onclick:()=>go("lesson",l.id)}, l.t)))));
     let filt=S.get("learnFilt","all");
     const list=h("div",{class:"stack"});
     const fc=chips(window.LEARN_FILTERS||FILTERS0, filt, v=>{ filt=v; S.set("learnFilt",v); draw(); }, "scroll"); b.appendChild(h("div",{class:"stickyfilt"}, fc));
     b.appendChild(list);
     b.appendChild(h("div",{class:"legend", html:`${dotFor("new")} Not started ${dotFor("visited")} Visited ${dotFor("practised")} Practiced ${dotFor("mastered")} Mastered`}));
-    b.appendChild(card(h2row("Placement test","optional"), h("p",{class:"p", text:"Twelve quick questions across the course. It suggests where to start; nothing is locked either way."}), btn("Take the placement test",{on:placement})));
+    /* (placement test removed from the Learn tab) */
     const open=App._learnOpen=App._learnOpen||{};   // only the current level opens by default; your taps last until the app closes
     function draw(){
       list.innerHTML="";
