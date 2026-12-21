@@ -31,10 +31,11 @@
 .sr-kshadow{position:absolute; height:30px; border-radius:50%; background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.7), transparent 72%)}
 .sr-kiosk{position:absolute; perspective:420px; z-index:3}
 .sr-kbody{position:absolute; inset:0; transform:rotateY(-24deg); transform-origin:right center; transform-style:preserve-3d}
-.sr-kbase{position:absolute; left:-8px; right:-8px; height:48px; border-radius:12px; background:linear-gradient(180deg,#34363c,#121316); transform:rotateX(72deg); box-shadow:0 0 0 1px #3a3c42 inset}
-.sr-kbase2{position:absolute; left:-8px; right:-8px; height:5px; border-radius:0 0 4px 4px; background:#08090a}
-.sr-kcase{position:absolute; inset:0; border-radius:7px; background:linear-gradient(180deg,#1b1c20,#0b0b0d); box-shadow:-4px 6px 14px rgba(0,0,0,.6), inset 0 0 0 1.5px #3a3c42, inset -3px 0 0 #8c9099}
-.sr-kbtn{position:absolute; left:50%; bottom:10px; width:16px; height:3px; margin-left:-8px; border-radius:2px; background:#3a3c42}
+.sr-kbase{position:absolute; left:-8px; right:-8px; height:48px; border-radius:12px; background:linear-gradient(180deg,#c4bfb6,#9d988f); transform:rotateX(72deg); box-shadow:0 0 0 1px #8f8b84 inset}
+.sr-kbase2{position:absolute; left:-8px; right:-8px; height:5px; border-radius:0 0 4px 4px; background:#9d988f}
+/* the kiosk is in natural titanium, like an iPhone; its screen stays dark */
+.sr-kcase{position:absolute; inset:0; border-radius:7px; background:linear-gradient(180deg,#c9c4bb,#a9a49b); box-shadow:-4px 6px 14px rgba(0,0,0,.55), inset 0 0 0 1.5px #8f8b84, inset -3px 0 0 #8f8b84}
+.sr-kbtn{position:absolute; left:50%; bottom:10px; width:16px; height:3px; margin-left:-8px; border-radius:2px; background:#8f8b84}
 .sr-scr{position:absolute; left:5px; right:5px; top:5px; border-radius:4px; overflow:hidden; background:radial-gradient(120% 70% at 50% 0%, #2a2216, #0e0c0a); box-shadow:0 0 18px rgba(255,214,150,.18)}
 .sr-sheen{position:absolute; inset:-40% -60%; background:linear-gradient(115deg, transparent 42%, rgba(255,240,210,.16) 50%, transparent 58%); transform:translateX(-60%); pointer-events:none}
 .sr-scr.swap .sr-sheen{animation:srSheen .9s ease-out}
