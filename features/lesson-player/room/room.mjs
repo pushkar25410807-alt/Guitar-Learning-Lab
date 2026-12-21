@@ -222,7 +222,7 @@ function recordClock(THREE, root){
   patchWallBehindCanvases(THREE, root);
   const X0=-0.60, X1=0.60, Y0=1.37+DY, Y1=1.92+DY, PX=1500, W=Math.round((X1-X0)*PX), H=Math.round((Y1-Y0)*PX);
   const px=x=>(x-X0)*PX, py=y=>(Y1-y)*PX;
-  const K="#121214", GOLD="#d4a752", CX=px(-0.385), CY=py(1.645+DY), R=0.175*PX, B1=px(0.585);
+  const K="#121214", GOLD="#d4a752", IVORY="#fbf1dc", CX=px(-0.385), CY=py(1.645+DY), R=0.175*PX, B1=px(0.585);
   const lay=document.createElement("canvas"); lay.width=W; lay.height=H; const g=lay.getContext("2d");
   const rr=(x,y,w,h)=>{ g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,Math.min(w,h)/2); else g.rect(x,y,w,h); g.fill(); };
   const env=(i,t)=>(1-t*0.72)*(0.55+0.45*Math.abs(Math.sin(i*0.55)))*(0.6+0.4*Math.abs(Math.sin(i*0.21+1)));
@@ -235,8 +235,8 @@ function recordClock(THREE, root){
   for(let r=R*0.42;r<R*0.97;r+=R*0.028){ g.strokeStyle=`rgba(150,160,175,${0.10+0.08*Math.sin(r*0.7)})`; g.lineWidth=1.4; g.beginPath(); g.arc(CX,CY,r,0,7); g.stroke(); }
   const sh=g.createLinearGradient(CX-R,CY-R,CX+R,CY+R); sh.addColorStop(0,"rgba(255,255,255,0)"); sh.addColorStop(.45,"rgba(255,255,255,.10)"); sh.addColorStop(.55,"rgba(255,255,255,0)"); g.fillStyle=sh; g.beginPath(); g.arc(CX,CY,R*0.97,0,7); g.fill();
   const lab=g.createRadialGradient(CX-R*0.1,CY-R*0.1,2,CX,CY,R*0.38); lab.addColorStop(0,"#e9c779"); lab.addColorStop(1,"#a77d34"); g.fillStyle=lab; g.beginPath(); g.arc(CX,CY,R*0.38,0,7); g.fill();
-  g.strokeStyle=GOLD; g.lineWidth=4; for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; g.beginPath(); g.moveTo(CX+Math.sin(a)*R*0.985,CY-Math.cos(a)*R*0.985); g.lineTo(CX+Math.sin(a)*R*0.9,CY-Math.cos(a)*R*0.9); g.stroke(); }
-  g.fillStyle="#2a1e0c"; g.font=`800 ${Math.round(R*0.1)}px "Arial Black", Inter, sans-serif`; g.textAlign="center"; g.textBaseline="middle";
+  /* the twelve hour marks: bold gold bars on the outer edge, the quarters heavier */ g.save(); g.strokeStyle="#f2c66a"; g.lineCap="round"; for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; g.lineWidth=i%3===0?11:8; g.beginPath(); g.moveTo(CX+Math.sin(a)*R*0.965,CY-Math.cos(a)*R*0.965); g.lineTo(CX+Math.sin(a)*R*0.78,CY-Math.cos(a)*R*0.78); g.stroke(); } g.restore();
+  g.fillStyle="#1a1006"; g.font=`900 ${Math.round(R*0.15)}px "Arial Black", Inter, sans-serif`; g.textAlign="center"; g.textBaseline="middle";
   [["12",0],["3",3],["6",6],["9",9]].forEach(([t,i])=>{ const a=i/12*Math.PI*2; g.fillText(t,CX+Math.sin(a)*R*0.29,CY-Math.cos(a)*R*0.29+2); });
   // gold tonearm from a pivot at the upper right, resting on the outer grooves
   const PXv=CX+R*0.98, PYv=CY-R*0.98; g.fillStyle=K; g.beginPath(); g.arc(PXv,PYv,R*0.12,0,7); g.fill(); g.strokeStyle=GOLD; g.lineWidth=3.5; g.beginPath(); g.arc(PXv,PYv,R*0.07,0,7); g.stroke();
@@ -256,16 +256,16 @@ function recordClock(THREE, root){
   // hands: their own small layer over the label, moved once a second
   const HS=512, hc=document.createElement("canvas"); hc.width=hc.height=HS; const hg=hc.getContext("2d"), HR=HS/2;
   const htex=new THREE.CanvasTexture(hc); try{ htex.colorSpace=THREE.SRGBColorSpace; }catch(e){}
-  const hand=(ang,len,w)=>{ hg.save(); hg.translate(HR,HR); hg.rotate(ang); hg.fillStyle=GOLD; hg.shadowColor="rgba(0,0,0,.6)"; hg.shadowBlur=7; hg.shadowOffsetX=1; hg.shadowOffsetY=5;
-    hg.beginPath(); hg.moveTo(-w/2,HR*0.1); hg.lineTo(-w*0.3,-len*0.8); hg.lineTo(0,-len); hg.lineTo(w*0.3,-len*0.8); hg.lineTo(w/2,HR*0.1); hg.closePath(); hg.fill(); hg.restore(); };
+  const hand=(ang,len,w)=>{ hg.save(); hg.translate(HR,HR); hg.rotate(ang); /* ivory with a thin dark edge, so they read on the gold label and the black record alike */ hg.fillStyle=IVORY; hg.strokeStyle="#140c04"; hg.lineWidth=5; hg.shadowColor="rgba(0,0,0,.6)"; hg.shadowBlur=7; hg.shadowOffsetX=1; hg.shadowOffsetY=5;
+    hg.beginPath(); hg.moveTo(-w/2,HR*0.1); hg.lineTo(-w*0.3,-len*0.8); hg.lineTo(0,-len); hg.lineTo(w*0.3,-len*0.8); hg.lineTo(w/2,HR*0.1); hg.closePath(); hg.stroke(); hg.shadowColor="transparent"; hg.fill(); hg.restore(); };
   function tick(){ const d=new Date(), s=d.getSeconds(), m=d.getMinutes()+s/60, h=(d.getHours()%12)+m/60; hg.clearRect(0,0,HS,HS);
-    hand(h/12*Math.PI*2, HR*0.5, HR*0.075); hand(m/60*Math.PI*2, HR*0.74, HR*0.055);
+    hand(h/12*Math.PI*2, HR*0.55, HR*0.11); hand(m/60*Math.PI*2, HR*0.8, HR*0.08);
     htex.needsUpdate=true; }
   const hands=new THREE.Mesh(new THREE.PlaneGeometry(2*R/PX,2*R/PX), new THREE.MeshBasicMaterial({map:htex, transparent:true, depthWrite:false, toneMapped:false, color:new THREE.Color(0.95,0.93,0.9)}));
   hands.position.set(-0.385,1.645+DY,-1.6520); hands.renderOrder=4; root.add(hands);
   // the second hand: drawn once pointing up, then turned every frame to the exact time, so it sweeps
   const sc=document.createElement("canvas"); sc.width=sc.height=HS; const sg=sc.getContext("2d");
-  sg.translate(HR,HR); sg.strokeStyle=GOLD; sg.lineWidth=3; sg.lineCap="round"; sg.shadowColor="rgba(0,0,0,.45)"; sg.shadowBlur=5; sg.beginPath(); sg.moveTo(0,HR*0.16); sg.lineTo(0,-HR*0.8); sg.stroke();
+  sg.translate(HR,HR); sg.strokeStyle="#e8603c"; sg.lineWidth=5; sg.lineCap="round"; sg.shadowColor="rgba(0,0,0,.45)"; sg.shadowBlur=5; sg.beginPath(); sg.moveTo(0,HR*0.16); sg.lineTo(0,-HR*0.8); sg.stroke();
   sg.shadowBlur=3; sg.fillStyle=GOLD; sg.beginPath(); sg.arc(0,HR*0.13,HR*0.035,0,7); sg.fill(); sg.beginPath(); sg.arc(0,0,HR*0.05,0,7); sg.fill(); sg.fillStyle="#7a5a22"; sg.beginPath(); sg.arc(0,0,HR*0.018,0,7); sg.fill();
   const stex=new THREE.CanvasTexture(sc); try{ stex.colorSpace=THREE.SRGBColorSpace; }catch(e){}
   const sec=new THREE.Mesh(new THREE.PlaneGeometry(2*R/PX,2*R/PX), new THREE.MeshBasicMaterial({map:stex, transparent:true, depthWrite:false, toneMapped:false, color:new THREE.Color(0.95,0.93,0.9)}));
