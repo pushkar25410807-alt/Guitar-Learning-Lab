@@ -131,7 +131,7 @@ const Tanpura = {
   tick(){ const c=ctx(); const ns=Tanpura.notes(); Tanpura.nodes=Tanpura.nodes||[];
     while(Tanpura.next < c.currentTime+0.6){ const m=ns[Tanpura.i%4]; const s=c.createBufferSource(); s.buffer=droneBuf(m); const g=c.createGain(); g.gain.value=Tanpura.vol*(Tanpura.i%4===3?0.9:0.7); s.connect(g); g.connect(c.destination); s.start(Tanpura.next); s.stop(Tanpura.next+4.2); Tanpura.nodes.push(s); if(Tanpura.nodes.length>12) Tanpura.nodes.shift(); Tanpura.next += Tanpura.speed*(Tanpura.i%4===3?1.6:1); Tanpura.i++; } },
   set(p){ Object.assign(Tanpura,p); S.set("sa",Tanpura.sa); S.set("tanFirst",Tanpura.first); S.set("tanVol",Tanpura.vol); },
-  ui(){ document.querySelectorAll("[data-tanpura]").forEach(b=>{ b.innerHTML=(Tanpura.on?icon("stop",16):icon("playf",16))+(Tanpura.on?" Stop drone":" Play drone"); b.classList.toggle("pri", !Tanpura.on); }); }
+  ui(){ document.querySelectorAll("[data-tanpura]").forEach(b=>{ b.innerHTML=(Tanpura.on?icon("stop",16):icon("playf",16))+'<span class="bl">'+(Tanpura.on?"Stop drone":"Play drone")+"</span>"; b.classList.toggle("pri", !Tanpura.on); }); }
 };
 
 /* ============ TABLA & TAAL ============ */
@@ -174,7 +174,7 @@ const Taal = {
       const when=Taal.next, kk=k; setTimeout(()=>{ if(Taal.on) Taal.subs.forEach(f=>f(kk)); }, Math.max(0,(when-c.currentTime)*1000));
       Taal.next+=q; Taal.i++; } },
   set(p){ Object.assign(Taal,p); S.set("taal",Taal.id); S.set("taalBpm",Taal.bpm); },
-  ui(){ document.querySelectorAll("[data-taal]").forEach(b=>{ b.innerHTML=(Taal.on?icon("stop",16):icon("metro",16))+(Taal.on?" Stop taal":" Start taal"); b.classList.toggle("pri", !Taal.on); }); }
+  ui(){ document.querySelectorAll("[data-taal]").forEach(b=>{ b.innerHTML=(Taal.on?icon("stop",16):icon("metro",16))+'<span class="bl">'+(Taal.on?"Stop taal":"Start taal")+"</span>"; b.classList.toggle("pri", !Taal.on); }); }
 };
 
 /* ============ RECORDER (takes kept on this device in IndexedDB) ============ */

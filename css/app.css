@@ -626,9 +626,12 @@ body:not(.fullscreen)::after{content:""; position:fixed; left:0; right:0; top:0;
 .pgrid .tile > span:not(.ti){position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
 .pgrid .tile{position:relative}
 .pduo{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-.pduo > .card{margin:0; padding:12px; min-width:0}
-.pduo .h2row{flex-direction:column; align-items:flex-start; gap:2px; margin-bottom:8px}
+.pduo > .card{margin:0; padding:10px 12px; min-width:0; gap:0}
+.pduo .h2row{flex-direction:column; align-items:flex-start; gap:0; margin-bottom:8px}
 .pduo .row2{flex-wrap:nowrap; gap:6px}
 .pduo .row2 > *{min-height:38px; padding:6px 8px; font-size:13.5px; justify-content:center}
 .pduo .row2 > :first-child{flex:1; min-width:0}
 .pduo .row2 > .gear{flex:none; width:40px; padding:0; display:grid; place-items:center}
+.pduo .row2{margin-top:0}
+.pduo .row2 > :first-child{min-height:42px; padding:4px 10px; gap:7px; line-height:1.1; text-align:left}
+.pduo .bl{width:min-content; white-space:normal}   /* "Play / drone", "Start / taal": one word a line */
