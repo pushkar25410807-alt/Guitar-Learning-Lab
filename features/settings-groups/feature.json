@@ -1,0 +1,6 @@
+{
+  "name": "Settings in sections",
+  "about": "Settings opens as a short list of sections (Profile & backup, My instrument, Sound & practice, Look & feel, Lesson videos, Claude teacher, About & install); each opens its own page with its cards. Cards it doesn't know go to a 'More' section, so nothing is ever hidden. Remove this folder or take it out of features/enabled.json to go back to one long Settings page.",
+  "js": ["features/settings-groups/groups.js"],
+  "css": ["features/settings-groups/groups.css"]
+}
