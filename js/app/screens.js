@@ -13,29 +13,27 @@ App.screen("today", { tab:"today", root:true, rebuild:true, title:()=>greet(), k
     const lastSong=S.get("lastPlay",null), ms=lastSong && S.get("songMastery",{})[lastSong.id];
     if(lastSong){ b.appendChild(card(h("span",{class:"kick", text:"Continue learning"}), h("div",{class:"row2", style:"flex-wrap:nowrap"}, h("div",{class:"stack", style:"gap:2px; flex:1; min-width:0"}, h("b",{style:"font-size:20px", text:lastSong.title}), h("span",{class:"tiny muted", text: ms? `Stage ${ms.stage||1} of 5 · best ${ms.best||0} % · ${ms.tempo||100} % tempo` : "Play-along"})), h("button",{class:"ic pri", type:"button", "aria-label":"Resume", style:"width:52px;height:52px;border-radius:50%", html:icon("playf",22), onclick:()=>go("playalong", lastSong.id)})),
       ms&&ms.bars? heat(ms.bars) : null, ms&&ms.bars? legend() : null)); }
-    else { const l=Lessons.LS.suggested(); b.appendChild(card(h("span",{class:"kick", text:"Start here"}), h("div",{class:"row2", style:"flex-wrap:nowrap"}, h("div",{class:"stack", style:"gap:2px; flex:1"}, h("b",{style:"font-size:20px", text:l.t}), h("span",{class:"tiny muted", text:`Level ${l.lv} lesson`})), btn("Start",{pri:true, icon:"playf", on:()=>go("lesson",l.id)})))); }
+    /* (the "Start here" card is gone: its lesson is already a step in the plan below) */
     // plan
     const plan=Today.plan(); const done=Today.done();
     const minDone=plan.filter(x=>done.includes(x.key)).reduce((a,x)=>a+x.min,0), minAll=plan.reduce((a,x)=>a+x.min,0);
     const pc=card(h2row("Today's plan", `${done.filter(k=>plan.some(x=>x.key===k)).length} of ${plan.length} · ${minDone} of ${minAll} min`));
     // a vertical roadmap: one line, a stop per item; green up to what's ticked, "Up next" opens out with Start
+    /* minutes as the guided session will time them (scaled to the daily goal), so the list and the blue card agree */
+    const smin={}; try{ Session.items().forEach(x=>smin[x.key]=x.min); }catch(e){}
     const nextI=plan.findIndex(it=>!done.includes(it.key)); const road=h("ol",{class:"road", "aria-label":"Today's plan steps"});
     plan.forEach((it,i)=>{ const isDone=done.includes(it.key), isNext=i===nextI, last=i===plan.length-1;
       const st=h("li",{class:"rstep"+(isDone?" done":"")+(isNext?" next":""), "data-key":it.key});
       const dot=h("button",{type:"button", class:"rdot", "aria-label":`${it.t}: ${isDone?"done. Tap to untick":isNext?"up next. Tap to tick when finished":"not started. Tap to tick when finished"}`, "aria-pressed":String(isDone), html:isDone?icon("check",13,3.2):(isNext?'<i></i>':""),
         onclick:()=>{ Today.toggle(it.key); go("today",null,{replace:true, keepScroll:true}); }});
-      const rail=h("div",{class:"rrail"}, dot, last? null : h("span",{class:"rline"+(isDone?" on":"")}));
+      const mins=smin[it.key]||it.min;
+      const rail=h("div",{class:"rrail"}, dot, h("span",{class:"rmin", text:mins+" min"}), last? null : h("span",{class:"rline"+(isDone?" on":"")}));
       const body=h("div",{class:"rbody"}, isNext? h("span",{class:"rnext", text:"Up next"}) : null,
         h("button",{type:"button", class:"rt", onclick:()=>it.open()}, h("b",{text:it.t}), h("span",{text:it.why})),
-        isNext? btn(`Start · ${it.min} min`,{pri:true, icon:"playf", on:()=>it.open()}) : null);
-      st.append(rail, body, h("span",{class:"rmin", text:it.min+" min"})); road.appendChild(st); });
-    pc.appendChild(road);
+        isNext? btn(`Start · ${mins} min`,{pri:true, icon:"playf", on:()=>it.open()}) : null);
+      st.append(rail, body); road.appendChild(st); });
+    pc.appendChild(road); pc.classList.add("plan-card");
     b.appendChild(pc);
-    // quick tools
-    b.appendChild(h("div",{class:"tiles"},
-      tile("tuner","Tune up","Tuner and tanpura",()=>go("tuner")), tile("metro","Metronome","Loops until you stop",()=>go("metronome")),
-      tile("learn","Your course",`${Lessons.ALL().filter(l=>Lessons.LS.get(l.id).status==="mastered").length} lessons mastered`,()=>go("learn")),
-      tile("chart","Progress",`${Math.round(weekMinutes())} min this week`,()=>go("progress"))));
   }
 });
 function greet(){ const hr=new Date().getHours(); return hr<12? "Good morning" : hr<17? "Good afternoon" : "Good evening"; }
@@ -69,11 +67,7 @@ window.Today=Today;
 /* ======================= PLAY HUB ======================= */
 App.screen("play", { tab:"play", root:true, rebuild:true, title:"Practice room", kicker:"Play",
   build(b){
-    b.appendChild(card(h2row("Tuner","mic"), h("p",{class:"p", text:"Needle tuner for every string, with a reference tone."}), btn("Open the tuner",{pri:true, icon:"tuner", on:()=>go("tuner")})));
-    b.appendChild(card(h2row("Tanpura", `Sa = ${INDIAN_SCALE[Tanpura.sa]} · ${KEYNAMES[Tanpura.sa]}`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Tanpura.on?"":" pri"), "data-tanpura":"", onclick:()=>{ Tanpura.on? Tanpura.stop() : Tanpura.start(); }}), btn("Settings",{on:()=>go("drone")}))));
-    b.appendChild(card(h2row("Taal", `${TAAL_DEFS[Taal.id].name} · ${Taal.bpm} bpm`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Taal.on?"":" pri"), "data-taal":"", onclick:()=>{ Taal.on? Taal.stop() : Taal.start(); }}), btn("Choose taal",{on:()=>go("drone","taal")}))));
-    Tanpura.ui(); Taal.ui();
-    b.appendChild(h("div",{class:"tiles"},
+    b.appendChild(h("div",{class:"tiles pgrid"},
       tile("play","Scales","Explore the neck, then practice with the mic",()=>go("scales")),
       tile("songs","Chords","Chords of each key, changes trainer",()=>go("chords")),
       tile("hand","Right hand","Picking, strumming, fingerstyle routines",()=>go("routine")),
@@ -86,6 +80,10 @@ App.screen("play", { tab:"play", root:true, rebuild:true, title:"Practice room",
       tile("circle","Circle of fifths","Keys, signatures and chords",()=>go("circle")),
       tile("loop","Backing tracks","Progressions to play over",()=>go("backing")),
       tile("people","Band score","Play your part with a band",()=>go("band"))));
+    /* Tanpura and Taal side by side under the grid; the gear opens each one's settings */
+    b.appendChild(h("div",{class:"pduo"}, card(h2row("Tanpura", `Sa = ${INDIAN_SCALE[Tanpura.sa]} · ${KEYNAMES[Tanpura.sa]}`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Tanpura.on?"":" pri"), "data-tanpura":"", onclick:()=>{ Tanpura.on? Tanpura.stop() : Tanpura.start(); }}), h("button",{type:"button", class:"bx gear", "aria-label":"Tanpura settings", html:icon("gear",18,2), onclick:()=>go("drone")}))),
+      card(h2row("Taal", `${TAAL_DEFS[Taal.id].name} · ${Taal.bpm} bpm`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Taal.on?"":" pri"), "data-taal":"", onclick:()=>{ Taal.on? Taal.stop() : Taal.start(); }}), h("button",{type:"button", class:"bx gear", "aria-label":"Choose taal", html:icon("gear",18,2), onclick:()=>go("drone","taal")})))));
+    Tanpura.ui(); Taal.ui();
   }
 });
 
@@ -397,7 +395,7 @@ App.screen("guide", { tab:"learn", parent:"learn", title:"The Guitar Guide", kic
 /* ======================= TOOLS HUB ======================= */
 App.screen("tools", { tab:"tools", root:true, rebuild:true, title:"Toolbox", kicker:"Tools",
   build(b){
-    b.appendChild(h("div",{class:"tiles"},
+    b.appendChild(h("div",{class:"tiles pgrid"},
       tile("pen","Notation builder","Full screen, sargam typing, magnifier",()=>go("notation"),true),
       tile("spark","Ask the teacher","Questions about any screen or bar",()=>go("teacher"),true),
       tile("metro","Metronome","Loops until you stop it",()=>go("metronome")),

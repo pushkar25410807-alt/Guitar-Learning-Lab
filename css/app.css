@@ -608,3 +608,27 @@ body:not(.fullscreen)::after{content:""; position:fixed; left:0; right:0; top:0;
 .famswitch .fs-bar{width:160px; height:4px; border-radius:2px; background:rgba(255,255,255,.12); overflow:hidden}
 .famswitch .fs-bar i{display:block; height:100%; background:linear-gradient(90deg,#F2B24D,#FFE2A6)}
 .famswitch .fs-s{font:500 11px/1.45 Inter,-apple-system,sans-serif; color:rgba(244,237,226,.65)}
+
+/* Today: the blue session card and the plan read as one block; each step's minutes sit under its circle so the names get the full width */
+.session-cta.join{border-bottom-left-radius:0; border-bottom-right-radius:0; margin-bottom:0}
+.plan-card.join{border-top-left-radius:0; border-top-right-radius:0; border-top:0; margin-top:-14px; padding-top:12px}
+.plan-card.join > .h2row{display:none}
+.rstep{grid-template-columns:34px minmax(0,1fr)}
+.rrail .rmin{font-size:10.5px; font-weight:650; color:var(--muted); white-space:nowrap; margin:3px 0 2px; line-height:1}
+.rstep.next .rrail .rmin{color:var(--accent)}
+.rstep:not(.next) .rt span{display:none}
+.rstep:not(.next) .rbody{padding-bottom:12px}
+
+/* Play and Tools: compact 3-across grid, name only (the one-line descriptions stay as each tile's accessible text) */
+.tiles.pgrid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.pgrid .tile{padding:10px 6px 9px; align-items:center; text-align:center; gap:7px}
+.pgrid .tile b{font-size:12.5px; line-height:1.2}
+.pgrid .tile > span:not(.ti){position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+.pgrid .tile{position:relative}
+.pduo{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.pduo > .card{margin:0; padding:12px; min-width:0}
+.pduo .h2row{flex-direction:column; align-items:flex-start; gap:2px; margin-bottom:8px}
+.pduo .row2{flex-wrap:nowrap; gap:6px}
+.pduo .row2 > *{min-height:38px; padding:6px 8px; font-size:13.5px; justify-content:center}
+.pduo .row2 > :first-child{flex:1; min-width:0}
+.pduo .row2 > .gear{flex:none; width:40px; padding:0; display:grid; place-items:center}

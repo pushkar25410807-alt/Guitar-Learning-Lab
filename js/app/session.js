@@ -54,9 +54,9 @@ todayDef.build=function(b,p,el){ oldBuild.call(this,b,p,el);
   const st=Session.st; const items=Session.items(); const total=items.reduce((a,x)=>a+x.min,0); const done=Today.done().length;
   const c=h("div",{class:"card session-cta"});
   c.appendChild(h("div",{class:"row2", style:"flex-wrap:nowrap;justify-content:space-between"},
-    h("div",{class:"stack", style:"gap:2px"}, h("span",{class:"kick", style:"color:inherit;opacity:.8", text: st? "Session in progress" : done>=items.length? "Today's plan is done" : "Today's session"}), h("b",{style:"font-size:20px", text: st? `Step ${st.i+1} of ${st.keys.length}` : `${total} minutes · ${items.length} steps`}), h("span",{class:"small", style:"opacity:.85", text: st? (Session.cur()||{}).t||"" : "Tuning → warm-up → scale → lesson → song. One tap, the app leads the way."})),
+    h("div",{class:"stack", style:"gap:2px"}, h("span",{class:"kick", style:"color:inherit;opacity:.8", text: st? "Session in progress" : done>=items.length? "Today's plan is done" : "Today's session"}), h("b",{style:"font-size:20px", text: st? `Step ${st.i+1} of ${st.keys.length}` : `${total} min · ${items.length} steps` + (done? ` · ${Math.min(done,items.length)} done`:"")}), h("span",{class:"small", style:"opacity:.85", text: st? (Session.cur()||{}).t||"" : "Tuning → warm-up → scale → lesson → song. One tap, the app leads the way."})),
     h("button",{type:"button", class:"ic", "aria-label": st?"Continue session":"Start session", style:"width:58px;height:58px;border-radius:50%;background:#fff;color:var(--accent-strong);flex:none", html:icon("playf",24), onclick:()=> st? Session.open() : Session.start()})));
-  const first=b.firstChild; b.insertBefore(c, first);
+  /* the blue card heads the plan: one block, the steps straight under it */ const pc=b.querySelector(".plan-card"); if(pc){ c.classList.add("join"); pc.classList.add("join"); b.insertBefore(c, pc); } else b.insertBefore(c, b.firstChild);
 };
 
 /* ===================== mini player ===================== */
