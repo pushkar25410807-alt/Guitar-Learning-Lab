@@ -38,7 +38,7 @@ App.screen("today", { tab:"today", root:true, rebuild:true, title:()=>greet(), k
 });
 function greet(){ const hr=new Date().getHours(); return hr<12? "Good morning" : hr<17? "Good afternoon" : "Good evening"; }
 function weekMinutes(){ const m=Log.minutes(); let t=0; for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()-i); const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; t+=m[k]||0; } return t; }
-function tile(ic,t,sub,on,hl){ return h("button",{type:"button", class:"tile"+(hl?" hl":""), onclick:on}, h("span",{class:"ti", html:icon(ic,19,2)}), h("b",{text:t}), h("span",{text:sub})); }
+function tile(ic,t,sub,on,hl){ return h("button",{type:"button", class:"tile"+(hl?" hl":""), onclick:on}, h("span",{class:"ti", style:"--tc:"+App.tileColor(t), html:icon(ic,19,2)}), h("b",{text:t}), h("span",{text:sub})); }
 App.tile=tile;
 
 const Today = {

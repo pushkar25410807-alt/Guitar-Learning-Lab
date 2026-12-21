@@ -37,6 +37,13 @@ const ICON={
  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', download:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
  plus:'<path d="M12 5v14M5 12h14"/>', pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', minus:'<path d="M5 12h14"/>', clap:'<path d="M7 14l5-9M10 15l5-8M13 16l4-6M5 19c2 2 8 2 11-1l4-5"/>'
 };
+/* colour behind each tool's icon (white icon on a colour tile, iOS style); the same tool keeps its colour on every page */
+const TILE_C={"Scales":"#3b6cff","Chords":"#ff9f1a","Right hand":"#f2b72e","Strumming library":"#32c766","Raga studio":"#18b6a5","Daily reading":"#2fa8ff",
+  "Technique studio":"#5b6cff","Ear training":"#7a5cff","Drills":"#b35cff","Circle of fifths":"#ff5cb3","Backing tracks":"#ff7a45","Band score":"#4cc3e6",
+  "Notation builder":"#ff5e57","Ask the teacher":"#f2b72e","Metronome":"#ff9f1a","Tuner":"#32c766","Tanpura and taal":"#18b6a5","My rig":"#2fa8ff",
+  "Recorder":"#3b6cff","Transpose for a singer":"#7a5cff","Progress":"#ff7a45","Guide":"#4cc3e6","Appearance":"#ff5e57","Settings":"#8a8d92",
+  "Syllabus":"#3b6cff","Lessons":"#3b6cff"};
+function tileColor(t){ if(TILE_C[t]) return TILE_C[t]; const P=["#ff5e57","#ff9f1a","#f2b72e","#32c766","#18b6a5","#2fa8ff","#3b6cff","#7a5cff","#b35cff","#ff5cb3"]; let h=0; for(const c of String(t)) h=(h*31+c.charCodeAt(0))>>>0; return P[h%P.length]; }
 function icon(name, size=22, sw=1.9){ return `<svg aria-hidden="true" data-ic="${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICON[name]||""}</svg>`; }
 
 /* ---------- storage (uses the Lab's store, which already falls back to memory) ---------- */
@@ -188,7 +195,7 @@ function bar(pct, color){ return h("div",{class:"bar", html:`<i style="width:${M
 function heat(levels){ return h("div",{class:"heat", html: levels.map(l=>`<i style="background:var(--m${l<0?1:l})${l<0?";opacity:.35":""}"></i>`).join("")}); }
 function legend(){ return h("div",{class:"legend", html:["Mastered","Learning","Shaky","Needs work"].map((l,i)=>`<span><i style="background:var(--m${i})"></i>${l}</span>`).join("")}); }
 
-window.App = { $, $$, h, escH, icon, ICON, S, toast, sheet, closeSheet, Look, drawBg, Log, screen, screens, go, back, seg, chips, card, h2row, btn, bar, heat, legend,
+window.App = { $, $$, h, escH, icon, ICON, tileColor, S, toast, sheet, closeSheet, Look, drawBg, Log, screen, screens, go, back, seg, chips, card, h2row, btn, bar, heat, legend,
   get cur(){ return cur; }, get param(){ return curParam; }, parseHash, LEGACY_ROUTE,
   openLegacy(view){ go(LEGACY_ROUTE[view] || (screens[view]? view : "today")); } };
 })();

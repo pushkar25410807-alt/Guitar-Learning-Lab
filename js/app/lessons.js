@@ -36,7 +36,7 @@ App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn
     const ql=(ic,t,sub,fn)=>h("button",{type:"button", class:"qlink", onclick:fn, html:`<span class="mi">${icon(ic,18,2.2)}</span><b>${escH(t)}</b><span>${escH(sub)}</span>`});
     if(p!=="lessons"){
       /* Learn home: Syllabus, Drills and Guide tiles; Continue; the Lessons section; then (added by other modules) your track and level recitals */
-      const tl=(ic,t,on)=>h("button",{type:"button", class:"tile", onclick:on}, h("span",{class:"ti", html:icon(ic,19,2)}), h("b",{text:t}));
+      const tl=(ic,t,on)=>h("button",{type:"button", class:"tile", onclick:on}, h("span",{class:"ti", style:"--tc:"+App.tileColor(t), html:icon(ic,19,2)}), h("b",{text:t}));
       const g=h("div",{class:"tiles pgrid"}, tl("grid","Syllabus",()=>go("syllabus")), tl("ear","Drills",()=>go("quizzes")), tl("book","Guide",()=>go("guide")));
       b.appendChild(g);
       const cc=card(
@@ -44,7 +44,7 @@ App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn
       h("div",{class:"lprog"}, bar(mastered*100/Math.max(1,ALLV.length)), h("span",{class:"tiny muted", text:`${mastered} of ${ALLV.length} lessons mastered · Daily reading ${rd} of 2 today`}))); cc.classList.add("lcont"); b.appendChild(cc);
       requestAnimationFrame(()=>{ const t=g.firstChild; if(t&&t.offsetHeight) cc.style.minHeight=(t.offsetHeight*2+8)+"px"; });
       b.appendChild(h("section",{class:"card sg-list"}, h("button",{type:"button", class:"sg-row", onclick:()=>go("learn","lessons")},
-        h("span",{class:"sg-ic", "aria-hidden":"true", style:"background:#2f7be522", text:"📚"}), h("span",{class:"sg-t"}, h("b",{text:"Lessons"}), h("span",{text:`${COURSE.length} levels · filters, review and every lesson`})), h("span",{class:"sg-chev", "aria-hidden":"true", text:"›"}))));
+        h("span",{class:"sg-ic", "aria-hidden":"true", style:"background:"+App.tileColor("Lessons"), html:icon("book",18,2.2)}), h("span",{class:"sg-t"}, h("b",{text:"Lessons"}), h("span",{text:`${COURSE.length} levels · filters, review and every lesson`})), h("span",{class:"sg-chev", "aria-hidden":"true", text:"›"}))));
       return;
     }
     /* Lessons section: back to Learn, review due, filters (pinned) and every level */
