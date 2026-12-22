@@ -387,7 +387,7 @@ App.screen("drills", { tab:"play", parent:"play", title:"Drills", kicker:"Play",
 App.screen("circle", { tab:"play", parent:"play", title:"Circle of fifths", kicker:"Play", legacy:"circle" });
 App.screen("metronome", { tab:"tools", parent:"tools", title:"Metronome", kicker:"Tools", legacy:"metro",
   build(b){ b.prepend(h("p",{class:"p", text:"Keeps going until you press Stop, even when you switch screens. Taal modes, accents, speed trainer and silent bars are below."})); } });
-App.screen("backing", { tab:"tools", parent:"tools", title:"Backing and progressions", kicker:"Tools", legacy:"practice",
+App.screen("backing", { tab:"play", parent:"play", title:"Backing and progressions", kicker:"Play", legacy:"practice",
   show(b,p){ if(p){ const t=document.querySelector(`#view-practice .prtab[data-p="${CSS.escape(p)}"]`); if(t) t.click(); } } });
 App.screen("guide", { tab:"learn", parent:"learn", title:"The Guitar Guide", kicker:"Learn · Guide", legacy:"guide",
   show(b,p){ if(p){ setTimeout(()=>{ try{ buildGuide(); goGuide(p); }catch(e){} }, 60); } } });
@@ -400,17 +400,13 @@ App.screen("tools", { tab:"tools", root:true, rebuild:true, title:"Toolbox", kic
       tile("spark","Ask the teacher","Questions about any screen or bar",()=>go("teacher"),true),
       tile("metro","Metronome","Loops until you stop it",()=>go("metronome")),
       tile("tuner","Tuner","Needle, cents, every string",()=>go("tuner")),
-      tile("drone","Tanpura and taal","Drone on your Sa, Keherwa, Teentaal",()=>go("drone")),
       tile("bolt","My rig","Amps, pedals and speakers: build your sound",()=>go("rig"),true),
       tile("rec","Recorder","Takes with dates, compare over weeks",()=>go("recorder")),
       tile("transpose","Transpose for a singer","Safed/Kali → new chords and capo",()=>go("transpose")),
-      tile("loop","Backing tracks","Progression builder, film songs",()=>go("backing")),
-      tile("check","Drills","Notes, staff, rhythm, chords, ear",()=>go("drills")),
       tile("chart","Progress","Minutes, accuracy, speeds, songs",()=>go("progress")),
-      tile("book","Guide","Full textbook, search, audiobook",()=>go("guide")),
-      tile("circle","Circle of fifths","Keys, chords, modulation",()=>go("circle")),
       tile("drop","Appearance","Calm or Warm, background, dark",()=>go("appearance")),
       tile("gear","Settings","Claude connection, backup, mic",()=>go("settings"))));
+    b.querySelector(".pgrid > .tile:last-child").classList.add("mid");   // the tenth card sits alone, in the centre
   }
 });
 
@@ -435,7 +431,7 @@ App.screen("tuner", { tab:"tools", parent:"tools", rebuild:true, title:"Tuner", 
 });
 
 /* ======================= DRONE: TANPURA + TAAL ======================= */
-App.screen("drone", { tab:"tools", parent:"tools", rebuild:true, title:"Tanpura and taal", kicker:"Tools",
+App.screen("drone", { tab:"play", parent:"play", rebuild:true, title:"Tanpura and taal", kicker:"Play",
   build(b, p){
     const t=card(h2row("Tanpura","drone"));
     const g=h("div",{style:"display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"});

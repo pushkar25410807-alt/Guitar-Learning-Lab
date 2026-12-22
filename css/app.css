@@ -676,3 +676,4 @@ body:not(.fullscreen)::after{content:""; position:fixed; left:0; right:0; top:0;
 .tiles.pgrid{grid-template-columns:repeat(6,minmax(0,1fr)) !important}
 .pgrid .tile{grid-column:span 2; height:92px; justify-content:flex-start; box-sizing:border-box}
 .pgrid .tile.wide{grid-column:span 3}
+.pgrid .tile.mid{grid-column:3 / span 2}
