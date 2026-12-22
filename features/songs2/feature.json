@@ -1,0 +1,6 @@
+{
+  "name": "Songs, reorganised",
+  "about": "Songs opens on a home page (Add a song, My songs, Library, Continue, Review due, search and filters), each song has its own page, and you can make chord sheets (lyrics with chords: transpose, capo, sargam, chord diagrams, auto-scroll), tag songs and build setlists. The older step-by-step coach and photo/PDF import still work from the song page and Add a song. Remove this folder or take it out of features/enabled.json to go back to the previous Songs tab.",
+  "js": ["features/songs2/songs2.js"],
+  "css": ["features/songs2/songs2.css"]
+}

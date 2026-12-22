@@ -1,0 +1,61 @@
+/* Songs, reorganised */
+.s2-home{gap:12px}
+.s2-big{display:block; font-size:17px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.s2-sbox{position:relative}
+.s2-sic{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.5; display:grid}
+.s2-search{width:100%; box-sizing:border-box; min-height:44px; padding-left:38px !important}
+.s2-chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.s2-chips::-webkit-scrollbar{display:none}
+.s2-sec{margin:4px 2px -4px; font-size:15px; font-weight:800}
+.s2-list{padding-top:4px !important; padding-bottom:4px !important}
+.s2-row{width:100%; text-align:left; font:inherit; color:inherit}
+.s2-row .t b{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.s2-row .t span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.s2-ring{flex:none; display:grid; color:var(--ink)}
+.s2-lvl{flex:none; font-size:11px; font-weight:800; padding:2px 7px; border-radius:8px}
+.s2-easy{background:#32c76622; color:#1f9a4c} .s2-medium{background:#f2b72e2a; color:#a87a08} .s2-hard{background:#ff5e5722; color:#d23b33}
+.s2-kind{flex:none; font-size:11px; font-weight:800; padding:3px 8px; border-radius:8px; border:1px solid var(--line); color:var(--muted)}
+.s2-title{font-size:20px !important; line-height:1.2}
+.s2-facts{margin-top:10px}
+.s2-fact{font-size:12.5px; font-weight:700; padding:5px 10px; border-radius:10px; border:1px solid var(--line); background:var(--surface)}
+.s2-mbar{display:grid; gap:3px}
+.s2-mbar span{height:9px; border-radius:3px}
+.s2-main{margin-top:14px; min-height:50px !important}
+.s2-lab{font-size:12px; font-weight:700; color:var(--muted); margin:10px 0 5px}
+.s2-note{width:100%; box-sizing:border-box; resize:vertical; font:500 14px/1.4 var(--font)}
+.s2-two{flex-wrap:nowrap; gap:10px; align-items:flex-end}
+.s2-two select{min-width:84px}
+.s2-body{width:100%; box-sizing:border-box; font:500 14px/1.6 ui-monospace,Menlo,monospace; resize:vertical}
+.s2-sort{min-height:38px; width:auto; flex:none; font:700 13px var(--font)}
+.s2-num{width:24px; flex:none; font-weight:800; color:var(--muted); text-align:center}
+.s2-open{flex:1; display:flex; flex-direction:column; min-width:0; background:none; border:0; text-align:left; font:inherit; color:inherit; padding:0; cursor:pointer}
+.s2-mini{min-height:34px; padding:0 10px}
+.s2-chk{width:22px; height:22px; flex:none; border-radius:6px; border:1.5px solid var(--line); display:grid; place-items:center; font-size:13px; font-weight:800}
+.s2-chk.on{background:var(--accent); border-color:var(--accent); color:#fff}
+/* chord sheet */
+.s2-ctl{margin:10px 0 4px}
+.s2-on{display:inline-flex; align-items:center; border-color:var(--accent) !important; background:var(--accent-soft) !important; color:var(--accent-strong) !important; pointer-events:none}
+.s2-dia{display:flex; gap:8px; overflow-x:auto; margin:10px 0 12px; scrollbar-width:none}
+.s2-dia::-webkit-scrollbar{display:none}
+.s2-dbox{flex:none; width:78px; border:1px solid var(--line); border-radius:12px; padding:6px 4px 2px; text-align:center; font-size:13px}
+.s2-dbox svg{width:100%; height:auto; display:block}
+.s2-sheet{padding-bottom:70px}
+.s2-line{margin:0 0 .55em; line-height:1.2}
+.s2-seg{display:inline-block; vertical-align:bottom; white-space:pre}
+.s2-ch{display:block; font-weight:800; font-size:.78em; color:var(--accent); min-height:1.15em}
+.s2-w{display:block}
+.s2-head{font-size:.75em; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:.9em 0 .4em}
+.s2-gap{height:.6em}
+.s2-autobar{position:sticky; bottom:calc(var(--safe-b, 0px) + 104px); z-index:8; display:flex; gap:8px; align-items:center; padding:8px 10px; border-radius:18px; background:var(--surface); border:1px solid var(--line); box-shadow:0 8px 24px rgba(20,30,50,.18)}
+.s2-asb{min-width:44px; padding:0 !important}
+.s2-asl{flex:1; font-size:13px}
+/* play along */
+.pa-sup{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.pa-sup-l{font-size:12px; font-weight:700; color:var(--muted)}
+.pa-sup .cx{min-height:32px; font-size:12px; padding:0 10px}
+.pa-sup .chipset, .pa-sup > div{display:flex; gap:6px; flex-wrap:wrap}
+.scorebox2{cursor:pointer; border-radius:10px; transition:opacity .2s}
+.scorebox2.pa-dim{opacity:.38}
+.scorebox2.pa-inloop{box-shadow:0 0 0 2px #18b6a5; background:#18b6a50f}
+.player.pa-dock{position:sticky; bottom:calc(var(--safe-b, 0px) + 104px); z-index:8; box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.player .pa-st{width:auto; min-width:42px; padding:0 8px; font:800 13px var(--font)}

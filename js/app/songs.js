@@ -36,15 +36,16 @@ App.screen("songs", { tab:"songs", root:true, title:"Learn from sheet music", ki
 });
 
 /* ---------------- play-along ---------------- */
-const STAGES=[["listen","Listen"],["clap","Clap"],["wait","Wait"],["tempo","Tempo"],["perform","Perform"]];
+const STAGES=[["read","Read it"],["listen","Listen"],["clap","Clap"],["wait","Wait"],["tempo","Tempo"],["perform","Perform"]];
 const SUPPORT=[[0,"Staff + TAB + names"],[1,"Staff + TAB"],[2,"Staff only"]];
 const PA = { song:null, A:null, uidG:{}, h:null, un:null, run:null, last:null };
-App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ const s=getSong(p); return s? s.title : "Play along"; }, kicker:"Songs · Play along",
+App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ const s=getSong(String(p||"").split("@")[0]); return s? s.title : "Play along"; }, kicker:"Songs · Play along",
   build(b, id){
+    let force=null; if(String(id||"").includes("@")){ [id,force]=String(id).split("@"); }
     const song=getSong(id); if(!song){ b.appendChild(h("p",{class:"p", text:"Choose a song in Songs first."})); b.appendChild(btn("Open Songs",{on:()=>go("songs")})); return; }
     PA.song=song; PA.A=scAnalyze(song); S.set("lastPlay",{id:song.id, title:song.title});
     const m=MS.get(song.id)||{}; MS.put(song.id,{title:song.title});
-    let stage=m.stageId||"listen", support= m.support!=null? m.support : 0, pct=m.tempo||70;
+    let stage=(force&&force!=="practice"&&STAGES.some(x=>x[0]===force))? force : (m.stageId||"read"), support= m.support!=null? m.support : 0, pct=m.tempo||70;
     const rn=S.get("recitalNext",null); const dr= song.drill || (rn && rn.id===song.id ? rn : null);
     if(dr){ if(dr.stage) stage=dr.stage; if(dr.support!=null) support=dr.support; if(dr.tempo) pct=dr.tempo; if(dr.rec!=null) S.set("paRec",!!dr.rec);
       b.appendChild(h("div",{class:"listen", style:"border:1.5px solid var(--accent)", html:`<span class="mi">${icon(dr.kind==="recital"?"rec":dr.kind==="rhythm"?"clap":"sight",18,2.2)}</span><span><b>${escH(dr.label||"")}</b><br><span class="small">${escH(dr.how||"")}</span></span>`})); }
@@ -53,9 +54,9 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
     const st=h("div",{style:"display:flex;gap:4px"}); b.appendChild(st);
     const drawStages=()=>{ st.innerHTML=""; STAGES.forEach(([k,l],i)=>{ const cur=k===stage, done=STAGES.findIndex(x=>x[0]===stage)>i; const d=h("button",{type:"button", style:"flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;color:var(--ink);font:inherit", "aria-pressed":String(cur)}); d.innerHTML=`<span style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:${done?"var(--accent)":cur?"var(--accent-soft)":"var(--soft)"};color:${done?"var(--accent-ink)":cur?"var(--accent-strong)":"var(--muted)"};${cur?"box-shadow:0 0 0 2px var(--accent)":""}">${done?"✓":i+1}</span><span style="font-size:11.5px;font-weight:700;color:${cur||done?"var(--ink)":"var(--muted)"}">${l}</span>`; d.onclick=()=>{ stop(); stage=k; MS.put(song.id,{stageId:k, stage:i+1}); drawStages(); describe(); }; st.appendChild(d); }); };
     const desc=h("p",{class:"p"}); b.appendChild(desc);
-    const describe=()=>{ desc.innerHTML={listen:"<b>Listen</b>: the song plays and the cursor follows. Read along and count.", clap:"<b>Clap</b>: after a count-in, clap or tap on every note. The mic scores your rhythm.", wait:"<b>Wait</b>: the cursor waits until you play the right note. No hurry: accuracy first.", tempo:"<b>Tempo</b>: play in time at the tempo below. Each note is scored for pitch and timing.", perform:"<b>Perform</b>: full speed with a strummed backing. No stopping, no help."}[stage]; drawSupport(); };
+    const describe=()=>{ desc.innerHTML={read:"<b>Read it</b>: before playing, scan the page in order: clef → key signature → time signature → tempo → repeats → the notes. Press play to hear it once while you read. <a href=\"#\" class=\"pa-coach\">Show me step by step</a>", listen:"<b>Listen</b>: the song plays and the cursor follows. Read along and count.", clap:"<b>Clap</b>: after a count-in, clap or tap on every note. The mic scores your rhythm.", wait:"<b>Wait</b>: the cursor waits until you play the right note. No hurry: accuracy first.", tempo:"<b>Tempo</b>: play in time at the tempo below. Each note is scored for pitch and timing.", perform:"<b>Perform</b>: full speed with a strummed backing. No stopping, no help."}[stage]; drawSupport(); const ca=desc.querySelector(".pa-coach"); if(ca) ca.onclick=ev=>{ ev.preventDefault(); App.songCoach&&App.songCoach(song); }; };
     // support
-    const sup=h("div"); b.appendChild(card(h2row("Reading support", "fade it as you improve"), sup));
+    const sup=h("div"); b.appendChild(h("div",{class:"pa-sup"}, h("span",{class:"pa-sup-l", text:"Reading support"}), sup));
     const drawSupport=()=>{ sup.innerHTML=""; sup.appendChild(chips(Inst.isBass()? [[0,"Staff + names"],[2,"Staff only"]] : SUPPORT, support===1&&Inst.isBass()?0:support, v=>{ support=+v; MS.put(song.id,{support}); render(); })); if(support<2 && (m.best||0)>=90) sup.appendChild(h("p",{class:"tiny muted", text:"Suggested: try one level less support. Your best run is "+m.best+" %."})); };
     // score
     const sb=h("div",{class:"stack", style:"gap:2px"}); const status=h("div",{class:"listen", html:`<span class="mi">${icon("mic",18,2.2)}</span><span>Press play to begin.</span>`});
@@ -66,26 +67,38 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
         ev.forEach(e=>{ if(e.type==="n"){ e.sel = e.nbBar>=r0 && e.nbBar<=r1 && (r0>0||r1<nb-1); e.warn=false; if(support===0 && !e.rest){ const n=song.bars[e.nbBar].ev[e.nbI]; if(n && !n.r){ const wm=scWritten(song,n); e.sar= Look.get().sargam? SAR[mod(wm-song.key,12)] : Sound.NOTE[wm%12]; } } } });
         const res=scoreSVG({time:song.time, key:song.key, events:ev, pickup: s0===0? song.pickup:0, label:`${song.title}, bars ${s0+1} to ${s1+1}`},{hideTime:s0>0, barNum:String(s0+1), tab:support<2&&!Inst.isBass(), sargam:support===0});
         res.svg.style.width="100%"; res.svg.style.height="auto"; const wrap=h("div",{class:"scorebox2"}); wrap.appendChild(res.svg); sb.appendChild(wrap);
+        { const a0=s0, a1=s1; const part=(r0>0||r1<nb-1); if(part && (a1<r0||a0>r1)) wrap.classList.add("pa-dim"); if(part && a0<=r1 && a1>=r0) wrap.classList.add("pa-inloop");
+          wrap.onclick=ev=>{ if(PA.h||PA.waiting) return; const rc=wrap.getBoundingClientRect(); const x=(ev.clientX-rc.left)/rc.width; const lead= a0===0? 0.16 : 0.08; const bi=Math.max(a0,Math.min(a1, a0+Math.floor(Math.max(0,x-lead)/(1-lead)*(a1-a0+1)))); tapBar(bi); }; }
         res.notes.forEach(n=>{ if(n.uid) PA.uidG[n.uid]=n.g; }); }
       if(PA.last) paint(PA.last); }
+    /* tap one bar to start a loop, another to end it (tap the same bar twice for a one-bar loop) */
+    function tapBar(bi){ if(PA.tapA==null){ PA.tapA=bi; setR(bi,bi); toast("Loop from bar "+(bi+1)+": now tap the last bar"); } else { const a=Math.min(PA.tapA,bi), z=Math.max(PA.tapA,bi); PA.tapA=null; setR(a,z); S.set("paLoop",true); lb.classList.add("on"); toast("Looping bars "+(a+1)+"–"+(z+1)); } drawLoops(); }
     // range + player
-    const rng=card(h2row("Bars to practice", "A–B loop")); const rr=h("div",{class:"row2"}); rng.appendChild(rr);
+    const rng=card(h2row("Bars to practice", "tap the music")); rng.appendChild(h("p",{class:"tiny muted", style:"margin:0 0 8px", text:"Tap a bar to start a loop, then tap the last bar. Tap one bar twice to loop just that bar."})); const rr=h("div",{class:"row2"}); rng.appendChild(rr);
     const fromI=h("input",{type:"number", class:"inp", style:"width:84px", min:"1", max:String(nb), value:"1", "aria-label":"From bar"}); const toI=h("input",{type:"number", class:"inp", style:"width:84px", min:"1", max:String(nb), value:String(nb), "aria-label":"To bar"});
     const setR=(a,z)=>{ r0=Math.max(0,Math.min(nb-1,a)); r1=Math.max(r0,Math.min(nb-1,z)); fromI.value=r0+1; toI.value=r1+1; render(); };
     fromI.onchange=()=>setR(+fromI.value-1, r1); toI.onchange=()=>setR(r0, +toI.value-1);
-    rr.append(h("span",{class:"small", text:"From"}), fromI, h("span",{class:"small", text:"to"}), toI, btn("Whole song",{sm:true, on:()=>setR(0,nb-1)}), btn("Weakest bars",{sm:true, icon:"loop", on:smartLoop}));
+    fromI.hidden=true; toI.hidden=true; rr.append(fromI, toI, btn("Whole song",{sm:true, on:()=>{ PA.tapA=null; setR(0,nb-1); drawLoops(); }}), btn("Weakest bars",{sm:true, icon:"loop", on:()=>{ smartLoop(); drawLoops(); }}));
+    /* saved loops: name a section and come back to it */
+    const loopsBox=h("div",{class:"chipset", style:"margin-top:10px"}); rng.appendChild(loopsBox);
+    const drawLoops=()=>{ loopsBox.innerHTML=""; const L=(MS.get(song.id)||{}).loops||[]; L.forEach((l,k)=>{ const on=l.a===r0&&l.z===r1; const c=h("button",{type:"button", class:"cx", "aria-pressed":String(on), text:l.name}); c.onclick=()=>{ setR(l.a,l.z); S.set("paLoop",true); lb.classList.add("on"); drawLoops(); }; loopsBox.appendChild(c); if(on){ loopsBox.appendChild(h("button",{type:"button", class:"cx", "aria-label":"Delete this loop", text:"✕", onclick:()=>{ const L2=L.slice(); L2.splice(k,1); MS.put(song.id,{loops:L2}); drawLoops(); }})); } });
+      if((r0>0||r1<nb-1) && !L.some(l=>l.a===r0&&l.z===r1)){ const nameI=h("input",{class:"inp", style:"flex:1;min-width:120px;min-height:38px", placeholder:"Name, e.g. the climb", "aria-label":"Loop name"}); loopsBox.append(nameI, h("button",{type:"button", class:"cx", text:"+ Save loop", onclick:()=>{ const nm=(nameI.value.trim()||"Section")+" · bars "+(r0+1)+"–"+(r1+1); MS.put(song.id,{loops:L.concat([{a:r0,z:r1,name:nm}]).slice(-8)}); drawLoops(); toast("Loop saved"); }})); } };
     const chainT=h("input",{type:"checkbox", class:"sw", ...(S.get("chain",true)?{checked:true}:{}), onchange:e=>S.set("chain",e.target.checked)});
     rng.appendChild(h("label",{class:"toggle2", style:"padding:0"}, h("span",{class:"t"}, h("b",{style:"font-size:14px", text:"Chain"}), h("span",{text:"after 3 clean runs, add the bar before (backward chaining)"})), chainT));
+    const spT=h("input",{type:"checkbox", class:"sw", ...(S.get("speedTrainer",false)?{checked:true}:{}), onchange:e=>S.set("speedTrainer",e.target.checked)});
+    rng.appendChild(h("label",{class:"toggle2", style:"padding:0"}, h("span",{class:"t"}, h("b",{style:"font-size:14px", text:"Speed trainer"}), h("span",{text:"+5% after each clean run of the loop, up to full speed"})), spT));
     const pl=h("div",{class:"player"}); const pb=h("button",{type:"button", class:"pb", html:icon("playf",18), "aria-label":"Play"}); const lb=h("button",{type:"button", class:"pb g"+(S.get("paLoop",false)?" on":""), html:icon("loop",18,2), "aria-label":"Loop"}); const rb=h("button",{type:"button", class:"pb g"+(S.get("paRec",false)?" on":""), html:icon("rec",16), "aria-label":"Record the run"});
     const tm=h("div",{class:"tm"}); const tr=h("input",{type:"range", min:"40", max:"120", step:"5", value:String(pct), "aria-label":"Tempo percent"}); const tl=h("span",{text:`Tempo ${Math.round(song.tempo*pct/100)} bpm · count-in · click`}); tm.append(tl,tr); const bp=h("b",{class:"bpm", text:pct+"%"}); pl.append(pb, lb, rb, tm, bp);
     tr.oninput=()=>{ pct=+tr.value; bp.textContent=pct+"%"; tl.textContent=`Tempo ${Math.round(song.tempo*pct/100)} bpm · count-in · click`; MS.put(song.id,{tempo:pct}); };
     lb.onclick=()=>{ const v=!S.get("paLoop",false); S.set("paLoop",v); lb.classList.toggle("on",v); };
     rb.onclick=()=>{ const v=!S.get("paRec",false); S.set("paRec",v); rb.classList.toggle("on",v); };
-    b.appendChild(pl); b.appendChild(rng);
+    const step=d=>{ tr.value=Math.max(40,Math.min(120,pct+d)); tr.oninput(); };
+    pl.append(h("button",{type:"button", class:"pb g pa-st", text:"−5", "aria-label":"Slower", onclick:()=>step(-5)}), h("button",{type:"button", class:"pb g pa-st", text:"+5", "aria-label":"Faster", onclick:()=>step(5)}));
+    pl.classList.add("pa-dock"); b.appendChild(pl); b.appendChild(rng); drawLoops();
     const resBox=h("div",{class:"stack", style:"gap:14px"}); b.appendChild(resBox);
     const mapC=card(h2row("Song mastery map", `${nb} bars`)); const mapH=h("div"); mapC.appendChild(mapH); mapC.appendChild(legend()); b.appendChild(mapC);
     const drawMap=()=>{ const mm=MS.get(song.id)||{}; mapH.innerHTML=""; const lv=mm.bars||new Array(nb).fill(-1); const hm=heat(lv); [...hm.children].forEach((c,i)=>{ c.style.cursor="pointer"; c.title="Bar "+(i+1); c.onclick=()=>setR(i, Math.min(nb-1,i+1)); }); mapH.appendChild(hm); };
-    b.appendChild(h("div",{class:"row2"}, btn("Read and play steps (coach)",{icon:"book", on:()=>{ sc.song=song; go("songs"); setTimeout(()=>{ try{ sc.saved=!String(song.id).startsWith("lib-"); sc.step=0; scBuild(); scRender(); }catch(e){} },50); }}), btn("Transpose for a singer",{icon:"transpose", on:()=>go("transpose", song.id)}), btn("Ask the teacher",{icon:"spark", on:()=>go("teacher","song:"+song.id)})));
+    b.appendChild(h("div",{class:"row2"}, btn("Show me step by step",{icon:"book", on:()=>App.songCoach(song)}), btn("Transpose for a singer",{icon:"transpose", on:()=>go("transpose", song.id)}), btn("Ask the teacher",{icon:"spark", on:()=>go("teacher","song:"+song.id)})));
     pb.onclick=()=>{ if(PA.h || PA.waiting){ stop(); return; } start(); };
     function stop(){ if(PA.h){ PA.h.stop(); PA.h=null; } if(PA.un){ PA.un(); PA.un=null; } PA.waiting=false; pb.innerHTML=icon("playf",18); if(Rec.on) Rec.stop(); }
     App.screens.playalong._stop=stop;
@@ -95,20 +108,20 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
     async function start(){
       const {o, len}=order(); const tg=target(o); const tempo=Math.round(song.tempo*(stage==="perform"?100:pct)/100); const ti=timeInfo(song.time); const bpb=ti.num*4/ti.den;
       PA.last=null; clearPaint();
-      if(stage!=="listen"){ if(!(await Mic.start())) return; }
-      if(S.get("paRec",false) && stage!=="listen") await Rec.start(`${song.title} · ${STAGES.find(x=>x[0]===stage)[1]} · ${pct}%`);
+      if((stage!=="listen"&&stage!=="read")){ if(!(await Mic.start())) return; }
+      if(S.get("paRec",false) && (stage!=="listen"&&stage!=="read")) await Rec.start(`${song.title} · ${STAGES.find(x=>x[0]===stage)[1]} · ${pct}%`);
       pb.innerHTML=icon("stop",18);
       if(stage==="wait") return waitMode(tg);
-      const ev=[]; if(stage==="listen"||stage==="perform"&&false) o.forEach(e=>{ if(!e.rest && !e.cont) ev.push({beat:e.beat, midi:e.midi, vol:0.5, e}); });
-      if(stage==="listen") {} else o.forEach(e=>{ if(!e.rest && !e.cont) ev.push({beat:e.beat, e, silent:true}); });
+      const ev=[]; if((stage==="listen"||stage==="read")||stage==="perform"&&false) o.forEach(e=>{ if(!e.rest && !e.cont) ev.push({beat:e.beat, midi:e.midi, vol:0.5, e}); });
+      if((stage==="listen"||stage==="read")) {} else o.forEach(e=>{ if(!e.rest && !e.cont) ev.push({beat:e.beat, e, silent:true}); });
       if(stage==="perform"){ o.forEach(e=>{ if(e.chord){ const pc=parseChordSym(e.chord); if(pc){ try{ const v=voicings(pc[0],pc[1])[0]; const ms=v.frets.map((f,i)=>f==null?null:OPEN[6-i]+f).filter(x=>x!=null); ev.push({beat:e.beat, midis:ms, strum:true, vol:0.22}); }catch(err){} } } }); }
-      const heard=[]; let t0=null; if(stage!=="listen") PA.un=Mic.listen(e2=>{ if((stage==="clap" && e2.type==="onset") || (stage!=="clap" && e2.type==="note")) heard.push(e2); });
-      status.innerHTML=`<span class="mi">${icon(stage==="listen"?"playf":"mic",18,2.2)}</span><span>${stage==="listen"?"Listening: read along and count.":"Count-in, then play. The cursor shows where you should be."}</span>`;
+      const heard=[]; let t0=null; if((stage!=="listen"&&stage!=="read")) PA.un=Mic.listen(e2=>{ if((stage==="clap" && e2.type==="onset") || (stage!=="clap" && e2.type==="note")) heard.push(e2); });
+      status.innerHTML=`<span class="mi">${icon((stage==="listen"||stage==="read")?"playf":"mic",18,2.2)}</span><span>${(stage==="listen"||stage==="read")?"Listening: read along and count.":"Count-in, then play. The cursor shows where you should be."}</span>`;
       PA.h=Sound.sched(ev.map(x=>x.silent? {beat:x.beat, e:x.e} : x), {tempo, countIn:bpb*1, beatsPerBar:bpb, length:len, loop:S.get("paLoop",false) && stage!=="perform",
         onCountIn:(s,q)=>{ t0=s+bpb*q; },
         onEvent:(x)=>{ if(x.e) cursor(x.e.uid); },
         onLoop:(n)=>{ const r=scoreRun(tg, heard.splice(0), t0, 60/PA.h.tempo); t0=PA.h.start+n*len*(60/PA.h.tempo); if(r) finishRun(r, true); return chainStep(r); },
-        onEnd:()=>{ const r= stage==="listen"? null : scoreRun(tg, heard, t0, 60/tempo); stop(); if(r) finishRun(r); else status.lastChild.textContent="Done. Try Clap or Wait next."; }});
+        onEnd:()=>{ const r= (stage==="listen"||stage==="read")? null : scoreRun(tg, heard, t0, 60/tempo); stop(); if(r) finishRun(r); else status.lastChild.textContent="Done. Try Clap or Wait next."; }});
     }
     function waitMode(tg){
       PA.waiting=true; let i=0; const res=tg.map(()=>({ok:false, tries:0}));
@@ -147,25 +160,29 @@ App.screen("playalong", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ 
       if(weakest.length) acts.appendChild(btn("Practice weakest bars",{pri:true, icon:"loop", on:smartLoop}));
       if(overall>=85 && pct<120) acts.appendChild(btn(`Raise tempo to ${Math.min(120,pct+10)} %`,{on:()=>{ tr.value=Math.min(120,pct+10); tr.oninput(); }}));
       if(overall>=80 && support<2) acts.appendChild(btn(support===0?"Hide note names":"Hide TAB",{on:()=>{ support= Inst.isBass()? 2 : support+1; MS.put(song.id,{support}); drawSupport(); render(); }}));
-      const si=STAGES.findIndex(x=>x[0]===stage); if(overall>=80 && si<4) acts.appendChild(btn("Next stage: "+STAGES[si+1][1],{icon:"chev", on:()=>{ stage=STAGES[si+1][0]; MS.put(song.id,{stageId:stage, stage:si+2}); drawStages(); describe(); }}));
+      const si=STAGES.findIndex(x=>x[0]===stage); if(overall>=80 && si<STAGES.length-1) acts.appendChild(btn("Next stage: "+STAGES[si+1][1],{icon:"chev", on:()=>{ stage=STAGES[si+1][0]; MS.put(song.id,{stageId:stage, stage:si+2}); drawStages(); describe(); }}));
       sc_.appendChild(acts); resBox.appendChild(sc_);
       status.innerHTML=`<span class="mi">${icon(overall>=85?"check":"loop",18,2.4)}</span><span>${overall>=85?"Great run.":"Keep going: loop the weak bars."}</span>`;
     }
     function showTake(t){ const url=URL.createObjectURL(t.blob); resBox.appendChild(card(h2row("Recording","yours vs the app"), h("audio",{controls:true, src:url, style:"width:100%"}), btn("Play the app's version",{icon:"playf", on:()=>{ const {o,len}=order(); Sound.sched(target(o).map(e=>({beat:e.beat, midi:e.midi})),{tempo:Math.round(song.tempo*pct/100), length:len, click:false}); }}))); }
-    function chainStep(r){ if(!r) return null; const ok=r.per.filter(x=>x.ok).length/Math.max(1,r.per.length); PA.clean= ok>=0.9 ? (PA.clean||0)+1 : 0;
+    function chainStep(r){ if(!r) return null; const ok=r.per.filter(x=>x.ok).length/Math.max(1,r.per.length); PA.clean= ok>=0.9 ? (PA.clean||0)+1 : 0; tl.textContent=`Tempo ${Math.round(song.tempo*pct/100)} bpm · clean runs ${PA.clean} of 3`;
+      if(ok>=0.9 && S.get("speedTrainer",false) && pct<100){ tr.value=Math.min(100,pct+5); tr.oninput(); toast("Speed trainer: "+pct+" %"); return Math.round(song.tempo*pct/100); }
       if(PA.clean>=3){ PA.clean=0; if(S.get("chain",true) && r0>0){ setR(r0-1, r1); toast("Chained: bar "+(r0+1)+" added"); } else if(pct<100){ tr.value=Math.min(120,pct+5); tr.oninput(); toast("Tempo "+pct+" %"); return Math.round(song.tempo*pct/100); } } return null; }
-    function smartLoop(){ const mm=MS.get(song.id)||{}; const lv=mm.bars||[]; let bi=0, bs=-1; for(let i=0;i<nb-1;i++){ const s=(lv[i]||0)+(lv[i+1]||0); if(s>bs){ bs=s; bi=i; } } setR(bi, Math.min(nb-1,bi+1)); stage= stage==="perform"||stage==="listen"? "tempo" : stage; drawStages(); describe(); tr.value=Math.min(pct,70); tr.oninput(); S.set("paLoop",true); lb.classList.add("on"); toast(`Looping bars ${bi+1}–${Math.min(nb,bi+2)} at ${pct} %`); }
+    function smartLoop(){ const mm=MS.get(song.id)||{}; const lv=mm.bars||[]; let bi=0, bs=-1; for(let i=0;i<nb-1;i++){ const s=(lv[i]||0)+(lv[i+1]||0); if(s>bs){ bs=s; bi=i; } } setR(bi, Math.min(nb-1,bi+1)); stage= stage==="perform"||(stage==="listen"||stage==="read")? "tempo" : stage; drawStages(); describe(); tr.value=Math.min(pct,70); tr.oninput(); S.set("paLoop",true); lb.classList.add("on"); toast(`Looping bars ${bi+1}–${Math.min(nb,bi+2)} at ${pct} %`); }
     function cursor(uid){ Object.values(PA.uidG).forEach(g=>g.classList.remove("sc-on")); const g=PA.uidG[uid]; if(g){ g.classList.add("sc-on"); const sys=g.closest(".scorebox2"); if(sys){ const r=sys.getBoundingClientRect(); if(r.top<60||r.bottom>innerHeight-120) sys.scrollIntoView({block:"center", behavior:"smooth"}); } } }
     function colorNote(uid,c){ const g=PA.uidG[uid]; if(!g) return; g.classList.remove("sc-on"); g.style.color=c; g.style.fill=c;
       try{ const old=g.querySelector(".notemark"); if(old) old.remove(); const bb=g.getBBox(); const ch= c.includes("m0")?"✓": c.includes("m2")?"~":"✗"; const t=document.createElementNS("http://www.w3.org/2000/svg","text"); t.setAttribute("class","notemark"); t.setAttribute("x",bb.x+bb.width/2); t.setAttribute("y",bb.y-3); t.setAttribute("text-anchor","middle"); t.setAttribute("fill",c); t.textContent=ch; g.appendChild(t); g.setAttribute("aria-label", ch==="✓"?"right":ch==="~"?"off time":"wrong or missed"); }catch(e){} }
     function clearPaint(){ Object.values(PA.uidG).forEach(g=>{ g.style.color=""; g.style.fill=""; g.classList.remove("sc-on"); const m=g.querySelector(".notemark"); if(m) m.remove(); }); }
     function paint(r){ r.per.forEach(x=>colorNote(x.e.uid, x.ok?"var(--m0)": x.partial?"var(--m2)":"var(--m3)")); }
     drawStages(); describe(); render(); drawMap();
+    if(force==="practice") setTimeout(()=>{ sb.scrollIntoView({block:"start", behavior:"smooth"}); toast("Tap a bar to start a loop"); },350);
   },
   onHide(){ const s=App.screens.playalong; if(s._stop) s._stop(); }
 });
 function parseChordSym(c){ const m=/^([A-G])([♯#♭b]?)(.*)$/.exec(String(c).trim()); if(!m) return null; let pc=[0,2,4,5,7,9,11]["CDEFGAB".indexOf(m[1])]; if(m[2]==="♯"||m[2]==="#") pc++; if(m[2]==="♭"||m[2]==="b") pc--; const rest=m[3]; const q= /^m7/.test(rest)?"m7": /^maj7/.test(rest)?"maj7": /^m/.test(rest)?"min": /^7/.test(rest)?"7": /^(dim|°)/.test(rest)?"dim":"maj"; return [mod(pc,12), q]; }
 window.parseChordSym=parseChordSym; window.getSong=getSong; window.SongMastery=MS;
+/* open the step-by-step coach (the older read/play walk-through) for a song */
+App.songCoach=function(song){ sc.song=song; go("songs","coach"); setTimeout(()=>{ try{ sc.saved=!String(song.id).startsWith("lib-"); sc.step=0; scBuild(); scRender(); }catch(e){} },60); };
 
 /* ---------------- Band score: an original arrangement for six instruments ---------------- */
 const CH={G:[55,59,62], Em:[52,55,59], C:[52,55,60], D:[54,57,62]};
