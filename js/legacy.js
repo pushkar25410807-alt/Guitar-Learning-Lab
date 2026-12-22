@@ -2751,7 +2751,7 @@ function metBind(){
 metBind();
 
 /* =================== NOTATION BUILDER =================== */
-const NB_TIMES=["4/4","3/4","2/4","C","cut","6/8","9/8","12/8","3/8","5/4","7/8","2/2"];
+const NB_TIMES=["4/4","3/4","2/4","C","cut","6/8","9/8","12/8","3/8","5/4","7/8","2/2","6/4","7/4","5/8"];
 const NB_GROUP={"5/4":"3+2","7/8":"2+2+3"};
 const NB_DUR=[["w","Whole",4],["h","Half",2],["q","Quarter",1],["e","Eighth",0.5],["s","16th",0.25]];
 const nb = { song:null, sel:null, mode:"view", cur:{d:"q",dots:0,rest:false,acc:"",trip:false}, tripOpen:null, undo:[], redo:[], zoom: store.get("nbZoom",1),
@@ -3166,7 +3166,7 @@ function scAnalyze(song){
   const notes=[]; // {n,b,i,onset,written,sound}
   song.bars.forEach((bar,b)=>{ let t= (b===0 && song.pickup)? barQ-song.pickup : 0; bar.ev.forEach((n,i)=>{ const w=n.r?null:scWritten(song,n); notes.push({n,b,i,onset:t,written:w,sound:w===null?null:w-12}); t+=nbBeats(n); }); });
   const pitched=notes.filter(x=>!x.n.r);
-  const tabs=nbTab(pitched.map(x=>x.sound)); pitched.forEach((x,k)=>{ x.tab=tabs[k]; });
+  const tabs=nbTab(pitched.map(x=>x.sound)); pitched.forEach((x,k)=>{ const t=x.n.tb; x.tab= t && OPEN[t.s]!==undefined && OPEN[t.s]+t.f===x.sound ? t : tabs[k]; });  // a place chosen in the notation editor wins
   const tabMap={}; pitched.forEach(x=>{ tabMap[x.n.uid]=x.tab; });
   // phrases
   const avg= notes.length/Math.max(1,song.bars.length);
@@ -3522,7 +3522,7 @@ Pitch: letter A–G, optional # or b or n (natural), then octave number. Write i
   } finally { sc.asking=false; ask.disabled=false; scList(); }
 }
 function scSave(){ const s=sc.song; if(!s || sc.saved) return; const copy=JSON.parse(JSON.stringify(s)); copy.id="s"+Date.now().toString(36); delete copy.src; copy.updated=Date.now(); const l=nbSongs(); l.unshift(copy); store.set("nbSongs",l); sc.song.id=copy.id; sc.song.src="mine"; sc.saved=true; nb.song=null; store.set("scLast",{id:copy.id,src:"mine"}); scRender(); scList(); }
-function scToNotation(){ if(!sc.saved) scSave(); scStop(); store.set("nbCur", sc.song.id); nb.song=null; show("notation"); }
+function scToNotation(){ if(!sc.saved) scSave(); scStop(); store.set("nbCur", sc.song.id); nb.song=null; if(window.App&&App.screens&&App.screens.score) App.go("score", sc.song.id); else show("notation"); }
 function scActionsUI(){
   const st=sc.steps[sc.step]; const box=document.getElementById("scActs"); if(!box) return; box.innerHTML="";
   (st && st.act || []).forEach(a=>{ const b=document.createElement("button"); b.type="button"; const on=sc.play.on && sc.play.key===a.k; b.className= on? "btn" : "btn ghost"; b.textContent= on? "■ Stop" : a.l; b.onclick=a.f; box.appendChild(b); });

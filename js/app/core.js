@@ -40,7 +40,7 @@ const ICON={
 /* colour behind each tool's icon (white icon on a colour tile, iOS style); the same tool keeps its colour on every page */
 const TILE_C={"Scales":"#3b6cff","Chords":"#ff9f1a","Right hand":"#f2b72e","Strumming library":"#32c766","Raga studio":"#18b6a5","Daily reading":"#2fa8ff",
   "Technique studio":"#5b6cff","Ear training":"#7a5cff","Drills":"#b35cff","Circle of fifths":"#ff5cb3","Backing tracks":"#ff7a45","Band score":"#4cc3e6",
-  "Notation builder":"#ff5e57","Ask the teacher":"#f2b72e","Metronome":"#ff9f1a","Tuner":"#32c766","Tanpura and taal":"#18b6a5","My rig":"#2fa8ff",
+  "Notation builder":"#ff5e57","Notation":"#ff5e57","Ask the teacher":"#f2b72e","Metronome":"#ff9f1a","Tuner":"#32c766","Tanpura and taal":"#18b6a5","My rig":"#2fa8ff",
   "Recorder":"#3b6cff","Transpose for a singer":"#7a5cff","Progress":"#ff7a45","Guide":"#4cc3e6","Appearance":"#ff5e57","Settings":"#8a8d92",
   "Syllabus":"#3b6cff","Lessons":"#3b6cff","Tanpura":"#18b6a5","Taal":"#e0623a"};
 function tileColor(t){ if(TILE_C[t]) return TILE_C[t]; const P=["#ff5e57","#ff9f1a","#f2b72e","#32c766","#18b6a5","#2fa8ff","#3b6cff","#7a5cff","#b35cff","#ff5cb3"]; let h=0; for(const c of String(t)) h=(h*31+c.charCodeAt(0))>>>0; return P[h%P.length]; }

@@ -396,7 +396,7 @@ App.screen("guide", { tab:"learn", parent:"learn", title:"The Guitar Guide", kic
 App.screen("tools", { tab:"tools", root:true, rebuild:true, title:"Toolbox", kicker:"Tools",
   build(b){
     b.appendChild(h("div",{class:"tiles pgrid"},
-      tile("pen","Notation builder","Full screen, sargam typing, magnifier",()=>go("notation"),true),
+      tile("pen","Notation","Write songs: notes, chords, words, TAB",()=>go("notation"),true),
       tile("spark","Ask the teacher","Questions about any screen or bar",()=>go("teacher"),true),
       tile("metro","Metronome","Loops until you stop it",()=>go("metronome")),
       tile("tuner","Tuner","Needle, cents, every string",()=>go("tuner")),

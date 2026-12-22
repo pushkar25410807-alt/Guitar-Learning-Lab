@@ -1,0 +1,6 @@
+{
+  "name": "Notation, rebuilt for phones",
+  "about": "A landing page (new song, carry on, my songs, library, photo or PDF) and a new full-screen editor: one big bar with tappable slots and lanes for chords, notes, words and TAB; trays for note lengths and one-beat patterns, sargam keys, fretboard, marks, chords, lyrics, fingering; stacked notes, a second voice, bar copying and a whole-sheet view. Songs are kept in the same list as before with optional extra fields. The earlier builder is still there as the classic editor. Remove this folder or take it out of features/enabled.json to go back to it.",
+  "js": ["features/notation2/model.js", "features/notation2/draw.js", "features/notation2/editor.js", "features/notation2/landing.js"],
+  "css": ["features/notation2/notation2.css"]
+}

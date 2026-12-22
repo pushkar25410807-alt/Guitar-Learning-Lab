@@ -126,7 +126,9 @@ App.screen("transpose", { tab:"tools", parent:"tools", rebuild:true, title:"Tran
 function transposeSong(song, k, newKey){
   const s=JSON.parse(JSON.stringify(song)); const old=JSON.parse(JSON.stringify(song)); s.id="s"+Date.now().toString(36); delete s.src; s.key=newKey; s.title=`${song.title} (${INDIAN_SCALE[newKey]})`; s.updated=Date.now();
   const kk= k>6? k-12 : k;
-  s.bars.forEach((bb,bi)=>bb.ev.forEach((n,i)=>{ if(n.chord) n.chord=trChord(n.chord,k); if(n.r) return; const wm=scWritten(old, old.bars[bi].ev[i])+kk; const sp=scWith(s,()=>nbSpell(wm)); n.letter=sp.letter; n.oct=sp.oct; if(sp.acc) n.acc=sp.acc; else delete n.acc; }));
+  s.bars.forEach((bb,bi)=>bb.ev.forEach((n,i)=>{ if(n.chord) n.chord=trChord(n.chord,k); if(n.r) return; const wm=scWritten(old, old.bars[bi].ev[i])+kk; const sp=scWith(s,()=>nbSpell(wm)); n.letter=sp.letter; n.oct=sp.oct; if(sp.acc) n.acc=sp.acc; else delete n.acc; delete n.tb; delete n.pin; }));
+  /* what the notation editor adds: stacked notes, a second voice, chords between notes */
+  { const mv=x=>{ const sp=scWith(s,()=>nbSpell(scWritten(old,x)+kk)); x.letter=sp.letter; x.oct=sp.oct; x.acc=sp.acc||""; delete x.tb; delete x.pin; }; s.bars.forEach(bb=>{ bb.ev.forEach(n=>(n.hn||[]).forEach(mv)); (bb.v2||[]).forEach(n=>{ if(!n.r){ mv(n); (n.hn||[]).forEach(mv); } }); (bb.ch||[]).forEach(c=>{ c.n=trChord(c.n,k); }); }); }
   return s;
 }
 window.transposeSong=transposeSong;

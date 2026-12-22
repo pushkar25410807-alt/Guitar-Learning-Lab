@@ -20,7 +20,7 @@ const CS = { all(){ return S.get("chordSongs",{})||{}; }, get(id){ return CS.all
   put(c){ const a=CS.all(); c.updated=Date.now(); a[c.id]=c; S.set("chordSongs",a); }, del(id){ const a=CS.all(); delete a[id]; S.set("chordSongs",a); } };
 const SL = { all(){ return S.get("setlists",[])||[]; }, save(l){ S.set("setlists",l); } };
 const barCache = {};
-function nBars(id){ if(barCache[id]!=null) return barCache[id]; let n=0; try{ const s=getSong(id); n=s? s.bars.length : 0; }catch(e){} return barCache[id]=n; }
+function nBars(id){ if(barCache[id]!=null && String(id).startsWith("lib-")) return barCache[id]; let n=0; try{ const s=getSong(id); n=s? s.bars.length : 0; }catch(e){} return barCache[id]=n; }
 function libList(){ return SC_LIB.map(d=>({id:"lib-"+d.id, title:d.title, by:d.by, level:LV[d.level]||"", kind:"melody", lib:true})); }
 function mineList(){
   const mel = (typeof nbSongs==="function"? nbSongs() : []).map(s=>({id:s.id, title:s.title||"Untitled", by:s.by||"", kind:"melody", updated:s.updated||0, tags:(MS.get(s.id)||{}).tags||[]}));
@@ -120,7 +120,7 @@ App.screen("song", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ const
 function editMelody(id, mine){
   try{ if(!mine){ const s=getSong(id); const copy=JSON.parse(JSON.stringify(s)); copy.id="s"+Date.now().toString(36); delete copy.src; copy.title=s.title+" (my copy)"; copy.updated=Date.now();
       const l=nbSongs(); l.unshift(copy); store.set("nbSongs",l); id=copy.id; toast("Copy saved to My songs"); }
-    store.set("nbCur", id); if(typeof nb!=="undefined") nb.song=null; go("notation"); }catch(e){ toast("Couldn't open the editor"); }
+    store.set("nbCur", id); if(typeof nb!=="undefined") nb.song=null; App.screens.score? go("score", id) : go("notation"); }catch(e){ toast("Couldn't open the editor"); }
 }
 /* private note, tags and setlists for a song */
 function notesCard(id, chords){
@@ -142,7 +142,7 @@ App.screen("addsong", { tab:"songs", parent:"songs", rebuild:true, title:"Add a 
     const claude = window.Teacher && Teacher.ready();
     b.appendChild(h("section",{class:"card sg-list"},
       sgRow("text","#ff5e57","Chord sheet","Lyrics with chords · transpose, capo, auto-scroll",()=>go("chordedit")),
-      sgRow("notes","#3b6cff","Melody","Write notes on the staff, with sargam and TAB",()=>{ try{ store.set("nbCur",null); if(typeof nb!=="undefined") nb.song=null; }catch(e){} go("notation"); }),
+      sgRow("notes","#3b6cff","Melody","Write notes on the staff, with sargam and TAB",()=>{ if(App.screens.score){ go("notation","new"); return; } try{ store.set("nbCur",null); if(typeof nb!=="undefined") nb.song=null; }catch(e){} go("notation"); }),
       sgRow("camera","#18b6a5","Photo or PDF", claude? "Claude reads printed sheet music into a song" : "Needs Claude: connect it in Settings first", ()=> claude? go("songs","import") : go("settings")),
       sgRow("pencil","#7a5cff","Copy a library song","Start from one and change it",()=>{ pick.hidden=!pick.hidden; })));
     const pick=h("section",{class:"card s2-list", hidden:true}, h("h2",{text:"Pick a song to copy"}));

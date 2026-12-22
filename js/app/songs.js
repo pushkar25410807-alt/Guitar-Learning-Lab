@@ -12,7 +12,7 @@ function getSong0(id){
   if(String(id).startsWith("gen-")){ const g=(S.get("genSongs",{})||{})[id]; return g? JSON.parse(JSON.stringify(g)) : null; }
   if(sc.song && sc.song.id===id) return sc.song;
   if(String(id).startsWith("lib-")){ const d=SC_LIB.find(x=>"lib-"+x.id===id); if(d) return scParse(Object.assign({},d,{id:"lib-"+d.id, src:"lib"})).song; }
-  const s=nbSongs().find(x=>x.id===id); return s? JSON.parse(JSON.stringify(s)) : null;
+  const s=nbSongs().find(x=>x.id===id); const c= s? JSON.parse(JSON.stringify(s)) : null; return c && window.nbReady? nbReady(c) : c;
 }
 const MS = { all(){ return S.get("songMastery",{}); }, get(id){ return MS.all()[id]||null; }, put(id,p){ const a=MS.all(); a[id]=Object.assign({}, a[id]||{}, p); S.set("songMastery",a); } };
 
