@@ -80,9 +80,9 @@ App.screen("play", { tab:"play", root:true, rebuild:true, title:"Practice room",
       tile("circle","Circle of fifths","Keys, signatures and chords",()=>go("circle")),
       tile("loop","Backing tracks","Progressions to play over",()=>go("backing")),
       tile("people","Band score","Play your part with a band",()=>go("band"))));
-    /* Tanpura and Taal side by side under the grid; the gear opens each one's settings */
-    b.appendChild(h("div",{class:"pduo"}, card(h2row("Tanpura", `Sa = ${INDIAN_SCALE[Tanpura.sa]} · ${KEYNAMES[Tanpura.sa]}`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Tanpura.on?"":" pri"), "data-tanpura":"", onclick:()=>{ Tanpura.on? Tanpura.stop() : Tanpura.start(); }}), h("button",{type:"button", class:"bx gear", "aria-label":"Tanpura settings", html:icon("gear",18,2), onclick:()=>go("drone")}))),
-      card(h2row("Taal", `${TAAL_DEFS[Taal.id].name} · ${Taal.bpm} bpm`), h("div",{class:"row2"}, h("button",{type:"button", class:"bx"+(Taal.on?"":" pri"), "data-taal":"", onclick:()=>{ Taal.on? Taal.stop() : Taal.start(); }}), h("button",{type:"button", class:"bx gear", "aria-label":"Choose taal", html:icon("gear",18,2), onclick:()=>go("drone","taal")})))));
+    /* Tanpura and Taal: two wider tiles closing the grid; each opens its own page to play */
+    { const g=b.querySelector(".pgrid"); const tp=tile("drone","Tanpura","Drone on your Sa",()=>go("drone")), tt=tile("metro","Taal","Keherwa, Teentaal and more",()=>go("drone","taal"));
+      tp.classList.add("wide"); tt.classList.add("wide"); g.append(tp, tt); }
     Tanpura.ui(); Taal.ui();
   }
 });
