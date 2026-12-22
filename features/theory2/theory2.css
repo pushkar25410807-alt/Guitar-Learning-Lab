@@ -1,0 +1,75 @@
+/* Scales, Chords and Keys: picture pinned, choices in tabs */
+.t2{display:flex; flex-direction:column; gap:10px}
+.t2[hidden],.t2-body[hidden]{display:none}
+.t2-away{display:none !important}
+.t2-pin{position:sticky; top:calc(var(--hdr-h) + 14px); z-index:16; display:flex; flex-direction:column; gap:8px}
+.t2-pin.free{position:static}
+.t2-panel{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:9px 10px 8px; box-shadow:0 6px 18px rgba(16,24,40,.09)}
+.t2-hd{display:flex; align-items:center; gap:8px; margin-bottom:7px; min-height:38px}
+.t2-ti{flex:1; min-width:0}
+.t2-ti b{display:block; font:800 17px/1.2 var(--font); color:var(--ink)}
+.t2-ti small{display:block; font:600 12px/1.3 var(--font); color:var(--muted); margin-top:1px}
+.t2-acts{display:flex; gap:5px; flex:none} .t2-acts[hidden]{display:none}
+.t2-ib{min-width:38px; height:40px; padding:0 6px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--ink); display:grid; place-items:center; font:800 13px var(--font); cursor:pointer; -webkit-tap-highlight-color:transparent}
+.t2-ib.w{min-width:46px; font-size:12px; white-space:nowrap}
+.t2-ib.p{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); min-width:44px}
+.t2-ib[hidden]{display:none}
+.t2-ib[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong)}
+.t2-neck svg{display:block; cursor:pointer; touch-action:manipulation}
+.t2-neck.wide{overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin:0 -10px; padding:0 10px} .t2-neck.wide::-webkit-scrollbar{display:none}
+.t2-neck.wide svg{max-width:none; touch-action:pan-x pan-y}
+.t2-map{display:flex; gap:6px; align-items:stretch; margin-top:5px} .t2-map[hidden]{display:none}
+.t2-map svg{flex:1; min-width:0; display:block}
+.t2-all{border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--accent-strong); font:800 12px var(--font); padding:0 9px; cursor:pointer}
+.t2-all[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.t2-tabs{display:flex; background:var(--chip); border-radius:13px; padding:3px; gap:1px} .t2-panel .t2-tabs{margin-top:8px}
+.t2-tabs button{flex:1 1 auto; min-height:38px; border:0; border-radius:10px; background:none; color:var(--muted); font:700 13px var(--font); padding:0 4px; cursor:pointer; white-space:nowrap}
+.t2-tabs [aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(16,24,40,.16)}
+.t2-body{display:flex; flex-direction:column; gap:9px; min-width:0}
+.t2-g{display:grid; gap:6px} .t2-g.tight{gap:4px}
+.t2-t{min-height:46px; min-width:0; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); padding:4px 3px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; cursor:pointer; font-family:var(--font); -webkit-tap-highlight-color:transparent}
+.t2-t b{font-size:13.5px; font-weight:800; line-height:1.15; max-width:100%; overflow-wrap:anywhere} .t2-t small{font-size:11px; font-weight:600; line-height:1.2; color:var(--muted); max-width:100%}
+.t2-g.tight .t2-t{padding:4px 1px} .t2-g.tight .t2-t b{font-size:13px} .t2-g.tight .t2-t small{font-size:10.5px} .t2-g.tight .t2-t.lg b{font-size:10.5px; letter-spacing:-.03em; overflow-wrap:normal}
+.t2-t[aria-pressed="true"],.t2-t.pri{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.t2-t[aria-pressed="true"] small,.t2-t.pri small{color:inherit; opacity:.88}
+.t2-t:disabled{opacity:.42; cursor:default}
+.t2-t.now{box-shadow:0 0 0 3px #ffb52e}
+.t2-t.add{border-style:dashed; color:var(--muted); cursor:default} .t2-t.add b{font-weight:700}
+.t2-slots{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px} .t2-slots .add:only-child{grid-column:1/-1}
+.t2-lab{display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:3px 2px -3px; font:800 13px var(--font); color:var(--ink)} .t2-lab em{font:600 12px var(--font); color:var(--muted)}
+.t2-note{margin:0 2px; font:500 13px/1.4 var(--font); color:var(--muted)} .t2-note b{color:var(--ink)}
+.t2-legend{display:flex; flex-wrap:wrap; gap:4px 14px; margin:0 2px; font:600 12px var(--font); color:var(--ink)} .t2-legend span{display:inline-flex; align-items:center; gap:5px} .t2-legend i{width:12px; height:12px; border-radius:50%; flex:none}
+.t2-diff{display:flex; flex-wrap:wrap; gap:6px} .t2-diff span{display:flex; flex-direction:column; align-items:center; padding:6px 12px; border-radius:11px; background:var(--accent-soft); color:var(--accent-strong)} .t2-diff b{font:800 14px var(--font)} .t2-diff small{font:600 11.5px var(--font)} .t2-diff .off{background:var(--chip); color:var(--muted)}
+.t2-more{border:1px solid var(--line); border-radius:14px; background:var(--surface)} .t2-more summary{padding:12px 14px; font:700 14px var(--font); cursor:pointer; min-height:20px} .t2-morein{padding:0 12px 12px; display:flex; flex-direction:column; gap:10px; min-width:0}
+.t2 .ppanel{padding:0; margin:0; border:0; background:none; display:flex; flex-direction:column; gap:10px; min-width:0}
+.t2 .facts{margin:0; font-family:var(--font); font-size:13.5px} .t2 .facts dt,.t2 .facts dd{font-family:var(--font)}
+.t2 .staffbox,.t2 .tabbox{max-width:100%; overflow-x:auto}
+.t2 .t2-tg{gap:0; padding-top:4px; padding-bottom:4px}
+.t2 .card{margin:0}
+.t2-temporow{display:flex; align-items:center; justify-content:center; gap:22px; text-align:center} .t2-temporow small{display:block; font:600 12px var(--font); color:var(--muted)} .t2-temporow .t2-ib{width:52px; height:52px; font-size:24px} .t2-bpm{font:800 40px/1 var(--font); letter-spacing:-.02em}
+.sheet .t2-sheet{display:flex; flex-direction:column; gap:12px} .sheet input[type=range],.t2 .card input[type=range]{width:100%}
+/* chords */
+.t2-shapes{display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; margin:0 -16px; padding:1px 16px; scroll-snap-type:x proximity} .t2-shapes::-webkit-scrollbar{display:none}
+.t2-shapes .t2-sh{flex:0 0 calc(25% - 6px); scroll-snap-align:center}
+.t2-sh{border:1.5px solid var(--line); border-radius:13px; background:var(--surface); color:var(--ink); padding:2px 2px 6px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; cursor:pointer; min-width:0; font-family:var(--font); box-sizing:border-box}
+.t2-sh svg{width:100%; max-width:96px; height:auto; display:block} .t2-sh small{font-size:11px; font-weight:700; color:var(--muted); line-height:1.15}
+.t2-sh[aria-pressed="true"]{border:2.5px solid var(--accent)} .t2-sh[aria-pressed="true"] small{color:var(--accent-strong)}
+.t2-sh.ns{justify-content:center; gap:4px; padding:4px; text-align:center} .t2-sh.ns svg{width:22px} .t2-sh.ns b{font-size:12.5px; font-weight:800; line-height:1.15}
+.t2-num{text-align:center; min-width:62px} .t2-num small{display:block; font:600 11px var(--font); color:var(--muted)} .t2-time{font:800 28px/1 var(--font); letter-spacing:-.02em; font-variant-numeric:tabular-nums} .t2-time.c{color:var(--accent-strong)}
+.t2-pair{display:grid; grid-template-columns:1fr 20px 1fr; align-items:center; gap:4px} .t2-pair .sw{text-align:center; font-size:17px; color:var(--muted)}
+.t2-bx{border:0; background:none; color:var(--ink); padding:0; cursor:pointer; min-width:0; font-family:var(--font)} .t2-bx b{display:block; font:800 16px var(--font); text-align:center} .t2-bx svg{display:block; width:100%; max-width:170px; margin:0 auto}
+.t2-tip{margin:4px 0 8px; text-align:center; font:600 12.5px var(--font); color:var(--muted)} .t2-tip[hidden]{display:none} .t2-tip i{display:inline-block; width:10px; height:10px; border-radius:50%; margin:0 5px 0 8px} .t2-tip .g{background:#1d9a68} .t2-tip .v{background:#8b5cf6}
+.t2-tap{height:clamp(150px,30vh,260px); border:0; border-radius:22px; background:var(--accent); color:var(--accent-ink); font-family:var(--font); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; touch-action:manipulation; -webkit-user-select:none; user-select:none} .t2-tap[hidden]{display:none} .t2-tap b{font-size:22px} .t2-tap small{font-size:13px; opacity:.88}
+.t2-tap.hit{animation:t2hit .18s} @keyframes t2hit{40%{transform:scale(.975); filter:brightness(1.18)}}
+.t2-bars{display:flex; align-items:flex-end; gap:8px; height:84px; padding:0 4px} .t2-bars span{flex:1; max-width:44px; display:flex; flex-direction:column; align-items:center; gap:3px} .t2-bars b{font:800 12px var(--font)} .t2-bars i{width:100%; border-radius:6px 6px 2px 2px; background:var(--accent)}
+/* keys */
+.t2-wheel{display:block; width:min(236px,30vh); margin:0 auto; touch-action:manipulation} .t2-wheel g:focus{outline:none} .t2-wheel g:focus-visible path{stroke:var(--ink)}
+.t2-rows{padding:4px 12px !important; gap:0 !important} .t2-row{display:flex; align-items:center; gap:10px; min-height:50px} .t2-row+.t2-row{border-top:1px solid var(--line)} .t2-row>i{width:8px; height:28px; border-radius:4px; flex:none}
+.t2-row button{border:0; background:none; color:var(--ink); font-family:var(--font); cursor:pointer; min-height:44px} .t2-row .nm{flex:1; text-align:left; padding:0} .t2-row .nm b{display:block; font-size:15px; line-height:1.2} .t2-row .nm small{font-size:12px; color:var(--muted); font-weight:600} .t2-row .sv{font-weight:700; font-size:13px; padding:0 12px; min-height:34px; border-radius:10px; background:var(--chip)} .t2-row .op{width:36px; padding:0; display:grid; place-items:center}
+.t2-fb{margin:0; padding:12px 14px; border-radius:13px; background:var(--chip); font:600 14px/1.35 var(--font); color:var(--ink)} .t2-fb.ok{background:#1d9a68; color:#fff} .t2-fb.no{background:#c93a2a; color:#fff}
+.screen .t2-hd .t2-acts .t2-ib{box-sizing:border-box}
+@media (max-width:350px){ .t2-tabs button{font-size:12px} .t2-ib{min-width:34px} .t2-ti b{font-size:15.5px} .t2-t b{font-size:12.5px} }
+/* short or sideways screens: nothing pinned, so there is always room to read */
+@media (max-height:640px){ .t2-pin{position:static} }
+@media (max-height:700px){ .t2.keys .t2-pin,#chordsPractice .t2-pin{position:static} }
+@media (orientation:landscape) and (max-height:500px){ .t2-panel{max-width:560px; margin:0 auto; width:100%; box-sizing:border-box} .t2-wheel{width:236px} }

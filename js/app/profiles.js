@@ -164,6 +164,7 @@ function voicingSet(kind, root, q){
   if(kind==="hb") return movable(root,"power").concat(movable(root,"barre",qq));
   if(kind==="jazz"){ const d2=[["maj7",[0,4,7,11]],["7",[0,4,7,10]],["m7",[0,3,7,10]],["m7♭5",[0,3,6,10]]].map(([n,ints])=>{ const o=search(root,ints,[5,4,3,2],4,1,12).find(x=>mod(OPEN[5]+x[5],12)===root); return o? V(`${NOTE12[root]}${n} drop-2`, toFr(o)) : null; }).filter(Boolean); return movable(root,"shell").concat(d2); }
   return []; }
+window.voicingSet=voicingSet;
 const cw=App.screens.chords, cshow=cw.show;
 cw.show=function(b,p,el){ cshow.call(this,b,p,el); if(Inst.isBass()) return;
   const old=el.querySelector(".voicecard"); if(old) old.remove(); const mode=S.get("chMode2","explore"); if(mode!=="explore") return;

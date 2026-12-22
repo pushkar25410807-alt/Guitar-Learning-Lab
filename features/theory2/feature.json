@@ -1,0 +1,6 @@
+{
+  "name": "Scales, Chords and Keys with a pinned picture",
+  "about": "Scales, Chords and the circle of fifths (now Keys) laid out for a phone: the neck, the shape or the wheel stays pinned at the top and the choices sit in tabs under it, in Explore and in Practice. The earlier engine still does the work (keys, fingering, playback, scoring); this folder only redraws it. Remove this folder or take it out of features/enabled.json to go back to the earlier pages.",
+  "js": ["features/theory2/base.js", "features/theory2/scales.js", "features/theory2/chords.js", "features/theory2/keys.js"],
+  "css": ["features/theory2/theory2.css"]
+}
