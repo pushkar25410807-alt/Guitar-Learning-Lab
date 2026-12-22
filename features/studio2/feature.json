@@ -1,0 +1,6 @@
+{
+  "name": "Practice pages with a pinned picture, and header names on two rows",
+  "about": "Right hand, Strumming, Raga studio, Technique, Drills, Backing tracks and the Metronome: what you watch and the play controls stay pinned, the choices sit in tabs. Long header names use two rows at the same header height. Adds the ten-minute right-hand session. Needs theory2 for the shared neck and tabs. Take it out of features/enabled.json to go back to the earlier pages.",
+  "js": ["features/studio2/head.js", "features/studio2/hands.js", "features/studio2/raga.js", "features/studio2/technique.js", "features/studio2/drills.js", "features/studio2/tempo.js"],
+  "css": ["features/studio2/studio2.css"]
+}
