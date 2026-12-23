@@ -15,8 +15,11 @@ R2.inst=(st=base())=>Guitar.INSTR[st.inst]? st.inst : R2.appId();
 R2.def=()=>Guitar.INSTR[R2.inst()];
 const ACP={mic:"Microphone", piezo:"Piezo", mag:"Soundhole"};
 R2.ACP=ACP;
+/* the guitar's own Volume and Tone, like the knobs on a real one: 0 to 10, and 10 changes nothing */
+const knob=v=>v==null||isNaN(v)? 10 : Math.max(0,Math.min(10,+v));
+const kVol=v=>Math.pow(v/10,1.6), kTone=v=>v>=9.95? 20000 : 420*Math.pow(2,v*.48);
 R2.isAc=(id=R2.inst())=>/^(acoustic|classical)$/.test(Guitar.INSTR[id].fam);
-R2.opts=(st=base())=>({pickpos:st.pickpos||S.get("pickpos","bridge"), bstyle:Guitar.BSTYLE[st.bstyle]? st.bstyle : (Guitar.BSTYLE[S.get("bstyle","finger")]? S.get("bstyle","finger") : "finger"), apick:ACP[st.apick]&&!(st.apick==="mag"&&Guitar.INSTR[R2.inst(st)].fam==="classical")? st.apick : "mic"});
+R2.opts=(st=base())=>({gvol:knob(st.gvol), gtone:knob(st.gtone), pickpos:st.pickpos||S.get("pickpos","bridge"), bstyle:Guitar.BSTYLE[st.bstyle]? st.bstyle : (Guitar.BSTYLE[S.get("bstyle","finger")]? S.get("bstyle","finger") : "finger"), apick:ACP[st.apick]&&!(st.apick==="mag"&&Guitar.INSTR[R2.inst(st)].fam==="classical")? st.apick : "mic"});
 /* everything inside fn sees the rig's guitar as "the" guitar; it must not wait for anything */
 R2.as=fn=>{ const p0=Guitar._peek, l0=R2.L; R2.L=R2.opts(); Guitar._peek=R2.inst(); try{ return fn(); } finally { Guitar._peek=p0; R2.L=l0; } };
 const wrap=(k)=>{ const d=Object.getOwnPropertyDescriptor(Guitar,k).get; Object.defineProperty(Guitar,k,{configurable:true, enumerable:true, get(){ return R2.L? (k==="engine"? "real" : R2.L[k]) : d.call(Guitar); }}); };
@@ -81,7 +84,7 @@ Rig.ordered=function(st=this.state){ const a=o0.call(this,st); if(st.free||!R2.i
 function pickupFilters(c,ap){ const f=(t,fr,q,g)=>{ const b=c.createBiquadFilter(); b.type=t; b.frequency.value=fr; b.Q.value=q; b.gain.value=g||0; return b; };
   return ap==="piezo"? [f("highpass",110,.7), f("peaking",420,.9,-5), f("peaking",1700,1.1,5), f("highshelf",4200,.7,5)] : ap==="mag"? [f("peaking",240,.8,3.5), f("peaking",900,.9,1.5), f("lowpass",4300,.7)] : []; }
 function wireG(c, g, view, own){ const keep=c._rig; c._rig=g; R2.V=view; try{ own? R2.as(()=>w0.call(Rig,c)) : w0.call(Rig,c); } finally { R2.V=null; c._rig=keep; }
-  try{ g.pre.disconnect(); }catch(e){} let n=g.pre; if((own||R2.applied()&&!Rig._temp)&&R2.isAc()) pickupFilters(c,R2.opts().apick).forEach(x=>{ n.connect(x); n=x; g.live.push({output:x}); }); n.connect(g.inp); }
+  try{ g.pre.disconnect(); }catch(e){} let n=g.pre; if((own||R2.applied()&&!Rig._temp)&&R2.isAc()) pickupFilters(c,R2.opts().apick).forEach(x=>{ n.connect(x); n=x; g.live.push({output:x}); }); const o=R2.opts(), mine=own||R2.applied()&&!Rig._temp; g.gv=null; if(mine){ const t=c.createBiquadFilter(), v=c.createGain(); t.type="lowpass"; t.Q.value=.6; t.frequency.value=Math.min(kTone(o.gtone),c.sampleRate/2.2); v.gain.value=kVol(o.gvol); n.connect(t); t.connect(v); n=v; g.live.push({output:t},{output:v}); g.gv=[v,t]; } n.connect(g.inp); }
 function make(c){ const inp=c.createGain(), lim=c.createDynamicsCompressor(), master=c.createGain(); lim.threshold.value=-6; lim.knee.value=4; lim.ratio.value=16; lim.attack.value=.002; lim.release.value=.15; master.gain.value=.95; lim.connect(master); master.connect(c.destination); return {inp, lim, master, pre:c.createGain(), live:[], inst:{}}; }
 Rig.wire=function(c){ if(!c._rig) return; if(!c._rig.pre) c._rig.pre=c.createGain(); wireG(c,c._rig,appView(),false); if(c._rigL) wireG(c,c._rigL,R2.active(base()),true); };
 Rig.input=function(c){ if(!c._rig) this.setup(c);
@@ -96,11 +99,13 @@ document.addEventListener("screen",()=>{ if(App.cur!=="rig"){ R2.want=false; R2.
 Rig.setParam=function(id,k,v){ const st=base(), it=st.items.find(x=>x.id===id); if(!it) return; const old=Object.assign({},it.p); it.p[k]=v; S.set("rig",st); if(st.bypass||!it.on) return;
   const c=live(); if(!c||!c._rig) return; if(k==="model") return Rig.rebuild();
   const gs=[c._rigL, R2.applied()&&!this._temp? c._rig : null].filter(Boolean); if(!gs.every(g=>{ const n=g.inst[id]; return !n||!n.update||n.update(it.p,old); })) this.rebuild(); };
+/* Volume or Tone on the rig's guitar, heard at once */
+R2.setKnob=function(k,v){ const st=base(); st[k]=knob(v); S.set("rig",st); const c=live(); if(!c) return; [c._rigL,c._rig].forEach(g=>{ if(!g||!g.gv) return; const t=c.currentTime; g.gv[0].gain.setTargetAtTime(kVol(knob(st.gvol)),t,.02); g.gv[1].frequency.setTargetAtTime(Math.min(kTone(knob(st.gtone)),c.sampleRate/2.2),t,.02); }); };
 const a0=Rig.add; Rig.add=function(type,at){ const it=a0.call(this,type,at); const st=base(), x=st.items.find(y=>y.id===it.id);
   if(x&&!x.p._m&&G[type].models){ const m=type==="mic"? (R2.isAc()&&!st.items.some(y=>y.type==="amp")? 1 : 0) : R2.bestModel(type); if(Math.round(x.p.model||0)!==m){ x.p.model=m; this.save(st); } } return x||it; };
 /* a ready-made sound brings the guitar it was made for */
-const p0=Rig.preset; Rig.preset=function(key){ const pr=this.PRESETS[key]; if(!pr) return; const st=base(); if(key==="natural"){ st.items=[]; st.preset=key; st.out="phones"; st.bypass=false; S.set("rig",st); this.rebuild(); return; }
-  if(pr.inst&&Guitar.INSTR[pr.inst]&&pr.inst!==R2.inst()) R2.setInst(pr.inst); if(pr.opt){ const s2=base(); Object.assign(s2,pr.opt); S.set("rig",s2); } p0.call(this,key); };
+const p0=Rig.preset; Rig.preset=function(key){ const pr=this.PRESETS[key]; if(!pr) return; const st=base(); if(key==="natural"){ st.items=[]; st.preset=key; st.out="phones"; st.bypass=false; st.gvol=st.gtone=10; S.set("rig",st); this.rebuild(); return; }
+  if(pr.inst&&Guitar.INSTR[pr.inst]&&pr.inst!==R2.inst()) R2.setInst(pr.inst); { const s2=base(); Object.assign(s2,{gvol:10,gtone:10},pr.opt||{}); S.set("rig",s2); } p0.call(this,key); };
 Rig.saveUser=function(name){ const u=this.userPresets(), st=base(); u[name]={name, items:st.items.map(x=>[x.type,Object.assign({},x.p)]), out:st.out, inst:R2.inst(st), opt:R2.opts(st)}; S.set("rigUser",u); this.PRESETS["u:"+name]=u[name]; };
 Rig.chainText=function(){ const st=R2.active(base()), id=R2.inst(st), d=Guitar.INSTR[id], o=R2.opts(st);
   const how=d.pick? ` (${o.pickpos} pickup)` : R2.isAc(id)&&o.apick!=="mic"? ` (${ACP[o.apick].toLowerCase()} pickup)` : "";

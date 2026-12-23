@@ -35,6 +35,7 @@ function why(key,f){ const t=key.split(":")[0];
   if(key==="cab:5") return ["It plays everything evenly, so you miss the colour of a normal speaker for this instrument."];
   return null; }
 const reason=(key,f=famOf())=>{ const o=R2.fit(key,f), std=R2.orig(key,f); if(o!==std) return [o===0? `You marked this as not used with ${an(f)}.` : `You marked this as unusual with ${an(f)}.`]; return why(key,f)||[o===0? `Players don't normally use this with ${an(f)}.` : `Not common with ${an(f)}, but some players use it.`]; };
+R2.words={an, short, reason:(k,f)=>reason(k,f), kname:k=>kname(k), keyFor:t=>keyFor(t), fam:famOf};
 const kname=key=>{ const [t,m]=key.split(":"); return m==null? G[t].name : t==="amp"? G[t].models[m]+" amp" : G[t].models[m]+" cabinet"; };
 const pic=(t,it,no)=>h("div",{class:"r2-pic"+(no?" no":""), html:`<svg viewBox="0 0 100 100" aria-hidden="true">${art(t,it)}</svg>`});
 const keyFor=type=>G[type].models&&type!=="mic"? type+":"+R2.bestModel(type) : type;

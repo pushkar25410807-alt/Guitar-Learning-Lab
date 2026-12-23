@@ -14,7 +14,7 @@ const ON=()=>S.get("hdrSpin", true);
 const reduce=()=>document.documentElement.dataset.motion==="reduce" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 let THREE=null, R=null, scene=null, cam=null, cv=null, cur=null, curId="", models={}, raf=0, last=0, failed=false, t0=performance.now();
 
-async function boot(){ if(THREE||failed) return !!THREE;
+async function boot(){ if(R||failed) return !!R;
   try{ THREE=await import(new URL("features/lesson-player/three.module.min.js", location.href).href);
     cv=document.createElement("canvas"); cv.className="hx-spin";
     R=new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true}); R.setPixelRatio(Math.min(3, devicePixelRatio||1)); R.setSize(70,70,false); R.outputColorSpace=THREE.SRGBColorSpace;
@@ -22,7 +22,7 @@ async function boot(){ if(THREE||failed) return !!THREE;
     const k=new THREE.DirectionalLight(0xffffff,2.2); k.position.set(1.5,2,3); scene.add(k); const rim=new THREE.DirectionalLight(0xffd9a0,1.2); rim.position.set(-2,1,-2); scene.add(rim);
     cam=new THREE.PerspectiveCamera(22,1,.1,20); cam.position.set(0,-0.02,2.55); cam.lookAt(0,-0.02,0);
     return true; }catch(e){ failed=true; THREE=null; return false; } }
-async function model(id){
+async function model(id, sharp=1){
     const PW=240, PH=640, svg=Guitar.art(id,{w:PW,h:PH});
     const img=new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"')); await img.decode();
     const c=document.createElement('canvas'); c.width=PW; c.height=PH; const g=c.getContext('2d'); g.drawImage(img,0,0,PW,PH);
@@ -47,7 +47,8 @@ async function model(id){
     if(acoustic||hollow){ for(let x=0;x<PW;x+=2){ b2.fillStyle=`rgba(40,20,5,${0.05+0.08*Math.abs(Math.sin(x*0.21))})`; b2.fillRect(x,0,1,PH);} b2.fillStyle='rgba(240,220,180,.5)'; b2.fillRect(PW/2-1,yb,2,PH-yb); }
     b2.fillStyle='#5a3a20'; b2.fillRect(PW/2-PW*0.06,0,PW*0.12,yb+20);   // back of the neck
     b2.globalCompositeOperation='destination-in'; b2.drawImage(c,0,0);
-    const tf=new THREE.CanvasTexture(c), tb=new THREE.CanvasTexture(bc); [tf,tb].forEach(t=>{ t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; });
+    let cf=c; if(sharp>1){ cf=document.createElement('canvas'); cf.width=PW*sharp; cf.height=PH*sharp; const i2=new Image(); i2.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Guitar.art(id,{w:PW*sharp,h:PH*sharp}).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"')); await i2.decode(); cf.getContext('2d').drawImage(i2,0,0,cf.width,cf.height); }
+    const tf=new THREE.CanvasTexture(cf), tb=new THREE.CanvasTexture(bc); [tf,tb].forEach(t=>{ t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; });
     const side=new THREE.MeshStandardMaterial({color:body.clone().multiplyScalar(0.55), roughness:.4});
     const neckD=10, bodyD= acoustic? 46 : hollow? 32 : 20;
     const grp=new THREE.Group();
@@ -55,12 +56,14 @@ async function model(id){
     add(outline,neckD,-neckD/2); add(bodyPts,bodyD,-bodyD/2);
     const cap=(tex,z,flip)=>{ const geo=new THREE.ShapeGeometry(shape(flip? bodyPts.length? outline : outline : outline)); const uv=geo.attributes.uv; const pos=geo.attributes.position; for(let i=0;i<uv.count;i++){ uv.setXY(i, pos.getX(i)/PW, pos.getY(i)/PH); }
       const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex, roughness:.3, metalness:.05, transparent:true, alphaTest:.3, side:THREE.FrontSide})); m.position.z=z; if(flip){ m.rotation.y=Math.PI; m.position.x=PW; } grp.add(m); return m; };
-    const zf=bodyD/2+1.7, zb=-(bodyD/2+1.7); cap(tf,zf,false); cap(tb,zb,true);
+    const zf=bodyD/2+1.7, zb=-(bodyD/2+1.7); const cf0=cap(tf,zf,false); cap(tb,zb,true); if(sharp>1){ const geo=new THREE.ShapeGeometry(shape(bodyPts)), uv=geo.attributes.uv, pos=geo.attributes.position; for(let i=0;i<uv.count;i++) uv.setXY(i,pos.getX(i)/PW,pos.getY(i)/PH); cf0.geometry.dispose(); cf0.geometry=geo; }   // seen from the side, the neck must not float in front of itself
     // the face of the body sits higher than the neck, so lift the neck part of the front texture onto the neck top: draw it twice
     const nf=cap(tf,neckD/2+1.7,false); nf.renderOrder=-1;
     grp.children.forEach(m=>m.position.x-= PW/2); grp.position.y=-PH/2;
     const piv=new THREE.Group(); piv.add(grp); piv.scale.setScalar(1/PH); return piv; }
 
+/* the same model for other rooms (My rig): sharper face, one unit tall */
+Guitar.model3d=async(T,id)=>{ const keep=THREE; THREE=T; try{ return await model(id,3); } finally { THREE=keep||T; } };
 async function show(){ if(!ON() || failed) return detach();
   if(!await boot()) return;
   const id=Guitar.id;
@@ -72,7 +75,7 @@ async function show(){ if(!ON() || failed) return detach();
   frame(performance.now()); loop(); }
 function detach(){ cancelAnimationFrame(raf); raf=0; document.querySelectorAll(".hx-ctr.spin3d").forEach(c=>c.classList.remove("spin3d")); if(cv && cv.parentNode) cv.remove(); }
 function frame(now){ if(!cur) return; const t=(now-t0)/1000; cur.rotation.y= reduce()? 0 : t/PERIOD*Math.PI*2; cur.rotation.x= reduce()? 0 : 0.06*Math.sin(t*0.9); R.render(scene,cam); }
-function loop(){ if(raf) return; const tick=now=>{ raf=0; if(document.hidden || reduce() || !ON() || !cv || !cv.parentNode) return; if(now-last>=33){ last=now; frame(now); } raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick); }
+function loop(){ if(raf) return; const tick=now=>{ raf=0; if(document.hidden || reduce() || !ON() || !cv || !cv.parentNode) return; if(now-last>=33 && !document.body.classList.contains('rr-open')){ last=now; frame(now); } raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick); }
 
 document.addEventListener("guitarchange", ()=>setTimeout(show, 0));
 document.addEventListener("screen", ()=>setTimeout(show, 0));
