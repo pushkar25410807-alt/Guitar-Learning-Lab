@@ -10,6 +10,9 @@ export async function attach({ THREE, scene, floor }){
   /* the rug chosen in Settings → Studio room: a picture that travels with the room file, or the ivory weave drawn here ("weave") */
   let RUG="facets"; try{ RUG=App.S.get("lessonRug","facets"); }catch(e){}
   const rugPic= RUG==="facets"||RUG==="ripples"? new THREE.TextureLoader().loadAsync(new URL(`rug_${RUG}.webp`, import.meta.url).href).catch(()=>null) : null, late=new Promise(r=>setTimeout(r,8000,null));   // no picture (or a stuck one): the drawn rug
+  /* the planter's pattern (hexagons, diamonds, wave; "plain" is the ribbed black one drawn here): its face, and the light that creeps up it from the LED */
+  let PAT="hexagons"; try{ PAT=App.S.get("lessonPlanterPattern","hexagons"); }catch(e){}
+  const patPics= ["hexagons","diamonds","wave"].includes(PAT)? Promise.all(["planter_","planter_glow_"].map(f=>new THREE.TextureLoader().loadAsync(new URL(`${f}${PAT}.webp`, import.meta.url).href))).catch(()=>null) : null;
   const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL("room.glb", import.meta.url).href);
   const room=new THREE.Scene(); room.add(gltf.scene);
   gltf.scene.traverse(o=>{ if(!o.isMesh) return; o.frustumCulled=true;
@@ -25,7 +28,7 @@ export async function attach({ THREE, scene, floor }){
     const PDX=0.03;
     eraseStandShadow(THREE, gltf.scene, PDX);
     gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } }); }
-  lamps(THREE, gltf.scene, await (rugPic&&Promise.race([rugPic,late])));
+  lamps(THREE, gltf.scene, await (rugPic&&Promise.race([rugPic,late])), await (patPics&&Promise.race([patPics,late])));
   /* wall art: the record clock (default) or the three canvases, chosen in Settings → Studio room */
   try{ if(window.App && App.S && App.S.get("lessonWall","clock")==="clock") recordClock(THREE, gltf.scene); }catch(e){ console.warn("room: record clock skipped", e); }
   /* the props (guitars, plant, canvases) are lit like the teacher */
@@ -93,7 +96,7 @@ function glowTex(THREE, kind, rgb){ const c=document.createElement("canvas"); c.
       gr.addColorStop(0,`rgba(${r},${gg},${b},0)`); gr.addColorStop(e,`rgba(${r},${gg},${b},${fall})`); gr.addColorStop(1-e,`rgba(${r},${gg},${b},${fall})`); gr.addColorStop(1,`rgba(${r},${gg},${b},0)`);
       g.fillStyle=gr; g.fillRect(0,y,256,1); } }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; }
-function lamps(THREE, root, rugTex){
+function lamps(THREE, root, rugTex, pat){
   const warm=new THREE.Color(`rgb(${WARM.join(",")})`);
   const add=(geo,mat,x,y,z)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); root.add(m); return m; };
   const glow=(tex,w,h,x,y,z,op,tint)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:tex, transparent:true, opacity:op, blending: tint? THREE.NormalBlending : THREE.AdditiveBlending, depthWrite:false, toneMapped:false})); m.position.set(x,y,z); m.renderOrder=2; root.add(m); return m; };
@@ -107,7 +110,7 @@ function lamps(THREE, root, rugTex){
   // a light's colour now: null for warm white, else a function filling a colour (cycling, or one steady colour of the twelve)
   const lightFn=(mode,h,shift)=> mode==="color"? (o,soft)=>cycleColor(THREE,o,soft,shift) : mode==="solid"? (o,soft)=>solidColor(THREE,o,soft,h) : null;
   const LAMP_F=lightFn(pref("lessonLamp"),hue("lessonLampHue"),0), PLANT_F=lightFn(pref("lessonPlanter"),hue("lessonPlanterHue"),0.5), LAMP_C=!!LAMP_F;
-  ledPlanter(THREE, root, PLANT_F);
+  ledPlanter(THREE, root, PLANT_F, pat);
   const PLANT=pref("lessonPlant"); if(PLANT==="zz"||PLANT==="areca"){ try{ newPlant(THREE, root, PLANT); }catch(e){ console.warn("room: plant skipped", e); } }
   rug(THREE, root, 1, rugTex);   // the area rug under the teacher
   /* floor lamp */
@@ -230,7 +233,7 @@ function cycleColor(THREE, out, soft=0.35, shift=0){ const _pal=_pals[soft]||(_p
 /* LED planter: a square planter where the pot stood — ribbed black for the top 80%, a glowing LED band for the
    bottom 20% that lights the floor and the wall behind. steady warm white, or the colour cycle (Settings). */
 function solidColor(THREE, out, soft, i){ return out.set(CYCLE_PAL[((i|0)%12+12)%12]).lerp(new THREE.Color(1,1,1),soft); }
-function ledPlanter(THREE, root, colour){
+function ledPlanter(THREE, root, colour, pat){
   let pot=null, soil=null; root.traverse(o=>{ if(!o.isMesh) return; const n=o.material&&o.material.name; if(n==="pot") pot=o; if(n==="soil") soil=o; });
   if(!pot) return; root.updateMatrixWorld(true);   // the plant was just shifted: use where it is now, not where it was
   pot.geometry.computeBoundingBox(); const bb=pot.geometry.boundingBox.clone().applyMatrix4(pot.matrixWorld);
@@ -242,7 +245,9 @@ function ledPlanter(THREE, root, colour){
   const rc=document.createElement("canvas"); rc.width=256; rc.height=64; const rg=rc.getContext("2d"); rg.fillStyle="#16171a"; rg.fillRect(0,0,256,64);
   for(let x=0;x<256;x+=8){ const gr=rg.createLinearGradient(x,0,x+8,0); gr.addColorStop(0,"#0e0f11"); gr.addColorStop(.45,"#2a2c31"); gr.addColorStop(1,"#0e0f11"); rg.fillStyle=gr; rg.fillRect(x,0,8,64); }
   const rib=new THREE.CanvasTexture(rc); rib.wrapS=rib.wrapT=THREE.RepeatWrapping; rib.repeat.set(4,1); try{ rib.colorSpace=THREE.SRGBColorSpace; }catch(e){}
-  const body=new THREE.Mesh(new THREE.BoxGeometry(S,HT-LB,S), new THREE.MeshStandardMaterial({map:rib, bumpMap:rib, bumpScale:0.002, roughness:.6, metalness:.25}));
+  // a patterned planter: the relief is already lit in its picture; the sides are a little darker than the front
+  const patFaces=()=>{ pat[0].colorSpace=THREE.SRGBColorSpace; pat[0].anisotropy=8; const f=a=>new THREE.MeshBasicMaterial({map:pat[0], color:new THREE.Color(a,a,a), toneMapped:false}), side=f(.75), dark=new THREE.MeshBasicMaterial({color:0x101114}); return [side,side,dark,dark,f(1.12),dark]; };
+  const body=new THREE.Mesh(new THREE.BoxGeometry(S,HT-LB,S), pat? patFaces() : new THREE.MeshStandardMaterial({map:rib, bumpMap:rib, bumpScale:0.002, roughness:.6, metalness:.25}));
   body.position.set(cx, LB+(HT-LB)/2, cz); root.add(body);
   const top=new THREE.Mesh(new THREE.BoxGeometry(S-0.012,0.004,S-0.012), new THREE.MeshStandardMaterial({color:0x2e2117, roughness:1})); top.position.set(cx,HT-0.012,cz); root.add(top);   // soil
   // LED band
@@ -258,6 +263,7 @@ function ledPlanter(THREE, root, colour){
   [wallTint,wallCore].forEach((m,i)=>{ m.position.set(cx,LB*0.6+0.06,-1.656+i*0.001); m.renderOrder=2; root.add(m); });
   const halo=G(S*1.9,LB*3.2,0.5,THREE.AdditiveBlending); halo.position.set(cx,LB/2,cz+S/2+0.01); halo.renderOrder=2; root.add(halo);
   const glows=[floorTint,floorCore,wallTint,wallCore,halo];
+  if(pat){ const up=G(S,HT-LB,0.55,THREE.AdditiveBlending); pat[1].colorSpace=THREE.SRGBColorSpace; up.material.map=pat[1]; up.position.set(cx,LB+(HT-LB)/2,cz+S/2+0.001); up.renderOrder=3; root.add(up); glows.push(up); }
   if(colour){ const c=new THREE.Color(); band.frustumCulled=false; const cs=new THREE.Color(); band.onBeforeRender=()=>{ colour(c,0.35); ledM.color.copy(colour(cs,0.12));   /* half a cycle from the lamp: the opposite colour */ glows.forEach(m=>m.material.color.copy(c).multiplyScalar(0.9)); }; }
 }
 

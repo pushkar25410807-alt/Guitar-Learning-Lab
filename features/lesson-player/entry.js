@@ -135,12 +135,15 @@ st.build=function(b,p,el){ sb.call(this,b,p,el);
   const plant=App.chips([["snake","Snake plant"],["zz","ZZ plant"],["areca","Areca palm"]], S.get("lessonPlant","snake"), v=>S.set("lessonPlant", v));
   /* the rug under the teacher */
   const rugs=App.chips([["facets","Stone facets"],["ripples","Sand ripples"],["weave","Ivory weave"]], S.get("lessonRug","facets"), v=>S.set("lessonRug", v));
+  /* the planter's pattern */
+  const pots=App.chips([["hexagons","Hexagons"],["diamonds","Diamond studs"],["wave","Sound wave"],["plain","Plain"]], S.get("lessonPlanterPattern","hexagons"), v=>S.set("lessonPlanterPattern", v));
   b.appendChild(offlineCard());
   b.appendChild(card(h2row("Studio room"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:"Show the studio room behind the teacher. Turn off for a plain background."}), rsw),
     h("span",{class:"lbl2", text:"On the back wall"}), wall, h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Record clock: a vinyl record clock with a sound wave, showing your phone's time."}),
     h("span",{class:"lbl2", text:"Floor lamp light"}), lightPick("lessonLamp","lessonLampHue"),
     h("span",{class:"lbl2", text:"Rug"}), rugs,
     h("span",{class:"lbl2", text:"Plant"}), plant,
+    h("span",{class:"lbl2", text:"Planter pattern"}), pots,
     h("span",{class:"lbl2", text:"Planter light"}), lightPick("lessonPlanter","lessonPlanterHue"),
     h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Colour cycle: a slow change through 12 colours, each held for 4 seconds. Steady colour: pick one of the 12."}))); };
 })();
