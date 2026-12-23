@@ -105,6 +105,7 @@ function lamps(THREE, root){
   const lightFn=(mode,h,shift)=> mode==="color"? (o,soft)=>cycleColor(THREE,o,soft,shift) : mode==="solid"? (o,soft)=>solidColor(THREE,o,soft,h) : null;
   const LAMP_F=lightFn(pref("lessonLamp"),hue("lessonLampHue"),0), PLANT_F=lightFn(pref("lessonPlanter"),hue("lessonPlanterHue"),0.5), LAMP_C=!!LAMP_F;
   ledPlanter(THREE, root, PLANT_F);
+  const PLANT=pref("lessonPlant"); if(PLANT==="zz"||PLANT==="areca"){ try{ newPlant(THREE, root, PLANT); }catch(e){ console.warn("room: plant skipped", e); } }
   rug(THREE, root, 1);   // the ivory area rug under the teacher (style 2, terracotta, is kept for later)
   /* floor lamp */
   const LG=(...a)=>{ const m=glow(...a); lampGlows.push(m); return m; };
@@ -138,6 +139,52 @@ function lamps(THREE, root){
      // the strip's own glow
   }
 }
+
+/* Plant choices (Settings → Studio room): the snake plant from the room file is the default; the ZZ plant and the areca palm are
+   built here, in the same planter, and draw as two small meshes each. */
+/* many small parts drawn as one mesh, with a colour on every point */
+function bag(THREE){ const P=[],C=[],I=[]; return { P,C,I, v(p,c){ P.push(p.x,p.y,p.z); C.push(c.r,c.g,c.b); return P.length/3-1; }, t(a,b,c){ I.push(a,b,c); },
+  tube(pts,rad,col,seg=7){ let prev=null; const N=new THREE.Vector3(), B=new THREE.Vector3(), T=new THREE.Vector3(), q=new THREE.Vector3(); pts.forEach((p,i)=>{ T.subVectors(pts[Math.min(pts.length-1,i+1)],pts[Math.max(0,i-1)]).normalize(); N.set(0,0,1).cross(T); if(N.lengthSq()<1e-4) N.set(1,0,0); N.normalize(); B.crossVectors(T,N);
+      const ring=[]; for(let k=0;k<seg;k++){ const a=k/seg*Math.PI*2; q.copy(p).addScaledVector(N,Math.cos(a)*rad(i/(pts.length-1))).addScaledVector(B,Math.sin(a)*rad(i/(pts.length-1))); ring.push(this.v(q,col(i/(pts.length-1)))); }
+      if(prev) for(let k=0;k<seg;k++){ const k2=(k+1)%seg; this.t(prev[k],prev[k2],ring[k]); this.t(ring[k],prev[k2],ring[k2]); } prev=ring; }); },
+  mesh(mat){ const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(P,3)); g.setAttribute("color",new THREE.Float32BufferAttribute(C,3)); g.setIndex(I); g.computeVertexNormals(); return new THREE.Mesh(g,mat); } }; }
+
+function newPlant(THREE, root, kind){ const V=(x,y,z)=>new THREE.Vector3(x,y,z), CX=0.745, CZ=-1.35, SY=0.288, BACK=-1.63;
+  root.traverse(o=>{ if(o.isMesh&&/^snake2?$/.test((o.material&&o.material.name)||"")) o.visible=false; });
+  let sd=kind==="zz"?11:5; const rnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; }, rr=(a,b)=>a+(b-a)*rnd(), col=h=>new THREE.Color(h), mix=(a,b,t)=>a.clone().lerp(b,Math.max(0,Math.min(1,t)));
+  const leaves=bag(THREE), stems=bag(THREE);
+  const keep=p=>{ if(p.z<BACK) p.z=BACK+(p.z-BACK)*0.05; return p; };                        // never through the wall
+  if(kind==="zz"){
+    /* glossy pointed leaves in two rows up thick stalks: deep green below, fresh lime at the young tips */
+    const deep=col("#17502a"), mid=col("#38903a"), lime=col("#93cf45");
+    const leaf=(o,dir,side,L,W,c)=>{ const n=7, up=V().crossVectors(side,dir).normalize(), mids=[],l=[],r=[]; for(let i=0;i<=n;i++){ const t=i/n, w=W*Math.pow(Math.sin(Math.PI*Math.pow(t,0.8)),0.85)*(t>0.97?0:1), p=o.clone().addScaledVector(dir,L*t).addScaledVector(up,-L*0.14*t*t);
+        const shade=mix(c,lime,t*0.16); mids.push(leaves.v(keep(p.clone()),shade.clone().multiplyScalar(1.18))); l.push(leaves.v(keep(p.clone().addScaledVector(side,w).addScaledVector(up,w*0.34)),shade)); r.push(leaves.v(keep(p.clone().addScaledVector(side,-w).addScaledVector(up,w*0.34)),shade.clone().multiplyScalar(0.86)));
+        if(i){ leaves.t(mids[i-1],l[i-1],l[i]); leaves.t(mids[i-1],l[i],mids[i]); leaves.t(mids[i-1],r[i],r[i-1]); leaves.t(mids[i-1],mids[i],r[i]); } } };
+    //           angle, lean, height, leaf pairs
+    const ST=[[2.0,.10,.66,9],[0.35,.22,.52,7],[3.5,.26,.47,7],[5.2,.24,.44,6],[1.1,.30,.38,6],[4.3,.34,.33,5],[2.8,.36,.36,5],[6.0,.36,.30,5],[4.75,.16,.56,8],[0.9,.12,.58,7],[2.4,.44,.26,4],[5.6,.46,.25,4]];
+    ST.forEach(([a,lean,H,np],si)=>{ const dx=Math.cos(a), dz=Math.sin(a), bx=CX+dx*rr(.015,.055), bz=CZ+dz*rr(.015,.055); const at=t=>keep(V(bx+dx*H*lean*(0.35*t+0.85*t*t), SY+H*t*(1-lean*0.16*t), bz+dz*H*lean*(0.35*t+0.85*t*t)));
+      const pts=[]; for(let i=0;i<=9;i++) pts.push(at(i/9)); const age=1-H/0.66; stems.tube(pts, t=>0.0095*(1-t)*(1-t*0.2)+0.0032, t=>mix(col("#5a4526"),col("#5f7f36"),t*1.5));
+      const turn=a+Math.PI/2+rr(-.5,.5);
+      for(let k=0;k<np;k++){ const t=0.26+0.70*(k+.5)/np, o=at(t), T=at(Math.min(1,t+.05)).sub(at(t-.05)).normalize(); const tw=turn+(k%2?0.42:-0.1)+rr(-.2,.2); const out=V(Math.cos(tw),0,Math.sin(tw)); out.addScaledVector(T,-out.dot(T)).normalize();
+        const size=(0.074+0.052*Math.sin(Math.PI*(0.2+0.72*t)))*rr(1.04,1.24), young=Math.max(0,(t-.55)*1.5)*(si%3===0||si===9?1:.45);
+        [1,-1].forEach(sg=>{ const d=out.clone().multiplyScalar(sg*(0.80-0.28*t)).addScaledVector(T,0.52+0.42*t).normalize(); const side=V().crossVectors(d,T).normalize(); const inner=Math.min(1,(o.y-SY)/0.22); const c=mix(mix(deep,mid,rr(.15,.85)),lime,young*.75).multiplyScalar(0.6+0.4*inner); leaf(o,d,side,size,size*0.262,c); }); }
+      const T=at(1).sub(at(.93)).normalize(), side=V(Math.cos(turn),0,Math.sin(turn)); side.addScaledVector(T,-side.dot(T)).normalize(); leaf(at(1),T,side,0.095,0.022,mix(mid,lime,.7)); });
+  } else {
+    /* areca: a clump of slim canes, each opening into a feathered, arching frond */
+    const dark=col("#1d4f22"), green=col("#3f8a2f"), light=col("#8dbb3c");
+    const frond=(az,H,reach,droop,nL,LL,bx,bz,tone)=>{ const dx=Math.cos(az), dz=Math.sin(az); const at=t=>keep(V(bx+dx*reach*Math.pow(t,2.1), SY+H*(t-droop*Math.pow(t,3.2)), bz+dz*reach*Math.pow(t,2.1)));
+      const pts=[]; for(let i=0;i<=16;i++) pts.push(at(i/16)); stems.tube(pts, t=>0.0072*(1-t)+0.0014, t=>t<.12? mix(col("#8a5f2c"),col("#7f9a3c"),t/.12) : mix(col("#7f9a3c"),col("#a9bd57"),t),6);
+      const t0=0.44; for(let i=0;i<nL;i++){ const u=i/(nL-1), t=t0+(1-t0)*u, o=at(t), T=at(Math.min(1,t+.02)).sub(at(t-.02)).normalize(); let S=V().crossVectors(T,V(0,1,0)); if(S.lengthSq()<1e-3) S=V(-dz,0,dx); S.normalize(); const N=V().crossVectors(S,T).normalize();
+        const len=LL*1.14*Math.pow(Math.sin(Math.PI*(0.13+0.80*u)),0.75)*rr(.93,1.07), fw=0.45+0.75*u, w=0.0062*(0.75+0.45*Math.sin(Math.PI*u));
+        [1,-1].forEach(sg=>{ const d=S.clone().multiplyScalar(sg).addScaledVector(T,fw).addScaledVector(N,0.32).normalize(), W=V().crossVectors(d,N).normalize(); const inner=Math.min(1,Math.max(0,(o.y-SY-.12)/.5)); const c=mix(mix(dark,green,tone*rr(.7,1.2)),light,u*.45*tone+rr(-.05,.1)).multiplyScalar(.55+.45*inner);
+          let pa=-1,pb=-1; const m=4; for(let k=0;k<=m;k++){ const q=k/m, ww=w*(q<.25? .55+1.8*q : (1-q)/.75), p=o.clone().addScaledVector(d,len*q); p.y-=len*0.46*q*q; const cc=mix(c,light,q*.28), a1=leaves.v(keep(p.clone().addScaledVector(W,ww)),cc), b1=leaves.v(keep(p.clone().addScaledVector(W,-ww).addScaledVector(N,ww*.5)),cc.clone().multiplyScalar(.88)); if(k){ leaves.t(pa,pb,a1); leaves.t(a1,pb,b1); } pa=a1; pb=b1; } }); } };
+    //        direction, height, reach, droop, leaflets, leaflet length
+    const FR=[[1.7,1.06,.10,.10,30,.20],[2.6,.98,.26,.20,30,.20],[.5,1.0,.30,.18,30,.21],[4.4,1.0,.16,.14,28,.19],[3.4,.86,.30,.30,28,.19],[1.1,.84,.30,.30,28,.19],[5.8,.86,.36,.28,28,.20],[2.1,.72,.34,.40,26,.18],[3.0,.66,.32,.48,24,.17],[.0,.70,.42,.42,26,.19],[1.5,.60,.34,.46,24,.17],[5.2,.68,.24,.36,24,.17],[2.7,.44,.27,.56,18,.12],[.7,.46,.32,.54,18,.13],[4.9,1.08,.12,.12,30,.21],[.2,.90,.36,.26,30,.21],[1.9,.92,.22,.24,30,.20],[5.5,.76,.34,.34,28,.19],[3.8,.76,.24,.36,26,.18],[1.3,.52,.36,.50,22,.16],[.4,.58,.42,.48,24,.17]];
+    FR.forEach(([az,H,re,dr,n,L],i)=>{ const q=i*2.4, r=0.012+0.052*((i*0.37)%1); frond(az,H*0.84,re,dr,n,L,CX+Math.cos(q)*r,CZ+Math.sin(q)*r,0.55+0.6*((i*.61)%1)); });
+    for(let i=0;i<7;i++){ const q=i*.9+.3, r=.05, h=rr(.22,.36), x=CX+Math.cos(q)*r, z=CZ+Math.sin(q)*r; stems.tube([V(x,SY,z),V(x+Math.cos(q)*.006,SY+h*.5,z+Math.sin(q)*.006),V(x+Math.cos(q)*.02,SY+h,z+Math.sin(q)*.02)], t=>.0095-.0045*t, t=>t<.3? mix(col("#8a5f2c"),col("#8fa045"),t/.3) : mix(col("#8fa045"),col("#6f9438"),t),7); }
+  }
+  const lm=leaves.mesh(new THREE.MeshStandardMaterial({vertexColors:true, side:THREE.DoubleSide, roughness:kind==="zz"?.34:.55, metalness:0})); lm.name=kind+"_leaves"; root.add(lm);
+  const sm=stems.mesh(new THREE.MeshStandardMaterial({vertexColors:true, side:THREE.DoubleSide, roughness:.6})); sm.name=kind+"_stems"; root.add(sm); }
 
 /* Area rug under the teacher: an abstract, distressed weave — cream ground with brushed horizontal streaks of grey,
    taupe, sand and a little rust, and a fine woven grain. Drawn once into a texture. */
