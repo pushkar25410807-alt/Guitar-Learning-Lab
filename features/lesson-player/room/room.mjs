@@ -7,6 +7,9 @@
 import { GLTFLoader, MeshoptDecoder } from "../avatar2/gltf.js";
 
 export async function attach({ THREE, scene, floor }){
+  /* the rug chosen in Settings → Studio room: a picture that travels with the room file, or the ivory weave drawn here ("weave") */
+  let RUG="facets"; try{ RUG=App.S.get("lessonRug","facets"); }catch(e){}
+  const rugPic= RUG==="facets"||RUG==="ripples"? new THREE.TextureLoader().loadAsync(new URL(`rug_${RUG}.webp`, import.meta.url).href).catch(()=>null) : null, late=new Promise(r=>setTimeout(r,8000,null));   // no picture (or a stuck one): the drawn rug
   const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL("room.glb", import.meta.url).href);
   const room=new THREE.Scene(); room.add(gltf.scene);
   gltf.scene.traverse(o=>{ if(!o.isMesh) return; o.frustumCulled=true;
@@ -22,7 +25,7 @@ export async function attach({ THREE, scene, floor }){
     const PDX=0.03;
     eraseStandShadow(THREE, gltf.scene, PDX);
     gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } }); }
-  lamps(THREE, gltf.scene);
+  lamps(THREE, gltf.scene, await (rugPic&&Promise.race([rugPic,late])));
   /* wall art: the record clock (default) or the three canvases, chosen in Settings → Studio room */
   try{ if(window.App && App.S && App.S.get("lessonWall","clock")==="clock") recordClock(THREE, gltf.scene); }catch(e){ console.warn("room: record clock skipped", e); }
   /* the props (guitars, plant, canvases) are lit like the teacher */
@@ -90,7 +93,7 @@ function glowTex(THREE, kind, rgb){ const c=document.createElement("canvas"); c.
       gr.addColorStop(0,`rgba(${r},${gg},${b},0)`); gr.addColorStop(e,`rgba(${r},${gg},${b},${fall})`); gr.addColorStop(1-e,`rgba(${r},${gg},${b},${fall})`); gr.addColorStop(1,`rgba(${r},${gg},${b},0)`);
       g.fillStyle=gr; g.fillRect(0,y,256,1); } }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; }
-function lamps(THREE, root){
+function lamps(THREE, root, rugTex){
   const warm=new THREE.Color(`rgb(${WARM.join(",")})`);
   const add=(geo,mat,x,y,z)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); root.add(m); return m; };
   const glow=(tex,w,h,x,y,z,op,tint)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:tex, transparent:true, opacity:op, blending: tint? THREE.NormalBlending : THREE.AdditiveBlending, depthWrite:false, toneMapped:false})); m.position.set(x,y,z); m.renderOrder=2; root.add(m); return m; };
@@ -106,7 +109,7 @@ function lamps(THREE, root){
   const LAMP_F=lightFn(pref("lessonLamp"),hue("lessonLampHue"),0), PLANT_F=lightFn(pref("lessonPlanter"),hue("lessonPlanterHue"),0.5), LAMP_C=!!LAMP_F;
   ledPlanter(THREE, root, PLANT_F);
   const PLANT=pref("lessonPlant"); if(PLANT==="zz"||PLANT==="areca"){ try{ newPlant(THREE, root, PLANT); }catch(e){ console.warn("room: plant skipped", e); } }
-  rug(THREE, root, 1);   // the ivory area rug under the teacher (style 2, terracotta, is kept for later)
+  rug(THREE, root, 1, rugTex);   // the area rug under the teacher
   /* floor lamp */
   const LG=(...a)=>{ const m=glow(...a); lampGlows.push(m); return m; };
   const lampCol= LAMP_C? glowTex(THREE,"column",[255,255,255]) : column, lampLed= LAMP_C? led.clone() : led, lampLedB= LAMP_C? led.clone() : led, lampGlows=[];
@@ -188,7 +191,13 @@ function newPlant(THREE, root, kind){ const V=(x,y,z)=>new THREE.Vector3(x,y,z),
 
 /* Area rug under the teacher: an abstract, distressed weave — cream ground with brushed horizontal streaks of grey,
    taupe, sand and a little rust, and a fine woven grain. Drawn once into a texture. */
-function rug(THREE, root, style){ const TERRA=style===2;
+function rug(THREE, root, style, pic){ const X0=-1.35, X1=1.35, Z0=-1.05, Z1=1.25; const tex=pic||weave(THREE, style); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0, Z1-Z0), new THREE.MeshBasicMaterial({map:tex, toneMapped:false, color:new THREE.Color(1,0.985,0.96)}));
+  m.userData.notShell=true; m.rotation.x=-Math.PI/2; m.position.set((X0+X1)/2, 0.01, (Z0+Z1)/2); root.add(m);
+  // a thin edge so it reads as a rug lying on the floor
+  const e=new THREE.Mesh(new THREE.BoxGeometry(X1-X0,0.006,Z1-Z0), new THREE.MeshBasicMaterial({color:0x9c907f})); e.position.set((X0+X1)/2,0.005,(Z0+Z1)/2); e.scale.y=1.5; root.add(e);
+}
+function weave(THREE, style){ const TERRA=style===2;
   const W=2048, H=1600, c=document.createElement("canvas"); c.width=W; c.height=H; const g=c.getContext("2d");
   let seed= style===2? 31 : 7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
   // a soft value-noise field, so the streaks gather in drifting patches like the reference
@@ -209,13 +218,7 @@ function rug(THREE, root, style){ const TERRA=style===2;
   // woven grain
   const id=g.getImageData(0,0,W,H), d=id.data; for(let i=0;i<d.length;i+=4){ const v=(rnd()-0.5)*18; d[i]+=v; d[i+1]+=v; d[i+2]+=v; } g.putImageData(id,0,0);
   g.globalAlpha=0.35; g.strokeStyle="#8c8274"; g.lineWidth=10; g.strokeRect(5,5,W-10,H-10); g.globalAlpha=1;
-  const tex=new THREE.CanvasTexture(c); try{ tex.colorSpace=THREE.SRGBColorSpace; }catch(e){} tex.anisotropy=8;
-  const X0=-1.35, X1=1.35, Z0=-1.05, Z1=1.25;
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0, Z1-Z0), new THREE.MeshBasicMaterial({map:tex, toneMapped:false, color:new THREE.Color(1,0.985,0.96)}));
-  m.userData.notShell=true; m.rotation.x=-Math.PI/2; m.position.set((X0+X1)/2, 0.01, (Z0+Z1)/2); root.add(m);
-  // a thin edge so it reads as a rug lying on the floor
-  const e=new THREE.Mesh(new THREE.BoxGeometry(X1-X0,0.006,Z1-Z0), new THREE.MeshBasicMaterial({color:0x9c907f})); e.position.set((X0+X1)/2,0.005,(Z0+Z1)/2); e.scale.y=1.5; root.add(e);
-}
+  return new THREE.CanvasTexture(c); }
 
 /* The colour-cycle light: the startup screen's colours, softened toward white like a diffused LED. Twelve colours round the
    wheel; each holds for 4 s, then blends into the next over 3.5 s; everything reads the same clock, so the lamp and planter stay in step. */

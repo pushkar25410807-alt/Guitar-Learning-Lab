@@ -59,7 +59,7 @@ if os.path.isdir(_lp):
         for _dp, _dn, _fn in sorted(os.walk(os.path.join(_lp, _sub))):
             _dn.sort()
             for _f in sorted(_fn): _files.append(os.path.join(_dp, _f))
-    for _f in ("avatar2/teacher_m.glb", "avatar2/teacher_m.json", "avatar2/teacher_f.glb", "avatar2/teacher_f.json", "avatar2/preview_m.webp", "avatar2/preview_f.webp", "room/room.glb"):
+    for _f in ("avatar2/teacher_m.glb", "avatar2/teacher_m.json", "avatar2/teacher_f.glb", "avatar2/teacher_f.json", "avatar2/preview_m.webp", "avatar2/preview_f.webp", "room/room.glb", "room/rug_facets.webp", "room/rug_ripples.webp"):
         if os.path.exists(os.path.join(_lp, _f)): _files.append(os.path.join(_lp, _f))
     _list=[]
     for _f in _files:
