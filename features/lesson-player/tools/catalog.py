@@ -8,7 +8,7 @@ cat=json.loads(subprocess.check_output(["node","-e",js]))
 for i,v in cat.items():
     if not v.get("au"): v.pop("au",None)
     d=os.path.join(feat,"audio",v.get("au") or i)
-    man=next((x for x in (os.path.join(d,"m","narration.json"), os.path.join(d,"f","narration.json"), os.path.join(d,"narration.json")) if os.path.exists(x)), "")
+    man=next((x for x in (os.path.join(d,"m","narration.json"), os.path.join(d,"f","narration.json")) if os.path.exists(x)), "")
     gs="".join(g for g in "mf" if os.path.exists(os.path.join(d,g,"narration.json")))
     if gs: v["g"]=gs
     if man:

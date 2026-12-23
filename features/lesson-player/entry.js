@@ -31,7 +31,7 @@ async function openVideo(id, force){
   if(player) return; try{ ctx(); }catch(e){}
   try{
     const mod=await import(new URL(BASE+"player.mjs", location.href).href);
-    const host={ hasAudio:x=>!!(CAT[x]&&CAT[x].a), audioOf:x=>(CAT[x]&&CAT[x].au)||x, voices:x=>(CAT[x]&&CAT[x].g)||"", kind:()=>{ if(force) return force; const t=window.Guitar&&Guitar.id; return t==='bass5'?'bass5':t==='bass4'?'bass4':t==='classical'?'classical':t==='twelve'?'twelve':/electric|hollow/.test(t||'')?'electric':'acoustic'; },
+    const host={ hasAudio:x=>!!(CAT[x]&&CAT[x].a), audioOf:x=>(CAT[x]&&CAT[x].au)||x, kind:()=>{ if(force) return force; const t=window.Guitar&&Guitar.id; return t==='bass5'?'bass5':t==='bass4'?'bass4':t==='classical'?'classical':t==='twelve'?'twelve':/electric|hollow/.test(t||'')?'electric':'acoustic'; },
       midi:(n)=>{ const m=/^([A-G])([#b♯♭]?)(-?\d)$/.exec(n); if(!m) return 60; return 12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(/[#♯]/.test(m[2])?1:/[b♭]/.test(m[2])?-1:0); },
       pickup:(p)=>{ try{ if(p===null){ if(host._pp){ Guitar.set({pickpos:host._pp}); host._pp=null; } return; } if(!host._pp) host._pp=Guitar.pickpos; Guitar.set({pickpos:p}); }catch(e){} },
       rig:(name)=>{ try{ if(!name){ Rig.temp(null); return; } if(Array.isArray(name)){ Rig.temp(name); return; } const pr=Rig.PRESETS[name]; if(pr) Rig.temp(pr.items); }catch(e){} }, art:(id,o)=>{ try{ return Guitar.art(id,o||{w:70,h:180}); }catch(e){ return ''; } }, icon:(n,s,w)=>icon(n,s,w), play:(m,t,d)=>play(m,t,d), ctx:()=>ctx(), micStart:()=>Mic.start(), micStop:()=>{ try{ Mic.stop(); }catch(e){} }, onChord:onChord, voice:(g)=>teacherVoice(g), teacher:()=>teacher(), roomOn:()=>S.get("lessonRoom", true),
@@ -90,6 +90,8 @@ const OFF={ cache:"lessons-offline", busy:false, done:0, total:0, bytes:0, need:
     try{ const keep=new Set(this.files.map(f=>this.url(f[0]))); (await c.keys()).forEach(r=>{ if(!keep.has(r.url)) c.delete(r); }); }catch(e){}
     this.busy=false; if(failed) this.err= navigator.onLine===false? "offline" : "some"; await this.check(); }
 };
+/* lessons saved on a phone before December 2026 hold an older single voice (audio/<lesson>/<file>, beside m/ and f/) that nothing plays any more: free its 96 MB, once */
+if(!S.get("offOldVoice",false) && window.caches) setTimeout(async()=>{ try{ if(await caches.has(OFF.cache)){ const c=await caches.open(OFF.cache), old=(await c.keys()).filter(r=>/\/lesson-player\/audio\/[^\/]+\/[^\/]+$/.test(new URL(r.url).pathname)); for(let i=0;i<old.length;i+=50) await Promise.all(old.slice(i,i+50).map(r=>c.delete(r))); } S.set("offOldVoice",true); }catch(e){} }, 12000);
 const mb=n=>n>=1e9? (n/1e9).toFixed(1)+" GB" : Math.max(1,Math.round(n/1e6))+" MB";
 function offlineCard(){
   const bar=h("div",{class:"off-bar", style:"height:8px;border-radius:4px;background:var(--line,rgba(0,0,0,.1));overflow:hidden;margin:10px 0 6px"}, h("div",{class:"off-fill", style:"height:100%;width:0;background:var(--accent,#2f7be5);transition:width .3s"}));

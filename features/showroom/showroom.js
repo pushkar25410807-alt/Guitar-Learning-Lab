@@ -20,31 +20,6 @@ const reduce=()=>document.documentElement.dataset.motion==="reduce" || (window.m
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 
-/* the rug: a soft abstract pattern in cream, warm grey and taupe with a few gold flecks (made once) */
-let RUG=null;
-/* rug styles: 1 bold waves in cream, taupe, charcoal and terracotta; 2 brushed rust and grey on cream;
-   3 distressed terracotta, grey and cream */
-function rugStyle(k){ const c=document.createElement("canvas"); c.width=640; c.height=320; const g=c.getContext("2d"); let seed=11+k; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
-  const grain=(n,a)=>{ for(let i=0;i<n;i++){ const v=rnd()<.5? 0:255; g.fillStyle=`rgba(${v},${v},${v},${a*rnd()})`; g.fillRect(rnd()*640,rnd()*320,1+rnd()*2,1+rnd()*1.5); } };
-  if(k===1){ // waves: the shapes are drawn on a circle squashed to the floor's perspective
-    g.save(); g.scale(1,0.5); const R=320, C=[320,320];
-    const fill=(col,path)=>{ g.fillStyle=col; g.beginPath(); path(); g.fill(); };
-    fill("#ece4d6",()=>g.rect(0,0,640,640));
-    fill("#b08a6a",()=>{ g.moveTo(-40,520); g.bezierCurveTo(140,420,240,330,330,300); g.bezierCurveTo(430,270,470,150,520,-40); g.lineTo(700,-40); g.lineTo(700,120); g.bezierCurveTo(600,240,540,360,420,400); g.bezierCurveTo(300,440,200,560,120,700); g.lineTo(-40,700); g.closePath(); });
-    fill("#23211f",()=>{ g.moveTo(-40,560); g.bezierCurveTo(140,500,260,560,320,700); g.lineTo(-40,700); g.closePath(); });
-    fill("#23211f",()=>{ g.moveTo(560,-40); g.bezierCurveTo(600,120,560,260,470,330); g.bezierCurveTo(560,300,640,220,700,80); g.lineTo(700,-40); g.closePath(); });
-    fill("#c4532b",()=>{ g.moveTo(-40,170); g.bezierCurveTo(80,140,200,160,300,260); g.bezierCurveTo(190,300,80,380,-40,450); g.closePath(); });
-    fill("#c4532b",()=>{ g.moveTo(700,140); g.bezierCurveTo(640,260,560,320,450,380); g.bezierCurveTo(560,460,640,520,700,520); g.closePath(); });
-    fill("#efe9dc",()=>{ g.moveTo(130,0); g.bezierCurveTo(280,-10,480,60,440,250); g.bezierCurveTo(360,200,260,150,130,0); });
-    fill("#efe9dc",()=>{ g.moveTo(420,420); g.bezierCurveTo(540,470,640,520,700,560); g.lineTo(700,700); g.lineTo(330,700); g.bezierCurveTo(320,580,360,470,420,420); });
-    g.restore(); grain(5000,.10); }
-  else { const base= k===2? "#ece6dc" : "#e6ddd0", cols= k===2? [[197,108,52],[176,90,40],[110,104,100],[78,74,72],[224,170,110]] : [[178,104,72],[196,126,92],[112,106,102],[90,86,84],[214,196,170]];
-    g.fillStyle=base; g.fillRect(0,0,640,320);
-    for(let i=0;i<(k===2?22:34);i++){ const c0=cols[Math.floor(rnd()*cols.length)], x=rnd()*640, y=(k===2? 80+rnd()*170 : rnd()*320), r=50+rnd()*140, gr=g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,`rgba(${c0},${(k===2?.14:.22)+rnd()*(k===2?.2:.25)})`); gr.addColorStop(1,`rgba(${c0},0)`); g.fillStyle=gr; g.save(); g.translate(x,y); g.scale(k===2?2.4:1.5,1); g.translate(-x,-y); g.fillRect(x-r,y-r,2*r,2*r); g.restore(); }
-    for(let i=0;i<(k===2?3500:12000);i++){ const c0=cols[Math.floor(rnd()*cols.length)], y=rnd()*320; g.fillStyle=`rgba(${c0},${.1+rnd()*.35})`; g.fillRect(rnd()*640, y, (k===2? 6+rnd()*40 : 2+rnd()*9), 1+rnd()*(k===2?1.4:2.4)); }
-    if(k===2) for(let i=0;i<220;i++){ g.fillStyle=`rgba(${rnd()<.5?"245,240,230":"150,90,50"},${.3+rnd()*.4})`; g.fillRect(rnd()*640, rnd()*320, 30+rnd()*120, 1); }
-    grain(4000,.08); }
-  try{ return c.toDataURL("image/jpeg",.88); }catch(e){ return ""; } }
 /* the rectangular rug: the same waves, seen flat, with a bound edge */
 function rugRect(){ const c=document.createElement("canvas"); c.width=960; c.height=600; const g=c.getContext("2d"); let seed=12; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
   g.save(); g.scale(1.5,600/640); const f=(col,path)=>{ g.fillStyle=col; g.beginPath(); path(); g.fill(); };
@@ -65,15 +40,6 @@ function concrete(){ if(CONC) return CONC; const c=document.createElement("canva
   for(let i=0;i<90;i++){ const x=rnd()*512, y=rnd()*150, r=16+rnd()*60, v=rnd()<.5?0:255, a=(v?.10:.15)*rnd(); for(const dx of [-512,0,512]){ g.save(); g.translate(x+dx,y); g.scale(1,.34); const q=g.createRadialGradient(0,0,0,0,0,r); q.addColorStop(0,`rgba(${v},${v},${v},${a})`); q.addColorStop(1,`rgba(${v},${v},${v},0)`); g.fillStyle=q; g.fillRect(-r,-r,2*r,2*r); g.restore(); } }
   for(let i=0;i<2600;i++){ const v=rnd()<.6?0:255; g.fillStyle=`rgba(${v},${v},${v},${.16*rnd()})`; g.fillRect(rnd()*512,rnd()*150,1+rnd()*1.6,1); }
   try{ CONC=c.toDataURL("image/png"); }catch(e){ CONC="data:,"; } return CONC; }
-function rugTex(){ if(RUG) return RUG; const c=document.createElement("canvas"); c.width=640; c.height=320; const g=c.getContext("2d");
-  g.fillStyle="#e6e0d4"; g.fillRect(0,0,640,320); let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
-  const cols=[[140,143,150],[166,150,128],[245,242,234],[120,124,132],[188,160,104]];
-  for(let i=0;i<26;i++){ const c0=cols[Math.floor(rnd()*4)], x=rnd()*640, y=rnd()*320, r=40+rnd()*120, gr=g.createRadialGradient(x,y,0,x,y,r);
-    gr.addColorStop(0,`rgba(${c0},${.18+rnd()*.2})`); gr.addColorStop(1,`rgba(${c0},0)`); g.fillStyle=gr; g.fillRect(0,0,640,320); }
-  for(let i=0;i<9000;i++){ const c0=cols[rnd()<.06?4:Math.floor(rnd()*4)]; g.fillStyle=`rgba(${c0},${.08+rnd()*.3})`; g.fillRect(rnd()*640, rnd()*320, 1+rnd()*5, 1+rnd()*2.5); }
-  try{ RUG=c.toDataURL("image/jpeg",.85); }catch(e){ RUG=""; } return RUG; }
-
-
 /* the portal: the room opens out of the header's guitar circle while the page zooms towards it, and closes back into it */
 const ease=t=>t<.5? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
 function portalOrigin(){ const c=document.querySelector(".screen:not([hidden]) .hx-ctr"); if(c){ const r=c.getBoundingClientRect(); if(r.width && r.bottom>0 && r.top<innerHeight) return {x:r.left+r.width/2, y:r.top+r.height/2, r:r.width/2}; }

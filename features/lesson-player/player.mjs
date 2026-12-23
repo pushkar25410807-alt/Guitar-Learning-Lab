@@ -289,8 +289,8 @@ export async function open(lessonId, host){
 
   /* ---------- narration: recorded audio first, phone voice as fallback ---------- */
   let NARR=null, vbusy=null, speaking=false, level=0, analyser=null;
-  /* recordings in the chosen teacher's voice (audio/<lesson>/m or /f); older single-voice recordings are a fallback */
-  async function manifest(dir){ const has=host.voices? host.voices(dir) : TG; for(const d of (has.includes(TG)? [dir+"/"+TG, dir] : [dir])){ try{ const r=await fetch(new URL("audio/"+d+"/narration.json", import.meta.url)); if(r.ok){ const j=await r.json(); j.dir=d; return j; } }catch(e){} } return null; }
+  /* recordings in the chosen teacher's voice (audio/<lesson>/m or /f) */
+  async function manifest(dir){ const d=dir+"/"+TG; try{ const r=await fetch(new URL("audio/"+d+"/narration.json", import.meta.url)); if(r.ok){ const j=await r.json(); j.dir=d; return j; } }catch(e){} return null; }
   let BANK=null; if(host.hasAudio("_notes")) BANK=await manifest("_notes");
   const AUD=S.audio||host.audioOf(lessonId); if(host.hasAudio(lessonId)) NARR=await manifest(AUD);
   const bufs={};

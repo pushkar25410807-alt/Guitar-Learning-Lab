@@ -1,5 +1,5 @@
 /* Collects every sentence the videos speak from code (note names, "now slowly", …) into scripts/_notes.mjs,
-   so narrate.py can record them once into audio/_notes for all videos to share. */
+   so narrate2.py can record them once into audio/_notes for all videos to share. */
 import fs from "fs"; import path from "path"; import url from "url";
 const dir=path.join(path.dirname(url.fileURLToPath(import.meta.url)),"..","scripts");
 const said=new Set();
