@@ -7,7 +7,7 @@ const GROUPS=[
   {id:"instrument", ic:"tuner", tint:"#f2b24d", name:"My instrument", sub:"Instrument, tuning and how it sounds", cards:["My instrument"]},
   {id:"sound", ic:"bell", tint:"#4fa391", name:"Sound & practice", sub:"Sound check, microphone timing, daily reminder", cards:["Sound check","Microphone timing","Daily practice reminder"]},
   {id:"look", ic:"drop", tint:"#a78bfa", name:"Look & feel", sub:"Startup, header and menu size", cards:["Startup","Header logo","Header texture","Header guitar","Menu size"]},
-  {id:"lessons", ic:"camera", tint:"#ef6a4a", name:"Lesson videos", sub:"Teacher, studio room, lights, offline lessons", cards:["Lesson videos","Lesson teacher","Offline lessons","Studio room"]},
+  {id:"lessons", ic:"camera", tint:"#ef6a4a", name:"Lessons and Rig Room", sub:"Teacher, rooms, lights, rugs, offline lessons", cards:["Lessons room","Rig room"]},
   {id:"claude", ic:"spark", tint:"#d46be0", name:"Claude teacher", sub:"Ask, song lookup, reading sheet music", cards:["Claude"]},
   {id:"about", ic:"book", tint:"#8a8d92", name:"About & install", sub:"Install on iPhone, version", cards:["Install on iPhone","About"]}
 ];

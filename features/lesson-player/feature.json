@@ -1,23 +1,41 @@
 {
-  "name": "Lesson videos (prototype)",
-  "about": "Animated teacher videos for lessons. Remove this folder, or take it out of features/enabled.json, to switch the feature off completely.",
-  "js": [
-    "features/lesson-player/catalog.js",
-    "features/lesson-player/entry.js"
-  ],
-  "css": [
-    "features/lesson-player/player.css"
-  ],
-  "assets": [
-    "features/lesson-player/player.mjs",
-    "features/lesson-player/lib.mjs",
-    "features/lesson-player/rd.mjs",
-    "features/lesson-player/notation.mjs",
-    "features/lesson-player/songdata.mjs",
-    "features/lesson-player/songlib.mjs",
-    "features/lesson-player/room/room.mjs",
-    "features/lesson-player/avatar2/avatar2.mjs",
-    "features/lesson-player/avatar2/gltf.js",
-    "features/lesson-player/player.css"
-  ]
+ "name": "Lesson videos (prototype)",
+ "about": "Animated teacher videos for lessons. Remove this folder, or take it out of features/enabled.json, to switch the feature off completely.",
+ "js": [
+  "features/lesson-player/catalog.js",
+  "features/lesson-player/entry.js"
+ ],
+ "css": [
+  "features/lesson-player/player.css"
+ ],
+ "assets": [
+  "features/lesson-player/player.mjs",
+  "features/lesson-player/lib.mjs",
+  "features/lesson-player/rd.mjs",
+  "features/lesson-player/notation.mjs",
+  "features/lesson-player/songdata.mjs",
+  "features/lesson-player/songlib.mjs",
+  "features/lesson-player/room/room.mjs",
+  "features/lesson-player/avatar2/avatar2.mjs",
+  "features/lesson-player/avatar2/gltf.js",
+  "features/lesson-player/player.css",
+  "features/lesson-player/room/samples/plant_areca.webp",
+  "features/lesson-player/room/samples/plant_snake.webp",
+  "features/lesson-player/room/samples/plant_zz.webp",
+  "features/lesson-player/room/samples/pot_diamonds.webp",
+  "features/lesson-player/room/samples/pot_hexagons.webp",
+  "features/lesson-player/room/samples/pot_plain.webp",
+  "features/lesson-player/room/samples/pot_wave.webp",
+  "features/lesson-player/room/samples/rug_brush.webp",
+  "features/lesson-player/room/samples/rug_facets.webp",
+  "features/lesson-player/room/samples/rug_gilded.webp",
+  "features/lesson-player/room/samples/rug_heritage.webp",
+  "features/lesson-player/room/samples/rug_lanes.webp",
+  "features/lesson-player/room/samples/rug_marble.webp",
+  "features/lesson-player/room/samples/rug_ripples.webp",
+  "features/lesson-player/room/samples/rug_silver.webp",
+  "features/lesson-player/room/samples/rug_weave.webp",
+  "features/lesson-player/room/samples/wall_clock.webp",
+  "features/lesson-player/room/samples/wall_frames.webp"
+ ]
 }

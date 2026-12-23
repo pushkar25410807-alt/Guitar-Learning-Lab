@@ -65,7 +65,7 @@ function playBuf(c, set, SM, midi, t, vol, dest, rate=1){
   const buf=set[best]; if(!buf) return;
   const src=c.createBufferSource(); src.buffer=buf; src.playbackRate.value=Math.pow(2,(midi-best)/12)*rate;
   const g=c.createGain(); g.gain.setValueAtTime(vol, t);
-  const dur=Math.min(buf.duration/src.playbackRate.value, 3.2); g.gain.setTargetAtTime(0.0001, t+dur-0.35, 0.12);
+  const nd=Guitar._dur, dur=Math.min(buf.duration/src.playbackRate.value, nd||3.2); if(nd&&nd<1.2) g.gain.setTargetAtTime(0.0001, t+dur*0.8, 0.025); else g.gain.setTargetAtTime(0.0001, t+dur-0.35, 0.12);   // _dur: a riff's own note length (My rig)
   src.connect(g); g.connect(dest); src.start(t); src.stop(t+dur+0.4);
   try{ live.push(src); trimLive(); }catch(e){}
 }

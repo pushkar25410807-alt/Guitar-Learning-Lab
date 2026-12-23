@@ -105,45 +105,48 @@ function offlineCard(){
       btn.disabled=false; btn.textContent="Download all lessons"; }
     store.textContent= OFF.persisted===true? "Kept permanently on this phone. Removed only if you delete the app." : OFF.persisted===false? "Saved on this phone. Updates never clear it." : ""; };
   OFF.subs.add(paint); paint(); if(!OFF.busy) OFF.check();
-  return card(h2row("Offline lessons"), h("p",{class:"tiny muted", style:"margin:0 0 4px", text:"Every lesson: its narration in both voices, the teachers and the studio room."}), bar, line, btn, store);
+  return card(h2row("Offline lessons"), h("p",{class:"tiny muted", style:"margin:0 0 4px", text:"Every lesson: its narration in both voices, the teachers, and every rug for the lessons room and the rig room."}), bar, line, btn, store);
 }
 
-/* settings: a switch */
+/* ---------- Settings: one card for the lessons room; the rig room adds its own (features/rigroom/entry.js) ---------- */
+/* the rugs both rooms can use. Each has a sample in room/samples */
+const RUGS=App.RUGS=[["facets","Stone facets"],["ripples","Sand ripples"],["weave","Ivory weave"],["gilded","Gilded shards"],["lanes","Slanted lanes"],["heritage","Faded heritage"],["silver","Silver vintage"],["marble","Poured marble"],["brush","Brushed abstract"]];
+const SAMPLE=BASE+"room/samples/";
+/* a choice made from pictures: the chosen one carries a tick and its name stands beside the heading */
+const tiles=App.tiles=(title,key,def,opts,pre,cols)=>{ const nm=h("span",{class:"rm-now"}), cur=()=>{ const v=S.get(key,def); return opts.some(o=>o[0]===v)? v : def; };
+  const g=h("div",{class:"rm-tiles", role:"radiogroup", "aria-label":title, style:`--n:${cols}`});
+  const paint=()=>{ const v=cur(); nm.textContent=opts.find(o=>o[0]===v)[1]; [...g.children].forEach((b,i)=>{ const on=opts[i][0]===v; b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); }); };
+  opts.forEach(([v,l])=>g.appendChild(h("button",{type:"button", role:"radio", "aria-label":l, title:l, onclick:()=>{ S.set(key,v); paint(); }}, h("img",{src:SAMPLE+pre+v+".webp", alt:"", width:"120", height:"102", loading:"lazy"}))));
+  paint(); return h("div",{class:"rm-pick"}, h("div",{class:"rm-lbl"}, h("b",{text:title}), nm), g); };
+const roomCard=App.roomCard=(id,name,sub,...kids)=>{ const d=h("details",{class:"card rm-card"}, h("summary",{}, h("span",{class:"rm-st"}, h("h2",{class:"h2", text:name}), h("span",{class:"tiny muted", text:sub})), h("span",{class:"rm-chev","aria-hidden":"true",text:"›"})), h("div",{class:"rm-body"}, ...kids)); d.open=roomCard.open===id; d.addEventListener("toggle",()=>{ if(d.open) roomCard.open=id; else if(roomCard.open===id) roomCard.open=null; }); return d; };
 const st=App.screens.settings, sb=st.build;
 st.build=function(b,p,el){ sb.call(this,b,p,el);
+  const line=(t,c)=>h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:t}), c), part=(t,...k)=>h("div",{class:"rm-part"}, t? h("h3",{text:t}) : null, ...k);
   const sw=h("input",{type:"checkbox", class:"sw", "aria-label":"Lesson videos"}); sw.checked=on(); sw.onchange=()=>S.set("lessonVideos", sw.checked);
-  b.appendChild(card(h2row("Lesson videos","preview"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:`Show “Watch the lesson” on lessons that have an animated teacher video (${HAS.length} so far), and video links in the guide chapters.`}), sw)));
   /* teacher choice, with a small picture of each */
   const pick=(g)=>{ S.set(TKEY(), g); row.querySelectorAll(".lp-tch").forEach(x=>{ const on=x.dataset.g===g; x.classList.toggle("on",on); x.setAttribute("aria-pressed",String(on)); }); };
   const opt=(g,name,line)=>h("button",{type:"button", class:"lp-tch"+(teacher()===g?" on":""), "data-g":g, "aria-pressed":String(teacher()===g), onclick:()=>pick(g)},
     h("img",{src:BASE+"avatar2/preview_"+g+".webp", alt:"", width:"84", height:"104", loading:"lazy"}), h("b",{text:name}), h("span",{class:"tiny muted", text:line}));
   const row=h("div",{class:"lp-tchs"}, opt("m","Male","British voice"), opt("f","Female","British voice"));
-  b.appendChild(card(h2row("Lesson teacher"), h("p",{class:"p", text:"Who teaches in the lesson videos: the 3D teacher (where a lesson has one) and the voice."}), row));
   const rsw=h("input",{type:"checkbox", class:"sw", "aria-label":"Studio room background"}); rsw.checked=S.get("lessonRoom", true); rsw.onchange=()=>S.set("lessonRoom", rsw.checked);
-  /* a light's choice: warm white, colour cycle, or one steady colour picked from the twelve swatches */
+  /* a light's choice: warm white, colour cycle, or one steady colour picked from the twelve swatches; a dot shows the light */
   const PAL=[["#EF6A4A","Coral"],["#F2B24D","Amber"],["#F3D35A","Yellow"],["#A8D65A","Lime"],["#5CC9A0","Mint"],["#4FA391","Teal"],["#4CC3E6","Sky"],["#5B95F5","Blue"],["#6F6BF0","Indigo"],["#A78BFA","Violet"],["#D46BE0","Magenta"],["#EF6A9A","Rose"]];
-  const lightPick=(key,hueKey)=>{ const wrap=h("div",{});
-    const sw=h("div",{class:"lp-swatches", role:"radiogroup", "aria-label":"Steady colour", style:"display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px"});
-    const paintSw=()=>{ const cur=+S.get(hueKey,0)||0; [...sw.children].forEach((b,i)=>{ const on=i===cur; b.setAttribute("aria-checked",on?"true":"false"); b.style.boxShadow= on? "0 0 0 2px var(--bg), 0 0 0 4px var(--ink, #222)" : "none"; }); };
-    PAL.forEach(([c,n],i)=>sw.appendChild(h("button",{type:"button", role:"radio", "aria-label":n, title:n, style:`width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:${c};padding:0;cursor:pointer`, onclick:()=>{ S.set(hueKey,i); paintSw(); }})));
-    const show=v=>{ sw.style.display= v==="solid"? "flex" : "none"; };
-    wrap.appendChild(App.chips([["warm","Warm white"],["color","Colour cycle"],["solid","Steady colour"]], S.get(key,"warm"), v=>{ S.set(key,v); show(v); }));
-    wrap.appendChild(sw); paintSw(); show(S.get(key,"warm")); return wrap; };
-  /* what hangs on the back wall: the three canvases, or the record clock (live, at the phone's time) */
-  const wall=App.chips([["clock","Record clock"],["frames","Art frames"]], S.get("lessonWall","clock"), v=>S.set("lessonWall", v));
-  /* the plant in the planter: the snake plant, a ZZ plant or an areca palm */
-  const plant=App.chips([["snake","Snake plant"],["zz","ZZ plant"],["areca","Areca palm"]], S.get("lessonPlant","snake"), v=>S.set("lessonPlant", v));
-  /* the rug under the teacher */
-  const rugs=App.chips([["facets","Stone facets"],["ripples","Sand ripples"],["weave","Ivory weave"]], S.get("lessonRug","facets"), v=>S.set("lessonRug", v));
-  /* the planter's pattern */
-  const pots=App.chips([["hexagons","Hexagons"],["diamonds","Diamond studs"],["wave","Sound wave"],["plain","Plain"]], S.get("lessonPlanterPattern","hexagons"), v=>S.set("lessonPlanterPattern", v));
-  b.appendChild(offlineCard());
-  b.appendChild(card(h2row("Studio room"), h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:"Show the studio room behind the teacher. Turn off for a plain background."}), rsw),
-    h("span",{class:"lbl2", text:"On the back wall"}), wall, h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Record clock: a vinyl record clock with a sound wave, showing your phone's time."}),
-    h("span",{class:"lbl2", text:"Floor lamp light"}), lightPick("lessonLamp","lessonLampHue"),
-    h("span",{class:"lbl2", text:"Rug"}), rugs,
-    h("span",{class:"lbl2", text:"Plant"}), plant,
-    h("span",{class:"lbl2", text:"Planter pattern"}), pots,
-    h("span",{class:"lbl2", text:"Planter light"}), lightPick("lessonPlanter","lessonPlanterHue"),
-    h("p",{class:"tiny muted", style:"margin:6px 0 0", text:"Colour cycle: a slow change through 12 colours, each held for 4 seconds. Steady colour: pick one of the 12."}))); };
+  const lightPick=(title,key,hueKey)=>{ const nm=h("span",{class:"rm-now"}), sw=h("div",{class:"lp-swatches rm-sw", role:"radiogroup", "aria-label":title+", steady colour"}), g=h("div",{class:"rm-lights", role:"radiogroup", "aria-label":title}), O=[["warm","Warm white"],["color","Colour cycle"],["solid","Steady"]];
+    const paint=()=>{ const v=S.get(key,"warm"), c=PAL[+S.get(hueKey,0)||0]||PAL[0]; nm.textContent= v==="solid"? c[1] : O.find(o=>o[0]===v)[1]; [...g.children].forEach((b,i)=>{ const on=O[i][0]===v; b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); }); g.lastChild.querySelector("i").style.background=c[0]; sw.hidden=v!=="solid"; [...sw.children].forEach((b,i)=>{ const on=PAL[i]===c; b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); }); };
+    O.forEach(([v,l])=>g.appendChild(h("button",{type:"button", role:"radio", onclick:()=>{ S.set(key,v); paint(); }}, h("i",{class:"rm-dot "+v}), document.createTextNode(l))));
+    PAL.forEach(([c,n],i)=>sw.appendChild(h("button",{type:"button", role:"radio", "aria-label":n, title:n, style:`background:${c}`, onclick:()=>{ S.set(hueKey,i); paint(); }})));
+    paint(); return h("div",{class:"rm-pick"}, h("div",{class:"rm-lbl"}, h("b",{text:title}), nm), g, sw); };
+  const off=offlineCard(), offKids=[...off.childNodes].slice(1);
+  b.appendChild(roomCard("lessons","Lessons room","Teacher, wall, lights, rug, plant, offline lessons",
+    part("Lesson videos", line(`Show “Watch the lesson” on lessons that have an animated teacher video (${HAS.length} so far), and video links in the guide chapters.`, sw)),
+    part("Teacher", h("p",{class:"p", text:"Who teaches in the lesson videos: the 3D teacher (where a lesson has one) and the voice."}), row),
+    part("Studio", line("Show the studio room behind the teacher. Turn off for a plain background.", rsw),
+      tiles("Back wall","lessonWall","clock",[["clock","Record clock"],["frames","Art frames"]],"wall_",2),
+      lightPick("Floor lamp light","lessonLamp","lessonLampHue"),
+      tiles("Rug","lessonRug","facets",RUGS,"rug_",3),
+      tiles("Plant","lessonPlant","snake",[["snake","Snake plant"],["zz","ZZ plant"],["areca","Areca palm"]],"plant_",3),
+      tiles("Planter pattern","lessonPlanterPattern","hexagons",[["hexagons","Hexagons"],["diamonds","Diamond studs"],["wave","Sound wave"],["plain","Plain"]],"pot_",4),
+      lightPick("Planter light","lessonPlanter","lessonPlanterHue"),
+      h("p",{class:"tiny muted", style:"margin:0", text:"The app remembers every choice. A change shows the next time you open a lesson."})),
+    part("Offline lessons", ...offKids))); };
 })();

@@ -9,7 +9,7 @@ import { GLTFLoader, MeshoptDecoder } from "../avatar2/gltf.js";
 export async function attach({ THREE, scene, floor }){
   /* the rug chosen in Settings → Studio room: a picture that travels with the room file, or the ivory weave drawn here ("weave") */
   let RUG="facets"; try{ RUG=App.S.get("lessonRug","facets"); }catch(e){}
-  const rugPic= RUG==="facets"||RUG==="ripples"? new THREE.TextureLoader().loadAsync(new URL(`rug_${RUG}.webp`, import.meta.url).href).catch(()=>null) : null, late=new Promise(r=>setTimeout(r,8000,null));   // no picture (or a stuck one): the drawn rug
+  const rugPic= RUG!=="weave"&&/^[a-z]+$/.test(RUG)? new THREE.TextureLoader().loadAsync(new URL(`rug_${RUG}.webp`, import.meta.url).href).catch(()=>null) : null, late=new Promise(r=>setTimeout(r,8000,null));   // no picture (or a stuck one): the drawn rug
   /* the planter's pattern (hexagons, diamonds, wave; "plain" is the ribbed black one drawn here): its face, and the light that creeps up it from the LED */
   let PAT="hexagons"; try{ PAT=App.S.get("lessonPlanterPattern","hexagons"); }catch(e){}
   const patPics= ["hexagons","diamonds","wave"].includes(PAT)? Promise.all(["planter_","planter_glow_"].map(f=>new THREE.TextureLoader().loadAsync(new URL(`${f}${PAT}.webp`, import.meta.url).href))).catch(()=>null) : null;
