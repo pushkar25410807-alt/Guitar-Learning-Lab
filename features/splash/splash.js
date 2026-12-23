@@ -54,6 +54,9 @@ const P=[];
   add(sample(g=>{ for(let k=0;k<6;k++){ g.beginPath(); g.arc(178,66+k*7.4,2.6,0,7); g.fill(); } }, 1.6),'hw',()=>'#f3f4f6');
   for(let s=0;s<6;s++) for(let yy=154;yy<=516;yy+=2.4){ const u=(yy-154)/362; P.push({tx:lerp(188.5+s*2.6,189+s*4.2,u),ty:yy,role:'str',s,col:SC[s],z:1}); }
 })();
+/* the finished guitar on the screen: a little smaller than it is drawn above, and lower, so the headstock stays clear of the phone's status bar */
+const GK=0.95, GY=y=>614+(y-601)*GK, GX=x=>200+(x-200)*GK, GC=GY(470);      // the body ends at 614, 44 above the title's capitals
+P.forEach(p=>{ p.gx=GX(p.tx); p.gy=GY(p.ty); });
 /* the soundhole is drawn by a share of the particles: three thin rings and six fine strings; the rest wait inside the hole */
 const role2=i=>{ const r=rnd(i*2.31+0.7); return r<0.05?0 : r<0.10?1 : r<0.15?2 : r<0.27?3 : 4; };
 const R2=P.map((_,i)=>role2(i));
@@ -65,11 +68,11 @@ function vis(i,t,g){ const k=R2[i]; if(k===4) return cl(g*1.6); if(g>0.02) retur
 function colr(i,t,p,g){ const k=R2[i]; if(k===4) return p.col; const c0= k<3? RINGS[k][1] : (t>1.3? SC[5-(i%6)] : '#cfd3da'); return g<=0? c0 : (g>=0.999? p.col : mix(c0,p.col,g)); }
 function pos(i,t){ const p=P[i]; let [px,py]=start(i,t);
   const st=(p.role==='str'? 0.9+(p.ty-154)/362*0.35 : (p.role==='hw'?0.75:0.3+rnd(i+4)*0.25))*GS+GOFF+rnd(i+21)*0.5;
-  const g=eio(seg(t,st,st+GD)); px=lerp(px,p.tx,g); py=lerp(py,p.ty,g);
+  const g=eio(seg(t,st,st+GD)); px=lerp(px,p.gx,g); py=lerp(py,p.gy,g);
   if(g<1){ px+=Math.sin(t*4+i)*0.35*(1-g); py+=Math.cos(t*3.3+i)*0.35*(1-g); }
   for(const s0 of STRUMS){ const d=t-s0; if(d>0&&d<1.2){ if(p.role==='str'){ px+=2.6*Math.exp(-d*2.5)*Math.sin(Math.PI*(p.ty-154)/362)*Math.sin(2*Math.PI*(9+p.s)*d); }
     else { const dist=Math.hypot(p.tx-200,p.ty-470)||1, w=d*380-dist; if(w>0&&w<40){ const k=Math.sin(w/40*Math.PI)*2.2; px+=(p.tx-200)/dist*k; py+=(p.ty-470)/dist*k; } } } }
-  const h=eio(seg(t,FADE0,DUR)); if(h>0){ const s=1+h*h*7; px=200+(px-200)*s; py=470+(py-470)*s; }
+  const h=eio(seg(t,FADE0,DUR)); if(h>0){ const s=1+h*h*7; px=200+(px-200)*s; py=GC+(py-GC)*s; }
   return [px,py,g,h]; }
 function note(x,px,py,s,col,a,kind){ if(a<=0) return; x.save(); x.globalAlpha=a; x.fillStyle=col; x.strokeStyle=col; x.lineWidth=2*s;
   x.beginPath(); x.ellipse(px,py,6*s,4.4*s,-0.45,0,7); x.fill(); x.beginPath(); x.moveTo(px+5.4*s,py-1.5*s); x.lineTo(px+5.4*s,py-22*s); x.stroke();
@@ -79,7 +82,7 @@ const FONT=(getComputedStyle(document.body).fontFamily||'sans-serif');
 function title(x,t){ const a=ease(seg(t,0,0.5)); if(a<=0) return; x.save(); x.globalAlpha=a; x.fillStyle=AMB; x.textAlign='center';   // gold, like the app headers
   x.font=`800 30px ${FONT}`; x.fillText('Guitar Learning Lab', W/2, 680+(1-a)*12);
   x.font=`600 13px ${FONT}`; x.fillStyle=MUT; try{ x.letterSpacing='3px'; }catch(e){} x.fillText('TUNE · PLAY · LEARN', W/2, 708+(1-a)*12); x.restore(); }
-function zoomT(x,t){ const h=eio(seg(t,FADE0,DUR)); if(h>0){ const s=1+h*h*7; x.translate(200,470); x.scale(s,s); x.translate(-200,-470); } }
+function zoomT(x,t){ const h=eio(seg(t,FADE0,DUR)); if(h>0){ const s=1+h*h*7; x.translate(200,GC); x.scale(s,s); x.translate(-200,-GC); } }
 
 /* ---------------- the overlay ---------------- */
 const el=document.createElement("div"); el.id="splash"; el.setAttribute("aria-hidden","true");
@@ -124,7 +127,7 @@ function frame(t){
   x.setTransform(1,0,0,1,0,0);
   if(glow){ x.save(); x.globalCompositeOperation='lighter'; x.filter=`blur(${Math.round(6*dpr*k)}px)`; x.globalAlpha=0.55; x.drawImage(glowCv,0,0); x.restore(); }
   x.drawImage(glowCv,0,0);
-  design(x); x.save(); zoomT(x,t); notes(x,t,1.35,HX,HY-40); x.restore(); STRUMS.forEach(s0=>notes(x,t,s0+0.05,200,450)); title(x,t-TITLE);
+  design(x); x.save(); zoomT(x,t); notes(x,t,1.35,HX,HY-40); x.restore(); STRUMS.forEach(s0=>notes(x,t,s0+0.05,200,GC-20)); title(x,t-TITLE);
 }
 
 /* ---------------- "Strum to begin" (only where sound needs a touch first) ---------------- */
