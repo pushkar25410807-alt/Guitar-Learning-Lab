@@ -24,10 +24,12 @@ export async function attach({ THREE, scene, floor }){
       if(/^g3_/.test(n)) drop.push(o);
       else if(n==="hanger"){ o.geometry.computeBoundingBox(); const bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); if(bb.max.x<-0.4 && bb.min.y<0.1) drop.push(o); } });
     drop.forEach(o=>o.parent&&o.parent.remove(o));
-    /* the snake plant stands 3 cm further right, so more of the wall guitar shows */
-    const PDX=0.03;
+    /* the plant stands 6 cm and the wall guitar 3 cm further right than in the room file */
+    const PDX=0.06, GDX=0.03;
     eraseStandShadow(THREE, gltf.scene, PDX);
-    gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } }); }
+    gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } });
+    const wallGuitar=[]; gltf.scene.traverse(o=>{ if(!o.isMesh) return; const n=(o.material&&o.material.name)||""; if(/^g2_/.test(n)||n==="hanger") wallGuitar.push(o); });
+    wallGuitar.forEach(o=>{ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=GDX; o.parent.worldToLocal(w); o.position.copy(w); }); }
   walnutFloor(THREE, gltf.scene);
   lamps(THREE, gltf.scene, await (rugPic&&Promise.race([rugPic,late])), await (patPics&&Promise.race([patPics,late])));
   /* wall art: the record clock (default) or the three canvases, chosen in Settings → Studio room */
@@ -117,7 +119,7 @@ function lamps(THREE, root, rugTex, pat){
   /* floor lamp */
   const LG=(...a)=>{ const m=glow(...a); lampGlows.push(m); return m; };
   const lampCol= LAMP_C? glowTex(THREE,"column",[255,255,255]) : column, lampLed= LAMP_C? led.clone() : led, lampLedB= LAMP_C? led.clone() : led, lampGlows=[];
-  const LX=-0.83, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
+  const LX=-0.86, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
   add(new THREE.BoxGeometry(0.2,0.008,0.17), black, LX, 0.004, LZ);   // base plate, resting on the floor
   add(new THREE.BoxGeometry(F,H,D), wood, LX-Wd/2+F/2, 0.008+H/2, LZ);
   add(new THREE.BoxGeometry(F,H,D), wood, LX+Wd/2-F/2, 0.008+H/2, LZ);
@@ -156,7 +158,7 @@ function bag(THREE){ const P=[],C=[],I=[]; return { P,C,I, v(p,c){ P.push(p.x,p.
       if(prev) for(let k=0;k<seg;k++){ const k2=(k+1)%seg; this.t(prev[k],prev[k2],ring[k]); this.t(ring[k],prev[k2],ring[k2]); } prev=ring; }); },
   mesh(mat){ const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(P,3)); g.setAttribute("color",new THREE.Float32BufferAttribute(C,3)); g.setIndex(I); g.computeVertexNormals(); return new THREE.Mesh(g,mat); } }; }
 
-function newPlant(THREE, root, kind){ const V=(x,y,z)=>new THREE.Vector3(x,y,z), CX=0.745, CZ=-1.35, SY=0.288, BACK=-1.63;
+function newPlant(THREE, root, kind){ const V=(x,y,z)=>new THREE.Vector3(x,y,z), CX=0.775, CZ=-1.35, SY=0.288, BACK=-1.63;
   root.traverse(o=>{ if(o.isMesh&&/^snake2?$/.test((o.material&&o.material.name)||"")) o.visible=false; });
   let sd=kind==="zz"?11:5; const rnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; }, rr=(a,b)=>a+(b-a)*rnd(), col=h=>new THREE.Color(h), mix=(a,b,t)=>a.clone().lerp(b,Math.max(0,Math.min(1,t)));
   const leaves=bag(THREE), stems=bag(THREE);

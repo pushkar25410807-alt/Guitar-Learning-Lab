@@ -27,6 +27,13 @@ export async function attach(ctx){
     else if(/jacket/i.test(nm)){ mat.side=THREE.DoubleSide; }        // the inside of the jacket / shrug shows through its openings
     else if(/eyebrow|eyelash|print/i.test(nm)){ mat.transparent=true; mat.alphaTest=0.03; mat.depthWrite=false; m.renderOrder=2;
       if(/print/i.test(nm)){ mat.polygonOffset=true; mat.polygonOffsetFactor=-2; mat.polygonOffsetUnits=-2; } } }
+  /* the sneakers' tall socks run up inside the jeans and poke through the narrow legs: drop the part the jeans cover */
+  AV.updateMatrixWorld(true);
+  for(const m of meshes){ if(!/shoes/i.test(([].concat(m.material)[0].name||"")+" "+m.name) || !m.geometry.index) continue;
+    const p=m.geometry.attributes.position, ix=m.geometry.index, v=V(0,0,0), y=[], keep=[];
+    for(let i=0;i<p.count;i++) y.push(v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld).y-AV.position.y);
+    for(let i=0;i<ix.count;i+=3){ const t=[ix.getX(i),ix.getX(i+1),ix.getX(i+2)]; if(Math.min(...t.map(k=>y[k]))<0.115) keep.push(...t); }
+    m.geometry.setIndex(keep); }
   const need=["upperarm01L","lowerarm01L","lowerarm02L","wristL","upperarm01R","lowerarm01R","lowerarm02R","wristR","upperleg01L","upperleg01R","lowerleg01L","lowerleg01R","head"];
   need.forEach(n=>{ if(!B[n]) throw new Error("avatar bone missing: "+n); });
 
@@ -190,7 +197,11 @@ export async function attach(ctx){
   G.updateMatrixWorld(true); SH.fret.o.copy(new THREE.Vector3(0,0,1).transformDirection(G.matrixWorld).multiplyScalar(0.30)).add(new THREE.Vector3(0,0.04,0));
   SH.read.o.set(0.0,0.3,0.34);
   if(window.__lpCamO) window.__lpCamO(SH.fret.o, G, THREE);   // test hook only
-  SH.wide.t=()=>W(B.spine01||B.head).add(V(0.02,-0.1,0)); SH.face.t=()=>W(B.head).add(V(0,0.07,0));
+  SH.face.t=()=>W(B.head).add(V(0,0.07,0));
+  /* the main view shows the whole guitar; the opening view shows the whole teacher, shoes included */
+  SH.wide.t=()=>V(0.04,0.895,0.05); SH.wide.o=V(0.03,0.245,2.67);
+  SH.open={ t:()=>V(0.04,0.82,0.05), o:V(0.03,0.23,3.15), lbl:"" };
+  if(ctx.bass){ SH.wide.t=SH.open.t=()=>V(0.06,0.82,0.05); SH.wide.o=SH.open.o; }        // a bass is longer: stay on the opening view, so its headstock fits
 
   /* ---------- per frame ---------- */
   const gl=(x,y,z)=>G.localToWorld(V(x,y,z)), gd=(x,y,z)=>V(x,y,z).applyQuaternion(G.getWorldQuaternion(Q())).normalize();

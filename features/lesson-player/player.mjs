@@ -275,7 +275,7 @@ export async function open(lessonId, host){
     head:{t:()=>G.localToWorld(V(NUT+0.1,0,0)), o:V(-0.02,0.14,0.42), lbl:"Headstock"}, neck:{t:()=>G.localToWorld(V(fx(6),0,STR_Z)), o:V(-0.02,0.2,0.62), lbl:"The neck"}, body:{t:()=>G.localToWorld(V(-0.17,0,0)), o:V(0.04,0.18,0.62), lbl:"The body"} };
   let camFrom=null, camTo=null, camT=1, camDur=1100; const camPos=V(0.05,1.24,2.3), camLook=V(0.04,1.12,0.05);
   const CLOSE=new Set(["fret","pick","read","head","neck","body"]);    // close-ups: the room behind is softly blurred
-  let curShot="wide"; function shot(name, ms=1100){ curShot=name; const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
+  let curShot="wide"; function shot(name, ms=1100){ if(curShot==="open") ms=Math.max(ms,2200); curShot=name; const s=SH[name]; const tg=s.t(); camFrom={p:camPos.clone(), l:camLook.clone()}; camTo={p:tg.clone().add(s.o), l:tg}; camT=0; camDur=ms; shotLbl.textContent=s.lbl; shotLbl.classList.toggle("on",!!s.lbl); }
   const cam2=new THREE.PerspectiveCamera(38, 1.2, 0.02, 20);
 
   /* trial: lessons flagged avatar:"v2" use the rigged teacher in avatar2/ (falls back to this one if it can't load) */
@@ -283,7 +283,7 @@ export async function open(lessonId, host){
   /* every lesson video uses the 3D teacher, except scripts that say  avatar:"off"  (posture lessons that need the standing/
      classical positions the simple teacher can show). Set AVATAR_ALL to false to go back to the old per-lesson flag. */
   const AVATAR_ALL=true;
-  if(AVATAR_ALL? S.avatar!=="off" : S.avatar==="v2"){ try{ AVT=await (await import("./avatar2/avatar2.mjs")).attach({THREE, scene, T, G, SH, LH, RH, limbs, fx, STR_Z, BOARD_Z, MK, teacher:TG, getCam:()=>cam}); }catch(e){ console.warn("avatar v2 unavailable, using the standard teacher", e); AVT=null; } }
+  if(AVATAR_ALL? S.avatar!=="off" : S.avatar==="v2"){ try{ AVT=await (await import("./avatar2/avatar2.mjs")).attach({THREE, scene, T, G, SH, LH, RH, limbs, fx, STR_Z, BOARD_Z, MK, teacher:TG, bass:BASS, getCam:()=>cam}); }catch(e){ console.warn("avatar v2 unavailable, using the standard teacher", e); AVT=null; } }
   /* the studio room behind the teacher (room/); the plain background stays if it can't load */
   let ROOM=null; if(host.roomOn? host.roomOn() : true){ try{ ROOM=await (await import("./room/room.mjs")).attach({THREE, scene, floor}); }catch(e){ console.warn("room unavailable, plain background", e); ROOM=null; } }
 
@@ -344,7 +344,9 @@ export async function open(lessonId, host){
   let raf=0, last=performance.now(), alive=true; const lvl=new Uint8Array(256);
   function resize(){ const r=cv.parentElement.getBoundingClientRect(); R.setSize(r.width, r.height, false); cam.aspect=r.width/Math.max(1,r.height); cam.updateProjectionMatrix(); }
   addEventListener("resize", resize); resize(); const ro=new ResizeObserver(resize); ro.observe(cv.parentElement);
+  let openT=0;       // a lesson opens on the whole teacher for two seconds, then glides in to the main view
   function frame(now){ if(!alive) return; const dt=Math.min(0.05,(now-last)/1000); last=now; const t=now/1000;
+    if(curShot==="open" && (openT+=dt)>2) shot("wide");
     if(camT<1){ camT=Math.min(1,camT+dt*1000/camDur); const e=ease(camT); camPos.copy(camFrom.p).lerp(camTo.p,e); camLook.copy(camFrom.l).lerp(camTo.l,e); }
     else if(SH[curShot] && SH[curShot].follow){ const tg=SH[curShot].t(); camLook.lerp(tg, Math.min(1,dt*3)); camPos.lerp(tg.clone().add(SH[curShot].o), Math.min(1,dt*3)); }
     cam.position.copy(camPos); cam.lookAt(camLook);
@@ -387,7 +389,7 @@ export async function open(lessonId, host){
   $(".lp-cc").onclick=e=>{ e.currentTarget.classList.toggle("on"); sub.classList.toggle("off"); };
   function close(){ alive=false; gen++; reset(); if(AVT){ try{ AVT.dispose(); }catch(e){} AVT=null; } if(ROOM){ try{ ROOM.dispose(); }catch(e){} ROOM=null; } cancelAnimationFrame(raf); removeEventListener("resize",resize); ro.disconnect(); R.dispose(); root.remove(); document.body.classList.remove("lp-open"); }
   $(".lp-x").onclick=close; root.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
-  shot("wide",1); setChord([],1); prefetch(0); setTimeout(()=>S.scenes.forEach((_,i)=>prefetch(i)), 400);   // the whole lesson's narration, so a slow connection doesn't stall it later
+  shot(SH.open && cam.aspect<1.4 && !matchMedia("(prefers-reduced-motion: reduce)").matches? "open" : "wide", 1); setChord([],1); prefetch(0); setTimeout(()=>S.scenes.forEach((_,i)=>prefetch(i)), 400);   // the whole lesson's narration, so a slow connection doesn't stall it later
   sub.textContent= NARR? "Press play to start." : "Press play to start. Turn your sound on (and the silent switch off for the voice).";
   $(".lp-play").focus();
   return { close };
