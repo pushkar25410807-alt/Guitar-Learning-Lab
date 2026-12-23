@@ -50,6 +50,7 @@ for _name in (json.load(open(_fe)) if os.path.exists(_fe) else []):
 h = hashlib.sha1()
 for f in files_js + files_css: h.update(open(os.path.join(ROOT, f), "rb").read())
 h.update(guide.encode())
+h.update(open(os.path.abspath(__file__), "rb").read())      # the page and the offline worker are written here, so a change here is a new version too
 # lessons for offline use: every file a lesson needs (narration in both voices, its script, the teachers, the room), each with a
 # fingerprint, so the app can download them all once and later fetch only what changed
 _lp=os.path.join(ROOT, "features", "lesson-player")
@@ -80,10 +81,13 @@ VERSION = time.strftime("%Y.%m.%d") + "-" + h.hexdigest()[:7]
 
 holder = "\n".join(views[k] for k in ["today", "explorer", "chords", "guide", "practice", "metro", "notation", "songs", "circle", "drills"])
 
+# the very first frame is dark (as the startup animation), before any style sheet has arrived; splash.js lifts it with the class splash-off
+BOOT = "<style>html:not(.splash-off){background:#080b10}</style>" if os.path.exists(os.path.join(ROOT, "features/splash/splash.js")) and "features/splash/splash.js" in files_js else ""
+
 html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{BOOT}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guitar Learning Lab</title>
 <meta name="description" content="Guitar Learning Lab for Pushkar P Gijare: a guided guitar course with sheet music, sargam, practice tools and microphone feedback.">
@@ -98,7 +102,7 @@ html = f"""<!DOCTYPE html>
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Music&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Music&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 {chr(10).join(f'<link rel="stylesheet" href="{f}?v={VERSION}">' for f in files_css)}
 <script>window.APP_VERSION="{VERSION}";</script>
 </head>
@@ -121,7 +125,7 @@ sw = f"""/* Offline support: everything the app needs is cached on install; font
 const V="gll-{VERSION}";
 const ASSETS={json.dumps(assets)};
 self.addEventListener("install", e=>{{ e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{{cache:"reload"}}))))); self.skipWaiting(); }});
-self.addEventListener("activate", e=>{{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V && k.startsWith("gll-")).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); }});
+self.addEventListener("activate", e=>{{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V && k!=="gll-cdn" && k.startsWith("gll-")).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); }});
 self.addEventListener("fetch", e=>{{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET") return;
@@ -139,7 +143,7 @@ open(os.path.join(ROOT, "sw.js"), "w").write(sw)
 open(os.path.join(ROOT, "version.json"), "w").write(json.dumps({"version": VERSION}) + "\n")
 
 manifest = {"name": "Guitar Learning Lab", "short_name": "Guitar Lab", "id": "./", "start_url": "./#today", "scope": "./",
-            "display": "standalone", "orientation": "any", "background_color": "#FBFCFE", "theme_color": "#1F6FEB",
+            "display": "standalone", "orientation": "any", "background_color": "#080B10", "theme_color": "#1F6FEB",
             "description": "A guided guitar course with sheet music, sargam, practice tools and microphone feedback.",
             "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                       {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},

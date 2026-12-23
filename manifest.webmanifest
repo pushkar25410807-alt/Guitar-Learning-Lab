@@ -6,7 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#FBFCFE",
+  "background_color": "#080B10",
   "theme_color": "#1F6FEB",
   "description": "A guided guitar course with sheet music, sargam, practice tools and microphone feedback.",
   "icons": [
