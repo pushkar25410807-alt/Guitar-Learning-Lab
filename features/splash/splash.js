@@ -153,8 +153,9 @@ function prompt(x,r,a){ x.save(); x.globalAlpha=a; const pk=cl(r/0.9), pa=ease(p
   x.fillStyle=g; x.fillText(L2,200,yb); x.restore(); }
 // the two lines sit above the strings with the same gap as the credit has below them
 const STR_TOP=HY-240, STR_BOT=HY+240; let pbKey="", pbVal=HY-168;
-function promptBase(c){ const key=VW+"x"+VH; if(key===pbKey) return pbVal; pbKey=key;
-  const r=credit.getBoundingClientRect(), ct=(r.top-oy)/k, gap=Math.max(14, ct-STR_BOT);
+// (on tall phones the credit's place is worked out with the usual 34 px home bar: right after launch an iPhone may still report 0 for it, which put the lines 34 px too high)
+function promptBase(c){ const top=VH/VW>2? VH-34-18-credit.offsetHeight : credit.getBoundingClientRect().top, key=VW+"x"+VH+"x"+Math.round(top); if(key===pbKey) return pbVal; pbKey=key;
+  const ct=(top-oy)/k, gap=Math.max(14, ct-STR_BOT);
   c.save(); c.font=`800 25px ${FONT}`; const d=c.measureText('Enter the world of guitar').actualBoundingBoxDescent||6; c.restore();
   pbVal=STR_TOP-gap-d; return pbVal; }
 function strumFx(x,d){ if(d<0||d>0.5) return;      // after the tap: the pick sweeps across the strings with a colour trail
