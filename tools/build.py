@@ -62,8 +62,8 @@ if os.path.isdir(_lp):
     for _f in ("avatar2/teacher_m.glb", "avatar2/teacher_m.json", "avatar2/teacher_f.glb", "avatar2/teacher_f.json", "avatar2/preview_m.webp", "avatar2/preview_f.webp", "room/room.glb",
                *(f"room/{a}_{b}.webp" for a in ("planter", "planter_glow") for b in ("hexagons", "diamonds", "wave"))):
         if os.path.exists(os.path.join(_lp, _f)): _files.append(os.path.join(_lp, _f))
-    for _d in (os.path.join(_lp, "room"), os.path.join(ROOT, "features", "rigroom", "floors")):   # every rug, for both rooms
-        if os.path.isdir(_d): _files += [os.path.join(_d, _f) for _f in sorted(os.listdir(_d)) if _f.endswith(".webp") and (_f.startswith("rug_") or _d.endswith("floors"))]
+    for _d in (os.path.join(_lp, "room"), os.path.join(ROOT, "features", "rigroom", "floors"), os.path.join(ROOT, "features", "rigroom", "walls")):   # every rug, for both rooms, and the rig room's walls
+        if os.path.isdir(_d): _files += [os.path.join(_d, _f) for _f in sorted(os.listdir(_d)) if _f.endswith(".webp") and (_f.startswith("rug_") or _d.endswith(("floors", "walls")))]
     _list=[]
     for _f in _files:
         _b=open(_f, "rb").read(); _list.append([os.path.relpath(_f, ROOT).replace(os.sep, "/"), hashlib.sha1(_b).hexdigest()[:10], len(_b)])

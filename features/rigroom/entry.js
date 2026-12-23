@@ -19,6 +19,11 @@ def.build=function(b,p,el){ shut(); if(!can()) return plain.call(this,b,p,el);
     .catch(e=>{ console.error("rig room",e); wait.remove(); if(my===tok){ H.classList.remove("rr-page","rr-home"); document.body.classList.remove("rr-open"); plain.call(this,b,null,el); } }); };
 document.addEventListener("screen",()=>{ if(App.cur!=="rig"){ shut(); document.querySelectorAll(".rr").forEach(x=>x.remove()); } });
 /* Settings: the rig room's own card */
-const st=App.screens.settings; if(st&&App.roomCard){ const sb=st.build; st.build=function(b,p,el){ sb.call(this,b,p,el); b.appendChild(App.roomCard("rig","Rig room","The rug in My rig", App.h("div",{class:"rm-part"}, App.tiles("Rug","rigRug","ripples",App.RUGS,"rug_",3), App.h("p",{class:"tiny muted", style:"margin:0", text:"Only for the rig room. The app remembers your choice; it shows the next time you open My rig."})))); }; }
+const st=App.screens.settings; if(st&&App.roomCard){ const sb=st.build; st.build=function(b,p,el){ sb.call(this,b,p,el); const LED=v=>v==="raised"||v==="foldraised", now=App.S.get("rigWall","raised");
+  const light=App.h("div",{class:"rm-led"}, App.lightPick("LED light","rigLight","rigLightHue",[["warm","Warm white"],["color","Colour cycle"],["mix","Calm mix"],["solid","Steady colour"]])), none=App.h("p",{class:"tiny muted", style:"margin:0", text:"This wall comes with floor lamps. Choose a wall with LED light to pick a light effect."});
+  const swap=v=>{ light.hidden=!LED(v); none.hidden=LED(v); }; swap(now);
+  b.appendChild(App.roomCard("rig","Rig room","Wall, LED light and rug in My rig", App.h("div",{class:"rm-part"},
+    App.tiles("Back wall","rigWall","raised",[["flat","Flat hexagons · floor lamps"],["fold","3D pattern · floor lamps"],["raised","Raised hexagons · LED light"],["foldraised","Raised 3D pattern · LED light"]],"rwall_",2,swap), light, none,
+    App.tiles("Rug","rigRug","ripples",App.RUGS,"rug_",3), App.h("p",{class:"tiny muted", style:"margin:0", text:"Only for the rig room. The app remembers every choice; a change shows the next time you open My rig."})))); }; }
 document.addEventListener("rigapp",()=>{ if(room) room.refresh(); });
 })();

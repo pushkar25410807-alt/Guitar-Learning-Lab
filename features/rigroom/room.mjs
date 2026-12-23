@@ -19,14 +19,19 @@ export async function open(root,base){
   const cv=win.querySelector("canvas"), rigEl=win.querySelector(".rr-rig"), T=win.querySelector("[data-p=top]>div"), B=win.querySelector("[data-p=bridge]>div");
   const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false}); R.autoClear=false; let dead=false;
   let rug="ripples"; try{ rug=S.get("rigRug","ripples"); }catch(e){} const own=base+"floor.webp", fl0=/^[a-z]+$/.test(rug)&&rug!=="ripples"? base+"floors/"+rug+".webp" : own;   // Settings → Rig room: each rug is a floor of its own
-  const [tw,tf]=await Promise.all([tex(base+"wall.webp"),tex(fl0).catch(()=>tex(own))]); [tw,tf].forEach(t=>{ t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy()); t.needsUpdate=true; });
+  /* Settings → Rig room: the wall. If a picture of a chosen wall can't load, today's wall stands in */
+  let led=null, off=null; const WL=await import(base+"walls.mjs").catch(()=>null), wk=WL?WL.choice():"flat", wd=WL?WL.WALLS[wk]:{}, wt=n=>tex(base+"walls/"+n+".webp");
+  let [tw,tf,xt]=await Promise.all([wd.pic? wt(wd.pic).catch(()=>null) : tex(base+"wall.webp"),tex(fl0).catch(()=>tex(own)),wd.led? Promise.all([wt(wd.pic+"_light"),wt("which"),wt("dim"),wt("boards")]).catch(()=>null) : null]);
+  if(!tw||(wd.led&&!xt)){ tw=await tex(base+"wall.webp"); xt=null; }
+  if(xt){ xt[0].colorSpace=THREE.SRGBColorSpace; xt[0].anisotropy=4; tf=off=WL.lampsOff(THREE,tf,xt[2],xt[3]); }
+  [tw,tf].forEach(t=>{ t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy()); t.needsUpdate=true; });
   let page={menu:"guitar"}, back=null, item="inst", playing=false, loopT=0, raf=0, W=0, H=0, sc=1, need=false, noteT=0;
 
   /* ================= room ================= */
   const room=new THREE.Scene(); room.background=new THREE.Color(0x0b0a0a); const D=5, CY=2.1;
-  { const wall=new THREE.Mesh(new THREE.PlaneGeometry(5,2.4),new THREE.MeshBasicMaterial({map:tw})); wall.position.set(0,1.2,-D); const fl=new THREE.Mesh(new THREE.PlaneGeometry(5,3.2),new THREE.MeshBasicMaterial({map:tf})); fl.rotation.x=-Math.PI/2; fl.position.set(0,0,-D+1.6); room.add(wall,fl);
-    [-1,1].forEach(k=>[wall,fl].forEach(m=>{ const c=m.clone(); c.material=m.material.clone(); c.material.side=THREE.DoubleSide; c.scale.x=-1; c.position.x=k*5; room.add(c); }));
-    [-1,0,1].forEach(k=>{ const c=wall.clone(); c.material=wall.material.clone(); c.material.side=THREE.DoubleSide; c.scale.set(k?-1:1,-1,1); c.position.set(k*5,3.6,-D); room.add(c); }); }   // the room goes on to both sides and upwards, for wide, short and tall windows
+  { if(xt) led=WL.ledWall(THREE,tw,xt[0],xt[1],()=>draw()); const wall=new THREE.Mesh(new THREE.PlaneGeometry(5,2.4),led?led.mat:new THREE.MeshBasicMaterial({map:tw})); wall.position.set(0,1.2,-D); const fl=new THREE.Mesh(new THREE.PlaneGeometry(5,3.2),new THREE.MeshBasicMaterial({map:tf})); fl.rotation.x=-Math.PI/2; fl.position.set(0,0,-D+1.6); room.add(wall,fl);
+    [-1,1].forEach(k=>[wall,fl].forEach(m=>{ const c=m.clone(); if(!led||m!==wall){ c.material=m.material.clone(); c.material.side=THREE.DoubleSide; } c.scale.x=-1; c.position.x=k*5; room.add(c); }));
+    [-1,0,1].forEach(k=>{ const c=wall.clone(); if(!led){ c.material=wall.material.clone(); c.material.side=THREE.DoubleSide; } c.scale.set(k?-1:1,-1,1); c.position.set(k*5,3.6,-D); room.add(c); }); }   // the room goes on to both sides and upwards, for wide, short and tall windows
   const cr=new THREE.PerspectiveCamera(); cr.position.set(0,CY,0);
   /* ================= console ================= */
   const con=new THREE.Scene(), cc=new THREE.PerspectiveCamera();
@@ -203,7 +208,7 @@ export async function open(root,base){
   /* the app's own notices appear on the touch screen instead of over the console */
   const tEl=document.getElementById("toast"), tMo=new MutationObserver(()=>{ if(!tEl.hidden&&tEl.textContent.trim()&&!App._sheet) note(tEl.textContent.trim()); }); if(tEl) tMo.observe(tEl,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   const vis=()=>{ if(document.hidden) stop(); }; document.addEventListener("visibilitychange",vis);
-  return { refresh, close(){ if(dead) return; stop(true); dead=true; cancelAnimationFrame(raf); cancelAnimationFrame(rf); if(rig) rig.close(); clearTimeout(vT); clearTimeout(noteT); document.removeEventListener("visibilitychange",vis); ro.disconnect(); tMo.disconnect(); [room,con].forEach(s=>s.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material) [].concat(o.material).forEach(m=>m.dispose()); })); R.dispose(); try{ R.forceContextLoss(); }catch(e){} root.remove(); }, _t:{rig,cr,paintRig,awayIn,pick,show,refuse,put,stop,play,big,get item(){return item},get page(){return page},get playing(){return playing}} };
+  return { refresh, close(){ if(dead) return; stop(true); dead=true; cancelAnimationFrame(raf); cancelAnimationFrame(rf); if(rig) rig.close(); if(led) led.close(); if(off) off.dispose(); clearTimeout(vT); clearTimeout(noteT); document.removeEventListener("visibilitychange",vis); ro.disconnect(); tMo.disconnect(); [room,con].forEach(s=>s.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material) [].concat(o.material).forEach(m=>m.dispose()); })); R.dispose(); try{ R.forceContextLoss(); }catch(e){} root.remove(); }, _t:{rig,cr,paintRig,awayIn,pick,show,refuse,put,stop,play,big,get item(){return item},get page(){return page},get playing(){return playing}} };
 }
 /* the transform that lands a w×h box on four screen points */
 function mat3d(w,h,[a,b,c,d]){ const [x0,y0]=a,[x1,y1]=b,[x2,y2]=c,[x3,y3]=d, dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3, dt=dx1*dy2-dx2*dy1, g=(sx*dy2-dx2*sy)/dt, k=(dx1*sy-sx*dy1)/dt; return `matrix3d(${[(x1-x0+g*x1)/w,(y1-y0+g*y1)/w,0,g/w,(x3-x0+k*x3)/h,(y3-y0+k*y3)/h,0,k/h,0,0,1,0,x0,y0,0,1].join(",")})`; }

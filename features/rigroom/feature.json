@@ -11,7 +11,13 @@
   "features/rigroom/room.mjs",
   "features/rigroom/rig3d.mjs",
   "features/rigroom/models.mjs",
+  "features/rigroom/walls.mjs",
   "features/rigroom/wall.webp",
+  "features/rigroom/walls/raised.webp",
+  "features/rigroom/walls/raised_light.webp",
+  "features/rigroom/walls/which.webp",
+  "features/rigroom/walls/dim.webp",
+  "features/rigroom/walls/boards.webp",
   "features/rigroom/floor.webp",
   "features/lesson-player/three.module.min.js"
  ]

@@ -113,12 +113,19 @@ function offlineCard(){
 const RUGS=App.RUGS=[["facets","Stone facets"],["ripples","Sand ripples"],["weave","Ivory weave"],["gilded","Gilded shards"],["lanes","Slanted lanes"],["heritage","Faded heritage"],["silver","Silver vintage"],["marble","Poured marble"],["brush","Brushed abstract"]];
 const SAMPLE=BASE+"room/samples/";
 /* a choice made from pictures: the chosen one carries a tick and its name stands beside the heading */
-const tiles=App.tiles=(title,key,def,opts,pre,cols)=>{ const nm=h("span",{class:"rm-now"}), cur=()=>{ const v=S.get(key,def); return opts.some(o=>o[0]===v)? v : def; };
+const tiles=App.tiles=(title,key,def,opts,pre,cols,then)=>{ const nm=h("span",{class:"rm-now"}), cur=()=>{ const v=S.get(key,def); return opts.some(o=>o[0]===v)? v : def; };
   const g=h("div",{class:"rm-tiles", role:"radiogroup", "aria-label":title, style:`--n:${cols}`});
   const paint=()=>{ const v=cur(); nm.textContent=opts.find(o=>o[0]===v)[1]; [...g.children].forEach((b,i)=>{ const on=opts[i][0]===v; b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); }); };
-  opts.forEach(([v,l])=>g.appendChild(h("button",{type:"button", role:"radio", "aria-label":l, title:l, onclick:()=>{ S.set(key,v); paint(); }}, h("img",{src:SAMPLE+pre+v+".webp", alt:"", width:"120", height:"102", loading:"lazy"}))));
+  opts.forEach(([v,l])=>g.appendChild(h("button",{type:"button", role:"radio", "aria-label":l, title:l, onclick:()=>{ S.set(key,v); paint(); then&&then(v); }}, h("img",{src:SAMPLE+pre+v+".webp", alt:"", width:"120", height:"102", loading:"lazy"}))));
   paint(); return h("div",{class:"rm-pick"}, h("div",{class:"rm-lbl"}, h("b",{text:title}), nm), g); };
 const roomCard=App.roomCard=(id,name,sub,...kids)=>{ const d=h("details",{class:"card rm-card"}, h("summary",{}, h("span",{class:"rm-st"}, h("h2",{class:"h2", text:name}), h("span",{class:"tiny muted", text:sub})), h("span",{class:"rm-chev","aria-hidden":"true",text:"›"})), h("div",{class:"rm-body"}, ...kids)); d.open=roomCard.open===id; d.addEventListener("toggle",()=>{ if(d.open) roomCard.open=id; else if(roomCard.open===id) roomCard.open=null; }); return d; };
+/* a light's choice: warm white, colour cycle, or one steady colour picked from the twelve swatches; a dot shows the light */
+const PAL=[["#EF6A4A","Coral"],["#F2B24D","Amber"],["#F3D35A","Yellow"],["#A8D65A","Lime"],["#5CC9A0","Mint"],["#4FA391","Teal"],["#4CC3E6","Sky"],["#5B95F5","Blue"],["#6F6BF0","Indigo"],["#A78BFA","Violet"],["#D46BE0","Magenta"],["#EF6A9A","Rose"]];
+const lightPick=App.lightPick=(title,key,hueKey,more)=>{ const nm=h("span",{class:"rm-now"}), sw=h("div",{class:"lp-swatches rm-sw", role:"radiogroup", "aria-label":title+", steady colour"}), O=more||[["warm","Warm white"],["color","Colour cycle"],["solid","Steady"]], g=h("div",{class:"rm-lights"+(O.length===4?" four":""), role:"radiogroup", "aria-label":title});
+  const paint=()=>{ const v=S.get(key,"warm"), c=PAL[+S.get(hueKey,0)||0]||PAL[0]; nm.textContent= v==="solid"? c[1] : O.find(o=>o[0]===v)[1]; [...g.children].forEach((b,i)=>{ const on=O[i][0]===v; b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); }); g.lastChild.querySelector("i").style.background=c[0]; sw.hidden=v!=="solid"; [...sw.children].forEach((b,i)=>{ const on=PAL[i]===c; b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); }); };
+  O.forEach(([v,l])=>g.appendChild(h("button",{type:"button", role:"radio", onclick:()=>{ S.set(key,v); paint(); }}, h("i",{class:"rm-dot "+v}), document.createTextNode(l))));
+  PAL.forEach(([c,n],i)=>sw.appendChild(h("button",{type:"button", role:"radio", "aria-label":n, title:n, style:`background:${c}`, onclick:()=>{ S.set(hueKey,i); paint(); }})));
+  paint(); return h("div",{class:"rm-pick"}, h("div",{class:"rm-lbl"}, h("b",{text:title}), nm), g, sw); };
 const st=App.screens.settings, sb=st.build;
 st.build=function(b,p,el){ sb.call(this,b,p,el);
   const line=(t,c)=>h("label",{class:"row2", style:"justify-content:space-between; flex-wrap:nowrap"}, h("span",{class:"p", style:"margin:0", text:t}), c), part=(t,...k)=>h("div",{class:"rm-part"}, t? h("h3",{text:t}) : null, ...k);
@@ -129,13 +136,6 @@ st.build=function(b,p,el){ sb.call(this,b,p,el);
     h("img",{src:BASE+"avatar2/preview_"+g+".webp", alt:"", width:"84", height:"104", loading:"lazy"}), h("b",{text:name}), h("span",{class:"tiny muted", text:line}));
   const row=h("div",{class:"lp-tchs"}, opt("m","Male","British voice"), opt("f","Female","British voice"));
   const rsw=h("input",{type:"checkbox", class:"sw", "aria-label":"Studio room background"}); rsw.checked=S.get("lessonRoom", true); rsw.onchange=()=>S.set("lessonRoom", rsw.checked);
-  /* a light's choice: warm white, colour cycle, or one steady colour picked from the twelve swatches; a dot shows the light */
-  const PAL=[["#EF6A4A","Coral"],["#F2B24D","Amber"],["#F3D35A","Yellow"],["#A8D65A","Lime"],["#5CC9A0","Mint"],["#4FA391","Teal"],["#4CC3E6","Sky"],["#5B95F5","Blue"],["#6F6BF0","Indigo"],["#A78BFA","Violet"],["#D46BE0","Magenta"],["#EF6A9A","Rose"]];
-  const lightPick=(title,key,hueKey)=>{ const nm=h("span",{class:"rm-now"}), sw=h("div",{class:"lp-swatches rm-sw", role:"radiogroup", "aria-label":title+", steady colour"}), g=h("div",{class:"rm-lights", role:"radiogroup", "aria-label":title}), O=[["warm","Warm white"],["color","Colour cycle"],["solid","Steady"]];
-    const paint=()=>{ const v=S.get(key,"warm"), c=PAL[+S.get(hueKey,0)||0]||PAL[0]; nm.textContent= v==="solid"? c[1] : O.find(o=>o[0]===v)[1]; [...g.children].forEach((b,i)=>{ const on=O[i][0]===v; b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); }); g.lastChild.querySelector("i").style.background=c[0]; sw.hidden=v!=="solid"; [...sw.children].forEach((b,i)=>{ const on=PAL[i]===c; b.classList.toggle("on",on); b.setAttribute("aria-checked",String(on)); }); };
-    O.forEach(([v,l])=>g.appendChild(h("button",{type:"button", role:"radio", onclick:()=>{ S.set(key,v); paint(); }}, h("i",{class:"rm-dot "+v}), document.createTextNode(l))));
-    PAL.forEach(([c,n],i)=>sw.appendChild(h("button",{type:"button", role:"radio", "aria-label":n, title:n, style:`background:${c}`, onclick:()=>{ S.set(hueKey,i); paint(); }})));
-    paint(); return h("div",{class:"rm-pick"}, h("div",{class:"rm-lbl"}, h("b",{text:title}), nm), g, sw); };
   const off=offlineCard(), offKids=[...off.childNodes].slice(1);
   b.appendChild(roomCard("lessons","Lessons room","Teacher, wall, lights, rug, plant, offline lessons",
     part("Lesson videos", line(`Show “Watch the lesson” on lessons that have an animated teacher video (${HAS.length} so far), and video links in the guide chapters.`, sw)),
