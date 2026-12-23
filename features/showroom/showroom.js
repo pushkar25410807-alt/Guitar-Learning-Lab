@@ -59,6 +59,12 @@ function rugRect(){ const c=document.createElement("canvas"); c.width=960; c.hei
   g.restore(); for(let i=0;i<14000;i++){ const v=rnd()<.5?0:255; g.fillStyle=`rgba(${v},${v},${v},${.10*rnd()})`; g.fillRect(rnd()*960,rnd()*600,1+rnd()*2.5,1+rnd()*2); }
   g.strokeStyle="#cdbfa9"; g.lineWidth=18; g.strokeRect(9,9,942,582); g.strokeStyle="rgba(58,46,36,.75)"; g.lineWidth=4; g.strokeRect(20,20,920,560);
   try{ return c.toDataURL("image/jpeg",.88); }catch(e){ return ""; } }
+/* the concrete's own cloudiness: soft light and dark patches and fine specks, drawn once and laid over the floor's colour */
+const FLOOR=["#55565a","#333438"]; let CONC="";
+function concrete(){ if(CONC) return CONC; const c=document.createElement("canvas"); c.width=512; c.height=150; const g=c.getContext("2d"); let sd=23; const rnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };
+  for(let i=0;i<90;i++){ const x=rnd()*512, y=rnd()*150, r=16+rnd()*60, v=rnd()<.5?0:255, a=(v?.10:.15)*rnd(); for(const dx of [-512,0,512]){ g.save(); g.translate(x+dx,y); g.scale(1,.34); const q=g.createRadialGradient(0,0,0,0,0,r); q.addColorStop(0,`rgba(${v},${v},${v},${a})`); q.addColorStop(1,`rgba(${v},${v},${v},0)`); g.fillStyle=q; g.fillRect(-r,-r,2*r,2*r); g.restore(); } }
+  for(let i=0;i<2600;i++){ const v=rnd()<.6?0:255; g.fillStyle=`rgba(${v},${v},${v},${.16*rnd()})`; g.fillRect(rnd()*512,rnd()*150,1+rnd()*1.6,1); }
+  try{ CONC=c.toDataURL("image/png"); }catch(e){ CONC="data:,"; } return CONC; }
 function rugTex(){ if(RUG) return RUG; const c=document.createElement("canvas"); c.width=640; c.height=320; const g=c.getContext("2d");
   g.fillStyle="#e6e0d4"; g.fillRect(0,0,640,320); let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
   const cols=[[140,143,150],[166,150,128],[245,242,234],[120,124,132],[188,160,104]];
@@ -112,6 +118,8 @@ Guitar.pickSheet=function(onChange){
     let rail1=CT+12; const gh=Math.max(120, Math.min(Math.min(300, 168*1.3*Math.max(1,W/390)), Math.floor((RH-14-KM-5-(CT+54)-2*Math.round(8+28*PS))/2), Math.floor(((wx1-wx0)/4-22)*320/120))), gw=gh*120/320;
     { const spare=(RH-14-KM-5)-(rail1+2*gh+2*Math.round(8+28*PS)); rail1=Math.max(CT+54, rail1+Math.round(Math.max(0,spare)*0.62)); }
     const rail2=rail1+gh+Math.round(8+28*PS);
+    /* a low wooden step along the wall; the amps stand on it. at(h,k): the height on screen of a point h above the floor at depth k (s = the wall, 1 = the front) */
+    const STEP=Math.round((RH-FL)*.31), SK=s+(1-s)*.24, at=(h_,k)=>VPy+(RH-VPy-h_)*k, stepBack=at(STEP,s), stepFront=at(STEP,SK), stepFoot=at(0,SK), stand=stepBack+(stepFront-stepBack)*.60;
     const platesBottom=rail2+gh+Math.round(4+28*PS), gx=k=>PAD+(W-2*PAD)/4*(k+.5);
     const poly=(pts,bg,extra="")=>`<div class="sr-p" style="clip-path:polygon(${pts.map(p=>p[0]+"px "+p[1]+"px").join(",")});background:${bg};${extra}"></div>`;
     const WALL=`repeating-linear-gradient(90deg, rgba(0,0,0,.42) 0 2px, transparent 2px 24px), repeating-linear-gradient(90deg, rgba(255,210,160,.05) 0 1px, transparent 1px 5px, rgba(0,0,0,.06) 5px 7px, transparent 7px 12px), linear-gradient(180deg,#9a6c42,#6e492b)`;
@@ -133,19 +141,19 @@ Guitar.pickSheet=function(onChange){
         <polyline points="${pts([A,D,C,B])}" fill="none" stroke="rgba(255,200,128,${G.a})" stroke-width="${(lip*2.2).toFixed(1)}" stroke-linejoin="round" filter="url(#srCv)"/>
         <polyline points="${pts([A,D,C,B])}" fill="none" stroke="rgba(255,214,150,${G.b})" stroke-width="${(lip*0.45).toFixed(1)}" stroke-linejoin="round" filter="url(#srCv2)"/>
         <polyline points="${pts([A,D,C,B])}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1" stroke-linejoin="round"/></svg>`; } }
-    sc+=poly([[wx0,FL],[wx1,FL],[W,RH],[0,RH]], `radial-gradient(90% 70% at 50% 30%, #8a8d92, #5d6066)`);
+    sc+=poly([[wx0,FL],[wx1,FL],[W,RH],[0,RH]], `url(${concrete()}) 50% ${FL}px/${Math.round(Math.max(W,460))}px ${RH-FL}px, radial-gradient(90% 70% at 50% 30%, ${FLOOR[0]}, ${FLOOR[1]})`);
     { /* a rectangular rug lying on the floor in the room's own perspective: the kiosk stands on it, and it runs out of the picture towards you */
-      const y0=FL+Math.round((RH-FL)*.17), y1=RH+Math.round((RH-FL)*.55), kk=y=>(y-VPy)/(RH-VPy), hw=W*.605, A=[W/2-hw*kk(y0),y0], B=[W/2+hw*kk(y0),y0], C=[W/2+hw*kk(y1),y1], D=[W/2-hw*kk(y1),y1], w=640, hh=400, rug=rugRect();
+      const y0=Math.round(stepFoot+(RH-FL)*.21), y1=RH+Math.round((RH-FL)*.55), kk=y=>(y-VPy)/(RH-VPy), hw=W*.605, A=[W/2-hw*kk(y0),y0], B=[W/2+hw*kk(y0),y0], C=[W/2+hw*kk(y1),y1], D=[W/2-hw*kk(y1),y1], w=640, hh=400, rug=rugRect();
       const quad=(x0,y0_,x1,y1_,x2,y2,x3,y3)=>{ const dx1=x1-x2,dx2=x3-x2,dy1=y1_-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0_-y1_+y2-y3,dt=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/dt,k=(dx1*sy-sx*dy1)/dt; return `matrix3d(${[(x1-x0+g*x1)/w,(y1_-y0_+g*y1_)/w,0,g/w,(x3-x0+k*x3)/hh,(y3-y0_+k*y3)/hh,0,k/hh,0,0,1,0,x0,y0_,0,1].join(",")})`; };
       sc+=poly([[A[0]+2,A[1]+2],[B[0]+3,B[1]+2],[C[0]+4,C[1]+4],[D[0]+2,D[1]+4]],"rgba(0,0,0,.5)","filter:blur(2.5px)");
       sc+=`<div class="sr-a" style="left:0;top:0;width:${w}px;height:${hh}px;transform-origin:0 0;transform:${quad(...A,...B,...C,...D)};background:url(${rug}) center/100% 100%"></div>`; }
-    sc+=`<div class="sr-a" style="left:${wx0}px;top:${FL-6}px;width:${wx1-wx0}px;height:6px;background:linear-gradient(180deg,#6b4526,#3b2414)"></div>`;
+    sc+=stepUp({W,VPy,s,SK,STEP,at,RH,FL});
     [rail1,rail2].forEach(ry=>{ sc+=`<div class="sr-a" style="left:${wx0+8}px;top:${ry}px;width:${wx1-wx0-16}px;height:14px;border-radius:2px;background:linear-gradient(180deg,#2b2f36,#121418);box-shadow:0 5px 8px rgba(0,0,0,.45)"></div>`; });
     let ampX=Math.round(W*.03);
     { /* the wall unit hangs below the first guitar of the lower row, midway between its name plate and the skirting */
-      const room_=FL-10-platesBottom, uw=Math.min((W-2*PAD)/4-9, 150, (room_-14)*UNIT_R), uh=uw/UNIT_R; if(W>600) ampX=Math.round(gx(0)+uw/2+14-100*.86);      // on a tablet the amps step aside, clear of the unit
+      const room_=stepBack-3-platesBottom, uw=Math.min((W-2*PAD)/4-9, 150, (room_-14)*UNIT_R), uh=uw/UNIT_R; if(W>600) ampX=Math.round(gx(0)+uw/2+14-100*.86);      // on a tablet the amps step aside, clear of the unit
       if(uh>34) sc+=wallUnit(gx(0)-uw/2, platesBottom+Math.max(8,(room_-uh)*.46), uw, uh); }
-    sc+=accessories(ampX, FL+5);
+    const ak=Math.min(.86, (stand-platesBottom-1)/97); sc+=accessories(ampX+100*(.86-ak), stand, ak);      // smaller where a small phone has less wall above the step
     /* the guitars (each one lit or in low light), their holders, cones of light and plates */
     let gs=""; const GEO={}; const hitW=Math.min((W-2*PAD)/4-2, Math.max(gw+8, 74*PS+8));
     IDS.forEach((id,i)=>{ const ry=i<4? rail1 : rail2, x=gx(i%4), [n,sub]=PLATE[id]; GEO[id]={x, top:ry-6, gw, gh};
@@ -172,7 +180,7 @@ Guitar.pickSheet=function(onChange){
           <div class="sr-more" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>
         ${chinSign(kh-scrH-7)}</div></div>`;
     const GAPB=10;   // the back button sits in the back wall's top-left corner, tight into the corner, the same distance from both edges
-    room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}<button type="button" class="sr-close" style="left:${wx0+5}px;top:${CT+5}px" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sr-brand" aria-hidden="true" style="top:${CT+10}px"><b>Guitar Learning Lab</b><span>Explore our curated collection</span></div>`;
+    room.innerHTML=`<div class="sr-scene">${sc}</div>${stepLight({W,SK,STEP,at,RH,FL})}<div class="sr-guitars">${gs}</div>${ks}<button type="button" class="sr-close" style="left:${wx0+5}px;top:${CT+5}px" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sr-brand" aria-hidden="true" style="top:${CT+10}px"><b>Guitar Learning Lab</b><span>Explore our curated collection</span></div>`;
     room.querySelector(".sr-close").addEventListener("click",()=>close());
     sh.querySelector(".grab") && sh.insertBefore(sh.querySelector(".grab"), null);
 
@@ -243,6 +251,26 @@ function cone(x, y0, gw, gh){ const len=gh*1.02, wb=gw*1.25, id="src"+Math.rando
     <path d="M${wb+10-3},4 L${wb+10+3},4 L${2*wb+10},${len} Q${wb+10},${len+18} 10,${len} Z" fill="url(#${id}g)" filter="url(#${id}b)"/></svg>`; }
 
 /* amps and cabinets standing on the floor against the wall (decoration only) */
+/* the step: planks on top, a lip that stands out over the front, and a warm strip hidden under the lip (as in the ceiling) that lights the step's face, the floor and the edge of the rug */
+function stepUp({W,VPy,s,SK,STEP,at,RH,FL}){ const y0=at(STEP,s), y1=at(STEP,SK), foot=at(0,SK), lip=Math.max(4,(foot-y1)*.24), u=(RH-FL)/117, yl=y1+lip, X=(x,k)=>W/2+(x-W/2)*k/SK;
+  const T={a:"#4d4a49",b:"#6b6764",e:"#837d78",e2:"#46423f",f:"#3a3634",g:"#1c1a19",l:"rgba(0,0,0,.5)"};      // dark grey oak
+  let p="", sd=5; const rnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; }, rows=4, K=i=>s+(SK-s)*i/rows;
+  for(let i=0;i<rows;i++){ const a=at(STEP,K(i)), b=at(STEP,K(i+1)); for(let x=-60-rnd()*120;x<W+60;){ const w=(110+rnd()*110)*Math.max(1,W/402), v=rnd(); p+=`<polygon points="${X(x,K(i))},${a} ${X(x+w,K(i))},${a} ${X(x+w,K(i+1))},${b} ${X(x,K(i+1))},${b}" fill="${v<.5?"#000":"#fff"}" fill-opacity="${(v<.5?.16*v+.02:.09*(v-.4)).toFixed(3)}"/><path d="M${X(x,K(i))},${a}L${X(x,K(i+1))},${b}" stroke="${T.l}" stroke-width=".7"/>`; x+=w; } p+=`<path d="M0,${b}H${W}" stroke="${T.l}" stroke-width=".7"/>`; }
+  const grain=(a,b,n,o)=>Array.from({length:n},()=>{ const y=a+rnd()*(b-a), x=rnd()*W, w=30+rnd()*90; return `<path d="M${x},${y}q${w/2},${rnd()-.5} ${w},0" stroke="${rnd()<.6?"#000":"#fff"}" stroke-opacity="${(o*rnd()).toFixed(2)}" stroke-width=".6" fill="none"/>`; }).join("");
+  return `<svg class="sr-a" aria-hidden="true" style="left:0;top:0;overflow:visible" width="${W}" height="${RH}"><defs>
+    <linearGradient id="stT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.a}"/><stop offset="1" stop-color="${T.b}"/></linearGradient><linearGradient id="stE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.e}"/><stop offset="1" stop-color="${T.e2}"/></linearGradient>
+    <linearGradient id="stF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.f}"/><stop offset="1" stop-color="${T.g}"/></linearGradient>
+    <linearGradient id="stS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+        <rect x="0" y="${y0}" width="${W}" height="${y1-y0+.5}" fill="url(#stT)"/>${p}${grain(y0+1,y1-1,46,.22)}<rect x="0" y="${y0}" width="${W}" height="${6*u}" fill="url(#stS)"/>
+    <rect x="0" y="${yl-1}" width="${W}" height="${foot-yl+1}" fill="url(#stF)"/>${grain(yl+2,foot-1,30,.3)}
+    <path d="M0,${foot}H${W}" stroke="rgba(0,0,0,.55)" stroke-width="1"/>
+    <rect x="0" y="${y1}" width="${W}" height="${lip}" fill="url(#stE)"/><path d="M0,${y1+.4}H${W}" stroke="rgba(255,236,208,.34)" stroke-width=".8"/></svg>`; }
+/* the step's light, above the room's low light: a soft strip under the lip, strongest there, fading down the face and out over the floor and rug */
+function stepLight({W,SK,STEP,at,RH,FL}){ const y1=at(STEP,SK), foot=at(0,SK), yl=y1+Math.max(4,(foot-y1)*.24), u=(RH-FL)/117, G=(id,st)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join("")}</linearGradient>`;
+  return `<svg class="sr-a sr-stepl" aria-hidden="true" style="left:0;top:0;overflow:visible;pointer-events:none" width="${W}" height="${RH}"><defs>${G("slF",[[0,"#ffcb8a",.74],[.22,"#ffb769",.46],[.6,"#ffa24e",.17],[1,"#ff9a45",.06]])}${G("slG",[[0,"#ffb566",.40],[.25,"#ffac5a",.20],[.6,"#ffa24e",.06],[1,"#ffa24e",0]])}
+    <linearGradient id="slE" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".16" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient><mask id="slM"><rect x="0" y="0" width="${W}" height="${RH}" fill="url(#slE)"/></mask>
+    <filter id="slB" x="-2%" y="-400%" width="104%" height="900%"><feGaussianBlur stdDeviation="0 ${(1.7*u).toFixed(2)}"/></filter></defs>
+    <g mask="url(#slM)"><rect x="0" y="${foot}" width="${W}" height="${54*u}" fill="url(#slG)"/><rect x="0" y="${yl}" width="${W}" height="${foot-yl}" fill="url(#slF)"/><rect x="0" y="${yl}" width="${W}" height="${2.4*u}" fill="#ffdca6" fill-opacity=".8" filter="url(#slB)"/><path d="M0,${yl+.5}H${W}" stroke="#ffe6bd" stroke-opacity=".78" stroke-width="1"/></g></svg>`; }
 /* the maker's sign on the kiosk's chin, in two lines like the one on the headstock; inside the kiosk's body, so it turns with it */
 function chinSign(room){ const g=App.SIG; if(!g) return ""; const sh=Math.max(10, Math.min(16, room-10));
   return `<div class="sr-ksign" role="img" aria-label="Crafted by Pushkar Gijare" style="height:${room}px"><span>Crafted by</span><svg viewBox="${g.box.join(" ")}" width="${(sh*g.box[2]/g.box[3]).toFixed(1)}" height="${sh}" aria-hidden="true"><defs><linearGradient id="srsig" x1="0" x2="1"><stop offset="0" stop-color="#F3C88A"/><stop offset=".35" stop-color="#F7EFA8"/><stop offset=".65" stop-color="#9FD3C4"/><stop offset="1" stop-color="#B9C8F8"/></linearGradient></defs><g fill="url(#srsig)"><path d="${g.w1}"/><path d="${g.w2}"/><path d="${g.sw}"/></g></svg></div>`; }
@@ -279,7 +307,7 @@ function wallUnit(x,y,w,hh){ let s=""; const pick=(cx,cy,c,a=0,k=1)=>`<path tran
     <linearGradient id="wuW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06a3a"/><stop offset="1" stop-color="#744723"/></linearGradient><linearGradient id="wuE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08a52"/><stop offset="1" stop-color="#7c4d27"/></linearGradient>
     <linearGradient id="wuB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d38a"/><stop offset="1" stop-color="#8a6426"/></linearGradient><linearGradient id="wuL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd79a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></linearGradient>
     <radialGradient id="wuP" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f3d690"/><stop offset="1" stop-color="#7a561f"/></radialGradient><filter id="wuS" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="5"/></filter><filter id="wuT" x="-30%" y="-10%" width="180%" height="125%"><feDropShadow dx="2.4" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".5"/></filter></defs>${s}</svg>`; }
-function accessories(x0, base){ const k=0.86; let s=`<div class="sr-acc" style="left:${x0}px;top:${base}px;transform:scale(${k})">`;
+function accessories(x0, base, k){ let s=`<div class="sr-acc" style="left:${x0}px;top:${base}px;transform:scale(${k})">`;
   const P=(l,t,w,hh,st,inner="")=>`<div class="sr-a" style="left:${l}px;top:${t}px;width:${w}px;height:${hh}px;${st}">${inner}</div>`;
   const shadow=(l,w)=>`<div class="sr-a" style="left:${l-4}px;top:-5px;width:${w+8}px;height:10px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.65), transparent 75%)"></div>`;
   const wicker=`repeating-linear-gradient(0deg, rgba(120,90,50,.35) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(120,90,50,.35) 0 1px, transparent 1px 3px), #d8c49a`;
