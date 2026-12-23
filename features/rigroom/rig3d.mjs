@@ -2,20 +2,21 @@
    Reading order is left to right: guitar, pedals on a board at the front, boxes, amp and cabinet at the back, microphone, output at the right. */
 import {makeModels} from "./models.mjs";
 const BOX=t=>t==="di"||t==="preac"||t==="prebass", SPK=t=>t==="amp"||t==="cab";
-export const GX=-1.30, GZ=-3.92, OX=1.30, OZ=-3.90;
+/* the guitar and its stand are drawn GS times their modelled size; GD is how far everything beside it moves over to make room */
+export const GS=1.15, GX=-1.215, GD=GX+.33*GS+.97, GZ=-3.92, OX=1.30, OZ=-3.90;
 /* ---- where things stand. items: [{id,type,size:{w,d}}] in signal order; answers {id:{x,z,s,y,ry}} and the pedal board */
 export function layout(items,{micAtGuitar}){ const P={}, ped=items.filter(i=>!BOX(i.type)&&!SPK(i.type)&&i.type!=="mic"), bx=items.filter(i=>BOX(i.type)), sp=items.filter(i=>SPK(i.type)), mc=items.find(i=>i.type==="mic"); let board=null, back=-3.4;
   const TR=t=>t==="wah"||t==="volume";
   if(ped.length){ const n=ped.length, tight=n>10, s=tight?.76:1, rows=n<=7?1:n<=14?2:3, per=Math.ceil(n/rows), cw=.315*s, tre=ped.some(i=>TR(i.type)), rd=rows===1?(tre?.56:.45):(tre?.47:.45)*s, W=per*cw+.05, fr=-2.985; back=fr-.06-rd*rows;
     /* deep boards reach back between the guitar and the output, so they keep inside that gap */
-    const l=rows>1?-.94:-1.45, r=rows>1?.96:1.45, cx=Math.max(l+W/2,Math.min(r-W/2, Math.min(0,-.60+W/2))), x0=cx-per*cw/2+cw/2;
+    const l=rows>1?-.94+GD:-1.45, r=rows>1?.96:1.45, cx=Math.max(l+W/2,Math.min(r-W/2, Math.min(0,-.60+W/2))), x0=cx-per*cw/2+cw/2;
     ped.forEach((i,k)=>{ const q=Math.floor(k/per), c=k%per; P[i.id]={x:x0+c*cw,z:fr-.03-rd*(q+.5),y:.034,s:s*(TR(i.type)&&rows>1?.86:1),row:q}; }); board={x:cx,z:(fr+back)/2,w:W,d:fr-back,rows,rd,back,x0:cx-W/2,x1:cx+W/2,fr}; }
   const gap=.13, deep=!!board&&board.rows>1, sum=(a,g)=>a.reduce((t,i)=>t+i.size.w,0)+g*Math.max(0,a.length-1);
   /* amp and cabinet: along the back, right against the wall when the board is deep */
-  if(sp.length){ const L=-.84, Rm=.76, tot0=sum(sp,gap), s=Math.min(1,(Rm-L)/tot0), tot=tot0*s; let x=Math.max(L+tot/2,Math.min(Rm-tot/2,.08))-tot/2; sp.forEach(i=>{ const z=deep? -4.93+i.size.d*s/2 : -4.44; P[i.id]={x:x+i.size.w*s/2,z,s}; x+=(i.size.w+gap)*s; }); }
-  if(mc){ if(micAtGuitar) P[mc.id]={x:-.66,z:Math.min(-3.86,back-.32),s:1,ry:.12}; else { const k=sp[sp.length-1], q=k&&P[k.id]; P[mc.id]= q? {x:q.x+Math.min(.30,k.size.w*q.s/2),z:q.z+k.size.d*q.s/2+(deep?.23:.27),s:1} : {x:.55,z:-4.0,s:1}; } }
+  if(sp.length){ const L=-.84+GD, Rm=.76, tot0=sum(sp,gap), s=Math.min(1,(Rm-L)/tot0), tot=tot0*s; let x=Math.max(L+tot/2,Math.min(Rm-tot/2,.08))-tot/2; sp.forEach(i=>{ const z=deep? -4.93+i.size.d*s/2 : -4.44; P[i.id]={x:x+i.size.w*s/2,z,s}; x+=(i.size.w+gap)*s; }); }
+  if(mc){ if(micAtGuitar) P[mc.id]={x:-.66+GD,z:Math.min(-3.86,back-.32),s:1,ry:.12}; else { const k=sp[sp.length-1], q=k&&P[k.id]; P[mc.id]= q? {x:q.x+Math.min(.30,k.size.w*q.s/2),z:q.z+k.size.d*q.s/2+(deep?.23:.27),s:1} : {x:.55,z:-4.0,s:1}; } }
   /* boxes: their own short row between the board and the amp */
-  if(bx.length){ const x0=mc&&micAtGuitar?-.40:-.84, x1=mc&&!micAtGuitar? P[mc.id].x-.25 : .92, g=.12, tot=sum(bx,g), s=Math.min(1,(x1-x0)/tot,deep?.84:1), fb=sp.length?Math.max(...sp.map(i=>P[i.id].z+i.size.d*P[i.id].s/2)):-4.9, bz=deep? (sp.length? (back-.02+fb)/2 : back-.30) : -4.0; let x=x0+(x1-x0>tot*s+.2?.10:0); bx.forEach(i=>{ P[i.id]={x:x+i.size.w*s/2,z:bz,s}; x+=(i.size.w+g)*s; }); }
+  if(bx.length){ const x0=mc&&micAtGuitar?-.40+GD:-.84+GD, x1=mc&&!micAtGuitar? P[mc.id].x-.25 : .92, g=.12, tot=sum(bx,g), s=Math.min(1,(x1-x0)/tot,deep?.84:1), fb=sp.length?Math.max(...sp.map(i=>P[i.id].z+i.size.d*P[i.id].s/2)):-4.9, bz=deep? (sp.length? (back-.02+fb)/2 : back-.30) : -4.0; let x=x0+(x1-x0>tot*s+.2?.10:0); bx.forEach(i=>{ P[i.id]={x:x+i.size.w*s/2,z:bz,s}; x+=(i.size.w+g)*s; }); }
   return {P,board}; }
 
 export function makeRig(T,room,R){
@@ -36,7 +37,7 @@ export function makeRig(T,room,R){
     put("inst","g:"+st.inst,"inst",()=>K.guitar(gm,st.bass)); put("out","o:"+st.out,"out",()=>K.make("out",null,null,{out:st.out}));
     st.items.forEach(x=>{ seen.add(x.id); const d=G[x.type], md=d.models?Math.round(x.p.model||0):0, on=x.on&&!st.off; const n=put(x.id,[x.type,md,on,x.type==="mic"&&st.micAtGuitar].join(),d.cat==="pedal"&&!BOX(x.type)?"ped":x.type,()=>K.make(x.type,d,x,{short:d.short,off:st.off,low:x.type==="mic"&&st.micAtGuitar})); knobs(n,x); });
     [...nodes.keys()].forEach(k=>{ if(!seen.has(k)){ const n=nodes.get(k); nodes.delete(k); n.age=0; leaving.push(n); } });
-    const L=layout(st.items.map(x=>({id:x.id,type:x.type,size:{w:nodes.get(x.id).u.w,d:nodes.get(x.id).u.d}})),st), Q={...L.P, inst:{x:GX,z:GZ,s:1}, out:{x:OX,z:OZ,s:1}}; let fresh=0;
+    const L=layout(st.items.map(x=>({id:x.id,type:x.type,size:{w:nodes.get(x.id).u.w,d:nodes.get(x.id).u.d}})),st), Q={...L.P, inst:{x:GX,z:GZ,s:GS}, out:{x:OX,z:OZ,s:1}}; let fresh=0;
     nodes.forEach((n,id)=>{ n.to={y:0,ry:0,...Q[id]}; if(!n.p){ n.p={...n.to}; n.age=quick?1:-fresh*.35; fresh++; n.w.visible=!(n.age<0); } }); order=["inst",...st.items.map(x=>x.id),"out"];
     if(st.micAtGuitar){ const i=order.findIndex(id=>st.items.some(x=>x.id===id&&x.type==="mic")); if(i>1){ const [m]=order.splice(i,1); order.splice(1,0,m); } }
     setBoard(L.board,quick); cable(st,L.board,quick); busy=quick?0:1; place(); if(quick) wires.forEach(w=>grow(w,1)); return true; }
@@ -60,7 +61,7 @@ export function makeRig(T,room,R){
     old.forEach(w=>{ all.remove(w.g); free(w.g); }); }
   function grow(w,t){ w.m.geometry.setDrawRange(0,Math.floor(w.idx/3*Math.max(0,t))*3); w.k0.visible=t>0; w.k1.visible=t>=1; }
   /* a microphone listens through the air: small arcs instead of a cable */
-  function wave(a,c,ta){ const g=new T.Group(), hd=c.u.head.clone().applyAxisAngle(V(0,1,0),c.to.ry||0).multiplyScalar(c.to.s).add(V(c.to.x,0,c.to.z)), gt=ta==="inst"; if(gt) g.position.set(GX+.20,.52,GZ+.24); else { g.position.set(hd.x-.09,hd.y-.02,a.to.z+a.u.d*a.to.s/2+.03); g.rotation.y=-.35; } for(let i=0;i<3;i++){ const m=new T.Mesh(new T.TorusGeometry(.05+i*.045,.0055,6,28,Math.PI*.62),new T.MeshBasicMaterial({color:0xffc879,transparent:true,opacity:.75-.17*i,depthWrite:false})); m.geometry.rotateZ(-Math.PI*.31); m.renderOrder=3; g.add(m); } waves.push(g); all.add(g); }
+  function wave(a,c,ta){ const g=new T.Group(), hd=c.u.head.clone().applyAxisAngle(V(0,1,0),c.to.ry||0).multiplyScalar(c.to.s).add(V(c.to.x,0,c.to.z)), gt=ta==="inst"; if(gt) g.position.set(GX+.20*GS,.52*GS,GZ+.24*GS); else { g.position.set(hd.x-.09,hd.y-.02,a.to.z+a.u.d*a.to.s/2+.03); g.rotation.y=-.35; } for(let i=0;i<3;i++){ const m=new T.Mesh(new T.TorusGeometry(.05+i*.045,.0055,6,28,Math.PI*.62),new T.MeshBasicMaterial({color:0xffc879,transparent:true,opacity:.75-.17*i,depthWrite:false})); m.geometry.rotateZ(-Math.PI*.31); m.renderOrder=3; g.add(m); } waves.push(g); all.add(g); }
 
   /* ---- movement ---- */
   function place(){ nodes.forEach(n=>{ const a=n.age, t=ease(Math.max(0,Math.min(1,a))); n.w.visible=a>0||n.age>=1; n.w.position.set(n.p.x,(n.p.y||0)+(1-t)*.34,n.p.z); n.w.scale.setScalar(n.p.s*(.72+.28*t)); n.w.rotation.y=n.p.ry||0; }); if(board){ board.g.position.x+=(board.to.x-board.g.position.x)*.35; board.g.position.z=board.to.z; } }
