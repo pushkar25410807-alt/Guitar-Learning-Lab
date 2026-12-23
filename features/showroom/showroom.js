@@ -114,7 +114,7 @@ Guitar.pickSheet=function(onChange){
     const rail2=rail1+gh+Math.round(8+28*PS);
     const platesBottom=rail2+gh+Math.round(4+28*PS), gx=k=>PAD+(W-2*PAD)/4*(k+.5);
     const poly=(pts,bg,extra="")=>`<div class="sr-p" style="clip-path:polygon(${pts.map(p=>p[0]+"px "+p[1]+"px").join(",")});background:${bg};${extra}"></div>`;
-    const WALL=`repeating-linear-gradient(90deg, rgba(0,0,0,.42) 0 2px, transparent 2px 24px), repeating-linear-gradient(90deg, rgba(255,210,160,.05) 0 1px, transparent 1px 5px, rgba(0,0,0,.06) 5px 7px, transparent 7px 12px), linear-gradient(180deg,#5b3920,#3c2413)`;
+    const WALL=`repeating-linear-gradient(90deg, rgba(0,0,0,.42) 0 2px, transparent 2px 24px), repeating-linear-gradient(90deg, rgba(255,210,160,.05) 0 1px, transparent 1px 5px, rgba(0,0,0,.06) 5px 7px, transparent 7px 12px), linear-gradient(180deg,#9a6c42,#6e492b)`;
     let sc="";   // the room itself, in low light
     sc+=`<div class="sr-a" style="left:${wx0}px;top:${CT}px;width:${wx1-wx0}px;height:${FL-CT}px;background:${WALL}"></div>`;
     sc+=`<div class="sr-a" style="left:${wx0}px;top:${CT}px;width:${wx1-wx0}px;height:${FL-CT}px;background:radial-gradient(130% 60% at 50% 0%, transparent, rgba(30,15,5,.38))"></div>`;
@@ -141,7 +141,11 @@ Guitar.pickSheet=function(onChange){
       sc+=`<div class="sr-a" style="left:0;top:0;width:${w}px;height:${hh}px;transform-origin:0 0;transform:${quad(...A,...B,...C,...D)};background:url(${rug}) center/100% 100%"></div>`; }
     sc+=`<div class="sr-a" style="left:${wx0}px;top:${FL-6}px;width:${wx1-wx0}px;height:6px;background:linear-gradient(180deg,#6b4526,#3b2414)"></div>`;
     [rail1,rail2].forEach(ry=>{ sc+=`<div class="sr-a" style="left:${wx0+8}px;top:${ry}px;width:${wx1-wx0-16}px;height:14px;border-radius:2px;background:linear-gradient(180deg,#2b2f36,#121418);box-shadow:0 5px 8px rgba(0,0,0,.45)"></div>`; });
-    sc+=accessories(Math.round(W*.03), FL+5);
+    let ampX=Math.round(W*.03);
+    { /* the wall unit hangs below the first guitar of the lower row, midway between its name plate and the skirting */
+      const room_=FL-10-platesBottom, uw=Math.min((W-2*PAD)/4-9, 150, (room_-14)*UNIT_R), uh=uw/UNIT_R; if(W>600) ampX=Math.round(gx(0)+uw/2+14-100*.86);      // on a tablet the amps step aside, clear of the unit
+      if(uh>34) sc+=wallUnit(gx(0)-uw/2, platesBottom+Math.max(8,(room_-uh)*.46), uw, uh); }
+    sc+=accessories(ampX, FL+5);
     /* the guitars (each one lit or in low light), their holders, cones of light and plates */
     let gs=""; const GEO={}; const hitW=Math.min((W-2*PAD)/4-2, Math.max(gw+8, 74*PS+8));
     IDS.forEach((id,i)=>{ const ry=i<4? rail1 : rail2, x=gx(i%4), [n,sub]=PLATE[id]; GEO[id]={x, top:ry-6, gw, gh};
@@ -166,9 +170,9 @@ Guitar.pickSheet=function(onChange){
             <button type="button" class="sr-kb sr-in" style="--i:4" data-act="learn"><span class="sr-ic">${App.icon("book")}</span><span>Guitar types<br>&amp; pickups</span></button>
             <button type="button" class="sr-kb sr-in" style="--i:5" data-act="rig"><span class="sr-ic">${App.icon("bolt")}</span><span>My rig</span></button></div></div>
           <div class="sr-more" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>
-        <div class="sr-kbtn"></div></div></div>`;
-    const GAPB=10;   // the back button sits in the back wall's top-left corner, the same distance from both edges
-    room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}<button type="button" class="sr-close" style="left:${wx0+GAPB+4}px;top:${CT+GAPB}px" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sr-brand" aria-hidden="true" style="top:${CT+GAPB+18}px"><span>Guitar</span><span>Learning Lab</span></div>`;
+        ${chinSign(kh-scrH-7)}</div></div>`;
+    const GAPB=10;   // the back button sits in the back wall's top-left corner, tight into the corner, the same distance from both edges
+    room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}<button type="button" class="sr-close" style="left:${wx0+5}px;top:${CT+5}px" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sr-brand" aria-hidden="true" style="top:${CT+10}px"><b>Guitar Learning Lab</b><span>Explore our curated collection</span></div>`;
     room.querySelector(".sr-close").addEventListener("click",()=>close());
     sh.querySelector(".grab") && sh.insertBefore(sh.querySelector(".grab"), null);
 
@@ -239,20 +243,52 @@ function cone(x, y0, gw, gh){ const len=gh*1.02, wb=gw*1.25, id="src"+Math.rando
     <path d="M${wb+10-3},4 L${wb+10+3},4 L${2*wb+10},${len} Q${wb+10},${len+18} 10,${len} Z" fill="url(#${id}g)" filter="url(#${id}b)"/></svg>`; }
 
 /* amps and cabinets standing on the floor against the wall (decoration only) */
+/* the maker's sign on the kiosk's chin, in two lines like the one on the headstock; inside the kiosk's body, so it turns with it */
+function chinSign(room){ const g=App.SIG; if(!g) return ""; const sh=Math.max(10, Math.min(16, room-10));
+  return `<div class="sr-ksign" role="img" aria-label="Crafted by Pushkar Gijare" style="height:${room}px"><span>Crafted by</span><svg viewBox="${g.box.join(" ")}" width="${(sh*g.box[2]/g.box[3]).toFixed(1)}" height="${sh}" aria-hidden="true"><defs><linearGradient id="srsig" x1="0" x2="1"><stop offset="0" stop-color="#F3C88A"/><stop offset=".35" stop-color="#F7EFA8"/><stop offset=".65" stop-color="#9FD3C4"/><stop offset="1" stop-color="#B9C8F8"/></linearGradient></defs><g fill="url(#srsig)"><path d="${g.w1}"/><path d="${g.w2}"/><path d="${g.sw}"/></g></svg></div>`; }
+/* a small walnut wall unit: strings, a jar of picks and a tuner on the shelf, a rack of picks and two capos on the board, straps and a cable on the pegs */
+const UNIT_R=184/206;
+function wallUnit(x,y,w,hh){ let s=""; const pick=(cx,cy,c,a=0,k=1)=>`<path transform="translate(${cx} ${cy}) rotate(${a}) scale(${k})" d="M-6,-5.4 Q0,-7.6 6,-5.4 Q7.4,-4.6 6.6,-2.6 L1.5,6.4 Q0,8.4 -1.5,6.4 L-6.6,-2.6 Q-7.4,-4.6 -6,-5.4Z" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width=".6"/><path transform="translate(${cx} ${cy}) rotate(${a}) scale(${k})" d="M-4.6,-4.4 Q0,-6 4.4,-4.5" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".9"/>`;
+  const C=["#d9482f","#f0b43c","#2f8f83","#efe6d2","#3b6fc4","#23211f","#c77a34"];
+  // board, with grain, a lit upper edge and a shaded lower edge
+  s+=`<rect x="6" y="46" width="172" height="86" rx="4" fill="rgba(0,0,0,.5)" filter="url(#wuS)"/><rect x="6" y="40" width="172" height="86" rx="4" fill="url(#wuW)"/>`;
+  for(let i=0;i<9;i++) s+=`<path d="M7,${47+i*9} C50,${44+i*9+(i%3)*2} 110,${51+i*9-(i%2)*3} 177,${46+i*9}" stroke="rgba(52,26,10,${.16+.07*(i%3)})" stroke-width="${.8+.5*(i%2)}" fill="none"/>`;
+  s+=`<path d="M8,125.4H176" stroke="rgba(30,14,5,.7)" stroke-width="1.4"/>`;
+  // the shelf's light on the board
+  s+=`<rect x="8" y="45" width="168" height="40" fill="url(#wuL)"/>`;
+  // on the shelf: two sets of strings, a glass of picks, a clip-on tuner
+  [["#a5342a","#f3e4c4"],["#22586b","#f0c25a"],["#d8b25c","#4a2712"]].forEach(([a,b],i)=>{ const X=13+i*13; s+=`<g transform="rotate(${-5+i*2.5} ${X+9} 34)"><rect x="${X}" y="8" width="24" height="27" rx="1.4" fill="${a}" stroke="rgba(0,0,0,.4)" stroke-width=".7"/><rect x="${X+2}" y="11" width="20" height="7" rx="1" fill="${b}"/><circle cx="${X+12}" cy="26" r="5.4" fill="none" stroke="${b}" stroke-width="1.3"/><circle cx="${X+12}" cy="26" r="3" fill="none" stroke="${b}" stroke-width=".7"/></g>`; });
+  [[92,29,5,20],[101,30,1,-30],[97,24,0,65],[104,24,3,10],[90,23,4,-50],[98,18.5,1,170],[105,18,2,120],[91,17,6,30]].forEach(([a,b,c,d])=>s+=pick(a,b,C[c],d,.72));
+  s+=`<path d="M84,9 L85.4,33 Q85.6,35 88,35 H107 Q109.4,35 109.6,33 L111,9" fill="rgba(214,232,240,.13)" stroke="rgba(226,240,246,.62)" stroke-width="1.1"/><ellipse cx="97.5" cy="9" rx="13.5" ry="2.2" fill="none" stroke="rgba(236,246,250,.75)" stroke-width="1"/><path d="M88,13 L89,30" stroke="rgba(255,255,255,.5)" stroke-width="1.6" stroke-linecap="round"/>`;
+  s+=`<rect x="127" y="9" width="30" height="19" rx="4" fill="#1b1d21" stroke="#454a52" stroke-width=".8"/><rect x="130" y="12" width="24" height="12" rx="1.6" fill="#0c1f22"/><path d="M134,22 A8.5,8.5 0 0 1 150,22" fill="none" stroke="#3fd08a" stroke-width="1.4"/><path d="M142,22 V14.5" stroke="#eafff2" stroke-width="1.1"/><path d="M139,28 h6 v3 h7 v4 h-20 v-4 h7z" fill="#2b2e34"/>`;
+  s+=`<rect x="0" y="35" width="184" height="9" rx="1.6" fill="url(#wuE)"/><path d="M1,35.6H183" stroke="rgba(255,226,184,.55)" stroke-width="1"/><path d="M8,45H176" stroke="#ffd79a" stroke-width="1.5" opacity=".9"/>`;
+  // the pick rack: a slotted strip with a row of picks standing in it
+  C.slice(0,6).forEach((c,i)=>s+=pick(22+i*14,66,c,0,1.02)); s+=`<rect x="12" y="68" width="94" height="8.5" rx="1.6" fill="url(#wuE)"/><path d="M12.6,68.6H105.4" stroke="rgba(255,226,184,.45)" stroke-width=".8"/>`;
+  // two capos clipped on a short rail
+  s+=`<rect x="116" y="63" width="56" height="5" rx="2.5" fill="url(#wuB)"/>`;
+  [["#c9ccd2","#7d828b"],["#2a2c31","#0f1013"]].forEach(([a,b],i)=>{ const X=122+i*26; s+=`<path d="M${X},58 h15 q3.4,0 3.4,3.4 v3 q0,2.6 -3,2.6 h-13" fill="none" stroke="${b}" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M${X},57.6 h15 q3,0 3,3.2" fill="none" stroke="${a}" stroke-width="4" stroke-linecap="round"/><path d="M${X+14},68 q3,10 -5,19" fill="none" stroke="${b}" stroke-width="5" stroke-linecap="round"/><path d="M${X+13.4},68 q2.8,10 -4.8,18.4" fill="none" stroke="${a}" stroke-width="2.6" stroke-linecap="round"/><path d="M${X+3},69 q-1,9 3,15" fill="none" stroke="${a}" stroke-width="3" stroke-linecap="round"/><circle cx="${X+13}" cy="68" r="2.4" fill="${a}" stroke="${b}" stroke-width=".8"/>`; });
+  // straps: folded over the peg, two tails each
+  const strap=(X,c,edge,len,pat)=>{ s+=`<g filter="url(#wuT)"><path d="M${X-1},106 C${X+1},126 ${X+7},140 ${X+6},${len-9} l11,1 C${X+18},140 ${X+12},122 ${X+9},106Z" fill="${edge}"/><path d="M${X-6},106 q6,-9 13,0 C${X+8},128 ${X+2},150 ${X+1},${len} l-11,-1 C${X-10},150 ${X-7},126 ${X-6},106Z" fill="${c}"/></g>${pat(X)}<path d="M${X-9.4},${len-1} l9.8,.8 l-1.6,8 q-3.4,2.6 -6.6,-.4z" fill="#3a2214"/><circle cx="${X-5}" cy="${len+4}" r="1.1" fill="#120a05"/>`; };
+  strap(30,"#8c4a24","#5e2f15",184,X=>`<path d="M${X-4},110 C${X-5},130 ${X-8},152 ${X-7.6},180 M${X+5},110 C${X+5.4},130 ${X-1},152 ${X-1.4},181" fill="none" stroke="rgba(240,200,150,.6)" stroke-width=".8" stroke-dasharray="2.4 1.8"/>`);
+  strap(70,"#24343f","#16222a",176,X=>Array.from({length:7},(_,i)=>{ const t=i/6, y=114+t*54, cx=X+.6-4.9*Math.pow(t,1.3); return `<path d="M${cx-4.4},${y} L${cx},${y-4.4} L${cx+4.4},${y} L${cx},${y+4.4}Z" fill="${i%2?"#e2a23c":"#c4532b"}"/>`; }).join(""));
+  // the cable: a coiled bundle tied at the top, plugs hanging
+  s+=`<g filter="url(#wuT)" fill="none" stroke-linecap="round">`; [[0,0,"#101114"],[2.6,1.4,"#25272c"],[-2.4,2.4,"#17181b"],[1,4.4,"#2d3036"],[-1,-1.6,"#1c1e22"]].forEach(([a,b,c])=>s+=`<ellipse cx="${135+a}" cy="${137+b}" rx="${22-Math.abs(a)*.7}" ry="${27-Math.abs(b)*.5}" stroke="${c}" stroke-width="3"/>`); s+=`<path d="M118,128 q2,-14 14,-16" stroke="rgba(255,255,255,.28)" stroke-width="1"/><path d="M147,160 q8,8 6,18 M126,163 q-3,8 1,15" stroke="#17181b" stroke-width="2.8"/></g><rect x="150" y="176" width="6" height="11" rx="1.6" fill="#c9a24c"/><rect x="151.6" y="187" width="2.8" height="8" rx="1.2" fill="#d9dbe0"/><rect x="124.4" y="177" width="6" height="11" rx="1.6" fill="#c9a24c"/><rect x="126" y="188" width="2.8" height="8" rx="1.2" fill="#d9dbe0"/><rect x="129" y="106" width="12" height="10" rx="2" fill="#c4532b"/>`;
+  // pegs
+  [30,70,135].forEach(X=>s+=`<circle cx="${X+.6}" cy="104.6" r="5.4" fill="rgba(0,0,0,.45)"/><circle cx="${X}" cy="103" r="5.2" fill="url(#wuP)"/><circle cx="${X-1.4}" cy="101.4" r="1.5" fill="rgba(255,240,210,.7)"/>`);
+  return `<svg class="sr-a sr-unit" aria-hidden="true" style="left:${x}px;top:${y}px;overflow:visible" width="${w}" height="${hh}" viewBox="0 0 184 206"><defs>
+    <linearGradient id="wuW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06a3a"/><stop offset="1" stop-color="#744723"/></linearGradient><linearGradient id="wuE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08a52"/><stop offset="1" stop-color="#7c4d27"/></linearGradient>
+    <linearGradient id="wuB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d38a"/><stop offset="1" stop-color="#8a6426"/></linearGradient><linearGradient id="wuL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd79a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></linearGradient>
+    <radialGradient id="wuP" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f3d690"/><stop offset="1" stop-color="#7a561f"/></radialGradient><filter id="wuS" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="5"/></filter><filter id="wuT" x="-30%" y="-10%" width="180%" height="125%"><feDropShadow dx="2.4" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".5"/></filter></defs>${s}</svg>`; }
 function accessories(x0, base){ const k=0.86; let s=`<div class="sr-acc" style="left:${x0}px;top:${base}px;transform:scale(${k})">`;
   const P=(l,t,w,hh,st,inner="")=>`<div class="sr-a" style="left:${l}px;top:${t}px;width:${w}px;height:${hh}px;${st}">${inner}</div>`;
   const shadow=(l,w)=>`<div class="sr-a" style="left:${l-4}px;top:-5px;width:${w+8}px;height:10px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.65), transparent 75%)"></div>`;
   const wicker=`repeating-linear-gradient(0deg, rgba(120,90,50,.35) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(120,90,50,.35) 0 1px, transparent 1px 3px), #d8c49a`;
-  const cloth=`repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0,0,0,.3) 0 1px, transparent 1px 3px), #6f737a`;
   const diamond=`repeating-linear-gradient(45deg, rgba(200,200,200,.35) 0 1px, transparent 1px 5px), repeating-linear-gradient(-45deg, rgba(200,200,200,.35) 0 1px, transparent 1px 5px), #15171b`;
   const knobs=(n,w,c)=>Array.from({length:n},(_,i)=>`<i style="position:absolute;left:${6+i*(w-12)/(n-1)-2}px;top:5px;width:4px;height:4px;border-radius:50%;background:${c}"></i>`).join("");
-  const mx=104, rx=196;
-  s+=shadow(2,96)+shadow(mx,84)+shadow(rx,80);
-  s+=P(2,-64,96,64,"border-radius:5px;background:#1f4a3c;box-shadow:0 7px 9px rgba(0,0,0,.5);border:1px solid #0f2b22",`<div style="position:absolute;left:7px;right:7px;top:12px;bottom:7px;border-radius:3px;background:${wicker}"></div><i style="position:absolute;left:-1px;top:-1px;width:7px;height:7px;border-radius:2px;background:#c58a4a"></i><i style="position:absolute;right:-1px;top:-1px;width:7px;height:7px;border-radius:2px;background:#c58a4a"></i>`);
-  s+=P(14,-92,72,28,"border-radius:4px;background:#1f4a3c;border:1px solid #0f2b22;box-shadow:0 3px 4px rgba(0,0,0,.45)",`<div style="position:absolute;left:4px;right:4px;top:3px;height:9px;border-radius:2px;background:#111">${knobs(7,64,"#d9d9d9")}</div><div style="position:absolute;left:5px;right:5px;top:14px;bottom:4px;border-radius:2px;background:${wicker}"></div><div style="position:absolute;left:26px;top:-5px;width:20px;height:4px;border-radius:3px 3px 0 0;background:#8a5a2a"></div>`);
-  s+=P(mx,-70,84,70,"border-radius:4px;background:#1a1b1f;border:1px solid #0a0a0c;box-shadow:0 7px 9px rgba(0,0,0,.55)",`<div style="position:absolute;left:6px;right:6px;top:6px;bottom:10px;border-radius:3px;background:${cloth}"></div><div style="position:absolute;left:6px;right:6px;bottom:3px;height:4px;background:#0d0d0f"></div>`);
-  s+=P(mx+6,-92,72,22,"border-radius:3px;background:linear-gradient(180deg,#2a2b30,#141518);border:1px solid #0a0a0c",`<div style="position:absolute;left:4px;right:4px;top:3px;height:8px;background:#0c0c0e">${knobs(8,64,"#cfcfcf")}</div><div style="position:absolute;left:8px;bottom:3px;width:24px;height:4px;background:#b9b9b9"></div>`);
-  s+=P(mx+16,-104,52,12,"border-radius:2px;background:linear-gradient(180deg,#3a3c42,#1a1b1f);border:1px solid #0a0a0c",knobs(6,52,"#e0e0e0"));
+  const gx=100, rx=201;      // the green stack in the middle, the combo beside it; the wall unit hangs on the left
+  s+=shadow(gx,96)+shadow(rx,80);
+  s+=P(gx,-64,96,64,"border-radius:5px;background:#1f4a3c;box-shadow:0 7px 9px rgba(0,0,0,.5);border:1px solid #0f2b22",`<div style="position:absolute;left:7px;right:7px;top:12px;bottom:7px;border-radius:3px;background:${wicker}"></div><i style="position:absolute;left:-1px;top:-1px;width:7px;height:7px;border-radius:2px;background:#c58a4a"></i><i style="position:absolute;right:-1px;top:-1px;width:7px;height:7px;border-radius:2px;background:#c58a4a"></i>`);
+  s+=P(gx+12,-92,72,28,"border-radius:4px;background:#1f4a3c;border:1px solid #0f2b22;box-shadow:0 3px 4px rgba(0,0,0,.45)",`<div style="position:absolute;left:4px;right:4px;top:3px;height:9px;border-radius:2px;background:#111">${knobs(7,64,"#d9d9d9")}</div><div style="position:absolute;left:5px;right:5px;top:14px;bottom:4px;border-radius:2px;background:${wicker}"></div><div style="position:absolute;left:26px;top:-5px;width:20px;height:4px;border-radius:3px 3px 0 0;background:#8a5a2a"></div>`);
   s+=P(rx,-54,80,54,"border-radius:4px;background:#121316;border:1px solid #050506;box-shadow:0 6px 8px rgba(0,0,0,.5)",`<div style="position:absolute;left:14px;right:5px;top:5px;bottom:5px;border-radius:2px;background:${diamond}"></div><i style="position:absolute;left:4px;top:14px;width:6px;height:10px;border-radius:1px;background:#050506"></i><i style="position:absolute;left:4px;top:30px;width:6px;height:10px;border-radius:1px;background:#050506"></i>`);
   s+=P(rx+36,-70,40,16,"border-radius:3px;background:linear-gradient(180deg,#f0f0ee,#cfcfcb);box-shadow:0 2px 3px rgba(0,0,0,.4)",`<i style="position:absolute;left:6px;top:4px;width:14px;height:7px;background:#2f6b4f"></i>`);
   s+=`<svg class="sr-a" style="left:${rx+8}px;top:-70px" width="24" height="18"><path d="M3,16 C3,2 21,2 21,16" fill="none" stroke="#222" stroke-width="2.5"/><rect x="0" y="10" width="6" height="8" rx="2" fill="#222"/><rect x="18" y="10" width="6" height="8" rx="2" fill="#222"/></svg>`;
