@@ -35,16 +35,17 @@ App.screen("learn", { tab:"learn", root:true, title:"Your course", kicker:"Learn
     const rd=(()=>{ const d=App.Log.day(); return S.get("sightLog",[]).filter(x=>x.day===d&&x.first).length+S.get("rhythmLog",[]).filter(x=>x.day===d&&x.first).length; })();
     const ql=(ic,t,sub,fn)=>h("button",{type:"button", class:"qlink", onclick:fn, html:`<span class="mi">${icon(ic,18,2.2)}</span><b>${escH(t)}</b><span>${escH(sub)}</span>`});
     if(p!=="lessons"){
-      /* Learn home: Syllabus, Drills and Guide tiles; Continue; the Lessons section; then (added by other modules) your track and level recitals */
+      /* Learn home: Syllabus, Drills and Guide tiles; the Lessons section; Continue; then (added by other modules) your track and level recitals */
       const tl=(ic,t,on)=>h("button",{type:"button", class:"tile", onclick:on}, h("span",{class:"ti", style:"--tc:"+App.tileColor(t), html:icon(ic,19,2)}), h("b",{text:t}));
       const g=h("div",{class:"tiles pgrid"}, tl("grid","Syllabus",()=>go("syllabus")), tl("ear","Drills",()=>go("quizzes")), tl("book","Guide",()=>go("guide")));
       b.appendChild(g);
       const cc=card(
       h("div",{class:"row2", style:"flex-wrap:nowrap"}, h("div",{class:"stack", style:"flex:1; gap:2px; min-width:0"}, h("span",{class:"kick", text:"Continue"}), h("b",{style:"font-size:17px", text:sug.t}), h("span",{class:"tiny muted", text:`Level ${sug.lv} · ${sug.lvT}`})), btn("Start",{pri:true, icon:"playf", on:()=>go("lesson",sug.id)})),
-      h("div",{class:"lprog"}, bar(mastered*100/Math.max(1,ALLV.length)), h("span",{class:"tiny muted", text:`${mastered} of ${ALLV.length} lessons mastered · Daily reading ${rd} of 2 today`}))); cc.classList.add("lcont"); b.appendChild(cc);
+      h("div",{class:"lprog"}, bar(mastered*100/Math.max(1,ALLV.length)), h("span",{class:"tiny muted", text:`${mastered} of ${ALLV.length} lessons mastered · Daily reading ${rd} of 2 today`}))); cc.classList.add("lcont");
       requestAnimationFrame(()=>{ const t=g.firstChild; if(t&&t.offsetHeight) cc.style.minHeight=(t.offsetHeight*2+8)+"px"; });
       b.appendChild(h("section",{class:"card sg-list"}, h("button",{type:"button", class:"sg-row", onclick:()=>go("learn","lessons")},
         h("span",{class:"sg-ic", "aria-hidden":"true", style:"background:"+App.tileColor("Lessons"), html:icon("book",18,2.2)}), h("span",{class:"sg-t"}, h("b",{text:"Lessons"}), h("span",{text:`${COURSE.length} levels · filters, review and every lesson`})), h("span",{class:"sg-chev", "aria-hidden":"true", text:"›"}))));
+      b.appendChild(cc);
       return;
     }
     /* Lessons section: back to Learn, review due, filters (pinned) and every level */
