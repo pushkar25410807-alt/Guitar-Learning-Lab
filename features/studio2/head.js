@@ -1,17 +1,28 @@
-/* Header names: one row when they fit, otherwise two, a little smaller; the header itself never changes height. */
+/* Header names: one row when it fits with room to spare, otherwise two rows of the same size. Every row is its own block with
+   the same type, so rows can never differ, and nothing is cut with dots. The header itself never changes height. */
 (function(){
 "use strict";
 const short=t=>t.replace(/: [↓↑ ·]+$/,"").replace("Changing chords: ","Changing chords ");
-const STEPS=[[24,1],[21,2],[19,2],[17,2],[16,3],[15,3],[14,3]];
+const SPARE=8, STEPS=[[24,1],[24,2],[22,2],[20,2],[20,3],[18,3],[16,3],[14,3],[12,3]];
+/* the most even split of the words into n rows */
+function split(w,n){ if(n===1) return [w.join(" ")]; let best=null, bl=1e9;
+  const go=(i,k,rows)=>{ if(k===1){ const r=rows.concat(w.slice(i).join(" ")), m=Math.max(...r.map(wide)); if(m<bl-.01){ bl=m; best=r; } return; } for(let j=i+1;j<=w.length-k+1;j++) go(j,k-1,rows.concat(w.slice(i,j).join(" "))); };
+  go(0,n,[]); return best; }
+const cv=document.createElement("canvas").getContext("2d"); const wide=t=>cv.measureText(t).width-t.length*24*.02;
 function fit(sc){ const hd=sc&&sc.querySelector(":scope > .shead.hx"); if(!hd) return; const h1=hd.querySelector("h1"), k=hd.querySelector(".hx-kick"); if(!h1||h1.classList.contains("hx-2l")||!h1.clientWidth) return;
-  if(h1._fit!==h1.textContent) h1.textContent=short(h1.textContent);
   if(k){ const t=k.textContent.replace(/Strumming library/i,"Strumming").replace(/Technique studio/i,"Technique"); if(t!==k.textContent) k.textContent=t; }
-  const key=h1.textContent+"|"+h1.clientWidth; if(h1._key===key) return;
-  for(const [px,l] of STEPS){ h1.style.cssText=`font-size:${px}px!important;`+(l>1?"white-space:normal;text-wrap:balance;overflow:visible":""); const rows=Math.max(1,Math.round((h1.getBoundingClientRect().height-px*.16)/(px*1.12))); if(h1.scrollWidth<=h1.clientWidth+(l>1?1:0)&&rows<=l) break; }
-  h1._fit=h1.textContent; h1._key=key; }
-const now=()=>fit(document.querySelector(".screen:not([hidden])"));
+  if(!h1._mo){ h1._mo=new MutationObserver(()=>fit(sc)); h1._mo.observe(h1,{childList:true,characterData:true,subtree:true}); }
+  const cs=getComputedStyle(h1), txt=short(h1.textContent.trim()), key=[txt,h1.clientWidth,cs.fontFamily,cs.fontWeight].join("|"); if(h1._key===key&&h1.querySelector(".hx-row")) return;
+  cv.font=`${cs.fontWeight} 24px ${cs.fontFamily}`; const words=txt.split(/\s+/);
+  for(const [px,m] of STEPS){ const n=Math.min(m,words.length), rows=split(words,n); h1.style.setProperty("--hpx",px+"px");
+    h1.replaceChildren(...rows.map((r,i)=>{ const e=document.createElement("span"); e.className="hx-row"; e.textContent=r+(i<n-1?" ":""); return e; }));
+    if(Math.max(...[...h1.children].map(e=>e.getBoundingClientRect().width))<=h1.clientWidth-SPARE) break; }
+  h1._key=key; h1._mo.takeRecords(); }
+const now=()=>fit(document.querySelector(".screen:not([hidden])")), again=()=>{ document.querySelectorAll(".shead h1").forEach(x=>x._key=null); now(); };
 document.addEventListener("screen",now); window.addEventListener("resize",now); setTimeout(now,0);
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ document.querySelectorAll(".shead h1").forEach(x=>x._key=null); now(); });
+/* the app's font can arrive after the first measurement, and a theme can change it */
+if(document.fonts){ document.fonts.ready.then(again); document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",again); }
+new MutationObserver(()=>requestAnimationFrame(now)).observe(document.documentElement,{attributes:true,attributeFilter:["data-th"]});
 window.HeadFit=now;
 
 /* Progress: the note about Claude belongs with its button, on the card, not on the header's shade */

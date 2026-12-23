@@ -1,5 +1,7 @@
 /* header names on two rows */
 .shead.hx h1{line-height:1.12}
+.shead.hx h1:has(> .hx-row){font-size:var(--hpx,24px)!important; overflow:visible; text-overflow:clip}
+.shead.hx h1 > .hx-row{display:block; color:inherit; width:max-content; font:inherit; letter-spacing:inherit; line-height:1.12; white-space:nowrap; -webkit-text-size-adjust:100%; text-size-adjust:100%}
 /* loose first lines sat on the header's shade: give them their own ground */
 .screen:not(#s-guide):not(#s-lesson) > .sbody > p.p:first-child{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:11px 14px; margin:0; box-shadow:0 4px 12px rgba(16,24,40,.06)}
 .s2-hero{display:flex !important; flex-direction:row !important; align-items:center; gap:12px} .s2-hero>div{flex:1; min-width:0} .s2-hero b{display:block; font:800 17px/1.25 var(--font); color:var(--ink)} .s2-hero small{font:600 12.5px/1.35 var(--font); color:var(--muted)}
