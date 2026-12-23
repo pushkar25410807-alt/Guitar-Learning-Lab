@@ -28,6 +28,7 @@ export async function attach({ THREE, scene, floor }){
     const PDX=0.03;
     eraseStandShadow(THREE, gltf.scene, PDX);
     gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } }); }
+  walnutFloor(THREE, gltf.scene);
   lamps(THREE, gltf.scene, await (rugPic&&Promise.race([rugPic,late])), await (patPics&&Promise.race([patPics,late])));
   /* wall art: the record clock (default) or the three canvases, chosen in Settings → Studio room */
   try{ if(window.App && App.S && App.S.get("lessonWall","clock")==="clock") recordClock(THREE, gltf.scene); }catch(e){ console.warn("room: record clock skipped", e); }
@@ -191,6 +192,12 @@ function newPlant(THREE, root, kind){ const V=(x,y,z)=>new THREE.Vector3(x,y,z),
   }
   const lm=leaves.mesh(new THREE.MeshStandardMaterial({vertexColors:true, side:THREE.DoubleSide, roughness:kind==="zz"?.34:.55, metalness:0})); lm.name=kind+"_leaves"; root.add(lm);
   const sm=stems.mesh(new THREE.MeshStandardMaterial({vertexColors:true, side:THREE.DoubleSide, roughness:.6})); sm.name=kind+"_stems"; root.add(sm); }
+
+/* The wall and the oak floor share one picture; whatever lies flat on the ground is toned down to walnut as it is drawn. Take the call out for the lighter oak. */
+function walnutFloor(THREE, root){ root.updateMatrixWorld(true); let shell=null, size=0; root.traverse(o=>{ if(!o.isMesh||!o.material||!o.material.map) return; const b=new THREE.Box3().setFromObject(o), w=b.max.x-b.min.x; if(w>size){ size=w; shell=o; } }); if(!shell||size<4) return;
+  const m=shell.material; m.onBeforeCompile=s=>{ s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nvarying float vGy;").replace("#include <project_vertex>","#include <project_vertex>\nvGy=(modelMatrix*vec4(transformed,1.)).y;");
+    s.fragmentShader=s.fragmentShader.replace("#include <common>","#include <common>\nvarying float vGy;").replace("#include <map_fragment>","#include <map_fragment>\nif(vGy<.004) diffuseColor.rgb=pow(diffuseColor.rgb,vec3(1.05))*vec3(.50,.41,.34);"); };
+  m.customProgramCacheKey=()=>"walnut"; m.needsUpdate=true; }
 
 /* Area rug under the teacher: an abstract, distressed weave — cream ground with brushed horizontal streaks of grey,
    taupe, sand and a little rust, and a fine woven grain. Drawn once into a texture. */
