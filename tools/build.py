@@ -59,7 +59,7 @@ if os.path.isdir(_lp):
         for _dp, _dn, _fn in sorted(os.walk(os.path.join(_lp, _sub))):
             _dn.sort()
             for _f in sorted(_fn): _files.append(os.path.join(_dp, _f))
-    for _f in ("avatar2/teacher_m.glb", "avatar2/teacher_m.json", "avatar2/teacher_f.glb", "avatar2/teacher_f.json", "avatar2/preview_m.webp", "avatar2/preview_f.webp", "room/room.glb",
+    for _f in ("avatar2/teacher_m.glb", "avatar2/teacher_m.json", "avatar2/teacher_f.glb", "avatar2/teacher_f.json", "avatar2/preview_m.webp", "avatar2/preview_f.webp", "room/room.glb", "room/wallfix.webp",
                *(f"room/{a}_{b}.webp" for a in ("planter", "planter_glow") for b in ("hexagons", "diamonds", "wave"))):
         if os.path.exists(os.path.join(_lp, _f)): _files.append(os.path.join(_lp, _f))
     for _d in (os.path.join(_lp, "room"), os.path.join(ROOT, "features", "rigroom", "floors"), os.path.join(ROOT, "features", "rigroom", "walls")):   # every rug, for both rooms, and the rig room's walls

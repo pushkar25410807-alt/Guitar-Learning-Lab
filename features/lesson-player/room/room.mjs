@@ -13,6 +13,9 @@ export async function attach({ THREE, scene, floor }){
   /* the planter's pattern (hexagons, diamonds, wave; "plain" is the ribbed black one drawn here): its face, and the light that creeps up it from the LED */
   let PAT="hexagons"; try{ PAT=App.S.get("lessonPlanterPattern","hexagons"); }catch(e){}
   const patPics= ["hexagons","diamonds","wave"].includes(PAT)? Promise.all(["planter_","planter_glow_"].map(f=>new THREE.TextureLoader().loadAsync(new URL(`${f}${PAT}.webp`, import.meta.url).href))).catch(()=>null) : null;
+  /* the wall and skirting without any baked shadow, and each object's shadow on its own (made by blender/wallfix.py) */
+  const fixPic=new THREE.TextureLoader().loadAsync(new URL("wallfix.webp", import.meta.url).href).then(t=>t.image).catch(()=>null);
+  let ART="clock"; try{ if(!window.App||!App.S||App.S.get("lessonWall","clock")!=="clock") ART="frames"; }catch(e){}
   const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL("room.glb", import.meta.url).href);
   const room=new THREE.Scene(); room.add(gltf.scene);
   gltf.scene.traverse(o=>{ if(!o.isMesh) return; o.frustumCulled=true;
@@ -24,16 +27,17 @@ export async function attach({ THREE, scene, floor }){
       if(/^g3_/.test(n)) drop.push(o);
       else if(n==="hanger"){ o.geometry.computeBoundingBox(); const bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); if(bb.max.x<-0.4 && bb.min.y<0.1) drop.push(o); } });
     drop.forEach(o=>o.parent&&o.parent.remove(o));
-    /* the plant stands 6 cm and the wall guitar 3 cm further right than in the room file */
-    const PDX=0.06, GDX=0.03;
-    eraseStandShadow(THREE, gltf.scene, PDX);
+    /* the plant stands 9 cm and the wall guitar 3 cm further right than in the room file, and the three canvases hang 3 cm higher */
+    const PDX=0.09, GDX=0.03, ADY=0.03;
+    eraseStandShadow(THREE, gltf.scene, PDX, await Promise.race([fixPic,late]), GDX, ART==="frames"? ADY : null);
+    gltf.scene.traverse(o=>{ if(o.isMesh && /^tB_instrument_trio/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.y+=ADY; o.parent.worldToLocal(w); o.position.copy(w); } });
     gltf.scene.traverse(o=>{ if(o.isMesh && /^(pot|soil|snake2?)$/.test((o.material&&o.material.name)||"")){ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=PDX; o.parent.worldToLocal(w); o.position.copy(w); } });
     const wallGuitar=[]; gltf.scene.traverse(o=>{ if(!o.isMesh) return; const n=(o.material&&o.material.name)||""; if(/^g2_/.test(n)||n==="hanger") wallGuitar.push(o); });
     wallGuitar.forEach(o=>{ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=GDX; o.parent.worldToLocal(w); o.position.copy(w); }); }
   walnutFloor(THREE, gltf.scene);
   lamps(THREE, gltf.scene, await (rugPic&&Promise.race([rugPic,late])), await (patPics&&Promise.race([patPics,late])));
   /* wall art: the record clock (default) or the three canvases, chosen in Settings → Studio room */
-  try{ if(window.App && App.S && App.S.get("lessonWall","clock")==="clock") recordClock(THREE, gltf.scene); }catch(e){ console.warn("room: record clock skipped", e); }
+  try{ if(ART==="clock") recordClock(THREE, gltf.scene); }catch(e){ console.warn("room: record clock skipped", e); }
   /* the props (guitars, plant, canvases) are lit like the teacher */
   room.add(new THREE.HemisphereLight(0xffffff, 0xb4bfcf, 1.7));
   const sun=new THREE.DirectionalLight(0xfff4e8, 1.5); sun.position.set(0.6,2.4,3.0); room.add(sun);
@@ -119,7 +123,7 @@ function lamps(THREE, root, rugTex, pat){
   /* floor lamp */
   const LG=(...a)=>{ const m=glow(...a); lampGlows.push(m); return m; };
   const lampCol= LAMP_C? glowTex(THREE,"column",[255,255,255]) : column, lampLed= LAMP_C? led.clone() : led, lampLedB= LAMP_C? led.clone() : led, lampGlows=[];
-  const LX=-0.86, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
+  const LX=-0.89, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
   add(new THREE.BoxGeometry(0.2,0.008,0.17), black, LX, 0.004, LZ);   // base plate, resting on the floor
   add(new THREE.BoxGeometry(F,H,D), wood, LX-Wd/2+F/2, 0.008+H/2, LZ);
   add(new THREE.BoxGeometry(F,H,D), wood, LX+Wd/2-F/2, 0.008+H/2, LZ);
@@ -139,7 +143,7 @@ function lamps(THREE, root, rugTex, pat){
   /* picture light above the canvases (only with the canvases; the record clock is lit from behind instead) */
   const BACKLIT=(()=>{ try{ return App.S.get("lessonWall","clock")==="clock"; }catch(e){ return false; } })();
   if(!BACKLIT){
-  const BY=1.925, BL=1.16, BH=0.02, BD=0.038;
+  const BY=1.955, BL=1.16, BH=0.02, BD=0.038;
   add(new THREE.BoxGeometry(BL,BH,BD), wood, 0, BY, WALL+0.03);
   add(new THREE.BoxGeometry(BL-0.03,0.004,BD*0.6), led, 0, BY-BH/2-0.002, WALL+0.032);
   add(new THREE.BoxGeometry(0.014,0.014,0.022), black, -0.4, BY+0.004, WALL+0.01); add(new THREE.BoxGeometry(0.014,0.014,0.022), black, 0.4, BY+0.004, WALL+0.01);
@@ -158,7 +162,7 @@ function bag(THREE){ const P=[],C=[],I=[]; return { P,C,I, v(p,c){ P.push(p.x,p.
       if(prev) for(let k=0;k<seg;k++){ const k2=(k+1)%seg; this.t(prev[k],prev[k2],ring[k]); this.t(ring[k],prev[k2],ring[k2]); } prev=ring; }); },
   mesh(mat){ const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(P,3)); g.setAttribute("color",new THREE.Float32BufferAttribute(C,3)); g.setIndex(I); g.computeVertexNormals(); return new THREE.Mesh(g,mat); } }; }
 
-function newPlant(THREE, root, kind){ const V=(x,y,z)=>new THREE.Vector3(x,y,z), CX=0.775, CZ=-1.35, SY=0.288, BACK=-1.63;
+function newPlant(THREE, root, kind){ const V=(x,y,z)=>new THREE.Vector3(x,y,z), CX=0.805, CZ=-1.35, SY=0.288, BACK=-1.63;
   root.traverse(o=>{ if(o.isMesh&&/^snake2?$/.test((o.material&&o.material.name)||"")) o.visible=false; });
   let sd=kind==="zz"?11:5; const rnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; }, rr=(a,b)=>a+(b-a)*rnd(), col=h=>new THREE.Color(h), mix=(a,b,t)=>a.clone().lerp(b,Math.max(0,Math.min(1,t)));
   const leaves=bag(THREE), stems=bag(THREE);
@@ -281,10 +285,10 @@ function ledPlanter(THREE, root, colour, pat){
    It hangs where the canvases hang, behind the picture light's glow planes, so that warm light falls over it like the wall.
    The artwork is drawn once; the hour and minute hands sit on their own small layer redrawn once a second, and the second
    hand is a separate plane turned smoothly every frame (a sweep, no redraw). */
-function recordClock(THREE, root){
+function recordClock(THREE, room){
+  const BIG=1.15, MID=1.705, root=new THREE.Group(); root.scale.set(BIG,BIG,1); root.position.y=MID*(1-BIG); room.add(root);      // everything, the glow too, grows about the middle of the piece, so it hangs at the same height
   const BACK=true, DY=0.06;   // lit from behind by an LED strip, and hung 6 cm higher now the picture light is gone
-  root.traverse(o=>{ if(o.isMesh && /^tB_instrument_trio/.test((o.material&&o.material.name)||"")) o.visible=false; });
-  patchWallBehindCanvases(THREE, root);
+  room.traverse(o=>{ if(o.isMesh && /^tB_instrument_trio/.test((o.material&&o.material.name)||"")) o.visible=false; });
   const X0=-0.60, X1=0.60, Y0=1.37+DY, Y1=1.92+DY, PX=1500, W=Math.round((X1-X0)*PX), H=Math.round((Y1-Y0)*PX);
   const px=x=>(x-X0)*PX, py=y=>(Y1-y)*PX;
   const K="#121214", GOLD="#d4a752", IVORY="#fbf1dc", CX=px(-0.385), CY=py(1.645+DY), R=0.175*PX, B1=px(0.585);
@@ -386,7 +390,8 @@ function patchWallBehindCanvases(THREE, root){ try{
 
 /* The guitar stand's shadow is baked into the floor texture. Paint it out by copying a clean patch of the same floor
    from three planks further left (the planks run front to back, 16 cm wide, so the seams line up). */
-function eraseStandShadow(THREE, root, plantDX){ try{
+function eraseStandShadow(THREE, root, plantDX, fix, guitarDX, artDY){ try{
+  if(!fix) patchWallBehindCanvases(THREE, root);      // the wall picture didn't load: at least cover the marks behind the canvases
   let shell=null; root.traverse(o=>{ if(o.isMesh && o.material && o.material.map && o.material.map.image && o.material.map.image.width>=1024 && !o.userData.notShell) shell=o; });
   if(!shell) return; const map=shell.material.map, img=map.image, P=shell.geometry.attributes.position, U=shell.geometry.attributes.uv;
   // the floor quad: four corners at y=0 spanning the room
@@ -414,6 +419,12 @@ function eraseStandShadow(THREE, root, plantDX){ try{
     const [cx,cy]=uv(0.727+plantDX,-1.349), [ex]=uv(0.727+plantDX+0.15,-1.349), [,ey]=uv(0.727+plantDX,-1.349+0.15);
     const rx=Math.abs(ex-cx)||1, ry=Math.abs(ey-cy)||1; g.save(); g.translate(cx,cy); g.scale(1, ry/rx);
     const gr=g.createRadialGradient(0,0,0,0,0,rx); gr.addColorStop(0,"rgba(30,18,8,.55)"); gr.addColorStop(.6,"rgba(30,18,8,.25)"); gr.addColorStop(1,"rgba(30,18,8,0)"); g.fillStyle=gr; g.beginPath(); g.arc(0,0,rx,0,7); g.fill(); g.restore(); }
+  if(fix){ /* the clean wall, then every shadow cast where its object stands now. In this picture 1 m is 237.6 px; along the wall runs up the rows, height runs left */
+    const M=237.6, k=cv.width/2048, put=([sx,sy,w,h,x,y],dx=0,dy=0)=>g.drawImage(fix,sx,sy,w,h,(x+dx)*k,(y+dy)*k,w*k,h*k);
+    put([0,0,1625,52,0,372]); put([0,60,690,1622,1030,425]); g.globalCompositeOperation="multiply";
+    put([702,70,271,123,1408,1026],0,-guitarDX*M); put([702,207,269,195,1451,964],0,-plantDX*M); put([702,762,105,31,975,393],plantDX*M,0); put([702,807,127,17,545,375],-plantDX*M,0);
+    if(artDY!=null) put([702,416,170,332,1276,1069],-artDY*M,0);
+    g.globalCompositeOperation="source-over"; }
   const t=new THREE.CanvasTexture(cv); t.flipY=map.flipY; t.colorSpace=map.colorSpace; t.wrapS=map.wrapS; t.wrapT=map.wrapT; t.repeat.copy(map.repeat); t.offset.copy(map.offset); t.anisotropy=4;
   shell.material.map=t; shell.material.needsUpdate=true; map.dispose();
 }catch(err){ console.warn("room: shadow patch skipped", err); } }
