@@ -1,6 +1,6 @@
 /* Guitar showroom (optional feature, see feature.json).
-   The instrument chooser becomes a small 3D guitar shop: a dark walnut slat wall with the eight guitars on two rails,
-   glass name plates, a polished concrete floor with a round rug, amps along the wall, and a floor-standing touch
+   The instrument chooser becomes a small 3D guitar shop: a dark walnut slat wall, as wide as the screen, with the eight guitars on
+   two rails, glass name plates, a polished concrete floor with a rectangular rug, amps along the wall, and a floor-standing touch
    screen (the kiosk) at the front right that holds "Hear it", "Guitar types & pickups" and "My rig".
    - the room is in low light; the chosen guitar's holder light casts a soft cone over it and its plate glows gold
    - tap a guitar (or its plate) to choose it: the light moves over and the guitar swings gently on its hanger
@@ -44,6 +44,20 @@ function rugStyle(k){ const c=document.createElement("canvas"); c.width=640; c.h
     for(let i=0;i<(k===2?3500:12000);i++){ const c0=cols[Math.floor(rnd()*cols.length)], y=rnd()*320; g.fillStyle=`rgba(${c0},${.1+rnd()*.35})`; g.fillRect(rnd()*640, y, (k===2? 6+rnd()*40 : 2+rnd()*9), 1+rnd()*(k===2?1.4:2.4)); }
     if(k===2) for(let i=0;i<220;i++){ g.fillStyle=`rgba(${rnd()<.5?"245,240,230":"150,90,50"},${.3+rnd()*.4})`; g.fillRect(rnd()*640, rnd()*320, 30+rnd()*120, 1); }
     grain(4000,.08); }
+  try{ return c.toDataURL("image/jpeg",.88); }catch(e){ return ""; } }
+/* the rectangular rug: the same waves, seen flat, with a bound edge */
+function rugRect(){ const c=document.createElement("canvas"); c.width=960; c.height=600; const g=c.getContext("2d"); let seed=12; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  g.save(); g.scale(1.5,600/640); const f=(col,path)=>{ g.fillStyle=col; g.beginPath(); path(); g.fill(); };
+  f("#ece4d6",()=>g.rect(0,0,640,640));
+  f("#b08a6a",()=>{ g.moveTo(-40,520); g.bezierCurveTo(140,420,240,330,330,300); g.bezierCurveTo(430,270,470,150,520,-40); g.lineTo(700,-40); g.lineTo(700,120); g.bezierCurveTo(600,240,540,360,420,400); g.bezierCurveTo(300,440,200,560,120,700); g.lineTo(-40,700); g.closePath(); });
+  f("#23211f",()=>{ g.moveTo(-40,560); g.bezierCurveTo(140,500,260,560,320,700); g.lineTo(-40,700); g.closePath(); });
+  f("#23211f",()=>{ g.moveTo(560,-40); g.bezierCurveTo(600,120,560,260,470,330); g.bezierCurveTo(560,300,640,220,700,80); g.lineTo(700,-40); g.closePath(); });
+  f("#c4532b",()=>{ g.moveTo(-40,170); g.bezierCurveTo(80,140,200,160,300,260); g.bezierCurveTo(190,300,80,380,-40,450); g.closePath(); });
+  f("#c4532b",()=>{ g.moveTo(700,140); g.bezierCurveTo(640,260,560,320,450,380); g.bezierCurveTo(560,460,640,520,700,520); g.closePath(); });
+  f("#efe9dc",()=>{ g.moveTo(130,0); g.bezierCurveTo(280,-10,480,60,440,250); g.bezierCurveTo(360,200,260,150,130,0); });
+  f("#efe9dc",()=>{ g.moveTo(420,420); g.bezierCurveTo(540,470,640,520,700,560); g.lineTo(700,700); g.lineTo(330,700); g.bezierCurveTo(320,580,360,470,420,420); });
+  g.restore(); for(let i=0;i<14000;i++){ const v=rnd()<.5?0:255; g.fillStyle=`rgba(${v},${v},${v},${.10*rnd()})`; g.fillRect(rnd()*960,rnd()*600,1+rnd()*2.5,1+rnd()*2); }
+  g.strokeStyle="#cdbfa9"; g.lineWidth=18; g.strokeRect(9,9,942,582); g.strokeStyle="rgba(58,46,36,.75)"; g.lineWidth=4; g.strokeRect(20,20,920,560);
   try{ return c.toDataURL("image/jpeg",.88); }catch(e){ return ""; } }
 function rugTex(){ if(RUG) return RUG; const c=document.createElement("canvas"); c.width=640; c.height=320; const g=c.getContext("2d");
   g.fillStyle="#e6e0d4"; g.fillRect(0,0,640,320); let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
@@ -93,23 +107,23 @@ Guitar.pickSheet=function(onChange){
     const room=h("div",{class:"sr-room"}); sh.appendChild(room);
     const W=room.clientWidth||sh.clientWidth||innerWidth, RH=SH;
     /* one-point perspective: the back wall is the panel scaled about the vanishing point */
-    const SW=Math.round(W*0.128), CT=Math.round(SAFE_T+64), s=(W-2*SW)/W, VPy=CT/(1-s), FL=Math.round(RH-(RH-VPy)*(1-s)), wx0=SW, wx1=W-SW;
-    let rail1=CT+12; const gh=Math.max(120, Math.min(Math.min(240, 180*Math.max(1,W/390)), Math.floor((FL-152-rail1)/2), Math.floor(((wx1-wx0)/4-10)*320/120))), gw=gh*120/320;
-    { const spare=(FL-104)-(rail1+2*gh+68); if(spare>0) rail1+=Math.round(spare*0.45); }
-    const rail2=rail1+gh+36;
-    const platesBottom=rail2+gh+32, gx=k=>wx0+(wx1-wx0)/4*(k+.5);
+    const SMALL=RH-SAFE_T<700, SW=Math.round(W*0.128), CT=Math.round(SAFE_T+(SMALL?36:64)), s=(W-2*SW)/W, VPy=CT/(1-s), FL=Math.round(RH-(RH-VPy)*(1-s)), wx0=0, wx1=W, PAD=Math.round(W*.015);
+    const PS=W>600?1.5:1.12, KM=SMALL?170:228;      // name plates' size, and the least height the kiosk needs
+    let rail1=CT+12; const gh=Math.max(120, Math.min(Math.min(300, 168*1.3*Math.max(1,W/390)), Math.floor((RH-14-KM-5-(CT+54)-2*Math.round(8+28*PS))/2), Math.floor(((wx1-wx0)/4-22)*320/120))), gw=gh*120/320;
+    { const spare=(RH-14-KM-5)-(rail1+2*gh+2*Math.round(8+28*PS)); rail1=Math.max(CT+54, rail1+Math.round(Math.max(0,spare)*0.62)); }
+    const rail2=rail1+gh+Math.round(8+28*PS);
+    const platesBottom=rail2+gh+Math.round(4+28*PS), gx=k=>PAD+(W-2*PAD)/4*(k+.5);
     const poly=(pts,bg,extra="")=>`<div class="sr-p" style="clip-path:polygon(${pts.map(p=>p[0]+"px "+p[1]+"px").join(",")});background:${bg};${extra}"></div>`;
     const WALL=`repeating-linear-gradient(90deg, rgba(0,0,0,.42) 0 2px, transparent 2px 24px), repeating-linear-gradient(90deg, rgba(255,210,160,.05) 0 1px, transparent 1px 5px, rgba(0,0,0,.06) 5px 7px, transparent 7px 12px), linear-gradient(180deg,#5b3920,#3c2413)`;
     let sc="";   // the room itself, in low light
     sc+=`<div class="sr-a" style="left:${wx0}px;top:${CT}px;width:${wx1-wx0}px;height:${FL-CT}px;background:${WALL}"></div>`;
     sc+=`<div class="sr-a" style="left:${wx0}px;top:${CT}px;width:${wx1-wx0}px;height:${FL-CT}px;background:radial-gradient(130% 60% at 50% 0%, transparent, rgba(30,15,5,.38))"></div>`;
-    sc+=poly([[0,0],[wx0,CT],[wx0,FL],[0,RH]], `linear-gradient(90deg, rgba(20,10,4,.6), rgba(20,10,4,.3)), ${WALL}`);
-    sc+=poly([[W,0],[wx1,CT],[wx1,FL],[W,RH]], `linear-gradient(270deg, rgba(20,10,4,.6), rgba(20,10,4,.3)), ${WALL}`);
+    sc+=`<div class="sr-a" style="left:0;top:${CT}px;width:${W}px;height:${FL-CT}px;background:linear-gradient(90deg,rgba(10,5,2,.62),transparent 17%,transparent 83%,rgba(10,5,2,.62))"></div>`;      // the wall carries on past both edges into the dark
     sc+=poly([[0,0],[W,0],[wx1,CT],[wx0,CT]], `linear-gradient(180deg,#121418,#2a2d33)`);
     /* false ceiling: a recessed tray with a warm LED cove round its edge (no downlights); soft and dim */
     { const G={a:0.55, b:0.35}; {
       const P=(u,k)=>[W/2+(u*W-W/2)*k, VPy+(0-VPy)*k];                 // ceiling point: across u (0..1), depth scale k (1 front .. s back)
-      const kf=1.0, kb=s+(1-s)*0.32, u0=0.13, u1=0.87;
+      const kf=1.0, kb=s+(1-s)*0.32, u0=-0.055, u1=1.055;
       const A=P(u0,kf), B=P(u1,kf), C=P(u1,kb), D=P(u0,kb), lip=Math.max(3, CT*0.06);
       const pts=q=>q.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
       sc+=`<svg class="sr-a" style="left:0;top:0;overflow:visible" width="${W}" height="${CT+2}" aria-hidden="true"><defs>
@@ -120,23 +134,26 @@ Guitar.pickSheet=function(onChange){
         <polyline points="${pts([A,D,C,B])}" fill="none" stroke="rgba(255,214,150,${G.b})" stroke-width="${(lip*0.45).toFixed(1)}" stroke-linejoin="round" filter="url(#srCv2)"/>
         <polyline points="${pts([A,D,C,B])}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1" stroke-linejoin="round"/></svg>`; } }
     sc+=poly([[wx0,FL],[wx1,FL],[W,RH],[0,RH]], `radial-gradient(90% 70% at 50% 30%, #8a8d92, #5d6066)`);
-    { const ry0=FL+Math.round((RH-FL)*0.2), rw=W*0.8; const rug=rugStyle(1);   // bold waves in cream, taupe, charcoal and terracotta (styles 2 and 3 kept for later)
-      sc+=`<div class="sr-a" style="left:${W/2-rw/2}px;top:${ry0}px;width:${rw}px;height:${(RH-ry0)*1.25}px;border-radius:50%;background:${rug?`url(${rug}) center/cover`:"#ddd5c6"};box-shadow:inset 0 0 0 1.5px rgba(120,105,85,.6), 0 3px 6px rgba(0,0,0,.35)"></div>`; }
+    { /* a rectangular rug lying on the floor in the room's own perspective: the kiosk stands on it, and it runs out of the picture towards you */
+      const y0=FL+Math.round((RH-FL)*.17), y1=RH+Math.round((RH-FL)*.55), kk=y=>(y-VPy)/(RH-VPy), hw=W*.605, A=[W/2-hw*kk(y0),y0], B=[W/2+hw*kk(y0),y0], C=[W/2+hw*kk(y1),y1], D=[W/2-hw*kk(y1),y1], w=640, hh=400, rug=rugRect();
+      const quad=(x0,y0_,x1,y1_,x2,y2,x3,y3)=>{ const dx1=x1-x2,dx2=x3-x2,dy1=y1_-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0_-y1_+y2-y3,dt=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/dt,k=(dx1*sy-sx*dy1)/dt; return `matrix3d(${[(x1-x0+g*x1)/w,(y1_-y0_+g*y1_)/w,0,g/w,(x3-x0+k*x3)/hh,(y3-y0_+k*y3)/hh,0,k/hh,0,0,1,0,x0,y0_,0,1].join(",")})`; };
+      sc+=poly([[A[0]+2,A[1]+2],[B[0]+3,B[1]+2],[C[0]+4,C[1]+4],[D[0]+2,D[1]+4]],"rgba(0,0,0,.5)","filter:blur(2.5px)");
+      sc+=`<div class="sr-a" style="left:0;top:0;width:${w}px;height:${hh}px;transform-origin:0 0;transform:${quad(...A,...B,...C,...D)};background:url(${rug}) center/100% 100%"></div>`; }
     sc+=`<div class="sr-a" style="left:${wx0}px;top:${FL-6}px;width:${wx1-wx0}px;height:6px;background:linear-gradient(180deg,#6b4526,#3b2414)"></div>`;
     [rail1,rail2].forEach(ry=>{ sc+=`<div class="sr-a" style="left:${wx0+8}px;top:${ry}px;width:${wx1-wx0-16}px;height:14px;border-radius:2px;background:linear-gradient(180deg,#2b2f36,#121418);box-shadow:0 5px 8px rgba(0,0,0,.45)"></div>`; });
-    sc+=accessories(wx0, FL+5);
+    sc+=accessories(Math.round(W*.03), FL+5);
     /* the guitars (each one lit or in low light), their holders, cones of light and plates */
-    let gs=""; const GEO={};
+    let gs=""; const GEO={}; const hitW=Math.min((W-2*PAD)/4-2, Math.max(gw+8, 74*PS+8));
     IDS.forEach((id,i)=>{ const ry=i<4? rail1 : rail2, x=gx(i%4), [n,sub]=PLATE[id]; GEO[id]={x, top:ry-6, gw, gh};
       gs+=`<div class="sr-g" data-id="${id}">
         ${cone(x, ry+11, gw, gh)}
-        <button type="button" class="sr-hit" data-id="${id}" aria-label="${esc(n+", "+sub)}" style="left:${x-gw/2-4}px;top:${ry-6}px;width:${gw+8}px;height:${gh+34}px"></button>
+        <button type="button" class="sr-hit" data-id="${id}" aria-label="${esc(n+", "+sub)}" style="left:${x-hitW/2}px;top:${ry-6}px;width:${hitW}px;height:${gh+Math.round(12+28*PS)}px"></button>
         <div class="sr-art" style="left:${x-gw/2}px;top:${ry-6}px;width:${gw}px;height:${gh}px">${Guitar.art(id,{w:gw,h:gh})}</div>
         <div class="sr-yoke" style="left:${x-9}px;top:${ry+2}px"></div><div class="sr-led" style="left:${x-3}px;top:${ry+10}px"></div>
-        <div class="sr-plate" style="left:${x-37}px;top:${ry+gh+2}px"><i></i><i></i><i></i><i></i>
+        <div class="sr-plate" style="left:${x-37}px;top:${ry+gh+2}px;transform:scale(${PS});transform-origin:50% 0"><i></i><i></i><i></i><i></i>
           <b style="${n.length>8?"font-size:7.6px;letter-spacing:.03em":""}">${esc(n)}</b><span>${esc(sub)}</span></div></div>`; });
     /* the kiosk */
-    const kw=120, kTop=platesBottom+5, kh=Math.max(170, Math.min(260, RH-14-kTop)), kx=W-kw-30, ky=RH-14-kh, scrH=Math.round(kh*0.85);
+    const kw=130, kTop=platesBottom+5, kh=Math.max(170, Math.min(260, RH-14-kTop)), kx=W-kw-16, ky=RH-14-kh, scrH=Math.round(kh*0.85);
     const ks=`<div class="sr-kshadow" style="left:${kx-16}px;top:${ky+kh-14}px;width:${kw+44}px"></div>
       <div class="sr-kiosk" style="left:${kx}px;top:${ky}px;width:${kw}px;height:${kh}px"><div class="sr-kbody">
         <div class="sr-kbase" style="top:${kh-24}px"></div><div class="sr-kbase2" style="top:${kh-3}px"></div><div class="sr-kcase"></div>
@@ -151,7 +168,7 @@ Guitar.pickSheet=function(onChange){
           <div class="sr-more" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>
         <div class="sr-kbtn"></div></div></div>`;
     const GAPB=10;   // the back button sits in the back wall's top-left corner, the same distance from both edges
-    room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}<button type="button" class="sr-close" style="left:${wx0+GAPB}px;top:${CT+GAPB}px" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sr-brand" aria-hidden="true" style="top:${CT+GAPB+18}px"><span>Guitar</span><span>Learning Lab</span></div>`;
+    room.innerHTML=`<div class="sr-scene">${sc}</div><div class="sr-guitars">${gs}</div>${ks}<button type="button" class="sr-close" style="left:${wx0+GAPB+4}px;top:${CT+GAPB}px" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sr-brand" aria-hidden="true" style="top:${CT+GAPB+18}px"><span>Guitar</span><span>Learning Lab</span></div>`;
     room.querySelector(".sr-close").addEventListener("click",()=>close());
     sh.querySelector(".grab") && sh.insertBefore(sh.querySelector(".grab"), null);
 
@@ -169,7 +186,7 @@ Guitar.pickSheet=function(onChange){
       kname.querySelector("span").textContent=(PLATE[id]||["",d.sub])[1];
       kopt.innerHTML="";
       const chipRow=(list,cur,on)=>{ list.forEach(([v,l])=>{ const b=h("button",{type:"button", class:"sr-chip"+(v===cur?" on":""), text:l, "aria-pressed":v===cur?"true":"false", onclick:()=>on(v)}); kopt.appendChild(b); }); };
-      kopt.classList.toggle("four", !!d.bass);
+      kopt.classList.toggle("four", !!d.bass); kin.classList.toggle("tight", !!d.bass);
       if(d.pick) chipRow([["neck","Neck"],["middle","Middle"],["bridge","Bridge"]], Guitar.pickpos, v=>{ Guitar.set({pickpos:v}); paint(); onChange&&onChange(); Guitar.preview(hi); });
       else if(d.bass) chipRow(Object.keys(Guitar.BSTYLE).map(k=>[k,Guitar.BSTYLE[k][0]]), Guitar.bstyle, v=>{ Guitar.set({bstyle:v}); paint(); onChange&&onChange(); Guitar.preview(hi); });
       kopt.hidden=!(d.pick||d.bass); requestAnimationFrame(moreCheck); }
@@ -186,9 +203,9 @@ Guitar.pickSheet=function(onChange){
       else if(b.dataset.act==="learn"){ close(()=>go("guide","g-tg-pickups")); } });
     /* the grab hand: slides in once from the right onto the highlighted guitar's neck; tap it to make that guitar yours */
     function showHand(id){ room.querySelectorAll(".sr-hand").forEach(x=>x.remove()); const G=GEO[id]; if(!G) return;
-      const S=G.gw*1.25/120, Wd=120*S, Hd=60*S, ny=G.top+G.gh*0.40, x=G.x-40*S, y=ny-30*S, [n,sub]=PLATE[id];
-      const b=h("button",{type:"button", class:"sr-hand", "data-id":id, "aria-label":`Grab the ${n} (${sub}): make it your instrument`, style:`left:${x}px;top:${y}px;width:${Wd*0.92}px;height:${Hd}px;--slide:${G.gw*0.38}px`});
-      b.innerHTML=HAND; room.querySelector(".sr-guitars").appendChild(b);
+      const L=IDS.indexOf(id)%4===3, S=G.gw*1.25/120, Wd=120*S, Hd=60*S, ny=G.top+G.gh*0.40, x=L? G.x-70*S : G.x-40*S, y=ny-30*S, [n,sub]=PLATE[id];
+      const b=h("button",{type:"button", class:"sr-hand"+(L?" left":""), "data-id":id, "aria-label":`Grab the ${n} (${sub}): make it your instrument`, style:`left:${x}px;top:${y}px;width:${Wd*0.92}px;height:${Hd}px;--slide:${(L?-1:1)*G.gw*0.38}px`});
+      b.innerHTML= L? HAND.replace('<g class="sr-htx">','<g transform="translate(176 0) scale(-1 1)"><g class="sr-htx">').replace('</g></svg>','</g></g></svg>') : HAND; room.querySelector(".sr-guitars").appendChild(b);
       if(!reduce()) requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add("in"))); else b.classList.add("in"); }
     function grab(id){ const wasBass=Inst.isBass(), toBass=/^bass/.test(id);
       if(wasBass!==toBass){ close(()=>Guitar.set({inst:id})); return; }
