@@ -17,6 +17,8 @@ export async function attach({ THREE, scene, floor }){
   const fixPic=new THREE.TextureLoader().loadAsync(new URL("wallfix.webp", import.meta.url).href).then(t=>t.image).catch(()=>null);
   let ART="clock"; try{ if(!window.App||!App.S||App.S.get("lessonWall","clock")!=="clock") ART="frames"; }catch(e){}
   const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL("room.glb", import.meta.url).href);
+  /* the floor lamp: the LED column drawn here, or the studio lamp from its own file */
+  let studio=null; try{ const k=App.S.get("lessonFloorLamp","led"); if(k==="bronze"||k==="black"){ const m=await import(new URL("studio-lamp.mjs", import.meta.url).href); studio=o=>m.studioLamp(THREE, gltf.scene, Object.assign(o,{casing:k})); } }catch(e){ console.warn("room: studio lamp skipped", e); }
   const room=new THREE.Scene(); room.add(gltf.scene);
   gltf.scene.traverse(o=>{ if(!o.isMesh) return; o.frustumCulled=true;
     const m=o.material;
@@ -35,7 +37,7 @@ export async function attach({ THREE, scene, floor }){
     const wallGuitar=[]; gltf.scene.traverse(o=>{ if(!o.isMesh) return; const n=(o.material&&o.material.name)||""; if(/^g2_/.test(n)||n==="hanger") wallGuitar.push(o); });
     wallGuitar.forEach(o=>{ const w=new THREE.Vector3(); o.getWorldPosition(w); w.x+=GDX; o.parent.worldToLocal(w); o.position.copy(w); }); }
   walnutFloor(THREE, gltf.scene);
-  lamps(THREE, gltf.scene, await (rugPic&&Promise.race([rugPic,late])), await (patPics&&Promise.race([patPics,late])));
+  lamps(THREE, gltf.scene, await (rugPic&&Promise.race([rugPic,late])), await (patPics&&Promise.race([patPics,late])), studio);
   /* wall art: the record clock (default) or the three canvases, chosen in Settings → Studio room */
   try{ if(ART==="clock") recordClock(THREE, gltf.scene); }catch(e){ console.warn("room: record clock skipped", e); }
   /* the props (guitars, plant, canvases) are lit like the teacher */
@@ -78,8 +80,8 @@ export async function attach({ THREE, scene, floor }){
   }
   function dispose(){ scene.background=saved.bg; scene.fog=saved.fog; if(floor) floor.visible=saved.floor;
     rtA.dispose(); rtB.dispose(); blurMat.dispose(); showMat.dispose(); quad.geometry.dispose();
-    gltf.scene.traverse(o=>{ if(o.isMesh){ o.geometry.dispose(); [].concat(o.material).forEach(m=>{ if(m.map) m.map.dispose(); m.dispose(); }); } }); }
-  if(window.__lpAvDebug) window.__lpAvDebug.room=room;          // test hook (only when a test sets it)
+    gltf.scene.traverse(o=>{ if(o.isMesh){ o.geometry.dispose(); [].concat(o.material).forEach(m=>{ if(m.map) m.map.dispose(); if(m.matcap) m.matcap.dispose(); m.dispose(); }); } }); }
+  if(window.__lpAvDebug){ window.__lpAvDebug.lesson=scene; window.__lpAvDebug.room=room; }         // test hook (only when a test sets it)
   return { draw, dispose, scene:room };
 }
 
@@ -103,7 +105,7 @@ function glowTex(THREE, kind, rgb){ const c=document.createElement("canvas"); c.
       gr.addColorStop(0,`rgba(${r},${gg},${b},0)`); gr.addColorStop(e,`rgba(${r},${gg},${b},${fall})`); gr.addColorStop(1-e,`rgba(${r},${gg},${b},${fall})`); gr.addColorStop(1,`rgba(${r},${gg},${b},0)`);
       g.fillStyle=gr; g.fillRect(0,y,256,1); } }
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; }
-function lamps(THREE, root, rugTex, pat){
+function lamps(THREE, root, rugTex, pat, studio){
   const warm=new THREE.Color(`rgb(${WARM.join(",")})`);
   const add=(geo,mat,x,y,z)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); root.add(m); return m; };
   const glow=(tex,w,h,x,y,z,op,tint)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:tex, transparent:true, opacity:op, blending: tint? THREE.NormalBlending : THREE.AdditiveBlending, depthWrite:false, toneMapped:false})); m.position.set(x,y,z); m.renderOrder=2; root.add(m); return m; };
@@ -123,6 +125,8 @@ function lamps(THREE, root, rugTex, pat){
   /* floor lamp */
   const LG=(...a)=>{ const m=glow(...a); lampGlows.push(m); return m; };
   const lampCol= LAMP_C? glowTex(THREE,"column",[255,255,255]) : column, lampLed= LAMP_C? led.clone() : led, lampLedB= LAMP_C? led.clone() : led, lampGlows=[];
+  let done=false; if(studio) try{ studio({LAMP_F}); done=true; }catch(e){ console.warn("room: studio lamp skipped", e); }
+  if(!done){
   const LX=-0.89, LZ=-1.52, TOP=1.40, Wd=0.045, D=Wd*0.75, F=Math.max(0.008, Wd*0.16), H=TOP-0.012;
   add(new THREE.BoxGeometry(0.2,0.008,0.17), black, LX, 0.004, LZ);   // base plate, resting on the floor
   add(new THREE.BoxGeometry(F,H,D), wood, LX-Wd/2+F/2, 0.008+H/2, LZ);
@@ -140,6 +144,7 @@ function lamps(THREE, root, rugTex, pat){
     const tick=()=>{ LAMP_F(c,0.35); LAMP_F(strip,0.12); lampLedB.color.copy(strip); lampLed.color.copy(strip).multiplyScalar(0.9);
       lampGlows.forEach(m=>m.material.color.copy(c)); frontHalo.material.color.copy(c).multiplyScalar(0.9); };
     const holder=new THREE.Mesh(new THREE.PlaneGeometry(0.001,0.001), new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false})); holder.frustumCulled=false; holder.onBeforeRender=tick; root.add(holder); tick(); }
+  }
   /* picture light above the canvases (only with the canvases; the record clock is lit from behind instead) */
   const BACKLIT=(()=>{ try{ return App.S.get("lessonWall","clock")==="clock"; }catch(e){ return false; } })();
   if(!BACKLIT){

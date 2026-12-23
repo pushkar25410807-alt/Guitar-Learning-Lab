@@ -142,6 +142,7 @@ st.build=function(b,p,el){ sb.call(this,b,p,el);
     part("Teacher", h("p",{class:"p", text:"Who teaches in the lesson videos: the 3D teacher (where a lesson has one) and the voice."}), row),
     part("Studio", line("Show the studio room behind the teacher. Turn off for a plain background.", rsw),
       tiles("Back wall","lessonWall","clock",[["clock","Record clock"],["frames","Art frames"]],"wall_",2),
+      tiles("Floor lamp","lessonFloorLamp","led",[["led","LED lamp"],["bronze","Studio lamp, bronze"],["black","Studio lamp, black"]],"lamp_",3),
       lightPick("Floor lamp light","lessonLamp","lessonLampHue"),
       tiles("Rug","lessonRug","facets",RUGS,"rug_",3),
       tiles("Plant","lessonPlant","snake",[["snake","Snake plant"],["zz","ZZ plant"],["areca","Areca palm"]],"plant_",3),
