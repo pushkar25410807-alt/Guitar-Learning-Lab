@@ -104,7 +104,7 @@ const Rig = {
   get state(){ if(this._temp) return JSON.parse(JSON.stringify(this._temp)); return Object.assign({items:[], free:false, bypass:false, out:"phones"}, S.get("rig",{})); },
   temp(items){ this._temp= items? {items:items.map(([t,p])=>({id:t, type:t, on:true, p:Object.assign(this.defaults(t),p||{})})), free:false, bypass:false, out:"phones"} : null; this.rebuild(); },
   defaults(type){ const o={}; GEAR[type].params.forEach(q=>o[q.k]=q.def); return o; },
-  ordered(st=this.state){ return st.free? st.items.slice() : st.items.slice().sort((a,b)=>GEAR[a.type].rank-GEAR[b.type].rank); },
+  ordered(st=this.state){ const its=st.items.filter(x=>GEAR[x.type]); return st.free? its : its.sort((a,b)=>GEAR[a.type].rank-GEAR[b.type].rank); },
   save(st, rebuild=true){ if(this._temp){ this._temp=null; } S.set("rig",st); if(rebuild) this.rebuild(); document.dispatchEvent(new CustomEvent("rigchange")); },
   add(type, at){ const st=this.state; if(st.items.some(x=>x.type===type)) return st.items.find(x=>x.type===type); const it={id:type+Date.now().toString(36).slice(-4), type, on:true, p:this.defaults(type)};
     if(st.free && at!=null){ const ord=this.ordered(st); ord.splice(at,0,it); st.items=ord; } else st.items.push(it); this.save(st); return it; },

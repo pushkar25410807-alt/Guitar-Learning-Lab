@@ -23,7 +23,7 @@ function gearArt(type, it){ const g=G()[type]; const on=!it||it.on; const ink=g&
     let top= type==="eq"? [0,1,2,3,4].map(i=>{ const k=g.params[i].k; const v=norm(g,it,k); return `<line x1="${24+i*13}" y1="18" x2="${24+i*13}" y2="44" stroke="rgba(0,0,0,.35)" stroke-width="2"/><rect x="${20+i*13}" y="${40-v*22}" width="8" height="5" rx="1" fill="#16181D"/>`; }).join("")
       : type==="tuner"? `<rect x="24" y="16" width="52" height="26" rx="4" fill="#0d0f12"/><text x="50" y="35" text-anchor="middle" font-size="15" font-weight="800" fill="#3fd17a" font-family="Manrope,sans-serif">E</text>`
       : ks.map((p,i)=>knob(xs[i],29,norm(g,it,p.k))).join("");
-    return `<rect x="16" y="6" width="68" height="88" rx="9" fill="${g.color}" stroke="rgba(0,0,0,.35)"/>${top}<circle cx="50" cy="52" r="3.2" fill="${on?"#ff4d4d":"#444"}"${on?' filter="url(#glow)"':""}/><text x="50" y="68" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing=".5" fill="${ink}" font-family="Manrope,sans-serif">${SHORT[type]||g.name.toUpperCase()}</text><circle cx="50" cy="83" r="7" fill="#d6d9de" stroke="rgba(0,0,0,.4)"/>`; }
+    return `<rect x="16" y="6" width="68" height="88" rx="9" fill="${g.color}" stroke="rgba(0,0,0,.35)"/>${top}<circle cx="50" cy="52" r="3.2" fill="${on?"#ff4d4d":"#444"}"${on?' filter="url(#glow)"':""}/><text x="50" y="68" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing=".5" fill="${ink}" font-family="Manrope,sans-serif">${SHORT[type]||g.short||g.name.toUpperCase()}</text><circle cx="50" cy="83" r="7" fill="#d6d9de" stroke="rgba(0,0,0,.4)"/>`; }
   if(type==="amp"){ const md=Math.round(it?it.p.model:0); const grille=["#C9B48A","#C7A24A","#2b2b2b","#3a3a3a","#8B5A2B"][md]; const lbl=g.models[md].toUpperCase();
     return `<rect x="4" y="16" width="92" height="70" rx="7" fill="#1d1f24"/><rect x="8" y="20" width="84" height="15" rx="3" fill="#2c2f36"/>${[18,32,46,60,74].map((x,i)=>knob(x+4,27.5,norm(g,it,["gain","bass","mid","treble","vol"][i]),4.6)).join("")}<rect x="8" y="39" width="84" height="43" rx="3" fill="${grille}"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="8" y1="${42+i*6}" x2="92" y2="${42+i*6}" stroke="rgba(0,0,0,.18)"/>`).join("")}<rect x="30" y="56" width="40" height="11" rx="2" fill="rgba(0,0,0,.55)"/><text x="50" y="64.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">${lbl}</text><circle cx="88" cy="24" r="2" fill="${on?"#ff4d4d":"#444"}"/>`; }
   if(type==="di") return `<rect x="22" y="34" width="56" height="34" rx="5" fill="${g.color}"/><circle cx="36" cy="51" r="7" fill="#1d1f24"/><circle cx="64" cy="51" r="7" fill="#1d1f24"/><circle cx="64" cy="51" r="2.5" fill="#999"/><text x="50" y="80" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor" font-family="Manrope,sans-serif">DI</text>`;
@@ -33,7 +33,7 @@ function gearArt(type, it){ const g=G()[type]; const on=!it||it.on; const ink=g&
       : `<rect x="${md===1?36:40}" y="12" width="${md===1?28:20}" height="${md===1?44:34}" rx="${md===1?14:10}" fill="${md===1?"#c8a85a":"#2b2e34"}" stroke="#555"/><line x1="50" y1="${md===1?56:46}" x2="50" y2="88" stroke="currentColor" stroke-width="3"/><path d="M34 90h32" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`; }
   return "";
 }
-Rig.gearArt=gearArt;
+Rig.gearArt=gearArt; Rig.pressDrag=function(){ return pressDrag.apply(null,arguments); };
 function instArt(){ return Guitar.art(Guitar.id,{w:58,h:128}).replace("<svg ",'<svg x="21" y="-22" '); }
 
 /* ---------------- screen ---------------- */

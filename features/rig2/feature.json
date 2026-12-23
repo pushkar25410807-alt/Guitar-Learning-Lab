@@ -1,0 +1,6 @@
+{
+  "name": "My rig with its own guitar",
+  "about": "My rig keeps its own guitar, separate from the app's, with its own sound path. Adds: what suits which guitar (greyed gear, messages, a table you can edit), seven more pieces of gear and pickup types for acoustics, and a button to use the rig in the whole app. Take it out of features/enabled.json to go back to the earlier rig.",
+  "js": ["features/rig2/engine.js", "features/rig2/gear.js", "features/rig2/screen.js"],
+  "css": ["features/rig2/rig2.css"]
+}
