@@ -80,6 +80,49 @@ function gaugeSVG(){
 /* ---------- soft chime ---------- */
 function chime(){ try{ const c=ctx(), t=c.currentTime+0.02; Sound.toneAt(91, t, 0.09, 0.5, "sine"); Sound.toneAt(96, t+0.11, 0.08, 0.7, "sine"); }catch(e){} }
 
+/* ---------- the tuner's own ear ----------
+   The shared microphone engine is made for note checks: it looks 33 times a second and ignores anything quiet, so a needle
+   on it dies while the string still rings. This one reads the sound on every screen frame, follows a string down to just
+   above the room's own noise, and uses the string being tuned to tell a note from its octave. */
+function Ear(){
+  const c=ctx(), sr=c.sampleRate, bass=Inst.isBass(), D=Math.max(1,Math.floor(sr/12000)), fs=sr/D;
+  const LO=bass?27:62, HI=700, minL=Math.floor(fs/HI), maxL=Math.ceil(fs/LO), M=Math.min(Math.floor(8192/D), Math.round(fs*(bass?0.158:0.085)));
+  const F=(t,f)=>{ const n=c.createBiquadFilter(); n.type=t; n.frequency.value=f; n.Q.value=0.6; return n; };
+  const hp=F("highpass",bass?24:58), l1=F("lowpass",1000), l2=F("lowpass",1000), an=c.createAnalyser(); an.fftSize=8192;
+  const src=Mic.src; src.connect(hp); hp.connect(l1); l1.connect(l2); l2.connect(an);
+  const raw=new Float32Array(8192), x=new Float32Array(M), nd=new Float32Array(maxL+2), pre=new Float64Array(M+1);
+  let floor=0.0006, hist=[], held=false, odd=0, sum=0, still=0, lastT=0;
+  /* how alike the sound is to itself, moved by L samples (1 = a perfect repeat) */
+  const like=L=>{ let a=0; const n=M-L; for(let i=0;i<n;i++) a+=x[i]*x[i+L]; return 2*a/((pre[n]+pre[M]-pre[L])||1e-12); };
+  const peak=(a,b,cc)=>{ const d=a+cc-2*b; return d? (a-cc)/(2*d) : 0; };
+  return {
+    c, src, stuck:()=>still,
+    close(){ try{ src.disconnect(hp); }catch(e){} try{ l2.disconnect(); }catch(e){} },
+    /* → {exact, on} for a note, or null */
+    read(want, now){
+      an.getFloatTimeDomainData(raw); const dt=Math.min(0.2,(now-lastT)/1000||0.016); lastT=now;
+      let e=0, h=0; for(let i=0,j=8192-M*D;i<M;i++,j+=D){ const v=raw[j]; x[i]=v; e+=v*v; pre[i+1]=e; h+=v*(i%7+1); }
+      still= h===sum? still+dt : 0; sum=h;                                  // the very same samples again: the microphone has stopped delivering
+      const rms=Math.sqrt(e/M); floor= rms<floor? Math.max(0.00006,floor+(rms-floor)*Math.min(1,dt*6)) : Math.min(0.004,floor*Math.pow(1.12,dt));
+      if(rms<Math.max(0.00018,floor*1.8)){ hist=[]; held=false; return null; }
+      for(let L=minL-1;L<=maxL+1&&L<M-60;L++){ nd[L]=like(L); }
+      let L=minL; while(L<maxL && nd[L]>0) L++;                              // past the first fall
+      const pk=[]; let best=0; for(L=Math.max(L,minL);L<=maxL;L++) if(nd[L]>0.4 && nd[L]>=nd[L-1] && nd[L]>nd[L+1]){ pk.push(L); if(nd[L]>best) best=nd[L]; }
+      if(!pk.length || best<(held?0.66:0.82)){ if(hist.length && ++odd>5){ hist=[]; held=false; } return null; }
+      let t0=pk.find(q=>nd[q]>=best*0.88);
+      /* a low string's octave can outshine the string itself: take the longer repeat when it fits clearly better and lies by the wanted string */
+      const wl=fs/(440*Math.pow(2,(want-69)/12)), near=pk.filter(q=>Math.abs(12*Math.log2(q/wl))<2.5).sort((a,b)=>nd[b]-nd[a])[0];
+      if(near && near>t0*1.5 && nd[near]>nd[t0]+0.012) t0=near;
+      let T=t0+peak(nd[t0-1],nd[t0],nd[t0+1]);
+      for(let k=2;k*T<maxL;k++){ let q=Math.round(k*T); if(q+1>maxL) break; if(nd[q+1]>nd[q]) q++; else if(nd[q-1]>nd[q]) q--; if(!(nd[q]>=nd[q-1]&&nd[q]>=nd[q+1]) || nd[q]<nd[t0]*0.9) break; T=(q+peak(nd[q-1],nd[q],nd[q+1]))/k; }   // many repeats measured together: a finer reading
+      const m=69+12*Math.log2(fs/T/440);
+      /* one odd reading among steady ones is dropped; a real change is taken after a few */
+      if(hist.length && Math.abs(m-hist[hist.length-1])>0.7){ if(++odd<4) return null; hist=[]; }
+      odd=0; held=true; hist.push(m); if(hist.length>5) hist.shift();
+      return {exact:[...hist].sort((a,b)=>a-b)[hist.length>>1]};
+    } };
+}
+
 /* ---------- the screen ---------- */
 App.screen("tuner", { tab:"tools", parent:"tools", rebuild:true, title:"Tuner", kicker:"Tools",
   build(b){
@@ -109,32 +152,41 @@ App.screen("tuner", { tab:"tools", parent:"tools", rebuild:true, title:"Tuner", 
     function pick(course){ const bt=sc.querySelectorAll("button")[courses.indexOf(course)+1]; if(bt) bt.click(); else reset(course); }
     b.appendChild(card(h2row("String"), sc, h("div",{class:"row2"}, ...courses.map(c=>btn(uById(c).label+" tone",{sm:true, on:()=>{ ctx(); Sound.toneAt(uById(c).midi, ctx().currentTime, 0.25, 2, "triangle"); }})))));
     // listening
-    function stop(){ if(scr._un){ scr._un(); scr._un=null; } T.running=false; mb.innerHTML=icon("mic",18,2.2)+"Start tuning"; paint(); }
+    function stop(){ if(scr._un){ scr._un(); scr._un=null; } T.running=false; if(T.ear){ T.ear.close(); T.ear=null; } mb.innerHTML=icon("mic",18,2.2)+"Start tuning"; paint(); }
     mb.onclick=async()=>{ if(T.running){ stop(); return; }
       if(T.i>=T.queue.length) reset(T.sel);
       if(!(await Mic.start())) return; T.running=true; mb.innerHTML=icon("stop",18)+"Stop"; info.textContent="Play the blue string"; paint();
-      T.heard=null; T.lastHeard=0; T.pos=null; T.vis=0; T.ignoreMidi=null; startNeedle();
-      scr._un=Mic.listen(e=>{ if(!T.running) return;
-        if(e.type==="onset" && performance.now()-(T.ignAt||0)>250){ T.ignoreMidi=null; return; }                       // a new pluck
-        if(e.type==="silence" && T.ignoreMidi!=null && performance.now()-(T.ignHeard||0)>300){ T.ignoreMidi=null; return; }   // the old string has died away
-        if(e.type!=="pitch" || e.clarity<0.72 || T.i>=T.queue.length) return;
-        if(T.ignoreMidi!=null && Math.abs(e.exact-T.ignoreMidi)<0.6){ T.ignHeard=performance.now(); return; }
-        const u=uById(cur()), d=e.exact-u.midi, c=d*100, same=e.midi===u.midi, now=performance.now();
-        T.lastHeard=now; T.target= T.target==null||now-T.tAt>250? c : T.target*0.55+c*0.45; T.tAt=now; T.same=same;
+      T.heard=null; T.lastHeard=0; T.pos=null; T.vis=0; T.ignoreMidi=null; T.tries=0; startNeedle();
+      scr._un=Mic.listen(()=>{});                                            // keeps the microphone on; the reading itself is done by the ear, in step with the screen
+    };
+    function heard(exact, now){ const e={exact, midi:Math.round(exact)};
+        if(T.ignoreMidi!=null && Math.abs(e.exact-T.ignoreMidi)<0.6){ T.ignHeard=now; return; }
+        const u=uById(cur()), d=e.exact-u.midi, c=d*100, same=e.midi===u.midi, words=now-(T.wordsAt||0)>90;
+        T.lastHeard=now; T.target=c; T.same=same;
+        if(words) T.wordsAt=now;                                             // the needle moves every frame; the words change 11 times a second, so they can be read
         // the note heard, all the time it rings: red when it is not the string being tuned
         noteEl.textContent=NOTE[e.midi%12]+(Math.floor(e.midi/12)-1);
         if(!same){ T.okSince=0; noteEl.style.color=RED; const st=Math.abs(d), n=st>=1.5? `${Math.round(st)} semitone${Math.round(st)===1?"":"s"}` : `${Math.round(Math.abs(c))} cents`;
-          info.textContent=`That's ${NOTE[e.midi%12]}, ${n} ${d<0?"below":"above"} ${NOTE[u.midi%12]}${Math.floor(u.midi/12)-1} · ${d<0? "tune up (tighten)" : "tune down (loosen)"}`; return; }
+          if(words) info.textContent=`That's ${NOTE[e.midi%12]}, ${n} ${d<0?"below":"above"} ${NOTE[u.midi%12]}${Math.floor(u.midi/12)-1} · ${d<0? "tune up (tighten)" : "tune down (loosen)"}`; return; }
         const sm=T.target, ok=Math.abs(sm)<=CENTS_OK;
         noteEl.style.color= ok? GREEN : BLUE;
-        info.textContent=`${Math.round(midiF(u.midi)*10)/10} Hz · ${sm>0?"+":""}${Math.round(sm)} cents · ${ok? "hold it…" : sm<0? "tune up (tighten)" : "tune down (loosen)"}`;
-        if(ok){ if(!T.okSince) T.okSince=now; else if(now-T.okSince>=HOLD_MS){ chime(); next(); } } else T.okSince=0; });
-    };
+        if(words) info.textContent=`${Math.round(midiF(u.midi)*10)/10} Hz · ${sm>0?"+":""}${Math.round(sm)} cents · ${ok? "hold it…" : sm<0? "tune up (tighten)" : "tune down (loosen)"}`;
+        if(ok){ if(!T.okSince) T.okSince=now; else if(now-T.okSince>=HOLD_MS){ chime(); next(); } } else T.okSince=0;
+    }
+    function listen(now){ if(!Mic.on || !Mic.src || T.i>=T.queue.length) return;
+      if(!T.ear || T.ear.src!==Mic.src){ if(T.ear) T.ear.close(); try{ T.ear=Ear(); }catch(e){ T.ear=null; return; } }
+      if(T.ear.c.state!=="running"){ try{ T.ear.c.resume(); }catch(e){} }
+      const r=T.ear.read(uById(cur()).midi, now); if(r) heard(r.exact, now);
+      else if(T.ignoreMidi!=null && now-Math.max(T.ignHeard||0,T.ignAt||0)>300) T.ignoreMidi=null;           // the string before has died away
+      /* iPhone can leave the microphone frozen after a call, a lock or a change of headphones: open it again */
+      if(T.ear.stuck()>1.2 && !T.reopen && (T.tries=(T.tries||0)+1)<=3){ T.reopen=true; const un=scr._un; scr._un=null; if(un) un(); Mic.stop(); Mic.start().then(ok=>{ T.reopen=false; if(!T.running) return; if(ok) scr._un=Mic.listen(()=>{}); else stop(); }); }
+    }
     /* the needle glides to the reading every frame, like a clip-on tuner, and fades away once the string stops ringing */
     function startNeedle(){ cancelAnimationFrame(T.raf); let last=performance.now();
       const step=now=>{ if(!T.running){ hideNeedle(); return; } const dt=Math.min(0.1,(now-last)/1000); last=now;
-        const g=gauge.querySelector(".tneedle"); const ringing= now-T.lastHeard < 380;
-        if(ringing && T.target!=null){ const tx=gx(Math.max(-FAR,Math.min(FAR,T.target))); T.pos= T.pos==null? tx : T.pos+(tx-T.pos)*(1-Math.exp(-dt*14)); }
+        listen(now);
+        const g=gauge.querySelector(".tneedle"); const ringing= now-T.lastHeard < 450;
+        if(ringing && T.target!=null){ const tx=gx(Math.max(-FAR,Math.min(FAR,T.target))); T.pos= T.pos==null? tx : T.pos+(tx-T.pos)*(1-Math.exp(-dt*(20+Math.min(20,Math.abs(tx-T.pos)*4)))); }
         T.vis+= ((ringing?1:0)-T.vis)*(1-Math.exp(-dt*(ringing?16:6)));
         if(!ringing && T.vis<0.04 && noteEl.textContent!=="–"){ noteEl.textContent="–"; noteEl.style.color=""; T.target=null; T.pos=null; T.okSince=0; if(T.i<T.queue.length) info.textContent=`Play the blue ${uById(cur()).label} string`; }
         if(g && T.pos!=null){ const col= !T.same? RED : Math.abs(T.target||0)<=CENTS_OK? GREEN : BLUE; g.setAttribute("transform",`translate(${T.pos.toFixed(2)} 0)`); g.setAttribute("opacity",T.vis.toFixed(3)); g.setAttribute("fill",col); g.setAttribute("stroke",col); }
@@ -147,6 +199,6 @@ App.screen("tuner", { tab:"tools", parent:"tools", rebuild:true, title:"Tuner", 
     reset("auto"); gauge.innerHTML=gaugeSVG();
     b.appendChild(card(h2row("Tanpura", INDIAN_SCALE[Tanpura.sa]), h("p",{class:"p", text:"Tune each string, then play a few notes against the drone to check your ear."}), h("button",{type:"button", class:"bx", "data-tanpura":"", onclick:()=>{ Tanpura.on? Tanpura.stop():Tanpura.start(); }}))); Tanpura.ui();
   },
-  onHide(){ const s=App.screens.tuner; if(s._un){ s._un(); s._un=null; } if(s.T) s.T.running=false; }
+  onHide(){ const s=App.screens.tuner; if(s._un){ s._un(); s._un=null; } if(s.T){ s.T.running=false; if(s.T.ear){ s.T.ear.close(); s.T.ear=null; } } }
 });
 })();
