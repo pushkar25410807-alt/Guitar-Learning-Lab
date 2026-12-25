@@ -1,0 +1,19 @@
+/* the switcher, on top of the pinned card */
+.m3-sw{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:3px; margin-bottom:9px; background:var(--chip); border-radius:13px}
+.m3-sw button{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; height:40px; min-width:0; padding:0; border:0; border-radius:10px; background:none; color:var(--muted); font:700 11.5px/1.2 var(--font)}
+.m3-sw svg{width:17px; height:17px}
+.m3-sw button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.m3-off,.m3[hidden]{display:none !important}
+/* a face: what you watch and touch, then the four main buttons */
+.m3{display:flex; flex-direction:column; gap:9px}
+.m3-st{position:relative; border-radius:14px; overflow:hidden; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+.m3-st svg{display:block; width:100%; height:100%} .m3-st text{font-family:var(--font)}
+.m3-dark{background:radial-gradient(90% 80% at 50% 42%,#34302d,#1a1d23 75%)} .m3-lane{background:linear-gradient(#20242c,#14171c)}
+.m3-ti{touch-action:none; cursor:grab} .m3-bt{cursor:pointer; touch-action:none} .m3-st :focus{outline:none} .m3-st :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
+.m3-num{display:flex; align-items:baseline; justify-content:center; gap:9px; margin-top:-2px; color:var(--ink)} .m3-num b{font:800 46px/1 var(--font); letter-spacing:-.03em; font-variant-numeric:tabular-nums} .m3-num span{font:600 13px var(--font); color:var(--muted)}
+.m3-row{display:grid; grid-template-columns:54px 1fr 1.35fr 54px; gap:8px} .m3-row button{min-height:48px; min-width:0; margin:0; padding:0; touch-action:manipulation; -webkit-user-select:none; user-select:none} .m3-row .pm{display:grid; place-items:center} .m3-row .pm svg{pointer-events:none}
+/* the settings, each showing what is chosen */
+.m3-set{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px} .m3-set button{min-height:52px; min-width:0; padding:6px 4px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); box-shadow:var(--shadow); font-family:var(--font)}
+.m3-set small{display:block; font-size:11.5px; font-weight:600; color:var(--muted)} .m3-set b{display:block; font-size:14.5px; line-height:1.35; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .m3-set .on b{color:var(--accent-strong)}
+.m3-sheet{display:flex; flex-direction:column; gap:12px}
+@media (max-height:720px){ .m3-sw{margin-bottom:7px} .m3-sw button{height:32px} .m3-sw svg{display:none} .m3{gap:7px} .m3-row button{min-height:44px} .m3-num b{font-size:36px} }

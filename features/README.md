@@ -17,3 +17,5 @@ Narration is pre-recorded with the open Kokoro voice model (Apache-2.0) into `fe
 - **showroom** — the instrument chooser as a 3D guitar shop: walnut wall, glass plates, a lit cone on the chosen guitar, amps and a touch-screen kiosk (Hear it, Guitar types & pickups, My rig). Take `showroom` out of `enabled.json` to bring back the original chooser.
 
 - **spin3d** — the guitar in the header soundhole as a 3D model turning once every 10 seconds (Settings > Header guitar: Turning 3D / Still picture). Take `spin3d` out of `enabled.json` to go back to the still picture.
+
+- **metro3** — four small buttons on the pinned metronome card: Classic (the original), Dial, Pendulum, Pick. Same engine and settings. Take `metro3` out of `enabled.json` to go back to the original alone.

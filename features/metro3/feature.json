@@ -1,0 +1,6 @@
+{
+  "name": "Metronome faces: Classic, Dial, Pendulum, Pick",
+  "about": "Four small buttons at the top of the pinned metronome card switch between the original metronome and three hands-on faces. All use the same engine and settings. Needs studio2 and theory2. Take it out of features/enabled.json to go back to the original metronome alone.",
+  "js": ["features/metro3/metro3.js"],
+  "css": ["features/metro3/metro3.css"]
+}
