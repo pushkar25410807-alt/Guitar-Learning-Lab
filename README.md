@@ -43,4 +43,4 @@ No build tools are needed: the app is static files.
 Your progress, songs and settings stay on your device. **Tools → Settings → Backup** copies them out.
 
 ## Credits
-Guitar sounds: FluidR3 GM soundfont by Frank Wen, licensed CC BY 3.0, via [gleitz/midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts). The Band instruments in `features/band2/sounds/` are rendered from the same soundfont.
+Guitar sounds: FluidR3 GM soundfont by Frank Wen, licensed CC BY 3.0, via [gleitz/midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts). The Band instruments in `features/band2/sounds/` are rendered from the same soundfont. The crowd at the end of a band song (`features/bandstage/cheer.mp3`) is mixed from two CC0 recordings by AlaskaRobotics on Freesound ([221567](https://freesound.org/people/AlaskaRobotics/sounds/221567/), [221568](https://freesound.org/people/AlaskaRobotics/sounds/221568/)).
