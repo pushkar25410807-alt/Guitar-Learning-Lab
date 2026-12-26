@@ -19,3 +19,5 @@ Narration is pre-recorded with the open Kokoro voice model (Apache-2.0) into `fe
 - **spin3d** — the guitar in the header soundhole as a 3D model turning once every 10 seconds (Settings > Header guitar: Turning 3D / Still picture). Take `spin3d` out of `enabled.json` to go back to the still picture.
 
 - **metro3** — four small buttons on the pinned metronome card: Classic (the original), Dial, Pendulum, Pick. Same engine and settings. Take `metro3` out of `enabled.json` to go back to the original alone.
+
+- **band2** — Band: a player where instruments switch on and off while the score follows, pages on how each instrument is written, a listening quiz, and the Band writer. Songs written here are kept apart from My songs (`ap-bandScores`). Sounds (about 1.5 MB) are fetched on first use. Take `band2` out of `enabled.json` to bring back the original Band score screen and remove the Band writer card.

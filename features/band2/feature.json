@@ -1,0 +1,6 @@
+{
+  "name": "Band: play, write and learn scores for ten instruments",
+  "about": "Replaces the earlier Band score screen. A home page (songs, my band scores), a player (choose instruments while it plays, tempo, loop, count-in, speed up, mute my part, check my playing), How scores are written (a page for each instrument, one note in every score, a quiz) and a band writer (grid of instruments and bars with a keypad to suit each one). Band scores are kept in their own list (bandScores). Draws with the notation2 feature. Take it out of features/enabled.json to get the earlier Band score screen back. Sounds: features/band2/sounds, rendered from the FluidR3 GM soundfont.",
+  "js": ["features/band2/core.js", "features/band2/score.js", "features/band2/player.js", "features/band2/learn.js", "features/band2/writer.js"],
+  "css": ["features/band2/band2.css"]
+}

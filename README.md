@@ -43,4 +43,4 @@ No build tools are needed: the app is static files.
 Your progress, songs and settings stay on your device. **Tools → Settings → Backup** copies them out.
 
 ## Credits
-Guitar sounds: FluidR3 GM soundfont by Frank Wen, licensed CC BY 3.0, via [gleitz/midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts).
+Guitar sounds: FluidR3 GM soundfont by Frank Wen, licensed CC BY 3.0, via [gleitz/midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts). The Band instruments in `features/band2/sounds/` are rendered from the same soundfont.
