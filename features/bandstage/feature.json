@@ -1,0 +1,7 @@
+{
+ "name": "Band on a concert stage",
+ "about": "The band player opens full screen as a 3D concert: tap an instrument to bring it in or step up to it, a big screen with the chord, its guitar shape and the next chord, up to four scores under the stage, and a Full score page with all the parts. Turned sideways, your score is on the big screen. Uses the same player as band2 (needs band2, notation2, spin3d and the files of rigroom and lesson-player). A phone that can't draw 3D, or taking this out of features/enabled.json, gives the plain player.",
+ "js": ["features/bandstage/entry.js"],
+ "css": ["features/bandstage/bandstage.css"],
+ "assets": ["features/bandstage/stage.mjs", "features/bandstage/cheer.mp3", "features/rigroom/models.mjs", "features/lesson-player/three.module.min.js"]
+}

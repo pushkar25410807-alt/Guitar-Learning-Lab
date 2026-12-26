@@ -4,7 +4,7 @@
    h:"l" the left hand of the keys), for drums {t,h:[k s h o c r x]}, for tabla {t,l,b:bol}. Silence is not stored. */
 (function(){
 "use strict";
-const {h,icon,S}=App, M=window.N2, B=window.Band2={}; try{ ["ap-bandScores","ap-bandMe","ap-bandHear"].forEach(k=>window.USER_KEYS&&USER_KEYS.add(k)); }catch(e){}
+const {h,icon,S}=App, M=window.N2, B=window.Band2={}; try{ ["ap-bandScores","ap-bandMe","ap-bandHear","ap-bandVol","ap-bandPins"].forEach(k=>window.USER_KEYS&&USER_KEYS.add(k)); }catch(e){}
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 /* tr: how much higher it is written than it sounds; lo–hi: the comfortable range, as heard; vol: its place in the mix */
 B.INST={
@@ -95,7 +95,7 @@ B.Player=function(o){ const P={o,on:false,tempo:o.tempo||o.s.tempo}; let tm=0, e
   const spt=()=>60/P.tempo/48;                                           // seconds in a tick
   const build=()=>{ st=B.starts(o.s); ev=[]; o.s.parts.forEach(p=>{ let hold=null; p.b.forEach((bar,b)=>(bar||[]).forEach(n=>{ const t=st[b]+n.t; if(n.m&&hold&&hold.t+hold.l===t&&hold.n.m.join()===n.m.join()){ hold.l+=n.l; hold=n.tie?hold:null; return; } const e={i:p.i,t,l:n.l||24,n}; ev.push(e); hold=n.tie?e:null; })); }); if(o.click){ for(let b=0;b<o.s.bars.length;b++) for(let t=0;t<B.cap(o.s,b);t+=B.beat(o.s)) ev.push({i:"click",t:st[b]+t,l:1,n:{a:t===0}}); } ev.sort((x,y)=>x.t-y.t); };
   const range=()=>{ const L=o.loop; return L? [st[L[0]],st[L[1]+1]] : [0,st[st.length-1]]; };
-  const vols=()=>{ const b=B.bus(); B.ORDER.forEach(i=>{ const g=b.ch[i].gain, v=o.hear(i)?1:0; if(g._v!==v){ g._v=v; g.setTargetAtTime(v,b.c.currentTime,.012); } }); };
+  const vols=()=>{ const b=B.bus(); B.ORDER.forEach(i=>{ const g=b.ch[i].gain, v=+o.hear(i)||0; if(g._v!==v){ g._v=v; g.setTargetAtTime(v,b.c.currentTime,.012); } }); };
   const tick=()=>{ if(!P.on) return; const c=ctx(), seg=()=>segs[segs.length-1]; vols(); const lim=c.currentTime+.14; for(let n=0;n<400;n++){ const S0=seg(), T=x=>S0.at+(x-S0.t)*spt();
       if(k<ev.length&&ev[k].t<end){ const e=ev[k]; if(T(e.t)>lim) break; k++; if(e.i==="click") Sound.clickAt(T(e.t),e.n.a); else B.hit(e.i,T(e.t),e.n,Math.min(e.l,end-e.t)*spt()); continue; }
       const te=T(end); if(te>lim) break; if(!o.loop&&!P.again){ if(!P.fin){ P.fin=true; setTimeout(()=>{ if(P.on&&P.fin){ P.stop(); o.onEnd&&o.onEnd(); } },Math.max(0,(te-c.currentTime)*1000+350)); } break; }
