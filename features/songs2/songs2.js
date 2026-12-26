@@ -7,7 +7,7 @@
 const {h, icon, escH, S, toast, go, card, h2row, btn} = App;
 const MS = window.SongMastery;
 /* chord sheets and setlists belong to each person (kept per user and included in their backup) */
-try{ ["ap-chordSongs","ap-setlists","ap-songFilt","ap-mySongsKind","ap-mySongsSort"].forEach(k=>window.USER_KEYS && USER_KEYS.add(k)); }catch(e){}
+try{ ["ap-chordSongs","ap-setlists","ap-songFilt","ap-mySongsKind","ap-mySongsSort","ap-demoGone"].forEach(k=>window.USER_KEYS && USER_KEYS.add(k)); }catch(e){}
 const LV = {1:"Easy", 2:"Medium", 3:"Hard"};
 const KEYS = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
 const SARG = ["Sa","re","Re","ga","Ga","Ma","Ma'","Pa","dha","Dha","ni","Ni"];
@@ -23,10 +23,32 @@ const barCache = {};
 function nBars(id){ if(barCache[id]!=null && String(id).startsWith("lib-")) return barCache[id]; let n=0; try{ const s=getSong(id); n=s? s.bars.length : 0; }catch(e){} return barCache[id]=n; }
 function libList(){ return SC_LIB.map(d=>({id:"lib-"+d.id, title:d.title, by:d.by, level:LV[d.level]||"", kind:"melody", lib:true})); }
 function mineList(){
-  const mel = (typeof nbSongs==="function"? nbSongs() : []).map(s=>({id:s.id, title:s.title||"Untitled", by:s.by||"", kind:"melody", updated:s.updated||0, tags:(MS.get(s.id)||{}).tags||[]}));
+  const mel = (typeof nbSongs==="function"? nbSongs() : []).filter(s=>!demoGone(s.id)).map(s=>({id:s.id, title:s.title||"Untitled", by:s.by||"", kind:"melody", updated:s.updated||0, tags:(MS.get(s.id)||{}).tags||[]}));
   const ch = Object.values(CS.all()).map(c=>({id:c.id, title:c.title||"Untitled", by:"", kind:"chords", key:c.key, updated:c.updated||0, tags:c.tags||[]}));
   return mel.concat(ch);
 }
+/* ---------- deleting (only songs you added; the library stays) ----------
+   A song goes with everything that points to it: its place in setlists, practice progress, notes and "Continue". Undo puts all of it back.
+   The notation engine must always have one song, so it brings its demo back when the list is empty: that demo then stays out of sight. */
+const demoGone=id=>S.get("demoGone",null)===id;
+function delSongs(ids){
+  const was={mel:[],ch:{},ms:{},sl:[],last:S.get("lastPlay",null),cur:store.get("nbCur",null),chords:S.get("lastChords",null)}, has=id=>ids.includes(id);
+  const l=nbSongs(); l.forEach((x,i)=>{ if(has(x.id)) was.mel.push([i,x]); });
+  const cs=CS.all(); ids.forEach(id=>{ if(cs[id]){ was.ch[id]=cs[id]; delete cs[id]; } }); S.set("chordSongs",cs);
+  const all=S.get("songMastery",{})||{}; ids.forEach(id=>{ if(all[id]){ was.ms[id]=all[id]; delete all[id]; } }); S.set("songMastery",all);
+  SL.save(SL.all().map(z=>{ z.songs.forEach((id,i)=>{ if(has(id)) was.sl.push([z.id,i,id]); }); return {...z, songs:z.songs.filter(id=>!has(id))}; }));
+  if(was.last&&has(was.last.id)) S.set("lastPlay",null); if(has(was.chords)) S.set("lastChords",null);
+  if(was.mel.length){ const left=l.filter(x=>!has(x.id)); store.set("nbSongs",left); if(has(was.cur)) store.set("nbCur",null); if(typeof nb!=="undefined"&&nb.song&&has(nb.song.id)) nb.song=null; if(!left.length) S.set("demoGone",nbSongs()[0].id); }
+  return ()=>{ if(was.mel.length){ const a=nbSongs().filter(x=>!demoGone(x.id)); was.mel.forEach(([i,x])=>{ if(!a.some(y=>y.id===x.id)) a.splice(Math.min(i,a.length),0,x); }); S.set("demoGone",null); store.set("nbSongs",a); if(has(was.cur)) store.set("nbCur",was.cur); }
+    S.set("chordSongs",Object.assign(CS.all(),was.ch)); S.set("songMastery",Object.assign(S.get("songMastery",{})||{},was.ms)); const L=SL.all(); was.sl.forEach(([k,i,id])=>{ const z=L.find(q=>q.id===k); if(z&&!z.songs.includes(id)) z.songs.splice(Math.min(i,z.songs.length),0,id); }); SL.save(L);
+    if(was.last&&has(was.last.id)&&!S.get("lastPlay",null)) S.set("lastPlay",was.last); if(has(was.chords)&&!S.get("lastChords",null)) S.set("lastChords",was.chords); };
+}
+let undoBar=null, undoT=0; const noUndo=()=>{ clearTimeout(undoT); if(undoBar){ undoBar.remove(); undoBar=null; } };
+function askDelete(xs, done){ if(!xs.length) return; const one=xs.length===1, t=one? `“${xs[0].title}”` : xs.length+" songs";
+  App.sheet((sh,close)=>{ sh.append(h("h2",{class:"s2-dh", text:`Delete ${t}?`}), h("p",{class:"p", text:`${one?"It":"They"} will also leave your setlists, and the practice progress and notes will go.`}),
+      h("div",{class:"row2 s2-dbtn"}, h("button",{type:"button",class:"bx",onclick:close,text:"Keep"}), h("button",{type:"button",class:"bx s2-del",html:icon("trash",18,2)+(one?"Delete":"Delete "+xs.length),onclick:()=>{ close(); const back=delSongs(xs.map(x=>x.id)); done&&done(); noUndo();
+        undoBar=h("div",{class:"s2-undo",role:"status"}, h("span",{text:one?"Song deleted":xs.length+" songs deleted"}), h("button",{type:"button",text:"Undo",onclick:()=>{ back(); noUndo(); toast("Put back"); if(["mysongs","songs","song","notation"].includes(App.cur)) go(App.cur==="song"?"mysongs":App.cur, App.cur==="notation"?"mine":null, {replace:true,keepScroll:true}); }})); document.body.appendChild(undoBar); undoT=setTimeout(noUndo,8000); }}))); },{label:"Delete "+t}); }
+App.askDeleteSongs=askDelete; App.demoGone=demoGone;
 function findAny(id){ return libList().concat(mineList()).find(x=>x.id===id) || null; }
 function pctOf(id){ const m=MS.get(id); if(!m) return 0; if((m.reps||0)>0) return 100; const lv=m.bars||[]; const n=nBars(id)||lv.length||1; return Math.round(lv.filter(v=>v===0).length/n*100); }
 function status(id){ const m=MS.get(id); if(!m || (!m.runs && !m.bars)) return "new"; return pctOf(id)>=100? "mastered" : "learning"; }
@@ -113,6 +135,7 @@ App.screen("song", { tab:"songs", parent:"songs", rebuild:true, title:p=>{ const
     const rows=h("section",{class:"card sg-list"},
       sgRow("pencil","#ff9f1a", mine? "Edit" : "Edit a copy", mine? "Open it in the notation editor" : "Saves a copy to My songs and opens the notation editor", ()=>editMelody(id, mine)),
       sgRow("book","#8a8d92","Show me step by step","The guided read-and-play walk-through",()=>App.songCoach(song)));
+    if(mine){ const d=sgRow("trash","var(--bad)","Delete song","Takes it out of My songs and your setlists",()=>askDelete([x],()=>go("mysongs",null,{replace:true}))); d.classList.add("s2-delrow"); rows.appendChild(d); }
     b.appendChild(rows);
     b.appendChild(notesCard(id, false));
   }
@@ -222,7 +245,7 @@ App.screen("chordedit", { tab:"songs", parent:"songs", rebuild:true, title:p=>p?
     b.appendChild(card(h("div",{class:"s2-lab", text:"Title"}), title, h("div",{class:"row2 s2-two"}, h("div",{}, h("div",{class:"s2-lab", text:"Key"}), key), h("div",{style:"flex:1"}, h("div",{class:"s2-lab", text:"Strum"}), strum)),
       h("div",{class:"s2-lab", text:"Lyrics and chords"}), body, h("div",{class:"tiny muted", style:"margin:8px 0 6px", text:"Tap a chord to insert it where the cursor is:"}), pal,
       h("div",{class:"row2", style:"margin-top:14px"}, btn("Save",{pri:true, on:()=>{ c.title=title.value.trim()||"Untitled song"; c.key=+key.value; c.strum=strum.value.trim(); c.body=body.value; CS.put(c); toast("Saved to My songs"); go("chordsheet", c.id); }}),
-        id? btn("Delete",{on:ev=>{ const del=ev.currentTarget; if(del.dataset.armed){ CS.del(c.id); SL.save(SL.all().map(s=>({...s, songs:s.songs.filter(z=>z!==c.id)}))); toast("Deleted"); go("mysongs"); } else { del.dataset.armed="1"; del.lastChild.textContent="Tap again to delete"; } }}) : null)));
+        id? btn("Delete",{icon:"trash", on:()=>askDelete([{id:c.id,title:c.title||"Untitled"}],()=>go("mysongs",null,{replace:true}))}) : null)));
   }
 });
 
@@ -236,6 +259,7 @@ App.screen("mysongs", { tab:"songs", parent:"songs", rebuild:true, title:"My son
       slc.append(h2row("Setlists", L.length? L.length+"" : "practice lists"));
       L.forEach(s=>slc.appendChild(h("button",{type:"button", class:"lrow", onclick:()=>go("setlist", s.id)}, h("span",{class:"sg-ic", style:"background:"+App.tileColor(s.name)+";color:#fff", html:icon("flame",18,2.2)}), h("div",{class:"t"}, h("b",{text:s.name}), h("span",{text:s.songs.length+" song"+(s.songs.length===1?"":"s")})), h("span",{class:"sg-chev", text:"›"}))));
       slc.appendChild(h("div",{class:"row2", style:"flex-wrap:nowrap;margin-top:8px"}, nameI, btn("+ New",{sm:true, on:()=>{ const n=nameI.value.trim(); if(!n){ nameI.focus(); return; } const L2=SL.all(); L2.push({id:"sl"+Date.now().toString(36), name:n, songs:[]}); SL.save(L2); drawSL(); }}))); };
+    const mineRow=x=>h("div",{class:"s2-mrow"}, songRow(x), h("button",{type:"button",class:"s2-bin","aria-label":"Delete "+x.title,html:icon("trash",19,2),onclick:()=>askDelete([x],()=>{ draw(); drawSL(); })}));
     const draw=()=>{ const all=mineList(); const tags=[...new Set(all.flatMap(x=>x.tags||[]))].slice(0,8);
       ctl.innerHTML=""; ctl.appendChild(chipRow([["all","All"],["melody","Melodies"],["chords","Chord sheets"]], kind, k=>{ kind=k; S.set("mySongsKind",k); draw(); }));
       const srt=h("select",{class:"inp s2-sort", "aria-label":"Sort"}, ...[["recent","Recent"],["title","Title"],["mastery","Mastery"]].map(([k,l])=>h("option",{value:k, text:"Sort: "+l, ...(k===sort?{selected:true}:{})}))); srt.onchange=()=>{ sort=srt.value; S.set("mySongsSort",sort); draw(); };
@@ -243,7 +267,7 @@ App.screen("mysongs", { tab:"songs", parent:"songs", rebuild:true, title:"My son
       let xs=all.filter(x=>kind==="all"||x.kind===kind); if(tag) xs=xs.filter(x=>(x.tags||[]).includes(tag));
       xs.sort(sort==="title"? (a,z)=>a.title.localeCompare(z.title) : sort==="mastery"? (a,z)=>pctOf(z.id)-pctOf(a.id) : (a,z)=>(z.updated||0)-(a.updated||0));
       list.innerHTML=""; if(!xs.length){ list.appendChild(h("p",{class:"p", style:"padding:10px 0", text:"No songs here yet. Use Add a song to make one."})); list.appendChild(btn("Add a song",{icon:"plus", on:()=>go("addsong")})); return; }
-      xs.forEach(x=>list.appendChild(songRow(x))); };
+      xs.forEach(x=>list.appendChild(mineRow(x))); };
     drawSL(); draw();
   }
 });

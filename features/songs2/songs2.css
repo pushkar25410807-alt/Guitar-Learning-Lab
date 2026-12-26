@@ -59,3 +59,12 @@
 .scorebox2.pa-inloop{box-shadow:0 0 0 2px #18b6a5; background:#18b6a50f}
 .player.pa-dock{position:sticky; bottom:calc(var(--safe-b, 0px) + 104px); z-index:8; box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .player .pa-st{width:auto; min-width:42px; padding:0 8px; font:800 13px var(--font)}
+
+/* deleting your own songs */
+.s2-mrow{display:flex; align-items:center} .s2-mrow+.s2-mrow{border-top:1px solid var(--line)} .s2-mrow .s2-row{flex:1; min-width:0; border-top:0 !important}
+.s2-bin{flex:none; width:44px; height:44px; margin:0 -10px 0 4px; display:grid; place-items:center; border:0; background:none; color:var(--muted); cursor:pointer} .s2-bin:active{color:var(--bad)}
+.s2-dh{margin:2px 0 6px; overflow-wrap:anywhere} .s2-dbtn{display:grid !important; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
+.bx.s2-del{background:#c8371b !important; border-color:#c8371b !important; color:#fff !important} .bx.s2-del:disabled{opacity:.4}
+.s2-delrow .sg-t b{color:var(--bad)}
+.s2-undo{position:fixed; z-index:60; left:50%; transform:translateX(-50%); bottom:calc(112px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:18px; padding:6px 8px 6px 18px; border-radius:16px; background:#23262d; color:#fff; font-weight:600; font-size:15px; box-shadow:0 8px 26px rgba(0,0,0,.35); white-space:nowrap}
+.s2-undo button{min-height:44px; padding:0 14px; border:0; background:none; color:#ffc562; font:800 15px var(--font)}
