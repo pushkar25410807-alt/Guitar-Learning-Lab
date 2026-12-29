@@ -22,8 +22,9 @@ D.headW=(s,o={})=>{ const n=scaleInfo(s.key,"major").sigCount; return (o.clef===
 /* o: x0,w = timed area; zone = y of the staff zone; lyY, tabY (first string) or null; onlyV; dim; sel; sheet */
 D.bar=(g,s,b,o)=>{
   const bar=s.bars[b], cap=M.cap(s,b), beat=M.beat(s); const sums=[bar.ev,bar.v2||[]].map(ev=>ev.reduce((a,n)=>a+M.len(n),0)); const full=Math.max(cap,...sums);
-  const X=t=>o.x0+t/full*o.w; const lens=[]; [bar.ev,bar.v2||[]].forEach(ev=>ev.forEach(n=>{ if(!n.ph) lens.push(M.len(n)); }));
-  const colW=Math.min(beat,...(lens.length?lens:[beat]))/full*o.w, off=Math.min(colW/2, 22);
+  const tw=o.w-(o.pad||0), X=t=>o.x0+t/full*tw;   // pad: a little air before the bar line
+  const lens=[]; [bar.ev,bar.v2||[]].forEach(ev=>ev.forEach(n=>{ if(!n.ph) lens.push(M.len(n)); }));
+  const colW=Math.min(beat,...(lens.length?lens:[beat]))/full*tw, off=Math.min(colW/2, 22);
   const z=el("g",{transform:`translate(0 ${o.zone+D.OY})`},g); const hits=[]; const two=bar.v2&&bar.v2.some(n=>!n.ph)||(o.v===1);
   const tabG=11, strings=M.open(s).length;
   [bar.ev,bar.v2||[]].forEach((ev,v)=>{ let t=0; const list=[];
@@ -69,6 +70,22 @@ D.bar=(g,s,b,o)=>{
   if(o.tabY!=null){ line(g,xr-.6,o.tabY,xr-.6,o.tabY+(strings-1)*tabG,1,{stroke:"var(--muted)"}); }
   return {hits,X,off,full,cap,z,tabG}; };
 D.tabLines=(g,s,x,w,y,letters)=>{ const n=M.open(s).length; for(let i=0;i<n;i++) line(g,x,y+i*11,x+w,y+i*11,.8,{stroke:"var(--muted)",opacity:.75}); if(letters) ["T","A","B"].forEach((c,i)=>txt(g,8,y+(n-1)*5.5-7+i*11,c,{"font-size":10,"font-weight":800,fill:"var(--muted)"})); };
+/* how much air a bar's last note needs before its bar line */
+D.pad=bar=>bar.end==="|."||bar.end===":|"?10:bar.end==="||"?8:5;
+/* where the hand goes, written on the staff: a Roman numeral with a dashed line for the position, circled string numbers, finger numbers.
+   Only bars with a chosen position (TAB tools) have them; a single note kept on a string shows its circle too. mk: {pos,str,fin} */
+const RO={2:"II",3:"III",5:"V",7:"VII",9:"IX"}, INK="var(--accent-strong,var(--accent))";
+D.marked=(bar,mk)=>(mk.pos||mk.str||mk.fin)&&bar.pos>0;
+D.pins=bar=>[bar.ev,bar.v2||[]].some(ev=>ev.some(n=>!n.r&&!n.ph&&n.pin));
+D.room=(s,bars,mk)=>{ const ms=bars.filter(b=>D.marked(b,mk)), m=ms.length>0; let hi=24; ms.forEach(b=>[b.ev,b.v2||[]].forEach(ev=>ev.forEach(n=>{ if(n.r||n.ph) return; hi=Math.min(hi,...M.all(n).map(x=>D.y(D.p(s,x))-6-(n.ferm||n.trill?16:n.slurS||n.slurE||n.tq||n.stacc||n.ten||n.accent?12:0))); })));
+  return {top:m&&(mk.pos||mk.fin)?Math.max(0,(mk.pos?mk.fin?31:20:16)-hi):0, low:mk.str&&(m||bars.some(D.pins))?14:0}; };
+D.marks=(g,s,row,mk,o)=>{ const z=el("g",{transform:`translate(0 ${o.zone+D.OY})`,class:"n2-pm","pointer-events":"none"},g), T=o.room.top, real=e=>!e.n.r&&!e.n.ph; let run=[]; const runs=[];
+  row.forEach(q=>{ const P=s.bars[q.b].pos; if(!(P>0)){ run=[]; return; } if(!run.length||run.P!==P){ run=[]; run.P=P; runs.push(run); } run.push(q); });
+  runs.forEach(r=>{ const H=r.flatMap(q=>q.R.hits.filter(real)); if(!H.length) return; const a=r[0].b, b=r[r.length-1].b, P=r.P, sound=i=>!M.blank(s.bars[i]); let from=true; for(let i=a-1;i>=0&&s.bars[i].pos===P;i--) if(sound(i)){ from=false; break; } let to=true; for(let i=b+1;i<s.bars.length&&s.bars[i].pos===P;i++) if(sound(i)){ to=false; break; }
+    const high=Math.min(...H.map(e=>Math.min(STOP,e.up?e.se:D.y(e.hi)-6)-(e.n.ferm||e.n.trill?16:e.n.trip&&e.up?11:e.n.slurS||e.n.slurE||e.n.tq&&e.n.tq!=="sl"?(e.up?0:9):0)-(!e.up&&(e.n.stacc||e.n.ten||e.n.accent)?12:0))), yf=Math.max(9-T+(mk.pos?15:0),high-6), y=mk.fin?yf-16:Math.max(8-T,high-11);
+    if(mk.pos){ const t=txt(z,H[0].x-6,y+4.5,from?RO[P]||String(P):`(${RO[P]||P})`,{"font-size":13.5,"font-weight":800,"text-anchor":"start","font-family":"Georgia,serif",fill:INK}); let w=0; try{ w=t.getComputedTextLength(); }catch(e){} const x0=H[0].x-2+(w||18), l=r[r.length-1], x1=l.x0+l.w-(to?5:0); if(x1>x0+4) line(z,x0,y,x1,y,1.2,{stroke:INK,"stroke-dasharray":"5 3.5"}); if(to) line(z,x1,y,x1,y+6.5,1.2,{stroke:INK}); }
+    if(mk.fin) H.filter(e=>e.v===0&&e.all.length===1&&e.all[0].tb).forEach(e=>{ const f=e.all[0].tb.f, k=f-P+1; if(f===0||(k>=0&&k<=5)) txt(z,e.x,yf,f===0?"0":String(Math.max(1,Math.min(4,k))),{"font-size":10,"font-weight":800}); }); });
+  if(mk.str){ let prev=null; row.forEach(q=>{ const P=s.bars[q.b].pos>0, H=q.R.hits.filter(e=>real(e)&&e.v===0&&e.all.length===1&&e.all[0].tb); const cy=Math.min(D.ZH+o.room.low-9,Math.max(...q.R.hits.filter(real).map(e=>Math.max(STOP+55,e.up?D.y(e.lo)+16:e.se+12)+(e.n.dyn||e.n.st?13:0)+(e.n.trip&&!e.up?11:0)))); if(!P) prev=null; H.forEach(e=>{ const tb=e.all[0].tb; if(P?tb.s!==prev:e.n.pin){ el("circle",{cx:e.x,cy,r:6.8,fill:"none",stroke:INK,"stroke-width":1.2},z); txt(z,e.x,cy+3.7,String(tb.s),{"font-size":10.5,"font-weight":800,fill:INK}); } prev=P?tb.s:null; }); }); } };
 /* is a slur still open when this bar begins? */
 D.slurIn=(s,b)=>[0,1].map(v=>{ let op=false; for(let i=0;i<b;i++) (v?s.bars[i].v2||[]:s.bars[i].ev).forEach(n=>{ if(n.slurS) op=true; if(n.slurE) op=false; }); return op; });
 D.txt=txt; D.line=line;
