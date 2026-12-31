@@ -100,3 +100,23 @@ body:has(> .n2) #toast{bottom:auto; top:calc(var(--safe-t) + 60px); z-index:99}
 @media (max-height:700px) and (min-height:521px){ .n2-tray.neck .n2-pats{display:none} .n2-tray{gap:4px; padding-top:5px} .n2-k{min-height:38px} .n2-k.nat{min-height:42px} .n2-k.kom,.n2-pats .n2-k{min-height:34px} .n2-pats svg{height:26px} .n2-hint{min-height:26px} .n2-fr{height:24px} .n2-g[style*="repeat(6"] .n2-k small{font-size:8.8px} }
 /* the earlier editor keeps its full-screen look under its new name */
 body.fullscreen #s-nbclassic .shead{display:none} body.fullscreen #s-nbclassic{padding:8px 12px}
+
+/* finished bar, save, sound */
+.n2-topbar{gap:5px} .n2-topbar .n2-ib{width:37px}
+.n2 .hx-snd{color:#d92d2d !important} .n2 .hx-snd.on{color:#15803d !important} .n2 .hx-snd svg{width:20px; height:20px}
+[data-mode=dark] .n2 .hx-snd{color:#ff7b74 !important} [data-mode=dark] .n2 .hx-snd.on{color:#4ade80 !important}
+.n2-title small{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.n2-save{position:absolute; left:6px; top:6px; z-index:2; width:48px; height:44px; padding:0; border:0; border-radius:12px; background:var(--accent-soft); color:var(--accent-strong,var(--accent)) !important; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:pointer}
+.n2-save small{font-size:10.5px; font-weight:800; line-height:1.1; white-space:nowrap}
+.n2-save.ok{background:rgba(35,130,74,.13); color:#17693b !important} .n2-save.bad{background:rgba(217,45,45,.13); color:#c02626 !important; width:58px}
+[data-mode=dark] .n2-save.ok{color:#6fdc9a !important} [data-mode=dark] .n2-save.bad{color:#ff8f88 !important}
+.n2-save.sm{width:27px; height:27px; left:3px; top:3px; border-radius:9px} .n2-save.sm small{display:none} .n2-save.sm svg{width:18px; height:18px}
+.n2-save.pop{animation:n2pop .35s ease-out} @keyframes n2pop{40%{transform:scale(1.14)}}
+.n2-stage.done{border-color:#23824a; box-shadow:inset 0 0 0 1.5px #23824a}
+.n2-full i{flex:none; width:22px; height:22px; border-radius:50%; background:#23824a; color:#fff; display:grid; place-items:center; font:800 13px/1 var(--font)}
+.n2-full span{font-size:14px; font-weight:800; color:#1d7a43} [data-mode=dark] .n2-full span{color:#6fdc9a}
+.n2-full.gap i{background:#b45309} .n2-full.gap span{color:#a14a07} [data-mode=dark] .n2-full.gap span{color:#fbbf6b}
+.n2-next{flex:none; height:40px; margin:-7px 0 -3px; padding:0 16px; border:0; border-radius:12px; background:var(--accent); color:var(--accent-ink) !important; font-size:14.5px; font-weight:800; cursor:pointer}
+.n2-in{animation:n2in .26s ease-out} @keyframes n2in{from{transform:translateX(46px); opacity:.2}}
+@media (max-width:350px){ .n2-topbar .n2-ib{width:33px; height:38px} .n2-topbar{gap:4px; padding-inline:8px} }
+@media (prefers-reduced-motion:reduce){ .n2-in,.n2-save.pop{animation:none} }

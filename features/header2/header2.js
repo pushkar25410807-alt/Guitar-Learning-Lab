@@ -67,6 +67,9 @@ function paintSound(){ const on=soundOn(); document.querySelectorAll(".hx-snd").
   b.setAttribute("aria-pressed",String(on)); b.setAttribute("aria-label", on? "Phone sound is on. Tap to mute." : "Phone sound is off. Tap to turn it on."); }); }
 { const prev=window.onSoundState; window.onSoundState=function(){ try{ prev&&prev(); }catch(e){} paintSound(); }; }
 setInterval(()=>{ if(!document.hidden) paintSound(); }, 1500);
+const tapSound=()=>{ const was= (performance.now()-downAt<1500)? onAtDown : soundOn(); window.soundMute(was); if(!was){ try{ ctx(); }catch(e){} } setTimeout(paintSound,300); setTimeout(paintSound,900); };
+/* the same switch for full-screen views that cover the header (the notation editor) */
+window.PhoneSound={ button(cls){ const b=h("button",{type:"button",class:(cls||"")+" hx-snd",onclick:tapSound}); setTimeout(paintSound,0); return b; } };
 function initials(){ try{ const u=window.Users&&Users.cur(); const n=((u&&u.name)||"").trim(); return n? n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase() : "?"; }catch(e){ return "?"; } }
 /* the guitar circle: the chosen guitar standing upright, its name curved round the top like a soundhole label */
 const HX_NAMES={acoustic:"Acoustic", classical:"Classical", twelve:"12-String", electric_sc:"Electric SC", electric_hb:"Electric HB", hollow:"Hollow-body", bass4:"Bass 4", bass5:"Bass 5"};
@@ -83,7 +86,7 @@ function cluster(){
     ["updbtn hx-upd", ()=>{ try{ AppUpdate.tap(); }catch(e){} }, "Check for app updates", icon("loop",15,2.4)],
     ["hx-prog", ()=>go("progress"), "Progress", SVG.bars],
     ["hx-look", ()=>go("appearance"), "Appearance", SVG.look],
-    ["hx-snd", ()=>{ const was= (performance.now()-downAt<1500)? onAtDown : soundOn(); window.soundMute(was); if(!was){ try{ ctx(); }catch(e){} } setTimeout(paintSound,300); setTimeout(paintSound,900); }, "Phone sound", SVG.mute],
+    ["hx-snd", tapSound, "Phone sound", SVG.mute],
     ["hx-set", ()=>go("settings"), "Settings", SVG.gear] ];
   const c=h("div",{class:"hx-sh", role:"group", "aria-label":"Guitar and controls"}, h("span",{class:"hx-glow", "aria-hidden":"true"}), ctr);
   items.forEach(([cls,fn,label,html],k)=>{ const b=h("button",{type:"button", class:"hx-o "+cls, "aria-label":label, title:label, html, onclick:fn}); b.style.setProperty("--a", (-90+k*60)+"deg"); c.appendChild(b); });
