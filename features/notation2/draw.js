@@ -20,6 +20,8 @@ D.head=(g,s,o={})=>{ // clef, key, time; returns the width used
 D.headW=(s,o={})=>{ const n=scaleInfo(s.key,"major").sigCount; return (o.clef===false?2:(s.bassNative?38:33)+(n?n*(n>4?7:8.5)+3:0))+(o.time?(timeInfo(s.time).num>9?31:24):0); };
 
 /* o: x0,w = timed area; zone = y of the staff zone; lyY, tabY (first string) or null; onlyV; dim; sel; sheet */
+/* note names on the staff, for beginners: beside each note, or just above or below it when the next note is close */
+D.nameOf=(s,x)=>LETTERS[x.letter]+(({1:"♯",11:"♭",2:"𝄪",10:"♭♭"})[mod(M.written(s,x)-NATPC[x.letter],12)]||"");   // as it sounds, so F in the key of G reads F♯
 D.bar=(g,s,b,o)=>{
   const bar=s.bars[b], cap=M.cap(s,b), beat=M.beat(s); const sums=[bar.ev,bar.v2||[]].map(ev=>ev.reduce((a,n)=>a+M.len(n),0)); const full=Math.max(cap,...sums);
   const tw=o.w-(o.pad||0), X=t=>o.x0+t/full*tw;   // pad: a little air before the bar line
@@ -29,7 +31,7 @@ D.bar=(g,s,b,o)=>{
   const tabG=11, strings=M.open(s).length;
   [bar.ev,bar.v2||[]].forEach((ev,v)=>{ let t=0; const list=[];
     ev.forEach((n,i)=>{ const L=M.len(n); list.push({n,i,v,b,t,len:L,x:X(t)+off}); t+=L; });
-    const vg=el("g",{style: (o.v!=null&&o.v!==v)? "opacity:.38" : ""},z);
+    const tags=[]; const vg=el("g",{style: (o.v!=null&&o.v!==v)? "opacity:.38" : ""},z);
     // stems and beams
     list.forEach(e=>{ if(e.n.r) return; e.all=M.all(e.n); e.ps=e.all.map(x=>D.p(s,x)); e.hi=Math.max(...e.ps); e.lo=Math.min(...e.ps); e.up= two? v===0 : (e.hi+e.lo)/2<4; });
     const beams=[]; let cur=null; const win=e=>e.n.trip? "t"+e.n.trip : "w"+Math.floor(e.t/(M.compound(s)?72: timeInfo(s.time).den===8?beat*2:48));
@@ -43,7 +45,8 @@ D.bar=(g,s,b,o)=>{
       if(n.r){ const dy=two?(v?14:-10):0; glyph(G,{w:"rw",h:"rh",q:"rq",e:"re",s:"r16"}[n.d],gx,(n.d==="w"?STOP+10:STOP+20)+dy); if(n.dots) el("circle",{cx:e.x+10,cy:STOP+15+dy,r:1.8,fill:"currentColor"},G); if(n.ferm) glyph(G,"fermata",e.x-12,STOP-8); return; }
       const asc=e.all.map((x,i)=>({x,p:e.ps[i]})).sort((a,c)=>a.p-c.p); let pv=null; asc.forEach(q=>{ q.dx= pv&&q.p-pv.p<=1&&!pv.dx? (e.up?10.5:-10.5) : 0; pv=q; });
       const led=q=>line(G,e.x-10,D.y(q),e.x+10,D.y(q),1); for(let q=-2;q>=e.lo;q-=2) led(q); for(let q=10;q<=e.hi;q+=2) led(q);
-      let na=0; asc.slice().reverse().forEach(q=>{ const y=D.y(q.p); glyph(G,n.d==="w"?"whole":n.d==="h"?"half":"head",gx+q.dx-(n.d==="w"?2:0),y); if(q.x._show){ const pc=mod(M.written(s,q.x)-NATPC[q.x.letter],12); glyph(G,pc===1?"sharp":pc===11?"flat":"natural",gx-10-(na%2)*8,y); na++; } if(n.dots) for(let d=0;d<n.dots;d++) el("circle",{cx:e.x+10+d*5+(q.dx>0?10:0),cy:q.p%2?y:y-5,r:1.8,fill:"currentColor"},G); });
+      let na=0; asc.slice().reverse().forEach(q=>{ const y=D.y(q.p); glyph(G,n.d==="w"?"whole":n.d==="h"?"half":"head",gx+q.dx-(n.d==="w"?2:0),y); if(o.names){ const t=D.nameOf(s,q.x), next=list[k+1]?list[k+1].x-e.x:99, tight=next<17+t.length*6.5+(n.dots?6:0)&&asc.length===1, mk2=n.stacc||n.ten||n.accent?9:0;
+        const at=tight? {x:e.x,y:e.up?y+13.5+mk2:y-7.5-mk2} : {x:e.x+(n.d==="w"?10.5:8.5)+(n.dots?5+n.dots*4:0)+(asc.some(z=>z.dx>0)?10.5:0),y:y+3.4}; tags.push([at.x,at.y,t,tight]); } if(q.x._show){ const pc=mod(M.written(s,q.x)-NATPC[q.x.letter],12); glyph(G,pc===1?"sharp":pc===11?"flat":"natural",gx-10-(na%2)*8,y); na++; } if(n.dots) for(let d=0;d<n.dots;d++) el("circle",{cx:e.x+10+d*5+(q.dx>0?10:0),cy:q.p%2?y:y-5,r:1.8,fill:"currentColor"},G); });
       if(n.d!=="w"){ line(G,sx(e),e.up?D.y(e.lo)-2:D.y(e.hi)+2,sx(e),e.se,1.2); if(!e.beam&&(n.d==="e"||n.d==="s")) glyph(G,n.d==="e"?(e.up?"flagUp":"flagDown"):(e.up?"flag16Up":"flag16Down"),sx(e)-0.6,e.se); }
       const sd=e.up?1:-1; let ay= e.up? D.y(e.lo)+10 : D.y(e.hi)-10;
       if(n.stacc){ el("circle",{cx:e.x,cy:ay,r:1.9,fill:"currentColor"},G); ay+=sd*7; } if(n.ten){ line(G,e.x-6,ay,e.x+6,ay,1.6); ay+=sd*7; } if(n.accent){ glyph(G,"accent",e.x-7,ay+(sd>0?6:0)); ay+=sd*10; }
@@ -59,11 +62,12 @@ D.bar=(g,s,b,o)=>{
     const arc=(x1,x2,y,below,w=5.5)=>{ const c=below?w:-w, m=(x1+x2)/2; el("path",{d:`M${x1} ${y} Q${m} ${y+c*1.7} ${x2} ${y} Q${m} ${y+c*1.15} ${x1} ${y}`,fill:"currentColor",stroke:"currentColor","stroke-width":.5},vg); };
     const edge=o.x0+o.w-1; list.forEach((e,k)=>{ if(e.n.r) return; const nx=list[k+1]; const tx=nx?nx.x:edge; if(e.n.tie) e.ps.forEach((p,i)=>arc(e.x+7,nx?tx-7:edge,D.y(p)+(e.up?6:-6),e.up,4)); if(e.n.tq&&e.n.tq!=="sl") arc(e.x+2,nx?tx-2:edge,(e.up?D.y(e.lo)+9:D.y(e.hi)-9),e.up); if(e.n.tq==="sl"&&nx&&!nx.n.r) line(vg,e.x+9,D.y(e.hi),nx.x-9,D.y(nx.hi),1.4); });
     let open=o.slur&&o.slur[v]? {x:o.x0} : null; list.forEach(e=>{ if(e.n.r) return; if(e.n.slurS) open=e; if(e.n.slurE&&open){ const grp=list.filter(q=>!q.n.r&&q.x>=open.x&&q.x<=e.x); const below= two? v===1 : grp[0].up; const y= below? Math.max(...grp.map(q=>q.up?D.y(q.lo):q.se))+9 : Math.min(...grp.map(q=>q.up?q.se:D.y(q.hi)))-9; arc(open.x,e.x,Math.max(6,Math.min(D.ZH-8,y)),below,7); open=null; } }); if(open){ const grp=list.filter(q=>!q.n.r&&q.x>=open.x); if(grp.length){ const below=grp[0].up; const y= below? Math.max(...grp.map(q=>q.up?D.y(q.lo):q.se))+9 : Math.min(...grp.map(q=>q.up?q.se:D.y(q.hi)))-9; arc(open.x,edge,Math.max(6,Math.min(D.ZH-8,y)),below,7); } }
+    tags.forEach(([x,y,t,mid])=>txt(vg,x,y,t,{"font-size":9.6,"font-weight":800,"text-anchor":mid?"middle":"start",class:"n2-nmt"}));
     // tab
     if(o.tabY!=null) list.forEach((e,k)=>{ if(e.n.r) return; const nx=list[k+1]; e.all.forEach((x,i)=>{ const p=x.tb; if(!p){ txt(g,e.x,o.tabY+(strings-1)*tabG+13,"?",{fill:"var(--bad,#d23b33)","font-size":12}); return; } const y=o.tabY+(p.s-1)*tabG; const lab=e.n.tx==="dead"?"×":e.n.tx==="harm"?`‹${p.f}›`:String(p.f); const w=6+lab.length*6; el("rect",{x:e.x-w/2,y:y-6,width:w,height:12,rx:3,fill:o.tabBg||"var(--surface)"},g); txt(g,e.x,y+4,lab,{"font-size":11.5,"font-weight":800,class:"n2-t",opacity:(o.v!=null&&o.v!==v)?.4:1}); if(i===0){ const mid=(e.x+(nx?nx.x:edge))/2; if(e.n.tq) txt(g,mid,y-3,{h:"H",p:"P",sl:"sl."}[e.n.tq],{"font-size":8.5}); const tx=e.n.tx; if(tx==="b12"||tx==="b1") txt(g,e.x+15,y-2,"↑"+(tx==="b1"?"1":"½"),{"font-size":10}); if(tx==="vib") txt(g,e.x+15,y-1,"∿∿",{"font-size":9}); if(tx==="pm") txt(g,e.x,o.tabY-6,"P.M.",{"font-size":8}); } }); });
   });
   // words, or the sargam names when there are none
-  if(o.lyY!=null){ (o.lines||["lyric"]).forEach((k,j)=>{ const row=[]; hits.filter(e=>e.v===0&&!e.n.r).forEach(e=>{ const t= k==="sar"? D.sar(s,e.n) : k==="abc"? LETTERS[e.n.letter]+(({"#":"♯",b:"♭"})[e.n.acc]||"") : e.n[k]; if(t) row.push([e.x,t]); }); let fs=o.lyS||12.5; row.forEach((q,i)=>{ const r=row[i+1]; if(r) fs=Math.min(fs,(r[0]-q[0])/((q[1].length+r[1].length)*.29+.25)); }); row.forEach(([x,t])=>txt(g,x,o.lyY+j*(o.lyH||17),t,{"font-size":Math.max(6.5,fs),"font-weight":600,class:"n2-ly"})); }); }
+  if(o.lyY!=null){ (o.lines||["lyric"]).forEach((k,j)=>{ const row=[]; hits.filter(e=>e.v===0&&!e.n.r).forEach(e=>{ const t= k==="sar"? D.sar(s,e.n) : k==="abc"? D.nameOf(s,e.n) : e.n[k]; if(t) row.push([e.x,t]); }); let fs=o.lyS||12.5; row.forEach((q,i)=>{ const r=row[i+1]; if(r) fs=Math.min(fs,(r[0]-q[0])/((q[1].length+r[1].length)*.29+.25)); }); row.forEach(([x,t])=>txt(g,x,o.lyY+j*(o.lyH||17),t,{"font-size":Math.max(6.5,fs),"font-weight":600,class:"n2-ly"})); }); }
   // barline
   const xr=o.x0+o.w, end=bar.end; const v=(x,w)=>line(z,x,STOP,x,STOP+40,w); if(end===":|"){ v(xr-1.5,3.4); v(xr-6,1); [15,25].forEach(d=>el("circle",{cx:xr-11,cy:STOP+d,r:2,fill:"currentColor"},z)); } else if(end==="|."){ v(xr-1.5,3.4); v(xr-6,1); } else if(end==="||"){ v(xr-1,1); v(xr-5,1); } else v(xr-.6,1.1);
   if(bar.start==="|:"){ const x=o.x0-2; v(x,3.2); v(x+4.5,1); [15,25].forEach(d=>el("circle",{cx:x+9,cy:STOP+d,r:2,fill:"currentColor"},z)); }
