@@ -64,12 +64,20 @@ function sheet(build, opts={}){
   sh.appendChild(h("div",{class:"grab"}));
   document.body.append(bg, sh);
   build(sh, closeSheet);
-  const f=sh.querySelector("button, input, select"); if(f) try{ f.focus({preventScroll:true}); }catch(e){}
-  App._sheet=[bg,sh]; App._sheetClose=opts.onClose||null;
+  /* a panel made for typing starts in its box; a tall one with a box among other things doesn't, or the keyboard would open over it */
+  const f=sh.querySelector("button, input, select, textarea"), typing=f&&f.matches("textarea, input:not([type=range]):not([type=checkbox]):not([type=radio])"), tall=sh.offsetHeight>innerHeight*.5;
+  if(f) try{ if(typing&&tall){ sh.tabIndex=-1; sh.style.outline="none"; sh.focus({preventScroll:true}); } else f.focus({preventScroll:true}); }catch(e){}
+  App._sheet=[bg,sh]; App._sheetClose=opts.onClose||null; sheetFit(); const vv=window.visualViewport; if(vv){ vv.addEventListener("resize",sheetFit); vv.addEventListener("scroll",sheetFit); }
   document.addEventListener("keydown", escClose);
 }
 function escClose(e){ if(e.key==="Escape") closeSheet(); }
-function closeSheet(){ if(App._sheet){ const oc=App._sheetClose; App._sheetClose=null; try{ oc&&oc(); }catch(e){} App._sheet.forEach(n=>n.remove()); App._sheet=null; document.removeEventListener("keydown", escClose); } }
+/* while the phone's keyboard is up, keep the panel between the clock and the keyboard */
+function sheetFit(){ const sh=App._sheet&&App._sheet[1], vv=window.visualViewport; if(!sh||!vv||sh.classList.contains("showroom-sheet")) return; const st=sh.style, z=parseFloat(getComputedStyle(sh).zoom)||1; if(vv.scale>1.05) return;
+  if(innerHeight-vv.height<90){ st.bottom=st.top=st.maxHeight=""; return; } const probe=App._safe||(App._safe=document.body.appendChild(h("div",{"aria-hidden":"true",style:"position:fixed;top:0;left:-9px;width:1px;height:var(--safe-t);visibility:hidden;pointer-events:none"}))), t=probe.offsetHeight;
+  st.maxHeight=(vv.height-t-8)/z+"px"; if(sh.classList.contains("n2-top")) st.top=vv.offsetTop/z+"px"; else st.bottom=Math.max(0,innerHeight-vv.offsetTop-vv.height)/z+"px"; }
+/* a heading that stays at the top of a long panel, with a way out */
+function sheetHead(title,close){ return h("div",{class:"sh-head"},h("h2",{text:title}),h("button",{type:"button",class:"sh-done",text:"Done",onclick:()=>close()})); }
+function closeSheet(){ if(App._sheet){ const a=document.activeElement; if(a&&a!==document.body&&App._sheet[1].contains(a)) try{ a.blur(); }catch(e){} if(!App._sheet) return; const vv=window.visualViewport; if(vv){ vv.removeEventListener("resize",sheetFit); vv.removeEventListener("scroll",sheetFit); } const oc=App._sheetClose; App._sheetClose=null; try{ oc&&oc(); }catch(e){} App._sheet.forEach(n=>n.remove()); App._sheet=null; document.removeEventListener("keydown", escClose); } }
 
 /* ---------- theme & background ---------- */
 const Look = {
@@ -195,7 +203,7 @@ function bar(pct, color){ return h("div",{class:"bar", html:`<i style="width:${M
 function heat(levels){ return h("div",{class:"heat", html: levels.map(l=>`<i style="background:var(--m${l<0?1:l})${l<0?";opacity:.35":""}"></i>`).join("")}); }
 function legend(){ return h("div",{class:"legend", html:["Mastered","Learning","Shaky","Needs work"].map((l,i)=>`<span><i style="background:var(--m${i})"></i>${l}</span>`).join("")}); }
 
-window.App = { $, $$, h, escH, icon, ICON, tileColor, S, toast, sheet, closeSheet, Look, drawBg, Log, screen, screens, go, back, seg, chips, card, h2row, btn, bar, heat, legend,
+window.App = { $, $$, h, escH, icon, ICON, tileColor, S, toast, sheet, sheetHead, closeSheet, Look, drawBg, Log, screen, screens, go, back, seg, chips, card, h2row, btn, bar, heat, legend,
   get cur(){ return cur; }, get param(){ return curParam; }, parseHash, LEGACY_ROUTE,
   openLegacy(view){ go(LEGACY_ROUTE[view] || (screens[view]? view : "today")); } };
 })();

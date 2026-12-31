@@ -182,9 +182,10 @@ p{margin:0}
 
 /* bottom sheet */
 .sheetbg{position:fixed; inset:0; background:rgba(10,14,22,.42); z-index:80}
-.sheet{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:min(780px,100%); max-height:92vh; overflow:auto; background:var(--surface); border-radius:24px 24px 0 0; padding:10px 18px calc(var(--safe-b) + 20px); z-index:81; display:flex; flex-direction:column; gap:12px; box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.sheet{position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:min(780px,100%); max-height:min(calc(92vh / var(--ts,1)),calc((100vh - var(--safe-t) - 12px) / var(--ts,1))); overflow:auto; overscroll-behavior:contain; background:var(--surface); border-radius:24px 24px 0 0; padding:10px 18px calc(var(--safe-b) + 20px); z-index:81; display:flex; flex-direction:column; gap:12px; box-shadow:0 -10px 30px rgba(0,0,0,.2)}
 .sheet .grab{width:40px; height:5px; border-radius:3px; background:var(--line); align-self:center}
 .sheet .h2row h2{font-size:20px}
+.sh-head{position:sticky; top:-10px; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:10px; margin:-6px -18px 0; padding:8px 18px; background:var(--surface)} .sh-head h2{margin:0; font-size:20px} .sh-done{min-height:44px; padding:0 18px; border:0; border-radius:14px; background:var(--accent-soft); color:var(--accent-strong); font:800 15px/1 var(--font); cursor:pointer; touch-action:manipulation}
 
 /* toast */
 #toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--safe-b) + var(--cockpit-h) + 30px); background:var(--cock-bg); color:#fff; padding:10px 16px; border-radius:14px; font-size:14px; font-weight:600; z-index:90; max-width:calc(100% - 32px); box-shadow:0 8px 24px rgba(0,0,0,.25)}
