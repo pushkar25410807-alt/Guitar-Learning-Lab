@@ -1,0 +1,6 @@
+{
+  "name": "Swar chart",
+  "about": "Every major and minor key with its swaras, the ten thaats, ragas and swarawali, as a third page in Scales, with a short version in the Guide and in the lessons on sargam. Remove this folder or take it out of features/enabled.json and the page and the cards go away.",
+  "js": ["features/swar/swar.js"],
+  "css": ["features/swar/swar.css"]
+}

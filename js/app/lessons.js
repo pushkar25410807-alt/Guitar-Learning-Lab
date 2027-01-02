@@ -128,6 +128,7 @@ function explain(area, l){
     c.appendChild(h("div",{class:"row2"}, btn("Read the chapter",{pri:k===0, icon:"book", on:()=>go("guide", l.sec&&k===0? l.sec : gid)}), btn("Listen",{icon:"ear", on:()=>{ go("guide", gid); setTimeout(()=>{ const b=document.querySelector(`#${CSS.escape(gid)} .ttsch, #${CSS.escape(gid)} button[data-tts]`); if(b) b.click(); else { const s=document.getElementById("ttsStart"); if(s) s.click(); } }, 400); }})));
     area.appendChild(c);
   });
+  if(window.SwarChart) SwarChart.lesson(area,l.id);
   if(!area.children.length) area.appendChild(card(h("p",{class:"p", text:"Read the linked Guide section, then move on to Try."})));
 }
 function watch(area, l){

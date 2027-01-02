@@ -85,15 +85,15 @@ PR.tab=(t,d)=>{ SP.statEl=null; PR.big=null;
 PR.pick=()=>App.sheet((sh,close)=>{ sh.append(App.h2row("Scale"),T.grid(3,COMMON.concat(REST).map(id=>T.tile(SHORT[id],SUB[id],{on:id===ex.scale,go:()=>{ T.setScale(id); close(); PR.again(); }})))); },{label:"Scale"});
 
 /* ---------- the screen ---------- */
-App.screen("scales",{ tab:"play", parent:"play", title:"Scales", kicker:"Play", legacy:"explorer", legacyHidden:p=>parse(p).mode==="practise"||(!p&&S.get("scMode2","explore")==="practise"),
+App.screen("scales",{ tab:"play", parent:"play", title:"Scales", kicker:"Play", legacy:"explorer", legacyHidden:p=>["practise","swar"].includes(parse(p).mode)||(!p&&["practise","swar"].includes(S.get("scMode2","explore"))),
   build(b,p,el){ document.getElementById("view-explorer").classList.add("t2-away"); el._sw=h("div"); el._ex=h("div",{class:"t2"}); el._pr=h("div",{class:"t2",id:"scalesPractice"}); b.append(el._sw,el._ex,el._pr); X.build(el._ex); },
   show(b,p,el){ const o=parse(p); let ch=false; if(o.root!==undefined){ ex.root=o.root; store.set("root",o.root); ch=true; } if(o.scale){ ex.scale=o.scale; store.set("scale",o.scale); ch=true; } if(o.pos!==undefined){ ex.pos=o.pos; store.set("pos",o.pos); ch=true; } if(ch){ ex.step=-1; ex.chord=null; ex.changed=null; }
-    const mode=(o.mode==="practise"||o.mode==="explore")?o.mode:S.get("scMode2","explore"); S.set("scMode2",mode);
-    el._sw.innerHTML=""; el._sw.appendChild(seg([["explore","Explore"],["practise","Practice"]],mode,v=>{ S.set("scMode2",v); go("scales",v,{replace:true,keepScroll:true}); }));
-    document.getElementById("view-explorer").hidden=mode==="practise"; el._ex.hidden=mode==="practise"; el._pr.hidden=mode!=="practise";
+    const SC=window.SwarChart; let mode=["practise","explore","swar"].includes(o.mode)?o.mode:S.get("scMode2","explore"); if(mode==="swar"&&!SC) mode="explore"; S.set("scMode2",mode);
+    el._sw.innerHTML=""; el._sw.appendChild(seg([["explore","Explore"],["practise","Practice"],...(SC?[["swar","Swar chart"]]:[])],mode,v=>{ S.set("scMode2",v); go("scales",v,{replace:true,keepScroll:true}); }));
+    document.getElementById("view-explorer").hidden=mode!=="explore"; el._ex.hidden=mode!=="explore"; if(!el._sc){ el._sc=h("div"); b.append(el._sc); } el._sc.hidden=mode!=="swar"; if(SC) SC.stop(); if(mode==="swar"){ el._pr.hidden=true; SP.stop(); X.on=false; T.on.ex=null; T.stop(); if(o.root!==undefined) SC.X.root=o.root; SC.mount(el._sc); return; } el._pr.hidden=mode!=="practise";
     X.on=mode==="explore"; T.on.ex=X.on?X.paint:null; if(!X.on) T.stop();
     if(X.on){ X.last=null; if(o.extra==="arp"){ showPanel("arp"); } renderEx(); } else { if(o.extra&&o.extra!=="arp") S.set("seqId",o.extra); renderEx(); SP.mount(el._pr); } },
-  onHide(){ SP.stop(); if(X.on) T.stop(); X.on=false; T.on.ex=null; T.park(X.tabs.body); }
+  onHide(){ SP.stop(); window.SwarChart&&SwarChart.stop(); if(X.on) T.stop(); X.on=false; T.on.ex=null; T.park(X.tabs.body); }
 });
 T.X=X; T.PR=PR;
 })();

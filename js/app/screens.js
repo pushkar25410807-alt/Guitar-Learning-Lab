@@ -390,7 +390,7 @@ App.screen("metronome", { tab:"tools", parent:"tools", title:"Metronome", kicker
 App.screen("backing", { tab:"play", parent:"play", title:"Backing and progressions", kicker:"Play", legacy:"practice",
   show(b,p){ if(p){ const t=document.querySelector(`#view-practice .prtab[data-p="${CSS.escape(p)}"]`); if(t) t.click(); } } });
 App.screen("guide", { tab:"learn", parent:"learn", title:"The Guitar Guide", kicker:"Learn · Guide", legacy:"guide",
-  show(b,p){ if(p){ setTimeout(()=>{ try{ buildGuide(); goGuide(p); }catch(e){} }, 60); } } });
+  show(b,p){ setTimeout(()=>{ try{ buildGuide(); window.SwarChart&&SwarChart.guide(); if(p) goGuide(p); }catch(e){} }, 60); } });
 
 /* ======================= TOOLS HUB ======================= */
 App.screen("tools", { tab:"tools", root:true, rebuild:true, title:"Toolbox", kicker:"Tools",
